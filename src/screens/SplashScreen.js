@@ -7,7 +7,7 @@ const SplashScreen = () => {
     const navigation = useNavigation();
     useEffect(() => {
         setTimeout(() => {
-          navigation.replace('LoginScreen');
+          navigation.replace('JobListScreen');
         }, 3000); 
       }, []);
 
