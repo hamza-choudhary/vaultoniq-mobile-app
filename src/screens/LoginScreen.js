@@ -64,7 +64,10 @@ const LoginScreen = () => {
             onChange={text => handleInputChange('password', text)}
             secureTextEntry={true}
           />
-          <AppButton btnText={'Sign in'} onPress={() => {}} />
+          <AppButton
+            btnText={'Sign in'}
+            onPress={() => navigation.navigate('TopTabs')}
+          />
         </View>
       </View>
     </View>

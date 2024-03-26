@@ -4,12 +4,20 @@ import {createMaterialTopTabNavigator} from '@react-navigation/material-top-tabs
 import {Color} from '../utils/colors';
 import LoginScreen from '../screens/LoginScreen';
 
+const containerStyles = {
+  flex: 1,
+  backgroundColor: Color.background,
+  alignItems: 'center',
+  justifyContent: 'center',
+};
+
 const CustomLabel = ({label, focused}) => {
   return (
     <View style={{position: 'relative', height: '100%'}}>
       <Text
         style={{
-          color: focused ? Color.white : 'gray',
+          color: focused ? Color.white : '#999',
+          textTransform: 'uppercase',
         }}>
         {label}
       </Text>
@@ -18,9 +26,9 @@ const CustomLabel = ({label, focused}) => {
           style={{
             width: '120%',
             height: 5,
-            backgroundColor: '#999',
+            backgroundColor: '#555',
             position: 'absolute',
-            bottom: -9,
+            bottom: '-33%',
             left: '-5%',
           }}
         />
@@ -31,40 +39,29 @@ const CustomLabel = ({label, focused}) => {
 
 const Overview = () => {
   return (
-    <View
-      style={{
-        flex: 1,
-        backgroundColor: Color.background,
-        alignItems: 'center',
-        justifyContent: 'center',
-      }}>
+    <View style={containerStyles}>
       <Text style={{fontSize: 24, color: Color.white}}>Overview</Text>
     </View>
   );
 };
 const Vehicle = () => {
   return (
-    <View
-      style={{
-        flex: 1,
-        backgroundColor: Color.background,
-        alignItems: 'center',
-        justifyContent: 'center',
-      }}>
+    <View style={containerStyles}>
       <Text style={{fontSize: 24, color: Color.white}}>Vehicle</Text>
     </View>
   );
 };
 const Options = () => {
   return (
-    <View
-      style={{
-        flex: 1,
-        backgroundColor: Color.background,
-        alignItems: 'center',
-        justifyContent: 'center',
-      }}>
+    <View style={containerStyles}>
       <Text style={{fontSize: 24, color: Color.white}}>Options</Text>
+    </View>
+  );
+};
+const Photos = () => {
+  return (
+    <View style={containerStyles}>
+      <Text style={{fontSize: 24, color: Color.white}}>Photos</Text>
     </View>
   );
 };
@@ -85,24 +82,7 @@ export default function TopTabs() {
           height: 5,
           backgroundColor: '#4582ca',
         },
-        // tabBarLabel: ({focused}) => <CustomLabel label={}/>,
-        // tabBarIndicator: () => {
-        //   return (
-        //     <View
-        //       style={{width: '10%', height: 2, backgroundColor: 'dodgerblue'}}
-        //     />
-        //   );
-        // },
       }}>
-      <Tab.Screen
-        name="LoginScreen"
-        component={LoginScreen}
-        options={{
-          tabBarLabel: ({focused}) => (
-            <CustomLabel label={'Login'} focused={focused} />
-          ),
-        }}
-      />
       <Tab.Screen
         name="Overview"
         component={Overview}
@@ -127,6 +107,15 @@ export default function TopTabs() {
         options={{
           tabBarLabel: ({focused}) => (
             <CustomLabel label={'Options'} focused={focused} />
+          ),
+        }}
+      />
+      <Tab.Screen
+        name="Photos"
+        component={Photos}
+        options={{
+          tabBarLabel: ({focused}) => (
+            <CustomLabel label={'Photos'} focused={focused} />
           ),
         }}
       />
