@@ -1,5 +1,5 @@
 import PropTypes from 'prop-types';
-import {StyleSheet, Text, View} from 'react-native';
+import {StyleSheet, Text, TouchableOpacity, View} from 'react-native';
 import {DEFAULT_BORDER_RADIUS} from '../../utils/ui-constants';
 
 import Entypo from 'react-native-vector-icons/Entypo';
@@ -52,7 +52,7 @@ export default function JobListItem({item}) {
   }
 
   return (
-    <View style={styles.card}>
+    <TouchableOpacity style={styles.card}>
       <View style={styles.body}>
         <View style={styles.cardHeading}>
           <Text style={styles.h1}>{id}</Text>
@@ -67,7 +67,7 @@ export default function JobListItem({item}) {
       <View style={[styles.iconContainer, {backgroundColor: iconBackground}]}>
         {Icon}
       </View>
-    </View>
+    </TouchableOpacity>
   );
 }
 
