@@ -2,11 +2,14 @@ import PropTypes from 'prop-types';
 import {StyleSheet, Text, View} from 'react-native';
 import {DEFAULT_BORDER_RADIUS} from '../../utils/ui-constants';
 
-// import Icon from 'react-native-vector-icons/Ionicons';
-import Icon from 'react-native-vector-icons/FontAwesome';
+import Entypo from 'react-native-vector-icons/Entypo';
+import Feather from 'react-native-vector-icons/Feather';
+import FontAwesome6 from 'react-native-vector-icons/FontAwesome6';
+import {COLORS} from '../../utils/ui-constants';
+
 import {
   WORK_COMPLETED,
-  WORK_IN_PROGRESS,
+  WORK_INPROGRESS,
   WORK_STOPPED,
 } from '../../constants/constants';
 
@@ -17,21 +20,37 @@ JobListItem.propTypes = {
 export default function JobListItem({item}) {
   const {id, name, color, workType, status} = item;
 
-  //FIXME: once icons working Icon component only should be make inside if statments as every icons belong to different family
-  let icon;
+  let Icon = <Text>XX</Text>;
   let iconBackground;
+  const iconSize = 20;
   if (status === WORK_COMPLETED) {
-    icon = 'check'; //FontAwesome6
-    iconBackground = '#d7b85a';
-  } else if (status === WORK_IN_PROGRESS) {
-    icon = 'clock'; //Feather
-    iconBackground = '#9f302a';
+    // icon = 'check'; //FontAwesome6
+    Icon = (
+      <FontAwesome6
+        name="check"
+        size={iconSize}
+        color={COLORS.ICON_WORK_COMPLETED}
+      />
+    );
+    iconBackground = COLORS.ICON_BG_WORK_COMPLETED;
+  } else if (status === WORK_INPROGRESS) {
+    Icon = (
+      <Feather
+        name="clock"
+        size={iconSize}
+        color={COLORS.ICON_WORK_INPROGRESS}
+      />
+    );
+    iconBackground = COLORS.ICON_BG_WORK_INPROGRESS;
+    // icon = 'clock'; //Feather
   } else if (status === WORK_STOPPED) {
-    icon = 'flag'; //Entypo
-    iconBackground = '#638d50';
+    // icon = 'flag'; //Entypo
+    Icon = (
+      <Entypo name="flag" size={iconSize} color={COLORS.ICON_WORK_STOPPED} />
+    );
+    iconBackground = COLORS.ICON_BG_WORK_STOPPED;
   }
 
-  //TODO: decide logo on the basis of status
   return (
     <View style={styles.card}>
       <View style={styles.body}>
@@ -45,9 +64,8 @@ export default function JobListItem({item}) {
         </Text>
       </View>
       {/* icon */}
-      <View style={styles.iconContainer}>
-        {/* <Icon name={icon} size={30} color="#900" /> */}
-        <Text>X</Text>
+      <View style={[styles.iconContainer, {backgroundColor: iconBackground}]}>
+        {Icon}
       </View>
     </View>
   );
@@ -55,7 +73,7 @@ export default function JobListItem({item}) {
 
 const styles = StyleSheet.create({
   card: {
-    backgroundColor: '#151719',
+    backgroundColor: COLORS.JOB_LIST_CARD_BG,
     borderRadius: DEFAULT_BORDER_RADIUS,
     marginVertical: 6,
     padding: 15,
@@ -73,12 +91,11 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    // backgroundColor: 'yellow',
   },
   h1: {
     color: 'white',
     fontWeight: 'bold',
-    fontSize: 24,
+    fontSize: 18,
   },
   text: {
     color: '#ccc',
@@ -86,8 +103,7 @@ const styles = StyleSheet.create({
   iconContainer: {
     backgroundColor: 'red',
     borderRadius: DEFAULT_BORDER_RADIUS,
-    paddingVertical: 10,
-    paddingHorizontal: 16,
+    padding: 14,
     display: 'flex',
     justifyContent: 'center',
     alignItems: 'center',
