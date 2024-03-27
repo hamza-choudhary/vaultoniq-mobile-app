@@ -29,7 +29,7 @@ export default function JobListItem({item}) {
       <FontAwesome6
         name="check"
         size={iconSize}
-        color={COLORS.ICON_WORK_COMPLETED}
+        color={COLORS.iconWorkCompleted}
       />
     );
     iconBackground = COLORS.ICON_BG_WORK_COMPLETED;

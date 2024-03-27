@@ -1,10 +1,11 @@
-import {NavigationContainer} from '@react-navigation/native';
-import {createNativeStackNavigator} from '@react-navigation/native-stack';
-import React, {useEffect} from 'react';
+import { NavigationContainer } from '@react-navigation/native';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import React, { useEffect } from 'react';
 import TabNavigator from './src/navigation/TabNavigator';
 import TopTabs from './src/navigation/TopTabs';
 import JobListScreen from './src/screens/JobListScreen';
 import LoginScreen from './src/screens/LoginScreen';
+import OverviewScreen from './src/screens/OverviewScreen';
 import SignUpScreen from './src/screens/SignUpScreen';
 import SplashScreen from './src/screens/SplashScreen';
 import TimerScreen from './src/screens/TimerScreen';
@@ -16,6 +17,10 @@ const App = () => {
       <Stack.Navigator
         initialRouteName="SplashScreen"
         screenOptions={{headerShown: false}}>
+        <Stack.Screen
+          name="OverviewScreen"
+          component={OverviewScreen}
+          options={{animation: 'slide_from_bottom'}} />
         <Stack.Screen
           name="SplashScreen"
           component={SplashScreen}

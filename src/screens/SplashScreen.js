@@ -7,8 +7,8 @@ const SplashScreen = () => {
   const navigation = useNavigation();
   useEffect(() => {
     setTimeout(() => {
-      navigation.replace('TimerScreen');
-    }, 3000);
+      navigation.replace('OverviewScreen');
+    }, 0);
   }, []);
 
   return (
