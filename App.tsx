@@ -7,6 +7,7 @@ import JobListScreen from './src/screens/JobListScreen';
 import LoginScreen from './src/screens/LoginScreen';
 import SignUpScreen from './src/screens/SignUpScreen';
 import SplashScreen from './src/screens/SplashScreen';
+import TimerScreen from './src/screens/TimerScreen';
 const Stack = createNativeStackNavigator();
 
 const App = () => {
@@ -27,6 +28,10 @@ const App = () => {
         <Stack.Screen
           name="LoginScreen"
           component={LoginScreen}
+          options={{animation: 'slide_from_bottom'}}></Stack.Screen>
+        <Stack.Screen
+          name="TimerScreen"
+          component={TimerScreen}
           options={{animation: 'slide_from_bottom'}}></Stack.Screen>
         <Stack.Screen
           name="SignUpScreen"
