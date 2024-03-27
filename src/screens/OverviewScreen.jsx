@@ -1,8 +1,10 @@
-import {FlatList, SafeAreaView, StyleSheet, Text} from 'react-native';
-import JobListItem from '../components/joblist/JobListItem';
-import NavigationButtons from '../components/NavigationButtons';
+import {SafeAreaView, StyleSheet, Text, View} from 'react-native';
+import Entypo from 'react-native-vector-icons/Entypo';
+import Fontisto from 'react-native-vector-icons/Fontisto';
+import Octicons from 'react-native-vector-icons/Octicons';
+import PrimaryButton from '../components/buttons/PrimaryButton';
+import UserInfoCard from '../components/overview/UserInfoCard';
 import VehicleOverview from '../components/overview/VehicleOverview';
-import {JOB_LIST_DUMMY_DATA} from '../constants/joblistdata';
 import {COLORS} from '../utils/ui-constants';
 
 export default function OverviewScreen() {
@@ -14,14 +16,42 @@ export default function OverviewScreen() {
     vin: 'ic4re2343284',
   };
 
+  const Icon1 = <Fontisto name="person" color={COLORS.WHITE} size={30} />;
+  const Icon2 = <Octicons name="shield-check" color={COLORS.WHITE} size={30} />;
+  const Icon3 = (
+    <Entypo name="circle-with-plus" color={COLORS.WHITE} size={30} />
+  );
+
   return (
     <SafeAreaView style={styles.container}>
-      <VehicleOverview
-        id={DUMMY_DATA.id}
-        name={DUMMY_DATA.name}
-        imgURI={DUMMY_DATA.imgURI}
-        vin={DUMMY_DATA.vin}
-      />
+      <View style={styles.contentWrapper}>
+        <VehicleOverview
+          id={DUMMY_DATA.id}
+          name={DUMMY_DATA.name}
+          imgURI={DUMMY_DATA.imgURI}
+          vin={DUMMY_DATA.vin}
+        />
+        <View style={styles.userInfoCard}>
+          <UserInfoCard
+            title="Garrett Abney"
+            subTitle="Owner - Insured"
+            contact="(255) 588-8347"
+            email="garret_la@email.com"
+            borderBottom={true}
+            icon={Icon1}
+          />
+          <UserInfoCard
+            title="State from insurance"
+            subTitle="33-693-343"
+            contact="cilian murphy"
+            email="cilian@email.com"
+            icon={Icon2}
+          />
+        </View>
+      </View>
+      <View style={styles.photoBtn}>
+        <PrimaryButton title="Photos" icon={Icon3} />
+      </View>
     </SafeAreaView>
   );
 }
@@ -36,7 +66,17 @@ const styles = StyleSheet.create({
     paddingHorizontal: 10,
     backgroundColor: COLORS.BODY_BACKGROUND,
     display: 'flex',
-    height: '100%',
+    flex: 1,
     paddingVertical: 10,
+  },
+  contentWrapper: {
+    flex: 1,
+  },
+  userInfoCard: {
+    display: 'flex',
+    gap: 15,
+  },
+  photoBtn: {
+    paddingHorizontal: 80,
   },
 });
