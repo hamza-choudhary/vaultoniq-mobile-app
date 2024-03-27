@@ -1,7 +1,5 @@
 import {StyleSheet, Text, TouchableOpacity, View} from 'react-native';
-import Icon from 'react-native-vector-icons/FontAwesome';
 import Icon from 'react-native-vector-icons/MaterialIcons';
-import {Color} from '../utils/colors';
 import {COLORS} from '../utils/ui-constants';
 import PrimaryButton from './buttons/PrimaryButton';
 

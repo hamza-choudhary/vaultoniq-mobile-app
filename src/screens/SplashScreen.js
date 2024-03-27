@@ -7,7 +7,7 @@ const SplashScreen = () => {
   const navigation = useNavigation();
   useEffect(() => {
     setTimeout(() => {
-      navigation.replace('OverviewScreen');
+      navigation.replace('TopTabs');
     }, 0);
   }, []);
 

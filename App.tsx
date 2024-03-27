@@ -18,8 +18,8 @@ const App = () => {
         initialRouteName="SplashScreen"
         screenOptions={{headerShown: false}}>
         <Stack.Screen
-          name="OverviewScreen"
-          component={OverviewScreen}
+          name="JobListScreen"
+          component={JobListScreen}
           options={{animation: 'slide_from_bottom'}} />
         <Stack.Screen
           name="SplashScreen"
