@@ -28,7 +28,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 10,
     backgroundColor: COLORS.BODY_BACKGROUND,
     display: 'flex',
-    height: '100%',
+    flex: 1,
     paddingVertical: 10,
   },
 });

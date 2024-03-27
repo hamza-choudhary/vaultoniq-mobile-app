@@ -35,13 +35,21 @@ const styles = StyleSheet.create({
   },
   nextBtn: {
     flex: 2,
+<<<<<<< HEAD
+=======
+    width: '100%',
+>>>>>>> c42078c (fix: styles in navigationButtom)
   },
   backBtn: {
     flex: 0.75,
     flexDirection: 'row',
     textAlign: 'center',
+<<<<<<< HEAD
     alignItems: 'center',
     gap: 12,
+=======
+    paddingVertical: 16,
+>>>>>>> c42078c (fix: styles in navigationButtom)
   },
   backBtnContainer: {
     display: 'flex',
@@ -51,11 +59,7 @@ const styles = StyleSheet.create({
     gap: 5,
   },
   backBtnText: {
-<<<<<<< HEAD
-    textAlign: 'center',
-=======
     fontWeight: 'bold',
->>>>>>> 9f59176 (style: add back icon reduce h1 size)
     color: '#fff',
     fontSize: 20,
   },
