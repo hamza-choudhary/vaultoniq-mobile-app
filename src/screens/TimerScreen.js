@@ -4,11 +4,13 @@ import {
   View,
   TouchableOpacity,
   TextInput,
+  SafeAreaView,
 } from 'react-native';
 import React, {useEffect, useRef, useState} from 'react';
 import {Color} from '../utils/colors';
 import Fa6Icon from 'react-native-vector-icons/FontAwesome6';
 import MCIcon from 'react-native-vector-icons/MaterialCommunityIcons';
+import NavigationButtons from '../components/NavigationButtons';
 // colors =>
 //success => #5d854a
 //danger => #9b2e28
@@ -122,36 +124,43 @@ const TimerScreen = () => {
     );
 
   return (
-    <View style={styles.container}>
-      <Text style={styles.timerText}>
-        {formatTime(time.hours)}:{formatTime(time.minutes)}:
-        {formatTime(time.seconds)}
-      </Text>
-      <View style={styles.primaryBtnsContainer}>
-        {!isRunning &&
-          (time.hours !== 0 || time.minutes !== 0 || time.seconds !== 0) && (
-            <TouchableOpacity onPress={handleReset} style={styles.resetBtn}>
-              <Fa6IconComponent name={'arrow-rotate-left'} />
-              <Text style={styles.buttonText}>Reset</Text>
-            </TouchableOpacity>
-          )}
+    <SafeAreaView style={styles.container}>
+      <View style={styles.screenContentCntainer}>
+        <Text style={styles.timerText}>
+          {formatTime(time.hours)}:{formatTime(time.minutes)}:
+          {formatTime(time.seconds)}
+        </Text>
+        <View style={styles.primaryBtnsContainer}>
+          {!isRunning &&
+            (time.hours !== 0 || time.minutes !== 0 || time.seconds !== 0) && (
+              <TouchableOpacity onPress={handleReset} style={styles.resetBtn}>
+                <Fa6IconComponent name={'arrow-rotate-left'} />
+                <Text style={styles.buttonText}>Reset</Text>
+              </TouchableOpacity>
+            )}
+          <TouchableOpacity
+            onPress={handleStartStop}
+            style={[styles.startBtn, isRunning && styles.stopBtn]}>
+            <Fa6IconComponent name={isRunning ? 'stop' : 'play'} />
+            <Text style={styles.buttonText}>
+              {isRunning ? 'Stop' : 'Start'} Timer
+            </Text>
+          </TouchableOpacity>
+        </View>
+
         <TouchableOpacity
-          onPress={handleStartStop}
-          style={[styles.startBtn, isRunning && styles.stopBtn]}>
-          <Fa6IconComponent name={isRunning ? 'stop' : 'play'} />
-          <Text style={styles.buttonText}>
-            {isRunning ? 'Stop' : 'Start'} Timer
-          </Text>
+          style={styles.resetBtn}
+          onPress={() => setManualTime(true)}>
+          <MCIcon name="square-edit-outline" size={20} color={Color.white} />
+          <Text style={styles.buttonText}>Enter time manually</Text>
         </TouchableOpacity>
       </View>
 
-      <TouchableOpacity
-        style={styles.resetBtn}
-        onPress={() => setManualTime(true)}>
-        <MCIcon name="square-edit-outline" size={20} color={Color.white} />
-        <Text style={styles.buttonText}>Enter time manually</Text>
-      </TouchableOpacity>
-    </View>
+      {!isRunning &&
+        (time.hours !== 0 || time.minutes !== 0 || time.seconds !== 0) && (
+          <NavigationButtons />
+        )}
+    </SafeAreaView>
   );
 };
 
@@ -163,8 +172,13 @@ const styles = StyleSheet.create({
     backgroundColor: Color.background,
     alignItems: 'center',
     justifyContent: 'center',
-    padding: '5%',
+  },
+  screenContentCntainer: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
     gap: 20,
+    padding: '5%',
   },
   timerText: {
     fontSize: 95,

@@ -1,10 +1,13 @@
 import {StyleSheet, Text, TouchableOpacity, View} from 'react-native';
 import PrimaryButton from './buttons/PrimaryButton';
+import Icon from 'react-native-vector-icons/FontAwesome';
+import {Color} from '../utils/colors';
 
 export default function NavigationButtons() {
   return (
     <View style={styles.container}>
       <TouchableOpacity style={styles.backBtn}>
+        <Icon name="chevron-left" size={18} color={Color.white} />
         <Text style={styles.backBtnText}>Back</Text>
       </TouchableOpacity>
       <PrimaryButton title="Next" style={styles.nextBtn} />
@@ -19,21 +22,24 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     alignSelf: 'flex-end',
     gap: 8,
+    borderTopColor: 'gray',
+    borderTopWidth: 1,
+    paddingTop: '3%',
+    paddingBottom: '2%',
+    paddingHorizontal: '5%',
   },
   nextBtn: {
     flex: 2,
-    // backgroundColor: 'green',
-    width: '100%',
   },
   backBtn: {
-    flex: 1,
+    flex: 0.75,
+    flexDirection: 'row',
     textAlign: 'center',
-    // backgroundColor: 'yellow',
-    paddingVertical: 16,
+    alignItems: 'center',
+    gap: 12,
   },
   backBtnText: {
     textAlign: 'center',
-    fontWeight: 'bold',
     color: '#fff',
     fontSize: 20,
   },
