@@ -16,7 +16,7 @@ const styles = StyleSheet.create({
   appBtn: {
     // flex: 1,
     width: '100%',
-    backgroundColor: '#530be3',
+    backgroundColor: Color.primary,
     borderRadius: 8,
     padding: '4%',
   },
