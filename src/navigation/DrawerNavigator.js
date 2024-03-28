@@ -1,6 +1,7 @@
 import {createDrawerNavigator} from '@react-navigation/drawer';
 import JobListScreen from '../screens/JobListScreen';
 import {Text} from 'react-native';
+import AddNotesScreen from '../screens/AddNotesScreen';
 
 const Drawer = createDrawerNavigator();
 
@@ -15,7 +16,7 @@ function DrawerNavigator() {
   return (
     <Drawer.Navigator>
       <Drawer.Screen name="JobListScreen" component={JobListScreen} />
-      <Drawer.Screen name="Feed" component={FeedScreen} />
+      <Drawer.Screen name="AddNotesScreen" component={AddNotesScreen} />
       <Drawer.Screen name="Article" component={ArticleScreen} />
     </Drawer.Navigator>
   );

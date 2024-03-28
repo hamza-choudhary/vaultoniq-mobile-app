@@ -29,7 +29,7 @@ const styles = StyleSheet.create({
     // borderTopWidth: 1,
     paddingTop: '3%',
     paddingBottom: '2%',
-    paddingHorizontal: '5%',
+    // paddingHorizontal: '5%',
   },
   nextBtn: {
     flex: 2,
