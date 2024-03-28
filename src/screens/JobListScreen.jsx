@@ -1,12 +1,12 @@
-import {FlatList, SafeAreaView, StyleSheet, Text, View} from 'react-native';
+import {FlatList, SafeAreaView, StyleSheet, Text} from 'react-native';
 import JobListItem from '../components/joblist/JobListItem';
 import NavigationButtons from '../components/NavigationButtons';
 import {JOB_LIST_DUMMY_DATA} from '../constants/joblistdata';
+import {COLORS} from '../utils/ui-constants';
 
 export default function JobListScreen() {
   return (
     <SafeAreaView style={styles.container}>
-      {/* <View style={styles.body}> */}
       <Text style={styles.h1}>Vehicle</Text>
       <FlatList
         data={JOB_LIST_DUMMY_DATA}
@@ -14,7 +14,6 @@ export default function JobListScreen() {
         renderItem={JobListItem}
       />
       <NavigationButtons />
-      {/* </View> */}
     </SafeAreaView>
   );
 }
@@ -27,10 +26,9 @@ const styles = StyleSheet.create({
   },
   container: {
     paddingHorizontal: 10,
-    backgroundColor: '#31333a',
+    backgroundColor: COLORS.BODY_BACKGROUND,
     display: 'flex',
-    height: '100%',
+    flex: 1,
     paddingVertical: 10,
   },
-  body: {},
 });

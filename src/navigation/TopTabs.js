@@ -3,6 +3,7 @@ import {createMaterialTopTabNavigator} from '@react-navigation/material-top-tabs
 
 import {Color} from '../utils/colors';
 import LoginScreen from '../screens/LoginScreen';
+import OverviewScreen from '../screens/OverviewScreen';
 
 const containerStyles = {
   flex: 1,
@@ -84,8 +85,8 @@ export default function TopTabs() {
         },
       }}>
       <Tab.Screen
-        name="Overview"
-        component={Overview}
+        name="OverviewScreen"
+        component={OverviewScreen}
         options={{
           tabBarLabel: ({focused}) => (
             <CustomLabel label={'Overview'} focused={focused} />
