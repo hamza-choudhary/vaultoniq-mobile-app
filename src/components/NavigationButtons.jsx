@@ -3,7 +3,7 @@ import Icon from 'react-native-vector-icons/MaterialIcons';
 import {COLORS} from '../utils/ui-constants';
 import PrimaryButton from './buttons/PrimaryButton';
 
-export default function NavigationButtons({border}) {
+export default function NavigationButtons({border, primaryBtnText = 'Next'}) {
   return (
     <View style={[styles.container, border && {borderTopWidth: 1}]}>
       <TouchableOpacity style={styles.backBtn}>
@@ -12,7 +12,7 @@ export default function NavigationButtons({border}) {
           <Text style={styles.backBtnText}>Back</Text>
         </View>
       </TouchableOpacity>
-      <PrimaryButton title="Next" style={styles.nextBtn} />
+      <PrimaryButton title={primaryBtnText} style={styles.nextBtn} />
     </View>
   );
 }
@@ -29,7 +29,7 @@ const styles = StyleSheet.create({
     // borderTopWidth: 1,
     paddingTop: '3%',
     paddingBottom: '2%',
-    paddingHorizontal: '5%',
+    // paddingHorizontal: '5%',
   },
   nextBtn: {
     flex: 2,
