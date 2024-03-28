@@ -1,10 +1,10 @@
 import {FlatList, SafeAreaView, StyleSheet, Text} from 'react-native';
-import JobListItem from '../components/joblist/JobListItem';
-import NavigationButtons from '../components/NavigationButtons';
-import {JOB_LIST_DUMMY_DATA} from '../constants/joblistdata';
-import {COLORS} from '../utils/ui-constants';
+import JobListItem from '../../components/joblist/JobListItem';
+import NavigationButtons from '../../components/NavigationButtons';
+import {JOB_LIST_DUMMY_DATA} from '../../constants/joblistdata';
+import {COLORS} from '../../utils/ui-constants';
 
-export default function JobListScreen() {
+export default function JobListPrimeScreen() {
   return (
     <SafeAreaView style={styles.container}>
       <Text style={styles.h1}>Vehicle</Text>
