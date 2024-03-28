@@ -9,10 +9,10 @@
 // import SignUpScreen from './src/screens/SignUpScreen';
 // import SplashScreen from './src/screens/SplashScreen';
 // import InstructionsScreen from './src/screens/InstructionsScreen';
-import TimerScreen from './src/screens/TimerScreen';
+// import TimerScreen from './src/screens/TimerScreen';
 // import CarPhotosScreen from './src/screens/CarPhotosScreen';
-// 
-const Stack = createNativeStackNavigator();
+//
+// const Stack = createNativeStackNavigator();
 import 'react-native-gesture-handler';
 
 import JobListNavigation from './src/navigation/jobListNavigations/JobListNavigation';
@@ -28,12 +28,12 @@ const App = () => {
     //       name="JobListScreen"
     //       component={JobListScreen}
     //       options={{animation: 'slide_from_bottom'}}
-        /> */}
-        <Stack.Screen
-          name="TabNavigator"
-          component={TabNavigator}
-          options={{animation: 'slide_from_bottom'}}
-        />
+    // /> */}
+    // <Stack.Screen
+    //   name="TabNavigator"
+    //   component={TabNavigator}
+    //   options={{animation: 'slide_from_bottom'}}
+    // />
     //     <Stack.Screen
     //       name="SplashScreen"
     //       component={SplashScreen}
@@ -47,10 +47,10 @@ const App = () => {
     //       name="LoginScreen"
     //       component={LoginScreen}
     //       options={{animation: 'slide_from_bottom'}}></Stack.Screen>
-        <Stack.Screen
-          name="InstructionsScreen"
-          component={InstructionsScreen}
-          options={{animation: 'slide_from_bottom'}}></Stack.Screen>
+    // <Stack.Screen
+    //   name="InstructionsScreen"
+    //   component={InstructionsScreen}
+    //   options={{animation: 'slide_from_bottom'}}></Stack.Screen>
     //     <Stack.Screen
     //       name="TimerScreen"
     //       component={TimerScreen}
