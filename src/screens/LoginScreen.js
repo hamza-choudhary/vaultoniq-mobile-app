@@ -66,7 +66,7 @@ const LoginScreen = () => {
           />
           <AppButton
             btnText={'Sign in'}
-            onPress={() => navigation.navigate('TopTabs')}
+            onPress={() => navigation.navigate('TabNavigator')}
           />
         </View>
       </View>
