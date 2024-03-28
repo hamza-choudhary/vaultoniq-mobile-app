@@ -9,6 +9,7 @@ import OverviewScreen from './src/screens/OverviewScreen';
 import SignUpScreen from './src/screens/SignUpScreen';
 import SplashScreen from './src/screens/SplashScreen';
 import TimerScreen from './src/screens/TimerScreen';
+import CarPhotosScreen from './src/screens/CarPhotosScreen';
 const Stack = createNativeStackNavigator();
 
 const App = () => {
@@ -37,6 +38,10 @@ const App = () => {
         <Stack.Screen
           name="TimerScreen"
           component={TimerScreen}
+          options={{animation: 'slide_from_bottom'}}></Stack.Screen>
+        <Stack.Screen
+          name="CarPhotosScreen"
+          component={CarPhotosScreen}
           options={{animation: 'slide_from_bottom'}}></Stack.Screen>
         <Stack.Screen
           name="SignUpScreen"
