@@ -3,9 +3,9 @@ import Icon from 'react-native-vector-icons/MaterialIcons';
 import {COLORS} from '../utils/ui-constants';
 import PrimaryButton from './buttons/PrimaryButton';
 
-export default function NavigationButtons() {
+export default function NavigationButtons({border}) {
   return (
-    <View style={styles.container}>
+    <View style={[styles.container, border && {borderTopWidth: 1}]}>
       <TouchableOpacity style={styles.backBtn}>
         <View style={styles.backBtnContainer}>
           <Icon name="arrow-back-ios-new" size={15} color={COLORS.WHITE} />
@@ -26,7 +26,7 @@ const styles = StyleSheet.create({
     marginTop: 10,
     gap: 8,
     borderTopColor: 'gray',
-    borderTopWidth: 1,
+    // borderTopWidth: 1,
     paddingTop: '3%',
     paddingBottom: '2%',
     paddingHorizontal: '5%',

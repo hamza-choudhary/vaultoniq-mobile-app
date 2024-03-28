@@ -158,7 +158,7 @@ const TimerScreen = () => {
 
       {!isRunning &&
         (time.hours !== 0 || time.minutes !== 0 || time.seconds !== 0) && (
-          <NavigationButtons />
+          <NavigationButtons border={true} />
         )}
     </SafeAreaView>
   );
