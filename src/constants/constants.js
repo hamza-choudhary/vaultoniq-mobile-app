@@ -1,3 +1,3 @@
-export const WORK_INPROGRESS = 'work';
-export const WORK_COMPLETED = 'completed';
+export const WORK_INPROGRESS = 'inprogress';
+export const WORK_COMPLETED = 'complete';
 export const WORK_STOPPED = 'stop';

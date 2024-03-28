@@ -1,86 +1,75 @@
 import PropTypes from 'prop-types';
+import {useState} from 'react';
 import {StyleSheet, Text, TouchableOpacity, View} from 'react-native';
-import {DEFAULT_BORDER_RADIUS} from '../../utils/ui-constants';
-
-import Entypo from 'react-native-vector-icons/Entypo';
-import Feather from 'react-native-vector-icons/Feather';
-import FontAwesome6 from 'react-native-vector-icons/FontAwesome6';
-import {COLORS} from '../../utils/ui-constants';
-
-import {
-  WORK_COMPLETED,
-  WORK_INPROGRESS,
-  WORK_STOPPED,
-} from '../../constants/constants';
+import {getStatusIconAndColor} from '../../helpers/getStatusIconAndColor';
+import {COLORS, DEFAULT_BORDER_RADIUS} from '../../utils/ui-constants';
+import JobListDropdown from './JobListDropdown';
 
 JobListItem.propTypes = {
   item: PropTypes.object,
+  setBatchItems: PropTypes.func,
 };
 
-export default function JobListItem({item}) {
+export default function JobListItem({item, setBatchItems}) {
+  const [isShowDropdown, setIsShowDropdown] = useState(false);
   const {id, name, color, workType, status} = item;
+  const {Icon, iconBackground} = getStatusIconAndColor(status);
 
-  let Icon = <Text>XX</Text>;
-  let iconBackground;
-  const iconSize = 20;
-  if (status === WORK_COMPLETED) {
-    // icon = 'check'; //FontAwesome6
-    Icon = (
-      <FontAwesome6
-        name="check"
-        size={iconSize}
-        color={COLORS.iconWorkCompleted}
-      />
-    );
-    iconBackground = COLORS.ICON_BG_WORK_COMPLETED;
-  } else if (status === WORK_INPROGRESS) {
-    Icon = (
-      <Feather
-        name="clock"
-        size={iconSize}
-        color={COLORS.ICON_WORK_INPROGRESS}
-      />
-    );
-    iconBackground = COLORS.ICON_BG_WORK_INPROGRESS;
-    // icon = 'clock'; //Feather
-  } else if (status === WORK_STOPPED) {
-    // icon = 'flag'; //Entypo
-    Icon = (
-      <Entypo name="flag" size={iconSize} color={COLORS.ICON_WORK_STOPPED} />
-    );
-    iconBackground = COLORS.ICON_BG_WORK_STOPPED;
-  }
+  //!FIXME: cardBorderLeft color should be change on the basis of some status e.g if all parts are done then green else red or yellow...
+  let borderLeftColor = COLORS.YELLOW;
 
   return (
-    <TouchableOpacity style={styles.card}>
-      <View style={styles.body}>
-        <View style={styles.cardHeading}>
-          <Text style={styles.h1}>{id}</Text>
-          <Text style={styles.text}>{workType}</Text>
+    <>
+      <TouchableOpacity
+        style={[
+          styles.card,
+          styles.cardBorder,
+          {borderLeftColor: borderLeftColor},
+          isShowDropdown && styles.dropDownOpen,
+        ]}
+        onPress={() => setIsShowDropdown(prev => !prev)}>
+        <View style={styles.body}>
+          <View style={styles.cardHeading}>
+            <Text style={styles.h1}>{id}</Text>
+            <Text style={styles.text}>{workType}</Text>
+          </View>
+          <Text style={styles.text}>
+            {name}
+            {` (${color})`}
+          </Text>
         </View>
-        <Text style={styles.text}>
-          {name}
-          {` (${color})`}
-        </Text>
-      </View>
-      {/* icon */}
-      <View style={[styles.iconContainer, {backgroundColor: iconBackground}]}>
-        {Icon}
-      </View>
-    </TouchableOpacity>
+        {/* icon */}
+        <View style={[styles.iconContainer, {backgroundColor: iconBackground}]}>
+          {Icon}
+        </View>
+      </TouchableOpacity>
+      {/* DropDown */}
+      {isShowDropdown && (
+        <JobListDropdown item={item} setBatchItems={setBatchItems} />
+      )}
+    </>
   );
 }
 
 const styles = StyleSheet.create({
   card: {
     backgroundColor: COLORS.JOB_LIST_CARD_BG,
-    borderRadius: DEFAULT_BORDER_RADIUS,
-    marginVertical: 6,
+    marginTop: 8,
     padding: 15,
     display: 'flex',
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
+  },
+  cardBorder: {
+    borderRadius: DEFAULT_BORDER_RADIUS,
+    borderLeftWidth: 12,
+    borderTopColor: COLORS.DEFAULT_BORDER,
+    borderRightColor: COLORS.DEFAULT_BORDER,
+    borderBottomColor: COLORS.DEFAULT_BORDER,
+    borderTopWidth: 1,
+    borderRightWidth: 1,
+    borderBottomWidth: 1,
   },
   body: {
     flex: 1,
@@ -107,5 +96,9 @@ const styles = StyleSheet.create({
     display: 'flex',
     justifyContent: 'center',
     alignItems: 'center',
+  },
+  dropDownOpen: {
+    borderBottomEndRadius: 0,
+    borderBottomWidth: 0,
   },
 });

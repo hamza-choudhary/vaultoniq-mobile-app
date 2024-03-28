@@ -12,7 +12,9 @@ import {COLORS} from '../../utils/ui-constants';
 // ];
 
 export default function JobListPrimeScreen() {
-  const [batchItems, setBatchItems] = useState();
+  const [batchItems, setBatchItems] = useState([]);
+
+  console.log(batchItems);
 
   return (
     <SafeAreaView style={styles.container}>
@@ -20,21 +22,14 @@ export default function JobListPrimeScreen() {
       <FlatList
         data={JOB_LIST_DUMMY_DATA}
         keyExtractor={item => item.id}
-        renderItem={RenderItem}
+        renderItem={({item}) => (
+          <JobListItem item={item} setBatchItems={setBatchItems} />
+        )}
       />
       {/* TODO: handle functionality for batching */}
       <NavigationButtons />
     </SafeAreaView>
   );
-}
-
-RenderItem.propTypes = {
-  item: PropTypes.object,
-  setBatchItems: PropTypes.func,
-};
-
-function RenderItem({item, setBatchItems}) {
-  return <JobListItem item={item} setBatchItems={setBatchItems} />;
 }
 
 const styles = StyleSheet.create({
