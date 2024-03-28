@@ -3,9 +3,9 @@ import PrimaryButton from './buttons/PrimaryButton';
 import Icon from 'react-native-vector-icons/FontAwesome';
 import {Color} from '../utils/colors';
 
-export default function NavigationButtons() {
+export default function NavigationButtons({border}) {
   return (
-    <View style={styles.container}>
+    <View style={[styles.container, border && {borderTopWidth: 1}]}>
       <TouchableOpacity style={styles.backBtn}>
         <Icon name="chevron-left" size={18} color={Color.white} />
         <Text style={styles.backBtnText}>Back</Text>
@@ -23,7 +23,7 @@ const styles = StyleSheet.create({
     alignSelf: 'flex-end',
     gap: 8,
     borderTopColor: 'gray',
-    borderTopWidth: 1,
+    // borderTopWidth: 1,
     paddingTop: '3%',
     paddingBottom: '2%',
     paddingHorizontal: '5%',
