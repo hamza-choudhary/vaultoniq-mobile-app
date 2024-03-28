@@ -1,6 +1,7 @@
 import PropTypes from 'prop-types';
 import {useState} from 'react';
-import {FlatList, SafeAreaView, StyleSheet, Text} from 'react-native';
+import {FlatList, SafeAreaView, StyleSheet, Text, View} from 'react-native';
+import PrimaryButton from '../../components/buttons/PrimaryButton';
 import JobListItem from '../../components/joblist/JobListItem';
 import NavigationButtons from '../../components/NavigationButtons';
 import {JOB_LIST_DUMMY_DATA} from '../../constants/joblistdata';
@@ -27,7 +28,9 @@ export default function JobListPrimeScreen() {
         )}
       />
       {/* TODO: handle functionality for batching */}
-      <NavigationButtons />
+      <View style={styles.button}>
+        <PrimaryButton title="BATCH" />
+      </View>
     </SafeAreaView>
   );
 }
@@ -44,5 +47,9 @@ const styles = StyleSheet.create({
     display: 'flex',
     flex: 1,
     paddingVertical: 10,
+  },
+  button: {
+    paddingHorizontal: 70,
+    marginTop: 5,
   },
 });

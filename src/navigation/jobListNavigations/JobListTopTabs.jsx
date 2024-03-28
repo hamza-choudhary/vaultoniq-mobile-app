@@ -1,4 +1,5 @@
 import {createMaterialTopTabNavigator} from '@react-navigation/material-top-tabs';
+import JobListTopBar from '../../components/joblist/JobListTopBar';
 import {JOB_LIST} from '../../constants/routeConstants';
 import JobListBuffScreen from '../../screens/jobListScreens/JobListBuffScreen';
 import JobListPaintScreen from '../../screens/jobListScreens/JobListPaintScreen';
@@ -11,7 +12,7 @@ export default function JobListTopTabs() {
   //FIXME: refactoring
 
   return (
-    <TopTabs.Navigator>
+    <TopTabs.Navigator tabBar={props => <JobListTopBar {...props} />}>
       <TopTabs.Screen
         name={JOB_LIST.PRIME}
         component={JobListPrimeScreen}
