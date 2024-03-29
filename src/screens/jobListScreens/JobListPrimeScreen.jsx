@@ -15,8 +15,6 @@ import {COLORS} from '../../utils/ui-constants';
 export default function JobListPrimeScreen() {
   const [batchItems, setBatchItems] = useState([]);
 
-  console.log(batchItems);
-
   return (
     <SafeAreaView style={styles.container}>
       <Text style={styles.h1}>Vehicle</Text>
