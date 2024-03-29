@@ -75,7 +75,7 @@ export default function JobListTopBar({
 
 const styles = StyleSheet.create({
   container: {
-    backgroundColor: COLORS.BODY_BACKGROUND,
+    backgroundColor: COLORS.BG_BASE,
     flexDirection: 'row',
     display: 'flex',
     gap: 2,

@@ -1,6 +1,7 @@
 import PropTypes from 'prop-types';
 import {useState} from 'react';
 import {StyleSheet, Text, TouchableOpacity, View} from 'react-native';
+import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
 import {getStatusIconAndColor} from '../../helpers/getStatusIconAndColor';
 import {COLORS, DEFAULT_BORDER_RADIUS} from '../../utils/ui-constants';
 import JobListDropdown from './JobListDropdown';
@@ -92,7 +93,7 @@ const styles = StyleSheet.create({
   iconContainer: {
     backgroundColor: 'red',
     borderRadius: DEFAULT_BORDER_RADIUS,
-    padding: 14,
+    padding: hp(1.25),
     display: 'flex',
     justifyContent: 'center',
     alignItems: 'center',

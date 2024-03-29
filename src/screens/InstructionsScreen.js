@@ -1,20 +1,20 @@
-import React, {useEffect} from 'react';
-import {
-  View,
-  StyleSheet,
-  Image,
-  Text,
-  TouchableOpacity,
-  FlatList,
-} from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {useNavigation} from '@react-navigation/native';
-import AppButton from '../components/AppButton';
-import {Color} from '../utils/colors';
-import Icon from 'react-native-vector-icons/MaterialIcons';
+import React, {useEffect} from 'react';
+import {
+  FlatList,
+  Image,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+} from 'react-native';
 import MCIcon from 'react-native-vector-icons/MaterialCommunityIcons';
+import Icon from 'react-native-vector-icons/MaterialIcons';
+import AppButton from '../components/AppButton';
+import {COLORS} from '../utils/ui-constants';
 const listIconSize = 16;
-const listIconColor = Color.white;
+const listIconColor = COLORS.WHITE;
 const listItems = [
   {
     key: '1',
@@ -72,7 +72,7 @@ const ListItem = ({icon, content}) => {
       }}>
       <View
         style={{
-          backgroundColor: Color.primary,
+          backgroundColor: COLORS.PRIMARY,
           padding: '2%',
           borderRadius: 999,
         }}>
@@ -82,7 +82,7 @@ const ListItem = ({icon, content}) => {
         style={{
           fontSize: 16,
           fontWeight: 'bold',
-          color: Color.white,
+          color: COLORS.WHITE,
           width: '90%',
         }}>
         {content}
@@ -111,7 +111,7 @@ const InstructionsScreen = () => {
           source={require('../assets/superior-auto-image-logo-new.png')}
         />
         <View style={styles.headerTitleContainer}>
-          <Icon name="phonelink-ring" size={28} color={Color.white} />
+          <Icon name="phonelink-ring" size={28} color={COLORS.WHITE} />
           <Text style={styles.headerTitle}> Virtual Estimator</Text>
         </View>
         <Text style={styles.headerSubtitle}>
@@ -141,7 +141,7 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: Color.background,
+    backgroundColor: COLORS.BG_BASE,
     padding: '10%',
   },
   header: {
@@ -156,11 +156,11 @@ const styles = StyleSheet.create({
   headerTitle: {
     fontSize: 24,
     fontWeight: '600',
-    color: Color.white,
+    color: COLORS.WHITE,
   },
   headerSubtitle: {
     fontSize: 18,
-    color: Color.white,
+    color: COLORS.WHITE,
     textAlign: 'center',
   },
   content: {

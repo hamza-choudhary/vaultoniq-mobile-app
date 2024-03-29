@@ -1,4 +1,6 @@
-export const DEFAULT_BORDER_RADIUS = 10;
+import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
+
+export const DEFAULT_BORDER_RADIUS = hp(1.25);
 export const COLORS = {
   WHITE: '#FFFFFF',
   BLACK: '#151619',
@@ -17,7 +19,8 @@ export const COLORS = {
   ICON_WORK_COMPLETED: '#fff',
   ICON_WORK_INPROGRESS: '#000',
   ICON_WORK_STOPPED: '#fff',
-  BODY_BACKGROUND: '#31333a',
+  BG_BASE: '#30333a',
+  BG_LIGHT: '#31333a',
   BG_DARK: '#151719',
   TEXT_SECONDARY: '#5b5c62',
 };

@@ -1,7 +1,7 @@
 import React, {useState} from 'react';
 import {StyleSheet, Text, TextInput, View} from 'react-native';
 import NavigationButtons from '../../components/NavigationButtons';
-import {Color} from '../../utils/colors';
+import {COLORS} from '../../utils/ui-constants';
 
 const AddNotesScreen = () => {
   const [value, setValue] = useState('');
@@ -12,7 +12,7 @@ const AddNotesScreen = () => {
         multiline
         style={styles.input}
         placeholder="Add notes"
-        placeholderTextColor={Color.borderGray}
+        placeholderTextColor={COLORS.DEFAULT_BORDER}
         textAlignVertical="top"
         value={value}
         onChangeText={text => setValue(text)}
@@ -27,15 +27,15 @@ export default AddNotesScreen;
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: Color.background,
+    backgroundColor: COLORS.BG_BASE,
     padding: '5%',
   },
   input: {
     flex: 1,
-    borderColor: Color.borderGray,
+    borderColor: COLORS.DEFAULT_BORDER,
     borderWidth: 1,
     borderRadius: 7,
-    color: Color.white,
+    color: COLORS.WHITE,
     fontSize: 18,
     padding: 20,
   },

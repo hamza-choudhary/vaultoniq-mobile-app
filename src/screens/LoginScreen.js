@@ -1,18 +1,18 @@
-import React, {useEffect, useState} from 'react';
-import {
-  View,
-  StyleSheet,
-  Image,
-  Text,
-  TextInput,
-  SafeAreaView,
-} from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {useNavigation} from '@react-navigation/native';
+import React, {useEffect, useState} from 'react';
+import {
+  Image,
+  SafeAreaView,
+  StyleSheet,
+  Text,
+  TextInput,
+  View,
+} from 'react-native';
 
-import {Color} from '../utils/colors';
 import AppButton from '../components/AppButton';
-import { ROUTES } from '../constants/routes';
+import {ROUTES} from '../constants/routes';
+import {COLORS} from '../utils/ui-constants';
 
 const InputItem = ({label, placeholder, secureTextEntry, value, onChange}) => {
   return (
@@ -80,11 +80,11 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: Color.background,
+    backgroundColor: COLORS.BG_BASE,
   },
   loginBox: {
     width: '90%',
-    backgroundColor: Color.backgroundLight,
+    backgroundColor: COLORS.BG_LIGHT,
     padding: '15%',
     borderRadius: 8,
     elevation: 10,
@@ -100,7 +100,7 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 22,
     fontWeight: '800',
-    color: Color.white,
+    color: COLORS.WHITE,
     textAlign: 'center',
   },
 
@@ -112,10 +112,10 @@ const styles = StyleSheet.create({
   inputLabel: {
     fontSize: 16,
     fontWeight: '500',
-    color: Color.white,
+    color: COLORS.WHITE,
   },
   input: {
-    backgroundColor: Color.white,
+    backgroundColor: COLORS.WHITE,
     borderRadius: 8,
     padding: '4%',
   },

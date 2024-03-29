@@ -1,6 +1,6 @@
-import {StyleSheet, Text, View, TouchableOpacity} from 'react-native';
 import React from 'react';
-import {Color} from '../utils/colors';
+import {StyleSheet, Text, TouchableOpacity} from 'react-native';
+import {COLORS} from '../utils/ui-constants';
 
 const AppButton = ({btnText, onPress}) => {
   return (
@@ -16,12 +16,12 @@ const styles = StyleSheet.create({
   appBtn: {
     // flex: 1,
     width: '100%',
-    backgroundColor: Color.primary,
+    backgroundColor: COLORS.PRIMARY,
     borderRadius: 8,
     padding: '4%',
   },
   appBtnText: {
-    color: Color.white,
+    color: COLORS.WHITE,
     fontWeight: '500',
     fontSize: 16,
     textAlign: 'center',
