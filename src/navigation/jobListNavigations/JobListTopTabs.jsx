@@ -1,6 +1,5 @@
 import {createMaterialTopTabNavigator} from '@react-navigation/material-top-tabs';
-import JobListTopBar from '../../components/joblist/JobListTopBar';
-import {JOB_LIST} from '../../constants/routeConstants';
+import JobListTopBar from '../../components/jobList/JobListTopBar';
 import {ROUTES} from '../../constants/routes';
 import JobListBuffScreen from '../../screens/jobListScreens/JobListBuffScreen';
 import JobListPaintScreen from '../../screens/jobListScreens/JobListPaintScreen';

@@ -3,8 +3,8 @@ import Entypo from 'react-native-vector-icons/Entypo';
 import Fontisto from 'react-native-vector-icons/Fontisto';
 import Octicons from 'react-native-vector-icons/Octicons';
 import PrimaryButton from '../../components/buttons/PrimaryButton';
-import UserInfoCard from '../../components/overview/UserInfoCard';
-import VehicleOverview from '../../components/overview/VehicleOverview';
+import UserInfoCard from '../../components/jobDetail/UserInfoCard';
+import VehicleOverview from '../../components/jobDetail/VehicleOverview';
 import {COLORS} from '../../utils/ui-constants';
 
 export default function OverviewScreen() {

@@ -6,7 +6,6 @@ export const ROUTES = {
   DRAWER_NAVIGATOR: 'DrawerNavigator',
   ANALYTICS: 'AnalyticsScreen',
   PARTS: 'PartsScreen',
-  HOME_DRAWER: 'HomeDrawer',
   JOB_LIST_TOP_TABS: 'JOB_LIST_TOP_TABS',
   TIMER: 'TimerScreen',
   QR: 'QRScreen',
