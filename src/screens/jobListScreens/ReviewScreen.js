@@ -1,20 +1,20 @@
+import React from 'react';
 import {
-  StyleSheet,
-  Text,
-  View,
-  ScrollView,
-  SafeAreaView,
   Image,
   ImageBackground,
+  SafeAreaView,
+  ScrollView,
+  StyleSheet,
+  Text,
   TouchableOpacity,
+  View,
 } from 'react-native';
-import React from 'react';
-import {Color} from '../utils/colors';
-import NavigationButtons from '../components/NavigationButtons';
 import {
-  widthPercentageToDP as wp,
   heightPercentageToDP as hp,
+  widthPercentageToDP as wp,
 } from 'react-native-responsive-screen';
+import NavigationButtons from '../../components/NavigationButtons';
+import {Color} from '../../utils/colors';
 
 const ReviewScreen = () => {
   return (

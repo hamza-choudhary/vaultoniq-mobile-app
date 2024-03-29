@@ -2,10 +2,10 @@ import {SafeAreaView, StyleSheet, View} from 'react-native';
 import Entypo from 'react-native-vector-icons/Entypo';
 import Fontisto from 'react-native-vector-icons/Fontisto';
 import Octicons from 'react-native-vector-icons/Octicons';
-import PrimaryButton from '../components/buttons/PrimaryButton';
-import UserInfoCard from '../components/overview/UserInfoCard';
-import VehicleOverview from '../components/overview/VehicleOverview';
-import {COLORS} from '../utils/ui-constants';
+import PrimaryButton from '../../components/buttons/PrimaryButton';
+import UserInfoCard from '../../components/overview/UserInfoCard';
+import VehicleOverview from '../../components/overview/VehicleOverview';
+import {COLORS} from '../../utils/ui-constants';
 
 export default function OverviewScreen() {
   const DUMMY_DATA = {

@@ -1,16 +1,16 @@
+import React, {useEffect, useRef, useState} from 'react';
 import {
+  SafeAreaView,
   StyleSheet,
   Text,
-  View,
-  TouchableOpacity,
   TextInput,
-  SafeAreaView,
+  TouchableOpacity,
+  View,
 } from 'react-native';
-import React, {useEffect, useRef, useState} from 'react';
-import {Color} from '../utils/colors';
 import Fa6Icon from 'react-native-vector-icons/FontAwesome6';
 import MCIcon from 'react-native-vector-icons/MaterialCommunityIcons';
-import NavigationButtons from '../components/NavigationButtons';
+import NavigationButtons from '../../components/NavigationButtons';
+import {Color} from '../../utils/colors';
 // colors =>
 //success => #5d854a
 //danger => #9b2e28

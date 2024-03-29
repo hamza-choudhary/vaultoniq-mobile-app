@@ -12,7 +12,7 @@ import {
 } from 'react-native';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 
-import {Color} from '../utils/colors';
+import {Color} from '../../utils/colors';
 
 const PhotosScreenImageContainer = ({label, image, width, height}) => {
   return (

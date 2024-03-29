@@ -1,7 +1,7 @@
-import {StyleSheet, Text, TextInput, View} from 'react-native';
 import React, {useState} from 'react';
-import {Color} from '../utils/colors';
-import NavigationButtons from '../components/NavigationButtons';
+import {StyleSheet, Text, TextInput, View} from 'react-native';
+import NavigationButtons from '../../components/NavigationButtons';
+import {Color} from '../../utils/colors';
 
 const AddNotesScreen = () => {
   const [value, setValue] = useState('');
