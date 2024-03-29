@@ -1,18 +1,18 @@
 import React from 'react';
 import {
-  SafeAreaView,
-  StyleSheet,
-  Text,
-  View,
+  FlatList,
   Image,
   ImageBackground,
+  SafeAreaView,
   ScrollView,
+  StyleSheet,
+  Text,
   TouchableOpacity,
-  FlatList,
+  View,
 } from 'react-native';
 import Icon from 'react-native-vector-icons/MaterialIcons';
+import {COLORS} from '../../utils/ui-constants';
 
-import {Color} from '../utils/colors';
 
 const PhotosScreenImageContainer = ({label, image, width, height}) => {
   return (
@@ -21,7 +21,7 @@ const PhotosScreenImageContainer = ({label, image, width, height}) => {
         width: width || '100%',
         height: height || '18%',
         borderWidth: 1,
-        borderColor: Color.borderGray,
+        borderColor: COLORS.DEFAULT_BORDER,
         borderRadius: 5,
         alignItems: 'center',
         justifyContent: 'flex-end',
@@ -38,7 +38,7 @@ const PhotosScreenImageContainer = ({label, image, width, height}) => {
           }}>
           <Text
             style={{
-              color: Color.white,
+              color: COLORS.WHITE,
               backgroundColor: 'rgba(0, 0, 0, 0.5)',
               padding: '7%',
               width: '100%',
@@ -50,7 +50,7 @@ const PhotosScreenImageContainer = ({label, image, width, height}) => {
       ) : (
         <Text
           style={{
-            color: Color.white,
+            color: COLORS.WHITE,
             marginBottom: '7%',
           }}>
           {label}
@@ -70,7 +70,7 @@ const ExteriorSection = props => {
           // height: '90%',
           // padding: '5%',
           // borderWidth: 1,
-          // borderColor: Color.borderGray,
+          // borderColor: COLORS.DEFAULT_BORDER,
           // borderRadius: 8,
           // backgroundColor: 'yellow',
         }
@@ -103,7 +103,7 @@ const ExteriorSection = props => {
           />
           <Image
             style={styles.carImg}
-            source={require('../assets/car-icon-image.png')}
+            source={require('../../assets/car-icon-image.png')}
           />
           <PhotosScreenImageContainer label={'rear'} />
         </View>
@@ -128,9 +128,9 @@ const InteriorSection = props => {
         // height: '100%',
         padding: '5%',
         borderWidth: 1,
-        borderColor: Color.borderGray,
+        borderColor: COLORS.DEFAULT_BORDER,
         borderRadius: 8,
-        backgroundColor: Color.backgroundDark,
+        backgroundColor: COLORS.BG_DARK,
         gap: 10,
       }}>
       {/* section header */}
@@ -181,12 +181,12 @@ const InteriorSection = props => {
             width: '30%',
             height: '85%',
             borderWidth: 1,
-            borderColor: Color.borderGray,
+            borderColor: COLORS.DEFAULT_BORDER,
             borderRadius: 5,
             alignItems: 'center',
             justifyContent: 'center',
           }}>
-          <Icon name="add-circle" size={30} color={Color.white} />
+          <Icon name="add-circle" size={30} color={COLORS.WHITE} />
         </TouchableOpacity>
       </View>
     </View>
@@ -263,7 +263,7 @@ const styles = StyleSheet.create({
   },
   sectionTitle: {
     fontSize: 24,
-    color: Color.white,
+    color: COLORS.WHITE,
     fontWeight: 'bold',
   },
   imagesContainer: {

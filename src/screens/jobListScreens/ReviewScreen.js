@@ -1,20 +1,20 @@
+import React from 'react';
 import {
-  StyleSheet,
-  Text,
-  View,
-  ScrollView,
-  SafeAreaView,
   Image,
   ImageBackground,
+  SafeAreaView,
+  ScrollView,
+  StyleSheet,
+  Text,
   TouchableOpacity,
+  View,
 } from 'react-native';
-import React from 'react';
-import {Color} from '../utils/colors';
-import NavigationButtons from '../components/NavigationButtons';
 import {
-  widthPercentageToDP as wp,
   heightPercentageToDP as hp,
+  widthPercentageToDP as wp,
 } from 'react-native-responsive-screen';
+import NavigationButtons from '../../components/NavigationButtons';
+import {COLORS} from '../../utils/ui-constants';
 
 const ReviewScreen = () => {
   return (
@@ -104,7 +104,7 @@ const styles = StyleSheet.create({
     flex: 1,
     // alignItems: "center",
     // justifyContent: "center",
-    backgroundColor: Color.background,
+    backgroundColor: COLORS.BG_BASE,
     padding: '5%',
   },
 
@@ -118,29 +118,29 @@ const styles = StyleSheet.create({
   },
   innerSectionText: {
     fontSize: 22,
-    color: Color.white,
+    color: COLORS.WHITE,
   },
   sectionTitle: {
     fontSize: 22,
-    color: Color.white,
+    color: COLORS.WHITE,
     fontWeight: 'bold',
   },
   innerSection: {
     borderWidth: 1,
-    borderColor: Color.borderGray,
+    borderColor: COLORS.DEFAULT_BORDER,
     borderRadius: 7,
-    backgroundColor: Color.backgroundDark,
+    backgroundColor: COLORS.BG_DARK,
     padding: '4%',
     gap: 8,
   },
   notesText: {
     fontSize: 20,
-    color: Color.white,
+    color: COLORS.WHITE,
   },
   innerSectionTitle: {
     fontSize: 20,
     fontWeight: 'bold',
-    color: Color.white,
+    color: COLORS.WHITE,
   },
   innerSectionSubtitleContainer: {
     flexDirection: 'row',
@@ -149,7 +149,7 @@ const styles = StyleSheet.create({
   },
   innerSectionSubtitle: {
     fontSize: 16,
-    color: Color.borderGray,
+    color: COLORS.DEFAULT_BORDER,
   },
 
   photosContainer: {
@@ -172,7 +172,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   imgsCount: {
-    color: Color.white,
+    color: COLORS.WHITE,
     fontSize: 20,
   },
 });

@@ -10,7 +10,6 @@ import {
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {useNavigation} from '@react-navigation/native';
 import AppButton from '../components/AppButton';
-import {Color} from '../utils/colors';
 
 const SplashScreen = () => {
   const navigation = useNavigation();

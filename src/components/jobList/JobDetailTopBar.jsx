@@ -2,14 +2,14 @@ import PropTypes from 'prop-types';
 import {Animated, StyleSheet, TouchableOpacity, View} from 'react-native';
 import {COLORS} from '../../utils/ui-constants';
 
-JobListTopBar.propTypes = {
+JobDetailTopBar.propTypes = {
   state: PropTypes.object,
   descriptors: PropTypes.object,
   navigation: PropTypes.object,
   position: PropTypes.object,
 };
 
-export default function JobListTopBar({
+export default function JobDetailTopBar({
   state,
   descriptors,
   navigation,
@@ -75,7 +75,7 @@ export default function JobListTopBar({
 
 const styles = StyleSheet.create({
   container: {
-    backgroundColor: COLORS.BODY_BACKGROUND,
+    backgroundColor: COLORS.BG_BASE,
     flexDirection: 'row',
     display: 'flex',
     gap: 2,

@@ -2,7 +2,7 @@ import PropTypes from 'prop-types';
 import {useState} from 'react';
 import {FlatList, SafeAreaView, StyleSheet, Text, View} from 'react-native';
 import PrimaryButton from '../../components/buttons/PrimaryButton';
-import JobListItem from '../../components/joblist/JobListItem';
+import JobListItem from '../../components/jobList/JobListItem';
 import NavigationButtons from '../../components/NavigationButtons';
 import {JOB_LIST_DUMMY_DATA} from '../../constants/joblistdata';
 import {COLORS} from '../../utils/ui-constants';
@@ -41,7 +41,7 @@ const styles = StyleSheet.create({
   },
   container: {
     paddingHorizontal: 10,
-    backgroundColor: COLORS.BODY_BACKGROUND,
+    backgroundColor: COLORS.BG_BASE,
     display: 'flex',
     flex: 1,
     paddingVertical: 10,

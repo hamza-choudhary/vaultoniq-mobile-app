@@ -1,10 +1,10 @@
 import {NavigationContainer} from '@react-navigation/native';
-import JobListTopTabs from './JobListTopTabs';
+import MainStack from './MainStack';
 
-export default function JobListNavigation() {
+export default function Navigation() {
   return (
     <NavigationContainer>
-      <JobListTopTabs />
+      <MainStack />
     </NavigationContainer>
   );
 }

@@ -1,16 +1,16 @@
+import React, {useEffect, useRef, useState} from 'react';
 import {
+  SafeAreaView,
   StyleSheet,
   Text,
-  View,
-  TouchableOpacity,
   TextInput,
-  SafeAreaView,
+  TouchableOpacity,
+  View,
 } from 'react-native';
-import React, {useEffect, useRef, useState} from 'react';
-import {Color} from '../utils/colors';
 import Fa6Icon from 'react-native-vector-icons/FontAwesome6';
 import MCIcon from 'react-native-vector-icons/MaterialCommunityIcons';
-import NavigationButtons from '../components/NavigationButtons';
+import NavigationButtons from '../../components/NavigationButtons';
+import {COLORS} from '../../utils/ui-constants';
 // colors =>
 //success => #5d854a
 //danger => #9b2e28
@@ -151,7 +151,7 @@ const TimerScreen = () => {
         <TouchableOpacity
           style={styles.resetBtn}
           onPress={() => setManualTime(true)}>
-          <MCIcon name="square-edit-outline" size={20} color={Color.white} />
+          <MCIcon name="square-edit-outline" size={20} color={COLORS.WHITE} />
           <Text style={styles.buttonText}>Enter time manually</Text>
         </TouchableOpacity>
       </View>
@@ -169,7 +169,7 @@ export default TimerScreen;
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: Color.background,
+    backgroundColor: COLORS.BG_BASE,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -182,7 +182,7 @@ const styles = StyleSheet.create({
   },
   timerText: {
     fontSize: 95,
-    color: Color.white,
+    color: COLORS.WHITE,
   },
   primaryBtnsContainer: {
     flexDirection: 'row',
@@ -217,7 +217,7 @@ const styles = StyleSheet.create({
   //manual time styles
   manualContainer: {
     flex: 1,
-    backgroundColor: Color.background,
+    backgroundColor: COLORS.BG_BASE,
     alignItems: 'center',
     justifyContent: 'center',
     padding: '1%',
@@ -232,11 +232,11 @@ const styles = StyleSheet.create({
   },
   manualTimeInput: {
     fontSize: 95,
-    color: Color.white,
+    color: COLORS.WHITE,
     flex: 1,
   },
   manualTimeSeparator: {
     fontSize: 95,
-    color: Color.white,
+    color: COLORS.WHITE,
   },
 });

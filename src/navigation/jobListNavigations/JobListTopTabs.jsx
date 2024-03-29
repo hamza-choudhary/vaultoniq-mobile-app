@@ -1,6 +1,6 @@
 import {createMaterialTopTabNavigator} from '@react-navigation/material-top-tabs';
-import JobListTopBar from '../../components/joblist/JobListTopBar';
-import {JOB_LIST} from '../../constants/routeConstants';
+import JobListTopBar from '../../components/jobList/JobListTopBar';
+import {ROUTES} from '../../constants/routes';
 import JobListBuffScreen from '../../screens/jobListScreens/JobListBuffScreen';
 import JobListPaintScreen from '../../screens/jobListScreens/JobListPaintScreen';
 import JobListPrimeScreen from '../../screens/jobListScreens/JobListPrimeScreen';
@@ -12,19 +12,21 @@ export default function JobListTopTabs() {
   //FIXME: refactoring
 
   return (
-    <TopTabs.Navigator tabBar={props => <JobListTopBar {...props} />}>
+    <TopTabs.Navigator
+      initialRouteName={ROUTES.JOB_LIST_PRIME}
+      tabBar={props => <JobListTopBar {...props} />}>
       <TopTabs.Screen
-        name={JOB_LIST.PRIME}
+        name={ROUTES.JOB_LIST_PRIME}
         component={JobListPrimeScreen}
         options={{tabBarLabel: 'PRIME'}}
       />
       <TopTabs.Screen
-        name={JOB_LIST.PAINT}
+        name={ROUTES.JOB_LIST_PAINT}
         component={JobListPaintScreen}
         options={{tabBarLabel: 'PAINT'}}
       />
       <TopTabs.Screen
-        name={JOB_LIST.BUFF}
+        name={ROUTES.JOB_LIST_BUFF}
         component={JobListBuffScreen}
         options={{tabBarLabel: 'BUFF'}}
       />
