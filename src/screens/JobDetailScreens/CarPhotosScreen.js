@@ -103,7 +103,7 @@ const ExteriorSection = props => {
           />
           <Image
             style={styles.carImg}
-            source={require('../assets/car-icon-image.png')}
+            source={require('../../assets/car-icon-image.png')}
           />
           <PhotosScreenImageContainer label={'rear'} />
         </View>

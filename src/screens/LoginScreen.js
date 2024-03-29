@@ -12,6 +12,7 @@ import {useNavigation} from '@react-navigation/native';
 
 import {Color} from '../utils/colors';
 import AppButton from '../components/AppButton';
+import { ROUTES } from '../constants/routes';
 
 const InputItem = ({label, placeholder, secureTextEntry, value, onChange}) => {
   return (
@@ -66,7 +67,7 @@ const LoginScreen = () => {
           />
           <AppButton
             btnText={'Sign in'}
-            onPress={() => navigation.navigate('TabNavigator')}
+            onPress={() => navigation.navigate(ROUTES.BOTTOM_NAVIGATOR)}
           />
         </View>
       </View>

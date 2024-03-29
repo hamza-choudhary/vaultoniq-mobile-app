@@ -10,7 +10,7 @@ const TopTabs = createMaterialTopTabNavigator();
 
 export default function JobDetailTopTabs() {
   return (
-    <TopTabs.Navigator>
+    <TopTabs.Navigator initialRouteName={ROUTES.JOB_DETAIL_OVERVIEW}>
       <TopTabs.Screen
         name={ROUTES.JOB_DETAIL_OVERVIEW}
         component={OverviewScreen}

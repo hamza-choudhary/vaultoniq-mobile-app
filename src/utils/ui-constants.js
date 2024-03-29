@@ -6,6 +6,7 @@ export const COLORS = {
   YELLOW: '#d7b85a',
   RED: '#9f302a',
   GREY: '#5b5c62',
+  PRIMARY: '#447ec3',
   SELECTED_BLUE: '#405880',
   TAB_ACTIVE_COLOR: '#2780C9',
   TAB_DISABLE_COLOR: '#5b5c62',
@@ -17,6 +18,6 @@ export const COLORS = {
   ICON_WORK_INPROGRESS: '#000',
   ICON_WORK_STOPPED: '#fff',
   BODY_BACKGROUND: '#31333a',
-  JOB_LIST_CARD_BG: '#151719',
+  BG_DARK: '#151719',
   TEXT_SECONDARY: '#5b5c62',
 };

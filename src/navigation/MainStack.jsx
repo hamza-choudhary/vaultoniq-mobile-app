@@ -9,9 +9,11 @@ const Stack = createNativeStackNavigator();
 
 export default function MainStack() {
   return (
-    <Stack.Navigator>
+    <Stack.Navigator
+      initialRouteName={ROUTES.SPLASH}
+      screenOptions={{headerShown: false}}>
       <Stack.Screen name={ROUTES.SPLASH} component={SplashScreen} />
-      <Stack.Screen name={ROUTES.PERMISSION} component={InstructionsScreen} />
+      <Stack.Screen name={ROUTES.INSTRUCTION} component={InstructionsScreen} />
       <Stack.Screen name={ROUTES.LOGIN} component={LoginScreen} />
       <Stack.Screen
         name={ROUTES.BOTTOM_NAVIGATOR}

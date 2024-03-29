@@ -11,11 +11,14 @@ const Stack = createNativeStackNavigator();
 
 export default function JobListStack() {
   return (
-    <Stack.Navigator>
+    <Stack.Navigator
+      initialRouteName={ROUTES.JOB_LIST_TOP_TABS}
+      screenOptions={{headerShown: false}}>
       <Stack.Screen
         name={ROUTES.JOB_LIST_TOP_TABS}
         component={JobListTopTabs}
       />
+      {/* FIXME: ask where to put these screens */}
       <Stack.Screen name={ROUTES.TIMER} component={TimerScreen} />
       <Stack.Screen name={ROUTES.QR} component={QRScreen} />
       <Stack.Screen name={ROUTES.REVIEW} component={ReviewScreen} />
