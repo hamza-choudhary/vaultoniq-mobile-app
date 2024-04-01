@@ -4,7 +4,7 @@ import {FlatList, SafeAreaView, StyleSheet, Text, View} from 'react-native';
 import PrimaryButton from '../../components/buttons/PrimaryButton';
 import JobListItem from '../../components/jobList/JobListItem';
 import NavigationButtons from '../../components/NavigationButtons';
-import {JOB_LIST_DUMMY_DATA} from '../../constants/joblistdata';
+import {JOB_LIST_DUMMY_DATA} from '../../constants/dummy-data';
 import {COLORS} from '../../utils/ui-constants';
 
 // batchItems = [

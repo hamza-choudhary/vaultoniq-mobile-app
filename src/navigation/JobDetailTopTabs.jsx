@@ -4,6 +4,7 @@ import {ROUTES} from '../constants/routes';
 import {TAB} from '../constants/tab-names';
 import CarPhotosScreen from '../screens/JobDetailScreens/CarPhotosScreen';
 import EstimateScreen from '../screens/JobDetailScreens/EstimateScreen';
+import JobDetailPartsScreen from '../screens/JobDetailScreens/JobDetailPartsScreen';
 import OptionScreen from '../screens/JobDetailScreens/OptionScreen';
 import OverviewScreen from '../screens/JobDetailScreens/OverviewScreen';
 import VehicleScreen from '../screens/JobDetailScreens/VehicleScreen';
@@ -34,6 +35,11 @@ export default function JobDetailTopTabs() {
         name={ROUTES.JOB_DETAIL_PHOTOS}
         component={CarPhotosScreen}
         options={{tabBarLabel: TAB.PHOTOS_SCREEN}}
+      />
+      <TopTabs.Screen
+        name={ROUTES.JOB_DETAIL_PARTS}
+        component={JobDetailPartsScreen}
+        options={{tabBarLabel: TAB.PARTS_SCREEN}}
       />
       <TopTabs.Screen
         name={ROUTES.JOB_DETAIL_ESTIMATE}
