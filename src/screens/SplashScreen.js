@@ -1,15 +1,9 @@
 import React, {useEffect} from 'react';
-import {
-  View,
-  StyleSheet,
-  Image,
-  Text,
-  TouchableOpacity,
-  FlatList,
-} from 'react-native';
+import {View, StyleSheet, Image} from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {useNavigation} from '@react-navigation/native';
-import AppButton from '../components/AppButton';
+import {COLORS} from '../utils/ui-constants';
+import {widthPercentageToDP as wp} from 'react-native-responsive-screen';
 
 const SplashScreen = () => {
   const navigation = useNavigation();
@@ -21,7 +15,10 @@ const SplashScreen = () => {
 
   return (
     <View style={styles.container}>
-      <Text style={{color: 'red'}}>Spash Screen</Text>
+      <Image
+        source={require('../assets/vaultoniq_logo.png')}
+        style={styles.logoImg}
+      />
     </View>
   );
 };
@@ -31,6 +28,11 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
+    backgroundColor: COLORS.BG_BASE,
+  },
+  logoImg: {
+    width: wp('75%'),
+    objectFit: 'contain',
   },
 });
 
