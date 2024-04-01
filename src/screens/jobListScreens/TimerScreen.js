@@ -11,6 +11,7 @@ import Fa6Icon from 'react-native-vector-icons/FontAwesome6';
 import MCIcon from 'react-native-vector-icons/MaterialCommunityIcons';
 import NavigationButtons from '../../components/NavigationButtons';
 import {COLORS} from '../../utils/ui-constants';
+import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
 // colors =>
 //success => #5d854a
 //danger => #9b2e28
@@ -181,7 +182,8 @@ const styles = StyleSheet.create({
     padding: '5%',
   },
   timerText: {
-    fontSize: 95,
+    fontSize: hp('11%'),
+    // fontSize: 95,
     color: COLORS.WHITE,
   },
   primaryBtnsContainer: {
@@ -231,7 +233,8 @@ const styles = StyleSheet.create({
     borderRadius: 5,
   },
   manualTimeInput: {
-    fontSize: 95,
+    fontSize: hp('11%'),
+    // fontSize: 95,
     color: COLORS.WHITE,
     flex: 1,
   },

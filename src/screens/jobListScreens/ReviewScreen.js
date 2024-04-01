@@ -14,7 +14,7 @@ import {
   widthPercentageToDP as wp,
 } from 'react-native-responsive-screen';
 import NavigationButtons from '../../components/NavigationButtons';
-import {COLORS} from '../../utils/ui-constants';
+import {COLORS, MID_SPACING} from '../../utils/ui-constants';
 
 const ReviewScreen = () => {
   return (
@@ -78,7 +78,7 @@ const ReviewScreen = () => {
         {/* Notes Section */}
         <View style={styles.sectionContainer}>
           <Text style={styles.sectionTitle}>Notes</Text>
-          <ScrollView style={[styles.innerSection, {maxHeight: '40%'}]}>
+          <ScrollView style={[styles.innerSection, {maxHeight: hp('17%')}]}>
             <Text style={styles.notesText}>
               Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
               eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut
@@ -87,6 +87,8 @@ const ReviewScreen = () => {
               reprehenderit in voluptate velit esse cillum dolore eu fugiat
               nulla pariatur. Excepteur sint occaecat cupidatat non proident,
               sunt in culpa qui officia deserunt mollit anim id est laborum.
+              {/* must add new line, else cuts off the last line */}
+              {'\n'}
             </Text>
           </ScrollView>
         </View>
@@ -105,23 +107,26 @@ const styles = StyleSheet.create({
     // alignItems: "center",
     // justifyContent: "center",
     backgroundColor: COLORS.BG_BASE,
-    padding: '5%',
+    padding: MID_SPACING,
+    // padding: '5%',
   },
 
   sectionsContainer: {
     flex: 1,
-    gap: 20,
+    gap: hp('2.25%'),
   },
 
   sectionContainer: {
     gap: 10,
   },
   innerSectionText: {
-    fontSize: 22,
+    fontSize: hp('2.75%'),
+    // fontSize: 22,
     color: COLORS.WHITE,
   },
   sectionTitle: {
-    fontSize: 22,
+    fontSize: hp('2.25%'),
+    // fontSize: 22,
     color: COLORS.WHITE,
     fontWeight: 'bold',
   },
@@ -130,15 +135,18 @@ const styles = StyleSheet.create({
     borderColor: COLORS.DEFAULT_BORDER,
     borderRadius: 7,
     backgroundColor: COLORS.BG_DARK,
-    padding: '4%',
+    padding: hp('1.75%'),
+    // padding: '4%',
     gap: 8,
   },
   notesText: {
-    fontSize: 20,
+    fontSize: hp('2%'),
+    // fontSize: 20,
     color: COLORS.WHITE,
   },
   innerSectionTitle: {
-    fontSize: 20,
+    fontSize: hp('2.25%'),
+    // fontSize: 20,
     fontWeight: 'bold',
     color: COLORS.WHITE,
   },
@@ -148,7 +156,8 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   innerSectionSubtitle: {
-    fontSize: 16,
+    fontSize: hp('2%'),
+    // fontSize: 16,
     color: COLORS.DEFAULT_BORDER,
   },
 
