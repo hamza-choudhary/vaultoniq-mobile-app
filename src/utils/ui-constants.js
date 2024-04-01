@@ -1,6 +1,9 @@
 import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
 
 export const DEFAULT_BORDER_RADIUS = hp(1.25);
+export const MID_BORDER_RADIUS = hp(0.75);
+export const MID_SPACING = hp(2.25);
+
 export const COLORS = {
   WHITE: '#FFFFFF',
   BLACK: '#151619',
