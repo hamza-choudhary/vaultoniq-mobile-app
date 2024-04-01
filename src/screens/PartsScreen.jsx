@@ -1,9 +1,7 @@
 import {Text, View} from 'react-native';
+import JobDetailPartsScreen from './JobDetailScreens/JobDetailPartsScreen';
 
 export default function PartsScreen() {
-  return (
-    <View>
-      <Text>Hello from Parts Screen</Text>
-    </View>
-  );
+  // FIXME: the names of both parts components screen should change also their routes
+  return <JobDetailPartsScreen />;
 }

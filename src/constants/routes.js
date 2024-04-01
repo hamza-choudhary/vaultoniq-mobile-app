@@ -17,6 +17,7 @@ export const ROUTES = {
   JOB_DETAIL_VEHICLE: 'VehicleScreen',
   JOB_DETAIL_OPTIONS: 'OptionScreen',
   JOB_DETAIL_PHOTOS: 'CarPhotosScreen',
+  JOB_DETAIL_PARTS: 'JobDetailPartsScreen',
   JOB_DETAIL_ESTIMATE: 'EstimateScreen',
   JOB_LIST_PRIME: 'JobListPrimeScreen',
   JOB_LIST_PAINT: 'JobListPaintScreen',

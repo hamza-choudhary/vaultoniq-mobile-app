@@ -1,5 +1,15 @@
 import PropTypes from 'prop-types';
-import {Animated, StyleSheet, TouchableOpacity, View} from 'react-native';
+import {
+  Animated,
+  FlatList,
+  StyleSheet,
+  TouchableOpacity,
+  View,
+} from 'react-native';
+import {
+  heightPercentageToDP as hp,
+  widthPercentageToDP as wp,
+} from 'react-native-responsive-screen';
 import {COLORS} from '../../utils/ui-constants';
 
 JobDetailTopBar.propTypes = {
@@ -16,78 +26,81 @@ export default function JobDetailTopBar({
   position,
 }) {
   return (
-    <View style={styles.container}>
-      {state.routes.map((route, index) => {
-        const {options} = descriptors[route.key];
-        const label =
-          options.tabBarLabel !== undefined
-            ? options.tabBarLabel
-            : options.title !== undefined
-            ? options.title
-            : route.name;
+    <View style={styles.mainContainer}>
+      <FlatList
+        showsHorizontalScrollIndicator={false}
+        style={styles.container}
+        horizontal={true}
+        data={state.routes}
+        keyExtractor={item => item.key}
+        renderItem={({item: route, index}) => {
+          const {options} = descriptors[route.key];
+          const label =
+            options.tabBarLabel !== undefined
+              ? options.tabBarLabel
+              : options.title !== undefined
+              ? options.title
+              : route.name;
 
-        const isFocused = state.index === index;
+          const isFocused = state.index === index;
 
-        const onPress = () => {
-          const event = navigation.emit({
-            type: 'tabPress',
-            target: route.key,
-            canPreventDefault: true,
-          });
+          const onPress = () => {
+            const event = navigation.emit({
+              type: 'tabPress',
+              target: route.key,
+              canPreventDefault: true,
+            });
 
-          if (!isFocused && !event.defaultPrevented) {
-            navigation.navigate(route.name, route.params);
-          }
-        };
+            if (!isFocused && !event.defaultPrevented) {
+              navigation.navigate(route.name, route.params);
+            }
+          };
 
-        const onLongPress = () => {
-          navigation.emit({
-            type: 'tabLongPress',
-            target: route.key,
-          });
-        };
+          const onLongPress = () => {
+            navigation.emit({
+              type: 'tabLongPress',
+              target: route.key,
+            });
+          };
 
-        // const inputRange = state.routes.map((_, i) => i);
-        // const opacity = position.interpolate({
-        //   inputRange,
-        //   outputRange: inputRange.map(i => (i === index ? 1 : 0)),
-        // });
-
-        return (
-          <TouchableOpacity
-            key={label}
-            accessibilityRole="button"
-            accessibilityState={isFocused ? {selected: true} : {}}
-            accessibilityLabel={options.tabBarAccessibilityLabel}
-            testID={options.tabBarTestID}
-            onPress={onPress}
-            onLongPress={onLongPress}
-            style={[styles.button, isFocused && styles.active]}>
-            <Animated.Text style={[styles.text, isFocused && styles.activeTxt]}>
-              {label}
-            </Animated.Text>
-          </TouchableOpacity>
-        );
-      })}
+          return (
+            <TouchableOpacity
+              key={label}
+              accessibilityRole="button"
+              accessibilityState={isFocused ? {selected: true} : {}}
+              accessibilityLabel={options.tabBarAccessibilityLabel}
+              testID={options.tabBarTestID}
+              onPress={onPress}
+              onLongPress={onLongPress}
+              style={[styles.button, isFocused && styles.active]}>
+              <Animated.Text
+                style={[styles.text, isFocused && styles.activeTxt]}>
+                {label}
+              </Animated.Text>
+            </TouchableOpacity>
+          );
+        }}
+      />
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
+  mainContainer: {
+    paddingVertical: hp(1),
     backgroundColor: COLORS.BG_BASE,
-    flexDirection: 'row',
-    display: 'flex',
-    gap: 2,
-    justifyContent: 'center',
-    alignItems: 'center',
+  },
+  container: {
+    height: hp(5),
+    backgroundColor: COLORS.BG_BASE,
+    marginHorizontal: wp(4),
   },
   button: {
-    width: 60,
+    marginHorizontal: wp(0.4),
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
-    paddingVertical: 15,
+    paddingHorizontal: wp(2.2),
     borderBottomWidth: 4,
     borderBlockEndColor: COLORS.TAB_DISABLE_COLOR,
   },

@@ -120,3 +120,76 @@ export const JOB_LIST_DUMMY_DATA = [
     ],
   },
 ];
+
+export const PARTS_DUMMY_DATA = [
+  {
+    partNo: 'B-239844',
+    name: 'Brake Pads',
+    quantity: 2,
+    category: 'maintenance',
+    status: 'on the rack',
+  },
+  {
+    partNo: 'T-589211',
+    name: 'Tire Pressure Gauge',
+    quantity: 3,
+    category: 'tools',
+    status: 'on bay 9',
+  },
+  {
+    partNo: 'F-765432',
+    name: 'Fuel Filter',
+    quantity: 5,
+    category: 'maintenance',
+    status: 'at bay 7',
+  },
+  {
+    partNo: 'L-123456',
+    name: 'LED Headlights',
+    quantity: 2,
+    category: 'lighting',
+    status: 'need to order',
+  },
+  {
+    partNo: 'R-987654',
+    name: 'Radiator Hose',
+    quantity: 1,
+    category: 'cooling',
+    status: 'arrive at Nov 13',
+  },
+  {
+    partNo: 'S-456789',
+    name: 'Spark Plugs',
+    quantity: 4,
+    category: 'ignition',
+    status: 'backordered',
+  },
+  {
+    partNo: 'W-111222',
+    name: 'Windshield Wipers',
+    quantity: 2,
+    category: 'wipers',
+    status: 'on bay 5',
+  },
+  {
+    partNo: 'E-333444',
+    name: 'Engine Oil',
+    quantity: 10,
+    category: 'fluids',
+    status: 'on the rack',
+  },
+  {
+    partNo: 'P-555666',
+    name: 'Power Steering Pump',
+    quantity: 1,
+    category: 'steering',
+    status: 'backordered',
+  },
+  {
+    partNo: 'C-777888',
+    name: 'Cabin Air Filter',
+    quantity: 3,
+    category: 'air filters',
+    status: 'on bay 3',
+  },
+];

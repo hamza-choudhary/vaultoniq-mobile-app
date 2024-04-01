@@ -8,6 +8,7 @@ export const COLORS = {
   YELLOW: '#d7b85a',
   RED: '#9f302a',
   GREY: '#5b5c62',
+  BLUE: '#2C70B1',
   PRIMARY: '#447ec3',
   SELECTED_BLUE: '#405880',
   TAB_ACTIVE_COLOR: '#2780C9',
@@ -23,4 +24,5 @@ export const COLORS = {
   BG_LIGHT: '#31333a',
   BG_DARK: '#151719',
   TEXT_SECONDARY: '#5b5c62',
+  LIGHT_GREY: '#ACADB2',
 };
