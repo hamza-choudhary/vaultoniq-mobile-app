@@ -1,5 +1,8 @@
 import {StyleSheet, Text, View} from 'react-native';
-import {widthPercentageToDP as wp} from 'react-native-responsive-screen';
+import {
+  heightPercentageToDP as hp,
+  widthPercentageToDP as wp,
+} from 'react-native-responsive-screen';
 import {DROPDOWN_DUMMY_DATA} from '../../constants/dummy-data';
 import {COLORS, DEFAULT_BORDER_RADIUS} from '../../utils/ui-constants';
 import CarChart from '../charts/carChart/CarChart';
@@ -43,7 +46,8 @@ const styles = StyleSheet.create({
     borderRadius: DEFAULT_BORDER_RADIUS,
     borderColor: COLORS.DEFAULT_BORDER,
     borderWidth: 1,
-    paddingVertical: 20,
+    paddingVertical: hp('2.25%'),
+    marginBottom: hp('2.25%'),
   },
   h1: {
     fontSize: 24,
@@ -71,6 +75,6 @@ const styles = StyleSheet.create({
   label: {
     width: wp(25),
     color: COLORS.GREY,
-    fontSize: 15,
+    fontSize: hp('1.75%'),
   },
 });
