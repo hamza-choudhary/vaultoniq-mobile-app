@@ -19,7 +19,9 @@ const VehicleConditionInputItem = ({label, value, isDateItem, setOpen}) => {
       )}
       {isDateItem && (
         <View style={styles.licensePlateContentItemDateContainer}>
-          <Text>{value ? value : 'N/A'}</Text>
+          <Text style={styles.licensePlateContentItemDateText}>
+            {value ? value : 'N/A'}
+          </Text>
           <TouchableOpacity onPress={() => setOpen(true)}>
             <Ionicons name="calendar" size={hp('2.25%')} color={COLORS.WHITE} />
           </TouchableOpacity>
@@ -45,6 +47,11 @@ const styles = StyleSheet.create({
     borderRadius: DEFAULT_BORDER_RADIUS,
     paddingVertical: hp('0.25%'),
     paddingHorizontal: hp('1.25%'),
+    color: COLORS.WHITE,
+  },
+  licensePlateContentItemDateText: {
+    fontSize: hp('1.75%'),
+    textAlign: 'center',
     color: COLORS.WHITE,
   },
   licensePlateContentItemDateContainer: {

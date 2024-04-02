@@ -48,5 +48,6 @@ const styles = StyleSheet.create({
   fuelItemText: {
     fontSize: hp('1.75%'),
     fontWeight: '500',
+    color: COLORS.WHITE,
   },
 });

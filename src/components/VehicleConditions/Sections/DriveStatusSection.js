@@ -50,5 +50,6 @@ const styles = StyleSheet.create({
   btnText: {
     fontSize: hp('1.75%'),
     textAlign: 'center',
+    color: COLORS.WHITE,
   },
 });
