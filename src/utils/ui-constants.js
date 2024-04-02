@@ -28,4 +28,5 @@ export const COLORS = {
   BG_DARK: '#151719',
   TEXT_SECONDARY: '#5b5c62',
   LIGHT_GREY: '#ACADB2',
+  CAR_CHART_ACTIVE: '#48723A',
 };
