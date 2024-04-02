@@ -27,10 +27,10 @@ export default function CarChart({activeIndexes}) {
   return (
     <PieChart
       showText
-      initialAngle={12.85}
+      initialAngle={12.84}
       innerRadius={1}
       textColor="black"
-      radius={hp(21)}
+      radius={hp(19)}
       textSize={20}
       labelsPosition="outward"
       textBackgroundRadius={26}

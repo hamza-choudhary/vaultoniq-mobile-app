@@ -8,6 +8,7 @@ import ExteriorSection from '../../components/VehicleConditions/Sections/Exterio
 import InteriorSection from '../../components/VehicleConditions/Sections/InteriorSection';
 import OdometerSection from '../../components/VehicleConditions/Sections/OdometerSection';
 import FuelSection from '../../components/VehicleConditions/Sections/FuelSection';
+import SelectDamagedArea from '../../components/jobDetail/SelectDamagedArea';
 
 const VehicleConditions = () => {
   const [driveStatus, setDriveStatus] = useState('');
@@ -36,7 +37,9 @@ const VehicleConditions = () => {
   });
   return (
     <View style={styles.container}>
-      <ScrollView>
+      <ScrollView showsVerticalScrollIndicator={false}>
+        <SelectDamagedArea />
+
         <DriveStatusSection
           driveStatus={driveStatus}
           setDriveStatus={setDriveStatus}

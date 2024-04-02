@@ -52,7 +52,7 @@ export default function Dropdown({data, ...dropdownProps}) {
 const styles = StyleSheet.create({
   dropdown: {
     flex: 1,
-    paddingVertical: hp(2.5),
+    paddingVertical: hp('0.25%'),
     paddingHorizontal: wp(3),
     borderRadius: DEFAULT_BORDER_RADIUS,
     borderColor: COLORS.DEFAULT_BORDER,
@@ -65,11 +65,14 @@ const styles = StyleSheet.create({
   },
   itemsText: {
     color: COLORS.WHITE,
+    fontSize: hp('1.5%'),
   },
   placeholderStyle: {
     color: COLORS.GREY,
+    fontSize: hp('1.5%'),
   },
   selectedText: {
     color: COLORS.WHITE,
+    fontSize: hp('1.5%'),
   },
 });
