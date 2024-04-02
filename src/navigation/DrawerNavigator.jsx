@@ -8,6 +8,7 @@ import TimerScreen from '../screens/jobListScreens/TimerScreen';
 import {COLORS} from '../utils/ui-constants';
 import JobDetailTopTabs from './JobDetailTopTabs';
 import JobListStack from './jobListNavigations/JobListStack';
+import VehicleConditions from '../screens/JobDetailScreens/VehicleConditions';
 
 const Drawer = createDrawerNavigator();
 
@@ -21,6 +22,10 @@ export default function DrawerNavigator() {
       initialRouteName={ROUTES.JOB_LIST_STACK}>
       <Drawer.Screen name={ROUTES.JOB_LIST_STACK} component={JobListStack} />
       {/* FIXME: Remove following Drawer.Screen */}
+      <Drawer.Screen
+        name={ROUTES.VEHICLE_CONDITIONS}
+        component={VehicleConditions}
+      />
       <Drawer.Screen
         name={ROUTES.JOB_DETAIL_TOP_TABS}
         component={JobDetailTopTabs}
