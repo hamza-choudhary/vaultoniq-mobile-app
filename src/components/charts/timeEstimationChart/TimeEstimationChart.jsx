@@ -63,7 +63,7 @@ export default function TimeEstimationChart() {
         stepValue={stepValue}
         // backgroundColor='red'
         height={hp(65)}
-        width={wp(78)}
+        width={wp(79)}
         barWidth={wp(36)}
         spacing={10}
         barInnerComponent={TechPayBarChartInnerInfo}
@@ -93,5 +93,5 @@ const styles = StyleSheet.create({
     position: 'absolute',
     top: 5,
   },
-  yAxisLabelText: {color: COLORS.WHITE},
+  yAxisLabelText: {color: COLORS.WHITE, width: 45},
 });
