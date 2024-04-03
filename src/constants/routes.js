@@ -23,4 +23,5 @@ export const ROUTES = {
   JOB_LIST_PAINT: 'JobListPaintScreen',
   JOB_LIST_BUFF: 'JobListBuffScreen',
   VEHICLE_CONDITIONS: 'VehicleConditions',
+  TECH_PAY: 'TechPayScreen',
 };
