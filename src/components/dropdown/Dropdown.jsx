@@ -10,7 +10,7 @@ import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import {COLORS, DEFAULT_BORDER_RADIUS} from '../../utils/ui-constants';
 
 Dropdown.propTypes = {
-  data: PropTypes.object,
+  data: PropTypes.array,
 };
 
 export default function Dropdown({data, ...dropdownProps}) {
