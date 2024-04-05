@@ -1,6 +1,6 @@
 import React from 'react';
 import {StyleSheet, Text, TouchableOpacity} from 'react-native';
-import {COLORS} from '../utils/ui-constants';
+import {COLORS, FONT_SIZE, FONTS} from '../utils/ui-constants';
 
 const AppButton = ({btnText, onPress}) => {
   return (
@@ -23,7 +23,8 @@ const styles = StyleSheet.create({
   appBtnText: {
     color: COLORS.WHITE,
     fontWeight: '500',
-    fontSize: 16,
+    fontSize: FONT_SIZE.BASE,
     textAlign: 'center',
+    fontFamily: FONTS.BASE,
   },
 });

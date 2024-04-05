@@ -1,7 +1,7 @@
 import {StyleSheet, Text, View} from 'react-native';
 import ClipboardIcon from 'react-native-vector-icons/MaterialCommunityIcons';
 import StopWatchIcon from 'react-native-vector-icons/Octicons';
-import {COLORS} from '../../utils/ui-constants';
+import {COLORS, FONT_SIZE, FONTS} from '../../utils/ui-constants';
 
 export default function TechPayBarChartInnerInfo(item, index) {
   const {data} = item;
@@ -47,24 +47,29 @@ const styles = StyleSheet.create({
   },
   top: {
     fontSize: 18,
+    // fontSize: FONT_SIZE.LARGE,
+    fontFamily: FONTS.BASE,
     color: COLORS.WHITE,
     textAlignVertical: 'top',
   },
   rate: {
     fontSize: 30,
+    fontFamily: FONTS.BASE,
     color: COLORS.WHITE,
   },
   hour: {
     fontSize: 17,
+    fontFamily: FONTS.BASE,
     color: COLORS.WHITE,
     textAlignVertical: 'bottom',
   },
   fontBold: {
-    fontWeight: 'bold',
+    fontFamily: FONTS.BOLD,
   },
   timeContent: {
     textAlign: 'center',
     color: COLORS.WHITE,
-    fontWeight: '300',
+    // fontWeight: '300',
+    fontFamily: FONTS.BASE,
   },
 });

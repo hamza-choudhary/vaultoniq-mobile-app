@@ -1,7 +1,7 @@
 import React, {useState} from 'react';
 import {StyleSheet, Text, TextInput, View} from 'react-native';
 import NavigationButtons from '../../components/NavigationButtons';
-import {COLORS} from '../../utils/ui-constants';
+import {COLORS, FONT_SIZE, FONTS} from '../../utils/ui-constants';
 
 const AddNotesScreen = () => {
   const [value, setValue] = useState('');
@@ -36,7 +36,9 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderRadius: 7,
     color: COLORS.WHITE,
-    fontSize: 18,
+    fontSize: FONT_SIZE.MEDIUM,
+    fontFamily: FONTS.BASE,
+    // fontSize: 18,
     padding: 20,
   },
 });

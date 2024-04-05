@@ -1,6 +1,11 @@
 import PropTypes from 'prop-types';
 import {StyleSheet, Text, TouchableOpacity, View} from 'react-native';
-import {DEFAULT_BORDER_RADIUS} from '../../utils/ui-constants';
+import {
+  DEFAULT_BORDER_RADIUS,
+  FONT_SIZE,
+  FONTS,
+} from '../../utils/ui-constants';
+import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
 
 PrimaryButton.propTypes = {
   title: PropTypes.string,
@@ -30,11 +35,11 @@ const styles = StyleSheet.create({
   },
   text: {
     color: '#fff',
-    paddingVertical: 16,
+    paddingVertical: hp(1.75),
     // display: 'flex',
     textAlign: 'center',
-    fontWeight: '300',
-    fontSize: 20,
+    fontSize: FONT_SIZE.MEDIUM,
+    fontFamily: FONTS.BASE,
   },
   innerBtn: {
     display: 'flex',

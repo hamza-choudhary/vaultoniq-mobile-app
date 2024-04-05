@@ -5,7 +5,12 @@ import {
   widthPercentageToDP as wp,
 } from 'react-native-responsive-screen';
 import {TECH_PAY_EXTRA_TIME_ALLOWED} from '../../../constants/constants';
-import {COLORS, DEFAULT_BORDER_RADIUS} from '../../../utils/ui-constants';
+import {
+  COLORS,
+  DEFAULT_BORDER_RADIUS,
+  FONT_SIZE,
+  FONTS,
+} from '../../../utils/ui-constants';
 import TechPayBarChartInnerInfo from '../../techpay/TechPayBarChartInnerInfo';
 
 export default function TimeEstimationChart() {
@@ -93,5 +98,10 @@ const styles = StyleSheet.create({
     position: 'absolute',
     top: 5,
   },
-  yAxisLabelText: {color: COLORS.WHITE, width: 45},
+  yAxisLabelText: {
+    color: COLORS.WHITE,
+    width: 45,
+    fontSize: FONT_SIZE.BASE,
+    fontFamily: FONTS.BASE,
+  },
 });

@@ -1,6 +1,6 @@
 import {StyleSheet, Text, TouchableOpacity, View} from 'react-native';
 import Icon from 'react-native-vector-icons/MaterialIcons';
-import {COLORS} from '../utils/ui-constants';
+import {COLORS, FONT_SIZE, FONTS} from '../utils/ui-constants';
 import PrimaryButton from './buttons/PrimaryButton';
 
 export default function NavigationButtons({border, primaryBtnText = 'Next'}) {
@@ -8,7 +8,11 @@ export default function NavigationButtons({border, primaryBtnText = 'Next'}) {
     <View style={[styles.container, border && {borderTopWidth: 1}]}>
       <TouchableOpacity style={styles.backBtn}>
         <View style={styles.backBtnContainer}>
-          <Icon name="arrow-back-ios-new" size={15} color={COLORS.WHITE} />
+          <Icon
+            name="arrow-back-ios-new"
+            size={FONT_SIZE.BASE}
+            color={COLORS.WHITE}
+          />
           <Text style={styles.backBtnText}>Back</Text>
         </View>
       </TouchableOpacity>
@@ -26,10 +30,9 @@ const styles = StyleSheet.create({
     marginTop: 10,
     gap: 8,
     borderTopColor: 'gray',
-    // borderTopWidth: 1,
-    paddingTop: '3%',
-    paddingBottom: '2%',
-    // paddingHorizontal: '5%',
+    borderTopWidth: 1,
+    paddingTop: '1.5%',
+    paddingHorizontal: '5%',
   },
   nextBtn: {
     flex: 2,
@@ -38,19 +41,18 @@ const styles = StyleSheet.create({
   backBtn: {
     flex: 0.75,
     flexDirection: 'row',
-    textAlign: 'center',
-    paddingVertical: 16,
+    alignItems: 'center',
+    // paddingVertical: 16,
   },
   backBtnContainer: {
-    display: 'flex',
     flexDirection: 'row',
-    justifyContent: 'center',
     alignItems: 'center',
     gap: 5,
   },
   backBtnText: {
-    fontWeight: 'bold',
+    // fontWeight: 'bold',
     color: '#fff',
-    fontSize: 20,
+    fontSize: FONT_SIZE.MEDIUM,
+    fontFamily: FONTS.BOLD,
   },
 });

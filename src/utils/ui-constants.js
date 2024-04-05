@@ -4,6 +4,18 @@ export const DEFAULT_BORDER_RADIUS = hp(1.25);
 export const MID_BORDER_RADIUS = hp(0.75);
 export const MID_SPACING = hp(2.25);
 
+export const FONT_SIZE = {
+  BASE: hp(1.6),
+  MEDIUM: hp(2),
+  LARGE: hp(2.4),
+};
+
+export const FONTS = {
+  BASE: 'Poppins-Regular',
+  LIGHT: 'Poppins-Light',
+  BOLD: 'Poppins-Bold',
+  // BOLD: 'FiraCodeNerdFont-Bold',
+};
 export const COLORS = {
   WHITE: '#FFFFFF',
   BLACK: '#151619',

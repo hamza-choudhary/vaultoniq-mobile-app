@@ -12,7 +12,14 @@ import {
 
 import AppButton from '../components/AppButton';
 import {ROUTES} from '../constants/routes';
-import {COLORS} from '../utils/ui-constants';
+import {
+  COLORS,
+  DEFAULT_BORDER_RADIUS,
+  FONT_SIZE,
+  FONTS,
+  MID_BORDER_RADIUS,
+} from '../utils/ui-constants';
+import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
 
 const InputItem = ({label, placeholder, secureTextEntry, value, onChange}) => {
   return (
@@ -86,7 +93,7 @@ const styles = StyleSheet.create({
     width: '90%',
     backgroundColor: COLORS.BG_LIGHT,
     padding: '15%',
-    borderRadius: 8,
+    borderRadius: MID_BORDER_RADIUS,
     elevation: 10,
   },
   loginBoxItems: {
@@ -98,10 +105,10 @@ const styles = StyleSheet.create({
     objectFit: 'contain',
   },
   title: {
-    fontSize: 22,
-    fontWeight: '800',
+    fontSize: FONT_SIZE.LARGE,
     color: COLORS.WHITE,
     textAlign: 'center',
+    fontFamily: FONTS.BOLD,
   },
 
   // input item styles
@@ -110,14 +117,17 @@ const styles = StyleSheet.create({
     width: '100%',
   },
   inputLabel: {
-    fontSize: 16,
-    fontWeight: '500',
+    // fontSize: 16,
+    fontSize: hp(1.9),
+    // fontWeight: '500',
     color: COLORS.WHITE,
+    fontFamily: FONTS.BASE,
   },
   input: {
     backgroundColor: COLORS.WHITE,
-    borderRadius: 8,
+    borderRadius: MID_BORDER_RADIUS,
     padding: '4%',
+    fontFamily: FONTS.BASE,
   },
 });
 
