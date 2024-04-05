@@ -14,7 +14,7 @@ import {
   widthPercentageToDP as wp,
 } from 'react-native-responsive-screen';
 import NavigationButtons from '../../components/NavigationButtons';
-import {COLORS, MID_SPACING} from '../../utils/ui-constants';
+import {COLORS, FONT_SIZE, FONTS, MID_SPACING} from '../../utils/ui-constants';
 
 const ReviewScreen = () => {
   return (
@@ -120,15 +120,19 @@ const styles = StyleSheet.create({
     gap: 10,
   },
   innerSectionText: {
-    fontSize: hp('2.75%'),
+    // fontSize: hp('2.75%'),
+    fontSize: FONT_SIZE.LARGE,
+    fontFamily: FONTS.BASE,
     // fontSize: 22,
     color: COLORS.WHITE,
   },
   sectionTitle: {
-    fontSize: hp('2.25%'),
+    // fontSize: hp('2.25%'),
+    fontSize: FONT_SIZE.MEDIUM,
+    fontFamily: FONTS.BOLD,
     // fontSize: 22,
     color: COLORS.WHITE,
-    fontWeight: 'bold',
+    // fontWeight: 'bold',
   },
   innerSection: {
     borderWidth: 1,
@@ -136,18 +140,23 @@ const styles = StyleSheet.create({
     borderRadius: 7,
     backgroundColor: COLORS.BG_DARK,
     padding: hp('1.75%'),
+    paddingBottom: hp(1.2),
     // padding: '4%',
     gap: 8,
   },
   notesText: {
-    fontSize: hp('2%'),
+    // fontSize: hp('2%'),
+    fontSize: FONT_SIZE.BASE,
+    fontFamily: FONTS.BASE,
     // fontSize: 20,
     color: COLORS.WHITE,
   },
   innerSectionTitle: {
-    fontSize: hp('2.25%'),
+    // fontSize: hp('2.25%'),
+    fontSize: FONT_SIZE.MEDIUM,
+    fontFamily: FONTS.BOLD,
     // fontSize: 20,
-    fontWeight: 'bold',
+    // fontWeight: 'bold',
     color: COLORS.WHITE,
   },
   innerSectionSubtitleContainer: {
@@ -156,8 +165,10 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   innerSectionSubtitle: {
-    fontSize: hp('2%'),
+    // fontSize: hp('2%'),
     // fontSize: 16,
+    fontSize: FONT_SIZE.MEDIUM,
+    fontFamily: FONTS.BASE,
     color: COLORS.DEFAULT_BORDER,
   },
 
@@ -182,6 +193,7 @@ const styles = StyleSheet.create({
   },
   imgsCount: {
     color: COLORS.WHITE,
-    fontSize: 20,
+    fontSize: FONT_SIZE.MEDIUM,
+    fontFamily: FONTS.BASE,
   },
 });

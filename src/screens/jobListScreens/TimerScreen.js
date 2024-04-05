@@ -10,7 +10,7 @@ import {
 import Fa6Icon from 'react-native-vector-icons/FontAwesome6';
 import MCIcon from 'react-native-vector-icons/MaterialCommunityIcons';
 import NavigationButtons from '../../components/NavigationButtons';
-import {COLORS} from '../../utils/ui-constants';
+import {COLORS, FONT_SIZE, FONTS} from '../../utils/ui-constants';
 import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
 // colors =>
 //success => #5d854a
@@ -182,7 +182,8 @@ const styles = StyleSheet.create({
     padding: '5%',
   },
   timerText: {
-    fontSize: hp('11%'),
+    fontSize: hp('9%'),
+    fontFamily: FONTS.BOLD,
     // fontSize: 95,
     color: COLORS.WHITE,
   },
@@ -211,7 +212,9 @@ const styles = StyleSheet.create({
     backgroundColor: '#9b2e28',
   },
   buttonText: {
-    fontSize: 18,
+    // fontSize: 18,
+    fontSize: FONT_SIZE.MEDIUM,
+    fontFamily: FONTS.BASE,
     color: 'white',
     textAlign: 'center',
   },
@@ -233,13 +236,16 @@ const styles = StyleSheet.create({
     borderRadius: 5,
   },
   manualTimeInput: {
-    fontSize: hp('11%'),
+    fontSize: hp('9%'),
+    fontFamily: FONTS.BOLD,
     // fontSize: 95,
     color: COLORS.WHITE,
     flex: 1,
   },
   manualTimeSeparator: {
-    fontSize: 95,
+    fontSize: hp('9%'),
+    fontFamily: FONTS.BOLD,
+    // fontSize: 95,
     color: COLORS.WHITE,
   },
 });

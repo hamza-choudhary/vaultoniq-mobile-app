@@ -1,18 +1,12 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {useNavigation} from '@react-navigation/native';
-import React, {useEffect} from 'react';
-import {
-  FlatList,
-  Image,
-  StyleSheet,
-  Text,
-  TouchableOpacity,
-  View,
-} from 'react-native';
+import React from 'react';
+import {Image, StyleSheet, Text, View} from 'react-native';
 import MCIcon from 'react-native-vector-icons/MaterialCommunityIcons';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 import AppButton from '../components/AppButton';
-import {COLORS} from '../utils/ui-constants';
+import {COLORS, FONT_SIZE, FONTS} from '../utils/ui-constants';
+import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
 const listIconSize = 16;
 const listIconColor = COLORS.WHITE;
 const listItems = [
@@ -80,10 +74,12 @@ const ListItem = ({icon, content}) => {
       </View>
       <Text
         style={{
-          fontSize: 16,
-          fontWeight: 'bold',
           color: COLORS.WHITE,
           width: '90%',
+          fontSize: FONT_SIZE.BASE,
+          fontFamily: FONTS.BOLD,
+          // fontWeight: '800',
+          // fontSize: 16,
         }}>
         {content}
       </Text>
@@ -111,7 +107,7 @@ const InstructionsScreen = () => {
           source={require('../assets/superior-auto-image-logo-new.png')}
         />
         <View style={styles.headerTitleContainer}>
-          <Icon name="phonelink-ring" size={28} color={COLORS.WHITE} />
+          <Icon name="phonelink-ring" size={hp(3.25)} color={COLORS.WHITE} />
           <Text style={styles.headerTitle}> Virtual Estimator</Text>
         </View>
         <Text style={styles.headerSubtitle}>
@@ -154,12 +150,16 @@ const styles = StyleSheet.create({
     gap: 7,
   },
   headerTitle: {
-    fontSize: 24,
-    fontWeight: '600',
+    // fontSize: 24,
+    // fontWeight: '600',
+    fontFamily: FONTS.BOLD,
+    fontSize: FONT_SIZE.LARGE,
     color: COLORS.WHITE,
   },
   headerSubtitle: {
-    fontSize: 18,
+    // fontSize: 18,
+    fontSize: FONT_SIZE.MEDIUM,
+    fontFamily: FONTS.BASE,
     color: COLORS.WHITE,
     textAlign: 'center',
   },
