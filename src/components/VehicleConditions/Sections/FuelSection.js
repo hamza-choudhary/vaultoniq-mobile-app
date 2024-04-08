@@ -1,7 +1,12 @@
 import {StyleSheet, Text, TouchableOpacity, View} from 'react-native';
 import React from 'react';
 import VehicleConditionsWrappper from '../VehicleConditionsWrappper';
-import {COLORS, MID_BORDER_RADIUS} from '../../../utils/ui-constants';
+import {
+  COLORS,
+  FONT_SIZE,
+  FONTS,
+  MID_BORDER_RADIUS,
+} from '../../../utils/ui-constants';
 import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
 
 const FuelSection = ({fuel, setFuel}) => {
@@ -46,8 +51,10 @@ const styles = StyleSheet.create({
     borderRadius: MID_BORDER_RADIUS,
   },
   fuelItemText: {
-    fontSize: hp('1.75%'),
-    fontWeight: '500',
+    // fontSize: hp('1.75%'),
+    // fontWeight: '500',
     color: COLORS.WHITE,
+    fontFamily: FONTS.BASE,
+    fontSize: FONT_SIZE.MEDIUM,
   },
 });

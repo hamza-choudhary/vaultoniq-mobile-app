@@ -1,7 +1,12 @@
 import {Image, StyleSheet, Text, TextInput, View} from 'react-native';
 import React, {useRef} from 'react';
 import VehicleConditionsWrappper from '../VehicleConditionsWrappper';
-import {COLORS, DEFAULT_BORDER_RADIUS} from '../../../utils/ui-constants';
+import {
+  COLORS,
+  DEFAULT_BORDER_RADIUS,
+  FONT_SIZE,
+  FONTS,
+} from '../../../utils/ui-constants';
 import {
   heightPercentageToDP as hp,
   widthPercentageToDP as wp,
@@ -63,8 +68,10 @@ const styles = StyleSheet.create({
     gap: 7,
   },
   licensePlateContentItemLabel: {
-    fontSize: hp('1.75%'),
+    // fontSize: hp('1.75%'),
     color: COLORS.DEFAULT_BORDER,
+    fontFamily: FONTS.BASE,
+    fontSize: FONT_SIZE.BASE,
   },
   licensePlateContentItemInput: {
     borderWidth: 1,
@@ -73,5 +80,7 @@ const styles = StyleSheet.create({
     paddingVertical: hp('0.25%'),
     paddingHorizontal: hp('1.25%'),
     color: COLORS.WHITE,
+    fontFamily: FONTS.BASE,
+    fontSize: FONT_SIZE.BASE,
   },
 });

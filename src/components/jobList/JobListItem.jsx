@@ -3,7 +3,12 @@ import {useState} from 'react';
 import {StyleSheet, Text, TouchableOpacity, View} from 'react-native';
 import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
 import {getStatusIconAndColor} from '../../helpers/getStatusIconAndColor';
-import {COLORS, DEFAULT_BORDER_RADIUS} from '../../utils/ui-constants';
+import {
+  COLORS,
+  DEFAULT_BORDER_RADIUS,
+  FONT_SIZE,
+  FONTS,
+} from '../../utils/ui-constants';
 import JobListDropdown from './JobListDropdown';
 
 JobListItem.propTypes = {
@@ -84,11 +89,13 @@ const styles = StyleSheet.create({
   },
   h1: {
     color: 'white',
-    fontWeight: 'bold',
-    fontSize: 18,
+    fontFamily: FONTS.BOLD,
+    fontSize: FONT_SIZE.MEDIUM,
   },
   text: {
-    color: '#ccc',
+    color: COLORS.DEFAULT_BORDER,
+    fontFamily: FONTS.BASE,
+    fontSize: FONT_SIZE.BASE,
   },
   iconContainer: {
     backgroundColor: 'red',

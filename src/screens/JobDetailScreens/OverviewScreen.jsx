@@ -5,7 +5,8 @@ import Octicons from 'react-native-vector-icons/Octicons';
 import PrimaryButton from '../../components/buttons/PrimaryButton';
 import UserInfoCard from '../../components/jobDetail/UserInfoCard';
 import VehicleOverview from '../../components/jobDetail/VehicleOverview';
-import {COLORS} from '../../utils/ui-constants';
+import {COLORS, FONT_SIZE, FONTS} from '../../utils/ui-constants';
+import {widthPercentageToDP as wp} from 'react-native-responsive-screen';
 
 export default function OverviewScreen() {
   const DUMMY_DATA = {
@@ -58,9 +59,9 @@ export default function OverviewScreen() {
 
 const styles = StyleSheet.create({
   h1: {
-    color: 'white',
-    fontWeight: 'bold',
-    fontSize: 24,
+    color: COLORS.WHITE,
+    fontFamily: FONTS.BOLD,
+    fontSize: FONT_SIZE.LARGE,
   },
   container: {
     paddingHorizontal: 10,
@@ -77,6 +78,6 @@ const styles = StyleSheet.create({
     gap: 15,
   },
   photoBtn: {
-    paddingHorizontal: 80,
+    paddingHorizontal: wp(20),
   },
 });

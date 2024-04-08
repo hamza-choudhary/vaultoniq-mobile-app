@@ -5,7 +5,12 @@ import {
   widthPercentageToDP as wp,
 } from 'react-native-responsive-screen';
 
-import {COLORS, DEFAULT_BORDER_RADIUS} from '../../../utils/ui-constants';
+import {
+  COLORS,
+  DEFAULT_BORDER_RADIUS,
+  FONT_SIZE,
+  FONTS,
+} from '../../../utils/ui-constants';
 import PhotosScreenImageContainer from './PhotosScreenImageContainer';
 const ExteriorSection = props => {
   return (
@@ -105,8 +110,8 @@ const styles = StyleSheet.create({
   },
 
   sectionTitle: {
-    fontSize: 24,
     color: COLORS.WHITE,
-    fontWeight: 'bold',
+    fontFamily: FONTS.BOLD,
+    fontSize: FONT_SIZE.LARGE,
   },
 });

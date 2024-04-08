@@ -12,6 +12,8 @@ import {
 import {
   COLORS,
   DEFAULT_BORDER_RADIUS,
+  FONT_SIZE,
+  FONTS,
   MID_BORDER_RADIUS,
   MID_SPACING,
 } from '../../../utils/ui-constants';
@@ -180,12 +182,15 @@ export default PhotosSection;
 
 const styles = StyleSheet.create({
   // photos section styles
+  sectionTitle: {
+    color: COLORS.WHITE,
+    fontFamily: FONTS.BOLD,
+    fontSize: FONT_SIZE.LARGE,
+  },
   photosSectionContainer: {
     flex: 1,
-    // width: '100%',
     minHeight: hp('20%'),
     padding: hp('2.25%'),
-    // padding: '5%',
     borderWidth: 1,
     borderColor: COLORS.DEFAULT_BORDER,
     borderRadius: DEFAULT_BORDER_RADIUS,
@@ -213,32 +218,30 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  imageUploadOptionsSheet: {
-    padding: MID_SPACING,
-    gap: hp('2.5%'),
-  },
-  imageUploadOptionsTitle: {
-    color: COLORS.BLACK,
-    fontSize: hp('2.5%'),
-    marginBottom: hp('1.75%'),
-  },
-  imageUploadOptionsContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 10,
-  },
-  imageUploadOptionsSeparator: {
-    width: '100%',
-    height: 1,
-    backgroundColor: '#cecece',
-  },
-  imageUploadOptionsText: {
-    fontSize: hp('2.25%'),
-    color: COLORS.BLACK,
-  },
-  sectionTitle: {
-    fontSize: 24,
-    color: COLORS.WHITE,
-    fontWeight: 'bold',
-  },
+
+  // imageUploadOptionsSheet: {
+  //   padding: MID_SPACING,
+  //   gap: hp('2.5%'),
+  // },
+  // imageUploadOptionsTitle: {
+  //   color: COLORS.BLACK,
+  //   // fontSize: hp('2.5%'),
+  //   fontFamily: FONTS.BOLD,
+  //   fontSize: FONT_SIZE.LARGE,
+  //   marginBottom: hp('1.75%'),
+  // },
+  // imageUploadOptionsContainer: {
+  //   flexDirection: 'row',
+  //   alignItems: 'center',
+  //   gap: 10,
+  // },
+  // imageUploadOptionsSeparator: {
+  //   width: '100%',
+  //   height: 1,
+  //   backgroundColor: '#cecece',
+  // },
+  // imageUploadOptionsText: {
+  //   fontSize: hp('2.25%'),
+  //   color: COLORS.BLACK,
+  // },
 });

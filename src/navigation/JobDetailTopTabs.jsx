@@ -1,5 +1,5 @@
 import {createMaterialTopTabNavigator} from '@react-navigation/material-top-tabs';
-import JobDetailTopBar from '../components/jobList/JobDetailTopBar';
+import JobDetailTopBar from '../components/jobDetail/JobDetailTopBar';
 import {ROUTES} from '../constants/routes';
 import {TAB} from '../constants/tab-names';
 import CarPhotosScreen from '../screens/JobDetailScreens/CarPhotosScreen';

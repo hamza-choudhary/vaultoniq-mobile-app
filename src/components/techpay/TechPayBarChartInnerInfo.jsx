@@ -2,6 +2,7 @@ import {StyleSheet, Text, View} from 'react-native';
 import ClipboardIcon from 'react-native-vector-icons/MaterialCommunityIcons';
 import StopWatchIcon from 'react-native-vector-icons/Octicons';
 import {COLORS, FONT_SIZE, FONTS} from '../../utils/ui-constants';
+import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
 
 export default function TechPayBarChartInnerInfo(item, index) {
   const {data} = item;
@@ -71,5 +72,6 @@ const styles = StyleSheet.create({
     color: COLORS.WHITE,
     // fontWeight: '300',
     fontFamily: FONTS.BASE,
+    padding: hp(1.25),
   },
 });

@@ -3,6 +3,8 @@ import React from 'react';
 import {
   COLORS,
   DEFAULT_BORDER_RADIUS,
+  FONT_SIZE,
+  FONTS,
   MID_SPACING,
 } from '../../utils/ui-constants';
 import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
@@ -36,8 +38,9 @@ const styles = StyleSheet.create({
   headerText: {
     fontSize: hp('1.75%'),
     textTransform: 'uppercase',
-    fontWeight: '500',
     color: COLORS.WHITE,
+    fontFamily: FONTS.BOLD,
+    fontSize: FONT_SIZE.BASE,
   },
   content: {
     padding: MID_SPACING,

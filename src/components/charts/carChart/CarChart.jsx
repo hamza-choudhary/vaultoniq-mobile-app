@@ -5,7 +5,7 @@ import {
   heightPercentageToDP as hp,
   widthPercentageToDP as wp,
 } from 'react-native-responsive-screen';
-import {COLORS} from '../../../utils/ui-constants';
+import {COLORS, FONT_SIZE, FONTS} from '../../../utils/ui-constants';
 
 CarChart.propTypes = {
   activeIndexes: PropTypes.arrayOf(PropTypes.number).isRequired,
@@ -31,12 +31,13 @@ export default function CarChart({activeIndexes}) {
       innerRadius={1}
       textColor="black"
       radius={hp(19)}
-      textSize={20}
+      // textSize={FONT_SIZE.BASE}
       labelsPosition="outward"
       textBackgroundRadius={26}
       data={pieData}
       strokeColor={COLORS.DEFAULT_BORDER}
       strokeWidth={1}
+      font={FONTS.BASE}
       // innerCircleColor={'#232B5D'}
       centerLabelComponent={CenterImage}
       donut={true}

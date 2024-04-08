@@ -5,7 +5,7 @@ import {
   heightPercentageToDP as hp,
   widthPercentageToDP as wp,
 } from 'react-native-responsive-screen';
-import {COLORS} from '../../utils/ui-constants';
+import {COLORS, FONT_SIZE, FONTS} from '../../utils/ui-constants';
 
 JobDetailPartItem.propTypes = {
   item: PropTypes.object,
@@ -88,24 +88,29 @@ const styles = StyleSheet.create({
     height: hp(4),
     borderRadius: 5,
   },
-  content: {marginTop: 4, display: 'flex', flexDirection: 'row', gap: 10},
+  content: {
+    marginTop: 4,
+    display: 'flex',
+    flexDirection: 'row',
+    gap: 10,
+  },
   h2: {
     color: COLORS.WHITE,
-    fontWeight: '600',
-    fontSize: 17,
+    fontFamily: FONTS.BASE,
+    fontSize: FONT_SIZE.MEDIUM,
     flexWrap: 'wrap',
     flex: 1,
   },
   text: {
     color: COLORS.WHITE,
-    fontWeight: '300',
-    fontSize: 15,
+    fontFamily: FONTS.BASE,
+    fontSize: FONT_SIZE.BASE,
     flexWrap: 'wrap',
     flex: 1,
   },
   textDim: {
     color: COLORS.LIGHT_GREY,
-    fontWeight: '300',
-    fontSize: 15,
+    fontFamily: FONTS.BASE,
+    fontSize: FONT_SIZE.BASE,
   },
 });

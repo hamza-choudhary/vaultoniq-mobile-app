@@ -3,6 +3,8 @@ import React from 'react';
 import VehicleConditionsWrappper from '../VehicleConditionsWrappper';
 import {
   COLORS,
+  FONT_SIZE,
+  FONTS,
   MID_BORDER_RADIUS,
   MID_SPACING,
 } from '../../../utils/ui-constants';
@@ -48,8 +50,9 @@ const styles = StyleSheet.create({
     borderRadius: MID_BORDER_RADIUS,
   },
   btnText: {
-    fontSize: hp('1.75%'),
     textAlign: 'center',
     color: COLORS.WHITE,
+    fontFamily: FONTS.BASE,
+    fontSize: FONT_SIZE.BASE,
   },
 });

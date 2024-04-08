@@ -1,6 +1,12 @@
 import PropTypes from 'prop-types';
 import {Image, StyleSheet, Text, View} from 'react-native';
-import {COLORS, DEFAULT_BORDER_RADIUS} from '../../utils/ui-constants';
+import {
+  COLORS,
+  DEFAULT_BORDER_RADIUS,
+  FONT_SIZE,
+  FONTS,
+} from '../../utils/ui-constants';
+import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
 
 VehicleOverview.propTypes = {
   id: PropTypes.string,
@@ -22,8 +28,8 @@ export default function VehicleOverview({id, name, vin, imgURI}) {
 
 const styles = StyleSheet.create({
   card: {
-    paddingVertical: 25,
-    paddingHorizontal: 35,
+    paddingVertical: hp(3),
+    paddingHorizontal: hp(5),
     backgroundColor: COLORS.BLACK,
     borderRadius: DEFAULT_BORDER_RADIUS,
     borderColor: '#424448',
@@ -34,20 +40,26 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   image: {
-    width: 150,
-    height: 150,
+    // width: 150,
+    width: hp(16),
+    height: hp(16),
+    objectFit: 'cover',
     borderRadius: DEFAULT_BORDER_RADIUS,
   },
   id: {
     color: COLORS.WHITE,
-    fontWeight: 'bold',
-    fontSize: 24,
+    fontFamily: FONTS.BOLD,
+    fontSize: FONT_SIZE.LARGE,
   },
   name: {
     textAlign: 'center',
     color: COLORS.WHITE,
-    fontWeight: '200',
-    fontSize: 21,
+    fontFamily: FONTS.LIGHT,
+    fontSize: FONT_SIZE.LARGE,
   },
-  vin: {},
+  vin: {
+    color: COLORS.DEFAULT_BORDER,
+    fontFamily: FONTS.LIGHT,
+    fontSize: FONT_SIZE.MEDIUM,
+  },
 });

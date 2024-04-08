@@ -10,7 +10,12 @@ import {
   widthPercentageToDP as wp,
 } from 'react-native-responsive-screen';
 
-import {COLORS, MID_BORDER_RADIUS} from '../../../utils/ui-constants';
+import {
+  COLORS,
+  FONT_SIZE,
+  FONTS,
+  MID_BORDER_RADIUS,
+} from '../../../utils/ui-constants';
 
 const PhotosScreenImageContainer = ({label, image, width, height}) => {
   return (
@@ -54,10 +59,14 @@ const styles = StyleSheet.create({
   },
   imgText: {
     color: COLORS.WHITE,
+    fontFamily: FONTS.BASE,
+    fontSize: FONT_SIZE.BASE,
     marginBottom: hp('0.75%'),
   },
   imgBackgroundText: {
     color: COLORS.WHITE,
+    fontFamily: FONTS.BASE,
+    fontSize: FONT_SIZE.BASE,
     backgroundColor: 'rgba(0, 0, 0, 0.5)',
     // padding: '7%',
     padding: hp('0.75%'),

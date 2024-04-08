@@ -10,7 +10,7 @@ import {
   heightPercentageToDP as hp,
   widthPercentageToDP as wp,
 } from 'react-native-responsive-screen';
-import {COLORS} from '../../utils/ui-constants';
+import {COLORS, FONT_SIZE, FONTS} from '../../utils/ui-constants';
 
 JobDetailTopBar.propTypes = {
   state: PropTypes.object,
@@ -109,6 +109,8 @@ const styles = StyleSheet.create({
   },
   text: {
     color: COLORS.GREY,
+    fontFamily: FONTS.BASE,
+    fontSize: FONT_SIZE.BASE,
   },
   activeTxt: {
     color: COLORS.WHITE,
