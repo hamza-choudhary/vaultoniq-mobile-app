@@ -4,7 +4,12 @@ import {
   widthPercentageToDP as wp,
 } from 'react-native-responsive-screen';
 import {DROPDOWN_DUMMY_DATA} from '../../constants/dummy-data';
-import {COLORS, DEFAULT_BORDER_RADIUS} from '../../utils/ui-constants';
+import {
+  COLORS,
+  DEFAULT_BORDER_RADIUS,
+  FONT_SIZE,
+  FONTS,
+} from '../../utils/ui-constants';
 import CarChart from '../charts/carChart/CarChart';
 import Dropdown from '../dropdown/Dropdown';
 
@@ -50,9 +55,9 @@ const styles = StyleSheet.create({
     marginBottom: hp('2.25%'),
   },
   h1: {
-    fontSize: 24,
     color: COLORS.WHITE,
-    fontWeight: 'bold',
+    fontFamily: FONTS.BOLD,
+    fontSize: FONT_SIZE.LARGE,
     textAlign: 'center',
   },
   chartContainer: {
@@ -75,6 +80,7 @@ const styles = StyleSheet.create({
   label: {
     width: wp(25),
     color: COLORS.GREY,
-    fontSize: hp('1.75%'),
+    fontFamily: FONTS.BASE,
+    fontSize: FONT_SIZE.BASE,
   },
 });

@@ -1,6 +1,6 @@
 import PropTypes from 'prop-types';
 import {StyleSheet, Text, View} from 'react-native';
-import {COLORS} from '../../utils/ui-constants';
+import {COLORS, FONT_SIZE, FONTS} from '../../utils/ui-constants';
 
 UserInfoCard.propTypes = {
   title: PropTypes.string,
@@ -40,14 +40,18 @@ const styles = StyleSheet.create({
   },
   normalTxt: {
     color: COLORS.TEXT_SECONDARY,
+    fontFamily: FONTS.BASE,
+    fontSize: FONT_SIZE.BASE,
   },
   title: {
-    fontSize: 24,
     color: COLORS.WHITE,
-    fontWeight: 'bold',
+    fontFamily: FONTS.BOLD,
+    fontSize: FONT_SIZE.LARGE,
   },
   subTitle: {
-    fontSize: 18,
+    color: COLORS.WHITE,
+    fontFamily: FONTS.BASE,
+    fontSize: FONT_SIZE.MEDIUM,
   },
   borderBottom: {
     borderBottomColor: COLORS.TEXT_SECONDARY,

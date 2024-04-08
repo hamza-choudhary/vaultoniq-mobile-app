@@ -12,9 +12,6 @@ import MCIcon from 'react-native-vector-icons/MaterialCommunityIcons';
 import NavigationButtons from '../../components/NavigationButtons';
 import {COLORS, FONT_SIZE, FONTS} from '../../utils/ui-constants';
 import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
-// colors =>
-//success => #5d854a
-//danger => #9b2e28
 
 const InputItem = ({value, onChangeText}) => {
   return (
@@ -33,21 +30,13 @@ const Fa6IconComponent = ({name}) => {
 };
 
 const TimerScreen = () => {
-  const [time, setTime] = useState({hours: 0, minutes: 0, seconds: 0});
+  const [time, setTime] = useState({hours: '00', minutes: '00', seconds: '00'});
   const [isRunning, setIsRunning] = useState(false);
   const [initialTime, setInitialTime] = useState(null);
   const [manualTime, setManualTime] = useState(false);
   const inputRefs = [useRef(), useRef(), useRef()];
 
   const handleInputChange = (number, index) => {
-    // console.log('typeof number === ', typeof number);
-    // console.log('number ki length === ', number.length);
-    // console.log(`time[${index}].length === `, time[index].length);
-
-    // if (time[index].length === 2) {
-    //   console.log('number ki length greater than 2 === ', number.length);
-    //   return;
-    // }
     const value = +number || 0;
     const baseValue = index === 'hours' ? 99 : 59;
     const newValue = Math.min(value, baseValue);
@@ -68,13 +57,13 @@ const TimerScreen = () => {
     if (isRunning) {
       interval = setInterval(() => {
         setTime(prevTime => {
-          const newSeconds = prevTime.seconds + 1;
-          const newMinutes = prevTime.minutes + Math.floor(newSeconds / 60);
-          const newHours = prevTime.hours + Math.floor(newMinutes / 60);
+          const newSeconds = +prevTime.seconds + 1;
+          const newMinutes = +prevTime.minutes + Math.floor(newSeconds / 60);
+          const newHours = +prevTime.hours + Math.floor(newMinutes / 60);
           return {
-            hours: newHours % 24,
-            minutes: newMinutes % 60,
-            seconds: newSeconds % 60,
+            hours: (newHours % 24).toString(),
+            minutes: (newMinutes % 60).toString(),
+            seconds: (newSeconds % 60).toString(),
           };
         });
       }, 1000);
@@ -86,7 +75,8 @@ const TimerScreen = () => {
     return () => clearInterval(interval);
   }, [isRunning]);
 
-  const formatTime = value => (value < 10 ? `0${value}` : value);
+  const formatTime = value =>
+    value < 10 && value !== '00' ? `0${value}` : value;
 
   const handleStartStop = () => {
     if (!isRunning) {
@@ -97,7 +87,7 @@ const TimerScreen = () => {
 
   const handleReset = () => {
     setIsRunning(false);
-    setTime({hours: 0, minutes: 0, seconds: 0});
+    setTime({hours: '00', minutes: '00', seconds: '00'});
   };
 
   if (manualTime)

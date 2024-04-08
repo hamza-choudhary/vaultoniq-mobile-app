@@ -2,7 +2,7 @@ import {FlatList, SafeAreaView, StyleSheet, Text} from 'react-native';
 import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
 import JobDetailPartItem from '../../components/jobDetail/JobDetailPartItem';
 import {PARTS_DUMMY_DATA} from '../../constants/dummy-data';
-import {COLORS} from '../../utils/ui-constants';
+import {COLORS, FONT_SIZE, FONTS} from '../../utils/ui-constants';
 
 export default function JobDetailPartsScreen(params) {
   return (
@@ -28,8 +28,8 @@ const styles = StyleSheet.create({
   },
   h1: {
     color: COLORS.WHITE,
-    fontWeight: 'bold',
-    fontSize: 24,
+    fontFamily: FONTS.BOLD,
+    fontSize: FONT_SIZE.LARGE,
     marginBottom: hp(1.8),
   },
 });

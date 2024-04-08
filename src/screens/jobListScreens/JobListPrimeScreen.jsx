@@ -5,7 +5,7 @@ import PrimaryButton from '../../components/buttons/PrimaryButton';
 import JobListItem from '../../components/jobList/JobListItem';
 import NavigationButtons from '../../components/NavigationButtons';
 import {JOB_LIST_DUMMY_DATA} from '../../constants/dummy-data';
-import {COLORS} from '../../utils/ui-constants';
+import {COLORS, FONT_SIZE, FONTS} from '../../utils/ui-constants';
 
 // batchItems = [
 //   {vehicleId: '123', partId: '345'},
@@ -35,9 +35,9 @@ export default function JobListPrimeScreen() {
 
 const styles = StyleSheet.create({
   h1: {
-    color: 'white',
-    fontWeight: 'bold',
-    fontSize: 24,
+    color: COLORS.WHITE,
+    fontFamily: FONTS.BOLD,
+    fontSize: FONT_SIZE.LARGE,
   },
   container: {
     paddingHorizontal: 10,

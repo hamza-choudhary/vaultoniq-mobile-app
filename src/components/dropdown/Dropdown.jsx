@@ -7,7 +7,12 @@ import {
   widthPercentageToDP as wp,
 } from 'react-native-responsive-screen';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
-import {COLORS, DEFAULT_BORDER_RADIUS} from '../../utils/ui-constants';
+import {
+  COLORS,
+  DEFAULT_BORDER_RADIUS,
+  FONT_SIZE,
+  FONTS,
+} from '../../utils/ui-constants';
 
 Dropdown.propTypes = {
   data: PropTypes.array,
@@ -69,10 +74,12 @@ const styles = StyleSheet.create({
   },
   placeholderStyle: {
     color: COLORS.GREY,
-    fontSize: hp('1.5%'),
+    fontFamily: FONTS.BASE,
+    fontSize: FONT_SIZE.BASE,
   },
   selectedText: {
     color: COLORS.WHITE,
-    fontSize: hp('1.5%'),
+    fontFamily: FONTS.BASE,
+    fontSize: FONT_SIZE.BASE,
   },
 });

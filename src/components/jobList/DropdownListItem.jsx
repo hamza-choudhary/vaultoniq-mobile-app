@@ -2,7 +2,12 @@ import PropTypes from 'prop-types';
 import {useState} from 'react';
 import {StyleSheet, Text, TouchableOpacity, View} from 'react-native';
 import ArrowIcon from 'react-native-vector-icons/MaterialIcons';
-import {COLORS, DEFAULT_BORDER_RADIUS} from '../../utils/ui-constants';
+import {
+  COLORS,
+  DEFAULT_BORDER_RADIUS,
+  FONT_SIZE,
+  FONTS,
+} from '../../utils/ui-constants';
 
 DropdownListItem.propTypes = {
   part: PropTypes.object,
@@ -33,7 +38,9 @@ export default function DropdownListItem({part, isLastItem}) {
       onPress={selectHandler}>
       <View style={styles.body}>
         <ArrowIcon name="keyboard-double-arrow-right" size={15} />
-        <Text>{part.name}</Text>
+        <Text style={[styles.partName, isSelected && styles.selectedPartName]}>
+          {part.name}
+        </Text>
       </View>
     </TouchableOpacity>
   );
@@ -53,6 +60,14 @@ const styles = StyleSheet.create({
     paddingLeft: 5,
     paddingVertical: 15,
     gap: 5,
+  },
+  partName: {
+    color: COLORS.DEFAULT_BORDER,
+    fontFamily: FONTS.BASE,
+    fontSize: FONT_SIZE.BASE,
+  },
+  selectedPartName: {
+    color: COLORS.WHITE,
   },
   selected: {
     backgroundColor: COLORS.SELECTED_BLUE,

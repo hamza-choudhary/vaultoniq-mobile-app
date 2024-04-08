@@ -2,7 +2,7 @@ import {StyleSheet, Text, View, TouchableOpacity} from 'react-native';
 import React, {useRef} from 'react';
 import RBSheet from 'react-native-raw-bottom-sheet';
 import FA6Icon from 'react-native-vector-icons/FontAwesome6';
-import {COLORS, MID_SPACING} from '../utils/ui-constants';
+import {COLORS, FONT_SIZE, FONTS, MID_SPACING} from '../utils/ui-constants';
 import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
 
 const ImageUploadOptionsSheet = ({
@@ -64,8 +64,10 @@ const styles = StyleSheet.create({
   },
   imageUploadOptionsTitle: {
     color: COLORS.BLACK,
-    fontSize: hp('2.5%'),
+    // fontSize: hp('2.5%'),
     marginBottom: hp('1.75%'),
+    fontFamily: FONTS.BASE,
+    fontSize: FONT_SIZE.LARGE,
   },
   imageUploadOptionsContainer: {
     flexDirection: 'row',
@@ -78,7 +80,9 @@ const styles = StyleSheet.create({
     backgroundColor: '#cecece',
   },
   imageUploadOptionsText: {
-    fontSize: hp('2.25%'),
+    // fontSize: hp('2.25%'),
     color: COLORS.BLACK,
+    fontFamily: FONTS.BASE,
+    fontSize: FONT_SIZE.MEDIUM,
   },
 });

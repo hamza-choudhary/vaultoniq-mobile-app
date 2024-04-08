@@ -1,6 +1,6 @@
 import PropTypes from 'prop-types';
 import {Animated, StyleSheet, TouchableOpacity, View} from 'react-native';
-import {COLORS} from '../../utils/ui-constants';
+import {COLORS, FONT_SIZE, FONTS} from '../../utils/ui-constants';
 
 JobListTopBar.propTypes = {
   state: PropTypes.object,
@@ -96,6 +96,8 @@ const styles = StyleSheet.create({
   },
   text: {
     color: COLORS.GREY,
+    fontFamily: FONTS.BASE,
+    fontSize: FONT_SIZE.BASE,
   },
   activeTxt: {
     color: COLORS.WHITE,
