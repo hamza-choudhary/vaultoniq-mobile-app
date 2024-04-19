@@ -1,4 +1,4 @@
-import {FlatList, SafeAreaView, StyleSheet, Text} from 'react-native';
+import {FlatList, View, SafeAreaView, StyleSheet, Text} from 'react-native';
 import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
 import JobDetailPartItem from '../../components/jobDetail/JobDetailPartItem';
 import {PARTS_DUMMY_DATA} from '../../constants/dummy-data';
@@ -7,6 +7,7 @@ import {COLORS, FONT_SIZE, FONTS} from '../../utils/ui-constants';
 export default function JobDetailPartsScreen(params) {
   return (
     <SafeAreaView style={styles.container}>
+      <View style={styles.innerContainer}>
       <Text style={styles.h1}>Parts</Text>
       <FlatList
         data={PARTS_DUMMY_DATA}
@@ -14,6 +15,7 @@ export default function JobDetailPartsScreen(params) {
         renderItem={({item}) => <JobDetailPartItem item={item} />}
         showsVerticalScrollIndicator={false}
       />
+      </View>
     </SafeAreaView>
   );
 }
@@ -21,10 +23,10 @@ export default function JobDetailPartsScreen(params) {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    display: 'flex',
-    paddingVertical: 10,
-    paddingHorizontal: 10,
     backgroundColor: COLORS.BG_BASE,
+  },
+  innerContainer: {
+    paddingHorizontal: hp(2)
   },
   h1: {
     color: COLORS.WHITE,

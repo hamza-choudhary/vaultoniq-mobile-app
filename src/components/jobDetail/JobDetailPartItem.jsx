@@ -63,6 +63,7 @@ const styles = StyleSheet.create({
   card: {
     backgroundColor: COLORS.JOB_LIST_CARD_BG,
     paddingVertical: hp(1.6),
+    // paddingHorizontal: hp(1.6),
     borderTopWidth: 1,
     borderTopColor: COLORS.DEFAULT_BORDER,
   },
