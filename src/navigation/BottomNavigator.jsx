@@ -12,7 +12,8 @@ export default function BottomNavigator() {
   return (
     <BottomTab.Navigator
       screenOptions={({route}) => bottomNavConfig(route)}
-      initialRouteName={ROUTES.JOB_LIST_STACK}>
+      initialRouteName={ROUTES.JOB_LIST_STACK}
+      >
       {/* FIXME: Ask: where to put drawer in Home or in Bottom Tabs */}
       <BottomTab.Screen
         name={ROUTES.DRAWER_NAVIGATOR}
