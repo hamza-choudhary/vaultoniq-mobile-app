@@ -1,6 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {useNavigation} from '@react-navigation/native';
-import React, {useEffect, useState} from 'react';
+import React, {useState} from 'react';
 import {
   Image,
   SafeAreaView,
@@ -10,16 +10,18 @@ import {
   View,
 } from 'react-native';
 
+import axios from 'axios';
+import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
 import AppButton from '../components/AppButton';
+import {API_ROUTES} from '../constants/apiRoutes';
+import {MESSAGES} from '../constants/messages';
 import {ROUTES} from '../constants/routes';
 import {
   COLORS,
-  DEFAULT_BORDER_RADIUS,
   FONT_SIZE,
   FONTS,
   MID_BORDER_RADIUS,
 } from '../utils/ui-constants';
-import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
 
 const InputItem = ({label, placeholder, secureTextEntry, value, onChange}) => {
   return (
@@ -38,9 +40,13 @@ const InputItem = ({label, placeholder, secureTextEntry, value, onChange}) => {
 
 const LoginScreen = () => {
   const [inputs, setInputs] = useState({
-    name: '',
+    username: '',
     password: '',
   });
+
+  const [error, setError] = useState(null);
+  const [isLoading, setIsLoading] = useState(false);
+
   const navigation = useNavigation();
 
   const handleInputChange = (name, value) => {
@@ -49,6 +55,29 @@ const LoginScreen = () => {
       [name]: value,
     }));
   };
+
+  async function handleSubmit() {
+    if (inputs.username.length < 2 || inputs.password.length < 2) {
+      return;
+    }
+
+    try {
+      setIsLoading(true);
+      const response = await axios.post(API_ROUTES.AUTH.LOGIN, inputs);
+      if (response.status !== 'ok') {
+        throw new Error(MESSAGES.ERRORS.LOGIN);
+      }
+      const {refresh, access} = response.data;
+      await AsyncStorage.setItem('@refreshToken', refresh);
+      await AsyncStorage.setItem('@accessToken', access);
+      setIsLoading(false);
+      navigation.navigate(ROUTES.BOTTOM_NAVIGATOR);
+    } catch (caughtError) {
+      setIsLoading(false);
+      setError(caughtError);
+      console.log(caughtError);
+    }
+  }
 
   return (
     <View style={styles.container}>
@@ -60,10 +89,10 @@ const LoginScreen = () => {
         <View style={styles.loginBoxItems}>
           <Text style={styles.title}>Sign in to your account</Text>
           <InputItem
-            label={'Your name'}
+            label={'Your user name'}
             value={inputs.name}
             placeholder={'Your name'}
-            onChange={text => handleInputChange('name', text)}
+            onChange={text => handleInputChange('username', text)}
           />
           <InputItem
             label={'Your password'}
@@ -72,10 +101,7 @@ const LoginScreen = () => {
             onChange={text => handleInputChange('password', text)}
             secureTextEntry={true}
           />
-          <AppButton
-            btnText={'Sign in'}
-            onPress={() => navigation.navigate(ROUTES.BOTTOM_NAVIGATOR)}
-          />
+          <AppButton btnText={'Sign in'} onPress={handleSubmit} />
         </View>
       </View>
     </View>
@@ -128,6 +154,8 @@ const styles = StyleSheet.create({
     borderRadius: MID_BORDER_RADIUS,
     padding: '4%',
     fontFamily: FONTS.BASE,
+    color: COLORS.BG_DARK,
+    textAlignVertical: 'bottom',
   },
 });
 
