@@ -16,6 +16,7 @@ import AppButton from '../components/AppButton';
 import {API_ROUTES} from '../constants/apiRoutes';
 import {MESSAGES} from '../constants/messages';
 import {ROUTES} from '../constants/routes';
+import {getApiUrl} from '../helpers/helper';
 import {
   COLORS,
   FONT_SIZE,
@@ -63,7 +64,10 @@ const LoginScreen = () => {
 
     try {
       setIsLoading(true);
-      const response = await axios.post(API_ROUTES.AUTH.LOGIN, inputs);
+      const response = await axios.post(
+        getApiUrl(API_ROUTES.AUTH.LOGIN),
+        inputs,
+      );
       if (response.status !== 'ok') {
         throw new Error(MESSAGES.ERRORS.LOGIN);
       }
