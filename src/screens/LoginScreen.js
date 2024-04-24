@@ -10,13 +10,12 @@ import {
   View,
 } from 'react-native';
 
-import axios from 'axios';
 import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
 import AppButton from '../components/AppButton';
-import {API_ROUTES} from '../constants/apiRoutes';
-import {MESSAGES} from '../constants/messages';
+
 import {ROUTES} from '../constants/routes';
-import {getApiUrl} from '../helpers/helper';
+import {API_ROUTES} from '../service/apiRoutes';
+import {usePost} from '../service/networkRequestService';
 import {
   COLORS,
   FONT_SIZE,
@@ -45,8 +44,7 @@ const LoginScreen = () => {
     password: '',
   });
 
-  const [error, setError] = useState(null);
-  const [isLoading, setIsLoading] = useState(false);
+  const {error, isLoading, performRequest} = usePost();
 
   const navigation = useNavigation();
 
@@ -61,26 +59,16 @@ const LoginScreen = () => {
     if (inputs.username.length < 2 || inputs.password.length < 2) {
       return;
     }
+    const response = await performRequest({
+      url: API_ROUTES.AUTH.LOGIN,
+      payload: {username: inputs.username, password: inputs.password},
+    });
+    const {refresh, access} = response;
 
-    try {
-      setIsLoading(true);
-      const response = await axios.post(
-        getApiUrl(API_ROUTES.AUTH.LOGIN),
-        inputs,
-      );
-      if (response.status !== 'ok') {
-        throw new Error(MESSAGES.ERRORS.LOGIN);
-      }
-      const {refresh, access} = response.data;
-      await AsyncStorage.setItem('@refreshToken', refresh);
-      await AsyncStorage.setItem('@accessToken', access);
-      setIsLoading(false);
-      navigation.navigate(ROUTES.BOTTOM_NAVIGATOR);
-    } catch (caughtError) {
-      setIsLoading(false);
-      setError(caughtError);
-      console.log(caughtError);
-    }
+    await AsyncStorage.setItem('@refreshToken', refresh);
+    await AsyncStorage.setItem('@accessToken', access);
+
+    navigation.navigate(ROUTES.BOTTOM_NAVIGATOR);
   }
 
   return (
@@ -95,7 +83,7 @@ const LoginScreen = () => {
           <InputItem
             label={'Your user name'}
             value={inputs.name}
-            placeholder={'Your name'}
+            placeholder={'Your user name'}
             onChange={text => handleInputChange('username', text)}
           />
           <InputItem
