@@ -169,10 +169,13 @@ const styles = StyleSheet.create({
   },
   error: {
     color: COLORS.ERROR,
+    fontFamily: FONTS.BASE,
+    fontSize: FONT_SIZE.BASE,
   },
   bold: {
-    fontWeight: 'bold',
+    fontFamily: FONTS.BOLD,
     fontStyle: 'italic',
+    fontWeight: 'bold',
   },
 });
 
