@@ -13,9 +13,10 @@ import {
 import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
 import AppButton from '../components/AppButton';
 
+import {loginRequest} from '../api/auth';
+import {MESSAGES} from '../constants/messages';
 import {ROUTES} from '../constants/routes';
 import {API_ROUTES} from '../service/apiRoutes';
-import {usePost} from '../service/networkRequestService';
 import {
   COLORS,
   FONT_SIZE,
@@ -44,7 +45,8 @@ const LoginScreen = () => {
     password: '',
   });
 
-  const {error, isLoading, performRequest} = usePost();
+  const [error, setError] = useState(null);
+  const [isLoading, setIsLoading] = useState(false);
 
   const navigation = useNavigation();
 
@@ -56,19 +58,25 @@ const LoginScreen = () => {
   };
 
   async function handleSubmit() {
+    //FIXME: add validation for both input fields + define minimum length
     if (inputs.username.length < 2 || inputs.password.length < 2) {
       return;
     }
-    const response = await performRequest({
-      url: API_ROUTES.AUTH.LOGIN,
-      payload: {username: inputs.username, password: inputs.password},
-    });
-    const {refresh, access} = response;
+    try {
+      setIsLoading(true);
 
-    await AsyncStorage.setItem('@refreshToken', refresh);
-    await AsyncStorage.setItem('@accessToken', access);
+      const {data} = await loginRequest(inputs.username, inputs.password);
+      const {refresh, access} = data;
+      await AsyncStorage.setItem('@refreshToken', refresh);
+      await AsyncStorage.setItem('@accessToken', access);
 
-    navigation.navigate(ROUTES.BOTTOM_NAVIGATOR);
+      navigation.navigate(ROUTES.BOTTOM_NAVIGATOR);
+    } catch (err) {
+      const errorMessage = err.response?.data?.detail ?? MESSAGES.ERRORS.LOGIN;
+      setError(errorMessage);
+    } finally {
+      setIsLoading(false);
+    }
   }
 
   return (
@@ -93,7 +101,17 @@ const LoginScreen = () => {
             onChange={text => handleInputChange('password', text)}
             secureTextEntry={true}
           />
-          <AppButton btnText={'Sign in'} onPress={handleSubmit} />
+          {error && (
+            <Text style={styles.error}>
+              <Text style={styles.bold}>Error: </Text>
+              {error}
+            </Text>
+          )}
+          <AppButton
+            btnText={'Sign in'}
+            onPress={handleSubmit}
+            isLoading={isLoading}
+          />
         </View>
       </View>
     </View>
@@ -148,6 +166,13 @@ const styles = StyleSheet.create({
     fontFamily: FONTS.BASE,
     color: COLORS.BG_DARK,
     textAlignVertical: 'bottom',
+  },
+  error: {
+    color: COLORS.ERROR,
+  },
+  bold: {
+    fontWeight: 'bold',
+    fontStyle: 'italic',
   },
 });
 
