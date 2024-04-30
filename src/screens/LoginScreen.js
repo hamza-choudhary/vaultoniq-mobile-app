@@ -66,7 +66,7 @@ const LoginScreen = () => {
             onChange={text => handleInputChange('name', text)}
           />
           <InputItem
-            label={'Your password'}
+            label={'Password'}
             value={inputs.password}
             placeholder={'Password'}
             onChange={text => handleInputChange('password', text)}
