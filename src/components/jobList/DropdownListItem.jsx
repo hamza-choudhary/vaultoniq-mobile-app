@@ -37,7 +37,11 @@ export default function DropdownListItem({part, isLastItem}) {
       ]}
       onPress={selectHandler}>
       <View style={styles.body}>
-        <ArrowIcon name="keyboard-double-arrow-right" size={15} />
+        <ArrowIcon
+          name="keyboard-double-arrow-right"
+          size={15}
+          color={isSelected ? COLORS.WHITE : COLORS.GREY}
+        />
         <Text style={[styles.partName, isSelected && styles.selectedPartName]}>
           {part.name}
         </Text>
