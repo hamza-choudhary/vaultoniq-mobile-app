@@ -65,10 +65,10 @@ const LoginScreen = () => {
     try {
       setIsLoading(true);
 
-      const {data} = await loginRequest(inputs.username, inputs.password);
-      const {refresh, access} = data;
-      await AsyncStorage.setItem('@refreshToken', refresh);
-      await AsyncStorage.setItem('@accessToken', access);
+      // const {data} = await loginRequest(inputs.username, inputs.password);
+      // const {refresh, access} = data;
+      // await AsyncStorage.setItem('@refreshToken', refresh);
+      // await AsyncStorage.setItem('@accessToken', access);
 
       navigation.navigate(ROUTES.BOTTOM_NAVIGATOR);
     } catch (err) {
