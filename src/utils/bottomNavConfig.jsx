@@ -26,8 +26,8 @@ export function bottomNavConfig(route) {
       let label;
       if (route.name === ROUTES.DRAWER_NAVIGATOR) {
         label = 'Job list';
-      } else if (route.name === ROUTES.ANALYTICS) {
-        label = 'Analytics';
+      } else if (route.name === ROUTES.QR) {
+        label = 'Scan';
       } else if (route.name === ROUTES.PARTS) {
         label = 'Parts';
       }

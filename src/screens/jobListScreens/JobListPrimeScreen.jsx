@@ -44,6 +44,7 @@ const styles = StyleSheet.create({
     display: 'flex',
     flex: 1,
     paddingVertical: 10,
+    // zIndex: 1,
   },
   button: {
     paddingHorizontal: 70,

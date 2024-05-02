@@ -75,23 +75,24 @@ export default function JobListTopBar({
 
 const styles = StyleSheet.create({
   container: {
-    backgroundColor: COLORS.BG_DARK,
-    paddingBottom: 6,
-    borderBottomColor: COLORS.GREY,
-    borderBottomWidth: 1,
+    backgroundColor: COLORS.BLACK,
+    // paddingBottom: 6,
+    // borderBottomColor: COLORS.GREY,
+    // borderBottomWidth: 1,
+    marginVertical: 50,
     flexDirection: 'row',
     display: 'flex',
     gap: 4,
     justifyContent: 'center',
     alignItems: 'center',
     //FIXME: not working as required
-    shadowColor: COLORS.RED,
-    elevation: 20,
-    shadowOpacity: 1,
-    shadowOffset: {width: 1, height: 1},
-    shadowRadius: 3,
-    zIndex: 5,
+
+    // elevation: 60,
+    borderBlockStartColor: 12,
+    padding: 10,
+    // shadowColor: 'red',
   },
+
   button: {
     width: 60,
     display: 'flex',
