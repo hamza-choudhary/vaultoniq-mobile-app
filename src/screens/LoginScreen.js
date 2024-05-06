@@ -155,7 +155,7 @@ const styles = StyleSheet.create({
   inputLabel: {
     // fontSize: 16,
     fontSize: hp(1.9),
-    // fontWeight: '500',
+    fontWeight: '600',
     color: COLORS.WHITE,
     fontFamily: FONTS.BASE,
   },

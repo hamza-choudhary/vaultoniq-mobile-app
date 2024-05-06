@@ -36,6 +36,8 @@
 		A53872342BD288A60075A554 /* Zocial.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A53872202BD288A60075A554 /* Zocial.ttf */; };
 		D519197EBFAF409682F3155B /* Poppins-Light.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 68DB54F43BB143F9B3C95FCD /* Poppins-Light.ttf */; };
 		EAD4C80A9459483283EB9AF3 /* Poppins-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 440BF071C71847C1B29CB470 /* Poppins-Regular.ttf */; };
+		455C004E980F4E7EB98CD041 /* FiraCodeNerdFont-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 761919F47AAF4DDCBFD26A3D /* FiraCodeNerdFont-Bold.ttf */; };
+		77DDCA2B779343219D99E46B /* Montserrat-VariableFont_wght.ttf in Resources */ = {isa = PBXBuildFile; fileRef = CB85BF369CBE46F981FAD9B2 /* Montserrat-VariableFont_wght.ttf */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -88,6 +90,11 @@
 		A538721F2BD288A60075A554 /* SimpleLineIcons.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = SimpleLineIcons.ttf; sourceTree = "<group>"; };
 		A53872202BD288A60075A554 /* Zocial.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = Zocial.ttf; sourceTree = "<group>"; };
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
+		5DFC62D0734E4DABB60C9014 /* Poppins-Bold.ttf */ = {isa = PBXFileReference; name = "Poppins-Bold.ttf"; path = "../assets/fonts/Poppins-Bold.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		68DB54F43BB143F9B3C95FCD /* Poppins-Light.ttf */ = {isa = PBXFileReference; name = "Poppins-Light.ttf"; path = "../assets/fonts/Poppins-Light.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		440BF071C71847C1B29CB470 /* Poppins-Regular.ttf */ = {isa = PBXFileReference; name = "Poppins-Regular.ttf"; path = "../assets/fonts/Poppins-Regular.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		761919F47AAF4DDCBFD26A3D /* FiraCodeNerdFont-Bold.ttf */ = {isa = PBXFileReference; name = "FiraCodeNerdFont-Bold.ttf"; path = "../assets/fonts/FiraCodeNerdFont-Bold.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		CB85BF369CBE46F981FAD9B2 /* Montserrat-VariableFont_wght.ttf */ = {isa = PBXFileReference; name = "Montserrat-VariableFont_wght.ttf"; path = "../assets/fonts/Montserrat-VariableFont_wght.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -231,6 +238,19 @@
 			path = Pods;
 			sourceTree = "<group>";
 		};
+		B9CF1E55CDE44F03B6DBB1F6 /* Resources */ = {
+			isa = "PBXGroup";
+			children = (
+				5DFC62D0734E4DABB60C9014 /* Poppins-Bold.ttf */,
+				68DB54F43BB143F9B3C95FCD /* Poppins-Light.ttf */,
+				440BF071C71847C1B29CB470 /* Poppins-Regular.ttf */,
+				761919F47AAF4DDCBFD26A3D /* FiraCodeNerdFont-Bold.ttf */,
+				CB85BF369CBE46F981FAD9B2 /* Montserrat-VariableFont_wght.ttf */,
+			);
+			name = Resources;
+			sourceTree = "<group>";
+			path = "";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -348,6 +368,8 @@
 				A53872332BD288A60075A554 /* SimpleLineIcons.ttf in Resources */,
 				A53872252BD288A60075A554 /* Feather.ttf in Resources */,
 				A53872312BD288A60075A554 /* MaterialIcons.ttf in Resources */,
+				455C004E980F4E7EB98CD041 /* FiraCodeNerdFont-Bold.ttf in Resources */,
+				77DDCA2B779343219D99E46B /* Montserrat-VariableFont_wght.ttf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
