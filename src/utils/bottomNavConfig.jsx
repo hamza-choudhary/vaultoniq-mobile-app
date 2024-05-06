@@ -16,7 +16,7 @@ export function bottomNavConfig(route) {
       if (route.name === ROUTES.DRAWER_NAVIGATOR) {
         iconName = focused ? 'checkbox' : 'checkbox-outline';
       } else if (route.name === ROUTES.QR) {
-        iconName = focused ? 'bar-chart' : 'bar-chart-outline';
+        return <MCIcon name="qrcode-scan" size={hp(2.75)} color={color} />;
       } else if (route.name === ROUTES.PARTS) {
         return <MCIcon name="car-door-lock" size={hp(2.75)} color={color} />;
       }

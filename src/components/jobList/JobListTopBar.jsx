@@ -76,14 +76,12 @@ export default function JobListTopBar({
 const styles = StyleSheet.create({
   container: {
     backgroundColor: COLORS.BLACK,
-    marginVertical: 50,
     flexDirection: 'row',
     display: 'flex',
     gap: 4,
     justifyContent: 'center',
     alignItems: 'center',
-    borderBlockStartColor: 12,
-    padding: 10,
+    paddingBottom: 5,
   },
 
   button: {
