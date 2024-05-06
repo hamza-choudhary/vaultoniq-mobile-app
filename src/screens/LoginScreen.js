@@ -59,16 +59,16 @@ const LoginScreen = () => {
 
   async function handleSubmit() {
     //FIXME: add validation for both input fields + define minimum length
-    if (inputs.username.length < 2 || inputs.password.length < 2) {
-      return;
-    }
+    // if (inputs.username.length < 2 || inputs.password.length < 2) {
+    //   return;
+    // }
     try {
       setIsLoading(true);
 
-      const {data} = await loginRequest(inputs.username, inputs.password);
-      const {refresh, access} = data;
-      await AsyncStorage.setItem('@refreshToken', refresh);
-      await AsyncStorage.setItem('@accessToken', access);
+      // const {data} = await loginRequest(inputs.username, inputs.password);
+      // const {refresh, access} = data;
+      // await AsyncStorage.setItem('@refreshToken', refresh);
+      // await AsyncStorage.setItem('@accessToken', access);
 
       navigation.navigate(ROUTES.BOTTOM_NAVIGATOR);
     } catch (err) {

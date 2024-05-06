@@ -37,6 +37,7 @@ export const COLORS = {
   ICON_WORK_STOPPED: '#fff',
   BG_BASE: '#30333a',
   BG_LIGHT: '#31333a',
+  BG_MID: '#2a2b31',
   BG_DARK: '#151719',
   TEXT_SECONDARY: '#5b5c62',
   LIGHT_GREY: '#ACADB2',

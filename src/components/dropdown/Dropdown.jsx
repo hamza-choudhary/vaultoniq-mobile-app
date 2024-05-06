@@ -73,7 +73,7 @@ const styles = StyleSheet.create({
     fontSize: hp('1.5%'),
   },
   placeholderStyle: {
-    color: COLORS.GREY,
+    color: COLORS.WHITE,
     fontFamily: FONTS.BASE,
     fontSize: FONT_SIZE.BASE,
   },
