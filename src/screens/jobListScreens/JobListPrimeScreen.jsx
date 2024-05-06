@@ -17,7 +17,6 @@ export default function JobListPrimeScreen() {
 
   return (
     <SafeAreaView style={styles.container}>
-      <Text style={styles.h1}>Vehicle</Text>
       <FlatList
         data={JOB_LIST_DUMMY_DATA}
         keyExtractor={item => item.id}
@@ -45,6 +44,7 @@ const styles = StyleSheet.create({
     display: 'flex',
     flex: 1,
     paddingVertical: 10,
+    // zIndex: 1,
   },
   button: {
     paddingHorizontal: 70,

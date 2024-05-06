@@ -59,13 +59,14 @@ export default function JobListItem({item, setBatchItems}) {
 
 const styles = StyleSheet.create({
   card: {
-    backgroundColor: COLORS.JOB_LIST_CARD_BG,
+    backgroundColor: COLORS.BG_DARK,
     marginTop: 8,
     padding: 15,
     display: 'flex',
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
+    // elevation: 60,
   },
   cardBorder: {
     borderRadius: DEFAULT_BORDER_RADIUS,
