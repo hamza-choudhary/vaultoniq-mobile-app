@@ -1,108 +1,113 @@
-import React, {useEffect, useState} from 'react';
+import {useEffect, useState} from 'react';
+import {Image, StyleSheet, Text, TouchableOpacity, View} from 'react-native';
 import {
-  Button,
-  Dimensions,
-  Image,
-  PermissionsAndroid,
-  Platform,
-  StyleSheet,
-  Text,
-  View,
-} from 'react-native';
-import {launchCamera, launchImageLibrary} from 'react-native-image-picker';
+  Camera,
+  useCameraDevice,
+  useCameraPermission,
+  useCodeScanner,
+} from 'react-native-vision-camera';
 
 export default function QRScreen() {
+  const [qrData, setQRData] = useState('');
+  const [scanningActive, setScanningActive] = useState(true);
+  const {hasPermission, requestPermission} = useCameraPermission();
+  const device = useCameraDevice('back');
 
+  const codeScanner = useCodeScanner({
+    codeTypes: ['qr', 'ean-13'],
+    onCodeScanned: codes => {
+      if (scanningActive) {
+        setScanningActive(false);
+        console.log(`Scanned ${codes[0].value}`);
+        setQRData(codes[0].value);
+      }
+    },
+  });
 
   useEffect(() => {
-    let options = {
-      storageOptions: {
-        skipBackup: true,
-        path: 'images',
-      },
-    };
-    launchCamera(options, response => {
-      console.log('Response = ', response);
+    if (!hasPermission) {
+      requestPermission();
+    }
+  }, [hasPermission, requestPermission]);
 
-      if (response.didCancel) {
-        console.log('User cancelled image picker');
-      } else if (response.errorCode) {
-        console.log('ImagePicker Error: ', response.errorMessage);
-      } else if (response.customButton) {
-        console.log('User tapped custom button: ', response.customButton);
-        alert(response.customButton);
-      } else {
-        // console.log('response', JSON.stringify(response));
-        // console.log('response DATA === ', response.assets[0].uri);
-        // const updatedImages = [...images];
-        // updatedImages.push({
-        //   label: 'new label',
-        //   url: response.assets[0].uri,
-        // });
-        // setImages(updatedImages);
-      }
-    });
-  }, []);
+  if (!hasPermission) {
+    return <Text>User dont have permission</Text>;
+  }
+  if (device == null) {
+    return <Text>No camera found on your mobile</Text>;
+  }
+
+  if (qrData && scanningActive === false) {
+    return (
+      <>
+        <Text>{qrData}</Text>
+        <TouchableOpacity onPress={() => setScanningActive(true)}>
+          <Text>again</Text>
+        </TouchableOpacity>
+      </>
+    );
+  }
 
   return (
-    <View style={styles.container}>
-      {/* {cameraOpen ? (
-        <View style={styles.cameraContainer}>
-          <Image
-            source={{uri: 'data:image/jpeg;base64,'}}
-            style={styles.cameraPreview}
-          />
-          <View style={styles.captureOverlay}>
-            <View style={styles.captureSquare} />
-            <Button title="Capture" onPress={() => takePicture()} />
+    <View style={styles.flex1}>
+      <Camera
+        device={device}
+        codeScanner={codeScanner}
+        isActive={true}
+        style={styles.flex1}
+        onError={err => {
+          console.log(err);
+        }}
+      />
+      <View style={styles.overlayContainer}>
+        <View style={styles.overlayTopBottom} />
+        <View style={styles.scannerBoxContainer}>
+          <View style={styles.overlayLeftRight} />
+          <View style={styles.scannerBox}>
+            {/* <Image
+              style={styles.corners}
+              source={require('./src/scanner.png')}
+            /> */}
           </View>
+          <View style={styles.overlayLeftRight} />
         </View>
-      ) : (
-        <Button title="Open Camera" onPress={() => setCameraOpen(true)} />
-      )}
-      {image && <Image source={image} style={styles.capturedImage} />} */}
+        <View style={styles.overlayTopBottom} />
+      </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
+  flex1: {
     flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
   },
-  cameraContainer: {
-    flex: 1,
+  overlayContainer: {
+    ...StyleSheet.absoluteFillObject,
     position: 'absolute',
-    top: 0,
-    left: 0,
+  },
+  scannerBoxContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  scannerBox: {
+    flex: 1,
     width: '100%',
     height: '100%',
   },
-  cameraPreview: {
-    flex: 1,
+  corners: {
+    width: '100%',
+    height: '100%',
   },
-  captureOverlay: {
-    flex: 1,
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    right: 0,
-    bottom: 0,
+  overlayTopBottom: {
+    width: '100%',
+    height: '33%',
     backgroundColor: 'rgba(0, 0, 0, 0.5)',
-    alignItems: 'center',
-    justifyContent: 'center',
   },
-  captureSquare: {
-    width: 200,
-    height: 200,
-    borderWidth: 2,
-    borderColor: 'white',
-    marginBottom: 30,
-  },
-  capturedImage: {
-    width: 300,
-    height: 300,
-    resizeMode: 'contain',
+  overlayLeftRight: {
+    width: '15%',
+    height: '100%',
+    backgroundColor: 'rgba(0, 0, 0, 0.5)',
   },
 });
