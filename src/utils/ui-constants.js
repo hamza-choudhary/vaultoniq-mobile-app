@@ -11,7 +11,7 @@ export const FONT_SIZE = {
 };
 
 export const FONTS = {
-  BASE: 'Poppins-Regular',
+  BASE: 'Montserrat-VariableFont_wght',
   LIGHT: 'Poppins-Light',
   BOLD: 'Poppins-Bold',
   // BOLD: 'FiraCodeNerdFont-Bold',
