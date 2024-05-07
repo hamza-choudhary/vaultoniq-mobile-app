@@ -64,6 +64,7 @@ export default function AnalysisBarChart({data}) {
       yAxisOffset={0}
       yAxisLabelWidth={0}
       initialSpacing={0} //left margin of bars
+      disableScroll={true}
     />
   );
 }

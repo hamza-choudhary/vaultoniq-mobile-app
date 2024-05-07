@@ -62,7 +62,7 @@ export default function TechPayAnalysisScreen() {
           <Text style={styles.heading}>This Month</Text>
         </View>
       </View>
-      <View style={[styles.container, styles.flex1]}>
+      <View style={styles.container}>
         <View style={styles.flexItem}>
           <AnalysisBarChart data={DUMMY_FETCH_WEEK} />
         </View>
@@ -90,6 +90,7 @@ const styles = StyleSheet.create({
     flex: 1,
     flexDirection: 'row',
     alignItems: 'center',
+    height: '100%',
   },
   spaceContainer: {
     marginBottom: 12,
@@ -101,7 +102,9 @@ const styles = StyleSheet.create({
   },
   flexItem: {
     flex: 1,
+    width: '100%',
     height: '100%',
+    overflow: 'hidden',
   },
   titleContainer: {
     flexDirection: 'row',

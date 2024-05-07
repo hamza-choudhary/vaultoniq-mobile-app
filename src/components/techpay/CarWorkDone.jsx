@@ -49,7 +49,7 @@ const styles = StyleSheet.create({
 });
 
 CarWorkDone.propTypes = {
-  data: PropTypes.object,
+  data: PropTypes.array,
 };
 
 WorkDoneItem.propTypes = {
