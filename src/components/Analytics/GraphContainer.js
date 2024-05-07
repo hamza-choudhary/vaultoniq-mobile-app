@@ -35,7 +35,7 @@ const GraphContainer = ({label, data, color, value}) => {
         />
       </View>
 
-      <ProgressBar value={value} />
+      <ProgressBar value={value} gap={wp(0.5)} />
     </View>
   );
 };

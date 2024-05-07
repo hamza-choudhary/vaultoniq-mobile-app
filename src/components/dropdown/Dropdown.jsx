@@ -74,12 +74,13 @@ const styles = StyleSheet.create({
   },
   placeholderStyle: {
     color: COLORS.WHITE,
-    fontFamily: FONTS.BASE,
+    // fontFamily: FONTS.BASE,
     fontSize: FONT_SIZE.BASE,
+    fontWeight: 'bold',
   },
   selectedText: {
     color: COLORS.WHITE,
-    fontFamily: FONTS.BASE,
+    // fontFamily: FONTS.BASE,
     fontSize: FONT_SIZE.BASE,
   },
 });

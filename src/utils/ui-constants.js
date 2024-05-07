@@ -6,8 +6,10 @@ export const MID_SPACING = hp(2.25);
 
 export const FONT_SIZE = {
   BASE: hp(1.6),
+  BASE_MD: hp(1.75),
   MEDIUM: hp(2),
   LARGE: hp(2.4),
+  XL: hp(2.75),
 };
 
 export const FONTS = {

@@ -127,7 +127,9 @@ export default OverallEfficeincy;
 
 const styles = StyleSheet.create({
   container: {
-    flex: 1,
+    // flex: 1,
+    // height: hp(62),
+    backgroundColor: 'red',
     backgroundColor: COLORS.BG_BASE,
     padding: MID_SPACING,
   },
@@ -160,7 +162,7 @@ const styles = StyleSheet.create({
 
   trendText: {
     color: COLORS.LIGHT_GREY,
-    fontSize: FONT_SIZE.BASE,
+    fontSize: FONT_SIZE.BASE_MD,
   },
 
   allChartsContainer: {

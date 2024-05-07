@@ -3,9 +3,11 @@ import React from 'react';
 import {COLORS, FONT_SIZE} from '../../utils/ui-constants';
 import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
 
-const ProgressBar = ({value}) => {
+const ProgressBar = ({value, gap}) => {
+  const bgColor =
+    value < 200 ? (value < 100 ? '#831f18' : '#e1c850') : 'rgb(84,219,23)';
   return (
-    <View style={styles.container}>
+    <View style={[styles.container, {gap}]}>
       <Text style={styles.percentage}>{value}%</Text>
       <View style={styles.progressBar}>
         <View
@@ -13,7 +15,7 @@ const ProgressBar = ({value}) => {
             styles.progressBarProgress,
             {
               width: `${value / 5}%`,
-              backgroundColor: value < 200 ? '#e1c850' : 'rgb(84,219,23)',
+              backgroundColor: bgColor,
             },
           ]}
         />
@@ -34,12 +36,14 @@ const styles = StyleSheet.create({
   container: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 10,
+    // flex: 1,
+    // gap: 20,
   },
 
   percentage: {
     color: COLORS.LIGHT_GREY,
     fontSize: FONT_SIZE.BASE,
+    flex: 0.3,
   },
 
   progressBar: {
