@@ -55,7 +55,7 @@ export default function AnalysisBarChart({data}) {
       ]}
       maxValue={maxValue}
       yAxisExtraHeight={0}
-      height={hp(62.6)}
+      height={hp(63)}
       barBorderRadius={DEFAULT_BORDER_RADIUS}
       hideRules={true}
       hideYAxisText={true}

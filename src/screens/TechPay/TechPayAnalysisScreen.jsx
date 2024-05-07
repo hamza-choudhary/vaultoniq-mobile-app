@@ -3,6 +3,7 @@ import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
 import MCIcon from 'react-native-vector-icons/MaterialCommunityIcons';
 import BackButton from '../../components/buttons/BackButton';
 import AnalysisBarChart from '../../components/techpay/AnalysisBarChart';
+import CarWorkDone from '../../components/techpay/CarWorkDone';
 import {COLORS, FONT_SIZE, FONTS} from '../../utils/ui-constants';
 
 const DUMMY_FETCH_WEEK = {
@@ -27,14 +28,22 @@ const DUMMY_FETCH_MONTHLY = {
 };
 
 const DUMMY_CAR_WORK = [
-  {name: '2022 Chevrolet', hours: 9.75},
-  {name: '2018 Mercedez', hours: 8.25},
-  {name: '2017 Infiniti', hours: 7.5},
-  {name: '2023 Chevrolet'},
-  {name: '2022 GMC'},
-  {name: '2021 Hyundai', hours: 7.5},
-  {name: '2018 Audi', hours: 22},
-  {name: '205 Mustang', hours: 9.75},
+  {id: 1, name: '2022 Chevrolet', hours: 9.75},
+  {id: 2, name: '2018 Mercedez', hours: 8.25},
+  {id: 3, name: '2017 Infiniti', hours: 7.5},
+  {id: 4, name: '2023 Chevrolet'},
+  {id: 5, name: '2022 GMC'},
+  {id: 6, name: '2021 Hyundai', hours: 7.5},
+  {id: 7, name: '2018 Audi', hours: 22},
+  {id: 8, name: '205 Mustang', hours: 9.75},
+  {id: 11, name: '2022 Chevrolet', hours: 9.75},
+  {id: 12, name: '2018 Mercedez', hours: 8.25},
+  {id: 13, name: '2017 Infiniti', hours: 7.5},
+  {id: 14, name: '2023 Chevrolet'},
+  {id: 15, name: '2022 GMC'},
+  {id: 16, name: '2021 Hyundai', hours: 7.5},
+  {id: 17, name: '2018 Audi', hours: 22},
+  {id: 18, name: '205 Mustang', hours: 9.75},
 ];
 
 export default function TechPayAnalysisScreen() {
@@ -44,16 +53,23 @@ export default function TechPayAnalysisScreen() {
         <MCIcon name="car-multiple" size={30} color={COLORS.WHITE} />
         <Text style={styles.title}>All Vehicles</Text>
       </View>
+      <View style={styles.spaceContainer}>
+        <View style={styles.spaceItem}>
+          <Text style={styles.heading}>This Week</Text>
+        </View>
+        <View style={styles.spaceItem} />
+        <View style={styles.spaceItem}>
+          <Text style={styles.heading}>This Month</Text>
+        </View>
+      </View>
       <View style={[styles.container, styles.flex1]}>
         <View style={styles.flexItem}>
-          <Text style={styles.heading}>This Week</Text>
           <AnalysisBarChart data={DUMMY_FETCH_WEEK} />
         </View>
-        <View style={[styles.flexItem, {backgroundColor: 'red'}]}>
-          <Text>df</Text>
+        <View style={styles.flexItem}>
+          <CarWorkDone data={DUMMY_CAR_WORK} />
         </View>
         <View style={styles.flexItem}>
-          <Text style={styles.heading}>This Month</Text>
           <AnalysisBarChart data={DUMMY_FETCH_MONTHLY} />
         </View>
       </View>
@@ -75,10 +91,17 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
   },
+  spaceContainer: {
+    marginBottom: 12,
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  spaceItem: {
+    flex: 1,
+  },
   flexItem: {
     flex: 1,
     height: '100%',
-    gap: 15,
   },
   titleContainer: {
     flexDirection: 'row',
