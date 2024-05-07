@@ -204,3 +204,208 @@ export const DROPDOWN_DUMMY_DATA = [
   {label: 'Item 7', value: '7'},
   {label: 'Item 8', value: '8'},
 ];
+
+export const ANALYTICS_MANUFACTURERS = [
+  {
+    name: 'Acura',
+    value: 165,
+  },
+  {
+    name: 'Alfa Romeo',
+    value: 291,
+  },
+  {
+    name: 'Audi',
+    value: 235,
+  },
+  {
+    name: 'BMW',
+    value: 142,
+  },
+  {
+    name: 'Buick',
+    value: 368,
+  },
+  {
+    name: 'Cadillac',
+    value: 292,
+  },
+  {
+    name: 'Chevrolet',
+    value: 145,
+  },
+  {
+    name: 'Chrysler',
+    value: 178,
+  },
+  {
+    name: 'Dodge',
+    value: 436,
+  },
+  {
+    name: 'Fiat',
+    value: 216,
+  },
+  {
+    name: 'Ford',
+    value: 465,
+  },
+  {
+    name: 'Genesis',
+    value: 91,
+  },
+  {
+    name: 'GMC',
+    value: 165,
+  },
+  {
+    name: 'Honda',
+    value: 291,
+  },
+  {
+    name: 'Hyundai',
+    value: 235,
+  },
+  {
+    name: 'Infiniti',
+    value: 142,
+  },
+  {
+    name: 'Jaguar',
+    value: 368,
+  },
+  {
+    name: 'Jeep',
+    value: 292,
+  },
+  {
+    name: 'Kia',
+    value: 145,
+  },
+  {
+    name: 'Land Rover',
+    value: 178,
+  },
+  {
+    name: 'Lexus',
+    value: 436,
+  },
+  {
+    name: 'Lincoln',
+    value: 216,
+  },
+  {
+    name: 'Mazda',
+    value: 465,
+  },
+  {
+    name: 'Mercedez-Benz',
+    value: 165,
+  },
+  {
+    name: 'Mini',
+    value: 291,
+  },
+  {
+    name: 'Mitsubishi',
+    value: 235,
+  },
+  {
+    name: 'Nissan',
+    value: 142,
+  },
+  {
+    name: 'Ram',
+    value: 368,
+  },
+  {
+    name: 'Subaru',
+    value: 292,
+  },
+  {
+    name: 'Tesla',
+    value: 145,
+  },
+];
+
+export const ANALYTICS_MONTHS = [
+  {
+    name: 'January',
+    value: 165,
+  },
+  {
+    name: 'February',
+    value: 291,
+  },
+  {
+    name: 'March',
+    value: 235,
+  },
+  {
+    name: 'April',
+    value: 79,
+  },
+  {
+    name: 'May',
+    value: 368,
+  },
+  {
+    name: 'June',
+    value: 292,
+  },
+  {
+    name: 'July',
+    value: 145,
+  },
+  {
+    name: 'August',
+    value: 178,
+  },
+  {
+    name: 'September',
+    value: 436,
+  },
+  {
+    name: 'October',
+    value: 216,
+  },
+  {
+    name: 'November',
+    value: 465,
+  },
+  {
+    name: 'December',
+    value: 216,
+  },
+];
+
+export const ANALYTICS_DAYS = [
+  {
+    name: 'Monday',
+    value: 165,
+  },
+  {
+    name: 'Tuesday',
+    value: 291,
+  },
+  {
+    name: 'Wednesday',
+    value: 235,
+  },
+  {
+    name: 'Thursday',
+    value: 142,
+  },
+  {
+    name: 'Friday',
+    value: 368,
+  },
+  {
+    name: 'Saturday',
+    value: 292,
+  },
+  {
+    name: 'Sunday',
+    value: 145,
+  },
+];
