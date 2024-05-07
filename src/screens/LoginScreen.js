@@ -168,7 +168,7 @@ const styles = StyleSheet.create({
     textAlignVertical: 'bottom',
   },
   error: {
-    color: COLORS.ERROR,
+    color: COLORS.RED,
     fontFamily: FONTS.BASE,
     fontSize: FONT_SIZE.BASE,
   },

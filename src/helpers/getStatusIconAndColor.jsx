@@ -20,7 +20,7 @@ export function getStatusIconAndColor(status) {
       <FontAwesome6
         name="check"
         size={iconSize}
-        color={COLORS.iconWorkCompleted}
+        color={COLORS.ICON_WORK_COMPLETED}
       />
     );
     iconBackground = COLORS.ICON_BG_WORK_COMPLETED;

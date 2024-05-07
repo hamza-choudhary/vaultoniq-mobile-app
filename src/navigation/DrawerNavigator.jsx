@@ -21,7 +21,11 @@ export default function DrawerNavigator() {
         headerTitleStyle: {color: COLORS.WHITE},
       }}
       initialRouteName={ROUTES.JOB_LIST_STACK}>
-      <Drawer.Screen name={ROUTES.JOB_LIST_STACK} component={JobListStack} />
+      <Drawer.Screen
+        options={{headerShadowVisible: false}}
+        name={ROUTES.JOB_LIST_STACK}
+        component={JobListStack}
+      />
       {/* FIXME: Remove following Drawer.Screen */}
       <Drawer.Screen
         name={ROUTES.VEHICLE_CONDITIONS}
