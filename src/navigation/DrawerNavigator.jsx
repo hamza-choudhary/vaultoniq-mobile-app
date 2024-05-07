@@ -3,7 +3,8 @@ import {ROUTES} from '../constants/routes';
 import InstructionsScreen from '../screens/InstructionsScreen';
 import CarPhotosScreen from '../screens/JobDetailScreens/CarPhotosScreen';
 import VehicleConditions from '../screens/JobDetailScreens/VehicleConditions';
-import TechPayScreen from '../screens/additonal/TechPayScreen';
+import TechPayAnalysisScreen from '../screens/TechPay/TechPayAnalysisScreen';
+import TechPayScreen from '../screens/TechPay/TechPayScreen';
 import AddNotesScreen from '../screens/jobListScreens/AddNotesScreen';
 import ReviewScreen from '../screens/jobListScreens/ReviewScreen';
 import TimerScreen from '../screens/jobListScreens/TimerScreen';
@@ -44,6 +45,10 @@ export default function DrawerNavigator() {
       <Drawer.Screen name={ROUTES.REVIEW} component={ReviewScreen} />
       <Drawer.Screen name={ROUTES.TIMER} component={TimerScreen} />
       <Drawer.Screen name={ROUTES.TECH_PAY} component={TechPayScreen} />
+      <Drawer.Screen
+        name={ROUTES.TECH_PAY_ANALYSIS}
+        component={TechPayAnalysisScreen}
+      />
     </Drawer.Navigator>
   );
 }
