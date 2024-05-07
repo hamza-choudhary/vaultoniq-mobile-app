@@ -59,9 +59,9 @@ const LoginScreen = () => {
 
   async function handleSubmit() {
     //FIXME: add validation for both input fields + define minimum length
-    if (inputs.username.length < 2 || inputs.password.length < 2) {
-      return;
-    }
+    // if (inputs.username.length < 2 || inputs.password.length < 2) {
+    //   return;
+    // }
     try {
       setIsLoading(true);
 

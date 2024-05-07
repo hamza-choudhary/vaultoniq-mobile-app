@@ -1,58 +1,69 @@
-import {SafeAreaView, StyleSheet, Text, View} from 'react-native';
+import PropTypes from 'prop-types';
+import {Text} from 'react-native';
 import {BarChart} from 'react-native-gifted-charts';
+import {
+  heightPercentageToDP as hp,
+  widthPercentageToDP as wp,
+} from 'react-native-responsive-screen';
+import {
+  ADDITIONAL_TECH_PAY,
+  ORIGINAL_TECH_PAY,
+} from '../../constants/constants';
+import {DEFAULT_BORDER_RADIUS} from '../../utils/ui-constants';
+import AnalysisBarChartInnerInfo from './AnalysisBarChartInnerInfo';
 
-export default function AnalysisBarChart(params) {
+AnalysisBarChart.propTypes = {
+  data: PropTypes.object.isRequired,
+};
+
+export default function AnalysisBarChart({data}) {
+  const {additional, original} = data;
+
+  if (!additional || !original) {
+    return <Text>No data is present</Text>;
+  }
+  const maxValue = additional.hours + original.hours;
+
   return (
     <BarChart
       stackData={[
         {
           stacks: [
             {
-              value: 202.5,
-              color: 'black',
+              barWidth: wp(31.4),
+              value: original.hours,
               innerBarComponent: () =>
-                TechPayBarChartInnerInfo({
-                  hours: 52.75,
-                  rate: 2901.25,
-                  title: 'Original Scheduler',
+                AnalysisBarChartInnerInfo({
+                  hours: original.hours,
+                  rate: original.rate,
+                  title: ORIGINAL_TECH_PAY,
                 }),
             },
             {
-              marginBottom: 1,
-              value: 43,
-              color: 'green',
+              barWidth: wp(31.4),
+              marginBottom: 2,
+              value: additional.hours,
               innerBarComponent: () =>
-                TechPayBarChartInnerInfo({
-                  hours: 18,
-                  rate: 990,
-                  title: 'Scheduler Addional',
+                AnalysisBarChartInnerInfo({
+                  hours: additional.hours,
+                  rate: additional.rate,
+                  title: ADDITIONAL_TECH_PAY,
                 }),
             },
           ],
         },
       ]}
-      maxValue={245.5}
-      // noOfSections={noOfSections}
-      // stepValue={stepValue}
-      // backgroundColor='red'
-      height={400}
-      width={100}
-      barWidth={80}
-      spacing={10}
-      // barInnerComponent={TechPayBarChartInnerInfo}
-      barBorderRadius={5}
-      // yAxisSide={1}
-      // yAxisTextStyle={styles.yAxisLabelText}
-      // yAxisLabelSuffix=" hrs"
-      // rulesType="none"
-      // hideRules={true}
-      rulesThickness={1}
-      // rulesColor={COLORS.DEFAULT_BORDER}
-      // xAxisColor={COLORS.DEFAULT_BORDER}
-      xAxisThickness={1}
+      maxValue={maxValue}
+      yAxisExtraHeight={0}
+      height={hp(62.6)}
+      barBorderRadius={DEFAULT_BORDER_RADIUS}
+      hideRules={true}
+      hideYAxisText={true}
+      xAxisThickness={0}
       yAxisThickness={0}
       yAxisOffset={0}
-      // initialSpacing={16} //left margin of bars
+      yAxisLabelWidth={0}
+      initialSpacing={0} //left margin of bars
     />
   );
 }

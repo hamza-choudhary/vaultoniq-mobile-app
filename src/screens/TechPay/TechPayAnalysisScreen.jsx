@@ -1,48 +1,108 @@
 import {SafeAreaView, StyleSheet, Text, View} from 'react-native';
 import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
+import MCIcon from 'react-native-vector-icons/MaterialCommunityIcons';
+import BackButton from '../../components/buttons/BackButton';
+import AnalysisBarChart from '../../components/techpay/AnalysisBarChart';
 import {COLORS, FONT_SIZE, FONTS} from '../../utils/ui-constants';
+
+const DUMMY_FETCH_WEEK = {
+  additional: {
+    hours: 18,
+    rate: 990,
+  },
+  original: {
+    hours: 52.75,
+    rate: 2901.25,
+  },
+};
+const DUMMY_FETCH_MONTHLY = {
+  additional: {
+    hours: 43,
+    rate: 2365,
+  },
+  original: {
+    hours: 202.5,
+    rate: 11137.5,
+  },
+};
+
+const DUMMY_CAR_WORK = [
+  {name: '2022 Chevrolet', hours: 9.75},
+  {name: '2018 Mercedez', hours: 8.25},
+  {name: '2017 Infiniti', hours: 7.5},
+  {name: '2023 Chevrolet'},
+  {name: '2022 GMC'},
+  {name: '2021 Hyundai', hours: 7.5},
+  {name: '2018 Audi', hours: 22},
+  {name: '205 Mustang', hours: 9.75},
+];
 
 export default function TechPayAnalysisScreen() {
   return (
-    <SafeAreaView style={styles.container}>
-      <View style={[styles.flexItem, {backgroundColor: 'red'}]}>
-        <Text>dkjf</Text>
+    <SafeAreaView style={styles.screen}>
+      <View style={styles.titleContainer}>
+        <MCIcon name="car-multiple" size={30} color={COLORS.WHITE} />
+        <Text style={styles.title}>All Vehicles</Text>
       </View>
-      <View style={[styles.flexItem, {backgroundColor: 'yellow'}]}>
-        <Text>df</Text>
+      <View style={[styles.container, styles.flex1]}>
+        <View style={styles.flexItem}>
+          <Text style={styles.heading}>This Week</Text>
+          <AnalysisBarChart data={DUMMY_FETCH_WEEK} />
+        </View>
+        <View style={[styles.flexItem, {backgroundColor: 'red'}]}>
+          <Text>df</Text>
+        </View>
+        <View style={styles.flexItem}>
+          <Text style={styles.heading}>This Month</Text>
+          <AnalysisBarChart data={DUMMY_FETCH_MONTHLY} />
+        </View>
       </View>
-      <View style={[styles.flexItem, {backgroundColor: 'red'}]}>
-        <Text>df</Text>
+      <View style={styles.btn}>
+        <BackButton />
       </View>
     </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
+  screen: {
     paddingHorizontal: 10,
     backgroundColor: COLORS.BG_BASE,
+    flex: 1,
+  },
+  container: {
+    flex: 1,
     flexDirection: 'row',
     alignItems: 'center',
   },
   flexItem: {
     flex: 1,
     height: '100%',
+    gap: 15,
   },
-  heading: {
+  titleContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 10,
-    marginTop: hp(2),
+    gap: 5,
+    marginVertical: 20,
   },
-  h1: {
-    fontSize: FONT_SIZE.LARGE,
+  heading: {
     fontFamily: FONTS.BOLD,
+    fontSize: FONT_SIZE.MEDIUM,
     color: COLORS.WHITE,
   },
   btn: {
     width: '30%',
     paddingVertical: hp(2),
+  },
+  flex1: {
+    flex: 1,
+    width: '100%',
+    height: '100%',
+  },
+  title: {
+    fontFamily: FONTS.BOLD,
+    fontSize: FONT_SIZE.LARGE,
+    color: COLORS.WHITE,
   },
 });
