@@ -73,13 +73,14 @@ const styles = StyleSheet.create({
     fontSize: hp('1.5%'),
   },
   placeholderStyle: {
-    color: COLORS.GREY,
-    fontFamily: FONTS.BASE,
+    color: COLORS.WHITE,
+    // fontFamily: FONTS.BASE,
     fontSize: FONT_SIZE.BASE,
+    fontWeight: 'bold',
   },
   selectedText: {
     color: COLORS.WHITE,
-    fontFamily: FONTS.BASE,
+    // fontFamily: FONTS.BASE,
     fontSize: FONT_SIZE.BASE,
   },
 });

@@ -6,8 +6,10 @@ export const MID_SPACING = hp(2.25);
 
 export const FONT_SIZE = {
   BASE: hp(1.6),
+  BASE_MD: hp(1.75),
   MEDIUM: hp(2),
   LARGE: hp(2.4),
+  XL: hp(2.75),
 };
 
 export const FONTS = {
@@ -38,7 +40,8 @@ export const COLORS = {
   ICON_WORK_STOPPED: '#fff',
   BG_BASE: '#31333B',
   BG_LIGHT: '#31333a',
-  BG_DARK: '#15161A',
+  BG_MID: '#2a2b31',
+  BG_DARK: '#151719',
   TEXT_SECONDARY: '#5b5c62',
   LIGHT_GREY: '#ACADB2',
   CAR_CHART_ACTIVE: '#48723A',
