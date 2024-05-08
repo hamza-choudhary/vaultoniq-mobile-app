@@ -13,16 +13,16 @@ import {
 import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
 import AppButton from '../components/AppButton';
 
-import {loginRequest} from '../api/auth';
+import {ACCESS_TOKEN, REFRESH_TOKEN} from '../constants/constants';
 import {MESSAGES} from '../constants/messages';
 import {ROUTES} from '../constants/routes';
-import {API_ROUTES} from '../service/apiRoutes';
 import {
   COLORS,
   FONT_SIZE,
   FONTS,
   MID_BORDER_RADIUS,
 } from '../utils/ui-constants';
+import { loginRequest } from '../api';
 
 const InputItem = ({label, placeholder, secureTextEntry, value, onChange}) => {
   return (
@@ -67,8 +67,8 @@ const LoginScreen = () => {
 
       // const {data} = await loginRequest(inputs.username, inputs.password);
       // const {refresh, access} = data;
-      // await AsyncStorage.setItem('@refreshToken', refresh);
-      // await AsyncStorage.setItem('@accessToken', access);
+      // await AsyncStorage.setItem(REFRESH_TOKEN, refresh);
+      // await AsyncStorage.setItem(ACCESS_TOKEN, access);
 
       navigation.navigate(ROUTES.BOTTOM_NAVIGATOR);
     } catch (err) {

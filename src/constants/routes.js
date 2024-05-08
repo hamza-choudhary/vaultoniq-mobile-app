@@ -12,6 +12,7 @@ export const ROUTES = {
   REVIEW: 'ReviewScreen',
   ADD_NOTES: 'AddNotesScreen',
   JOB_LIST_STACK: 'JobListStack',
+  JOB_LIST_SCREEN: 'JobListScreen',
   JOB_DETAIL_TOP_TABS: 'JobDetailTopTabs',
   JOB_DETAIL_OVERVIEW: 'OverViewScreen',
   JOB_DETAIL_VEHICLE: 'VehicleScreen',

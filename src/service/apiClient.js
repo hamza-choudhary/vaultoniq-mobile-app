@@ -1,5 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import axios from 'axios';
+import {ACCESS_TOKEN} from '../constants/constants';
 import {API_ROUTES} from './apiRoutes';
 
 const instance = axios.create({
@@ -7,7 +8,7 @@ const instance = axios.create({
 });
 
 const getToken = async () => {
-  const token = await AsyncStorage.getItem('accessToken');
+  const token = await AsyncStorage.getItem(ACCESS_TOKEN);
   if (!token) {
     throw new Error('Access token not found');
   }
@@ -33,19 +34,19 @@ instance.interceptors.request.use(
   error => Promise.reject(error),
 );
 
-export const get = ({url, params = {}, signal}) =>
-  instance.get(url, {params, signal});
+export const performGetRequest = ({url, params = {}, cancelToken}) =>
+  instance.get(url, {params, cancelToken});
 
-export const post = ({url, payload = {}, params = {}}) =>
+export const performPostRequest = ({url, payload = {}, params = {}}) =>
   instance.post(url, payload, {params});
 
-export const put = (url, payload = {}, params = {}) =>
+export const performPutRequest = (url, payload = {}, params = {}) =>
   instance.put(url, payload, {params});
 
-export const patch = (url, payload = {}, params = {}) =>
+export const performPatchRequest = (url, payload = {}, params = {}) =>
   instance.patch(url, payload, {params});
 
-export const del = (url, payload = {}, params = {}) =>
+export const performDeleteRequest = (url, payload = {}, params = {}) =>
   instance.delete(url, {data: payload, params});
 
 // import axios from 'axios';
