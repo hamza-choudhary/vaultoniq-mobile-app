@@ -3,33 +3,28 @@ import React from 'react';
 import {ActivityIndicator, StyleSheet, View} from 'react-native';
 import {COLORS} from '../../utils/ui-constants';
 
-export default function LoadingSpinner({isLoading}) {
+export default function LoadingSpinner({isLoading, style}) {
   if (!isLoading) {
     return null;
   }
 
   return (
-    <View style={styles.container}>
-      <View style={styles.spinnerContainer}>
-        <ActivityIndicator size="large" color={COLORS.LOADING_SPINNER} />
-      </View>
+    <View style={[styles.container, style]}>
+      <ActivityIndicator size="large" color={COLORS.LOADING_SPINNER} />
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
-    ...StyleSheet.absoluteFillObject,
-    backgroundColor: COLORS.LOADING_SPINNER_OVERLAY,
+    // ...StyleSheet.absoluteFillObject,
     justifyContent: 'center',
     alignItems: 'center',
     zIndex: 50,
-  },
-  spinnerContainer: {
-    alignItems: 'center',
   },
 });
 
 LoadingSpinner.propTypes = {
   isLoading: PropTypes.bool,
+  style: PropTypes.object,
 };
