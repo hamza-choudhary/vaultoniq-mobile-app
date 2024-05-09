@@ -14,6 +14,14 @@ export default function JobListItem({item}) {
   // FIXME: property name for status + all posible values for status
   const {Icon, iconBackground} = getStatusIconAndColor('stop');
 
+  let description =
+    item?.car?.year + ' ' + item?.car?.brand?.name + ' ' + item?.car?.model;
+
+  description =
+    description.length > 23
+      ? description.substring(0, 23) + '...'
+      : description;
+
   return (
     <>
       <TouchableOpacity style={styles.card}>
@@ -23,11 +31,11 @@ export default function JobListItem({item}) {
             <Text style={styles.text}>{'Mechinical HARDCODED'}</Text>
           </View>
           <Text style={styles.text}>
-            {`${item?.car?.year} ${item?.car?.brand?.name} ${item?.car?.model}`}
+            {description}
             {/* FIXME: ask the property name for color */}
             {/* {` (${color})`} */}
 
-            {' (white HARDCODED)'}
+            {' (white) HC'}
           </Text>
         </View>
         {/* icon */}

@@ -1,6 +1,6 @@
 import axios from 'axios';
 import {useEffect, useState} from 'react';
-import {FlatList, SafeAreaView, StyleSheet, Text} from 'react-native';
+import {FlatList, SafeAreaView, StyleSheet, Text, View} from 'react-native';
 import {getJobListRequest} from '../../api';
 import ErrorMessage from '../../components/ErrorMessage';
 import JobListItem from '../../components/jobList/JobListItem';
@@ -21,9 +21,9 @@ export default function JobListScreen() {
         const response = await getJobListRequest(source.token);
         setJobList(response.data?.results);
         setError(null);
+        setIsLoading(response.data?.results?.length === 0);
       } catch (catchError) {
         setError(catchError.message);
-      } finally {
         setIsLoading(false);
       }
     })();
@@ -33,22 +33,20 @@ export default function JobListScreen() {
     };
   }, []);
 
-  console.log(jobList);
-
   return (
     <SafeAreaView style={styles.container}>
-      <LoadingSpinner isLoading={isLoading} />
       <ErrorMessage message={error} />
       {!error && (
-        <>
+        <View>
           <Text style={styles.h1}>Vehicle</Text>
           <FlatList
             data={jobList}
             keyExtractor={item => item.id}
             renderItem={({item}) => <JobListItem item={item} />}
           />
-        </>
+        </View>
       )}
+      <LoadingSpinner style={styles.spinnerContainer} isLoading={isLoading} />
     </SafeAreaView>
   );
 }
@@ -69,5 +67,8 @@ const styles = StyleSheet.create({
   button: {
     paddingHorizontal: 70,
     marginTop: 5,
+  },
+  spinnerContainer: {
+    marginTop: 10,
   },
 });
