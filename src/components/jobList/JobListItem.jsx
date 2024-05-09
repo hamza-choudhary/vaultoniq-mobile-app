@@ -9,39 +9,25 @@ import {
   FONT_SIZE,
   FONTS,
 } from '../../utils/ui-constants';
-import JobListDropdown from './JobListDropdown';
 
-JobListItem.propTypes = {
-  item: PropTypes.object,
-  setBatchItems: PropTypes.func,
-};
-
-export default function JobListItem({item, setBatchItems}) {
-  const [isShowDropdown, setIsShowDropdown] = useState(false);
-  const {id, name, color, workType, status} = item;
-  const {Icon, iconBackground} = getStatusIconAndColor(status);
-
-  //!FIXME: cardBorderLeft color should be change on the basis of some status e.g if all parts are done then green else red or yellow...
-  let borderLeftColor = COLORS.YELLOW;
+export default function JobListItem({item}) {
+  // FIXME: property name for status + all posible values for status
+  const {Icon, iconBackground} = getStatusIconAndColor('stop');
 
   return (
     <>
-      <TouchableOpacity
-        style={[
-          styles.card,
-          styles.cardBorder,
-          {borderLeftColor: borderLeftColor},
-          isShowDropdown && styles.dropDownOpen,
-        ]}
-        onPress={() => setIsShowDropdown(prev => !prev)}>
+      <TouchableOpacity style={styles.card}>
         <View style={styles.body}>
           <View style={styles.cardHeading}>
-            <Text style={styles.h1}>{id}</Text>
-            <Text style={styles.text}>{workType}</Text>
+            <Text style={styles.h1}>RO {item.ro_number}</Text>
+            <Text style={styles.text}>{'Mechinical HARDCODED'}</Text>
           </View>
           <Text style={styles.text}>
-            {name}
-            {` (${color})`}
+            {`${item?.car?.year} ${item?.car?.brand?.name} ${item?.car?.model}`}
+            {/* FIXME: ask the property name for color */}
+            {/* {` (${color})`} */}
+
+            {' (white HARDCODED)'}
           </Text>
         </View>
         {/* icon */}
@@ -49,10 +35,6 @@ export default function JobListItem({item, setBatchItems}) {
           {Icon}
         </View>
       </TouchableOpacity>
-      {/* DropDown */}
-      {isShowDropdown && (
-        <JobListDropdown item={item} setBatchItems={setBatchItems} />
-      )}
     </>
   );
 }
@@ -66,17 +48,9 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    // elevation: 60,
-  },
-  cardBorder: {
     borderRadius: DEFAULT_BORDER_RADIUS,
-    borderLeftWidth: 12,
-    borderTopColor: COLORS.DEFAULT_BORDER,
-    borderRightColor: COLORS.DEFAULT_BORDER,
-    borderBottomColor: COLORS.DEFAULT_BORDER,
-    borderTopWidth: 1,
-    borderRightWidth: 1,
-    borderBottomWidth: 1,
+    borderColor: COLORS.GREY,
+    borderWidth: 1,
   },
   body: {
     flex: 1,
@@ -106,8 +80,9 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
   },
-  dropDownOpen: {
-    borderBottomEndRadius: 0,
-    borderBottomWidth: 0,
-  },
 });
+
+JobListItem.propTypes = {
+  item: PropTypes.object,
+  setBatchItems: PropTypes.func,
+};

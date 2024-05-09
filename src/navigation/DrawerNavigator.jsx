@@ -1,13 +1,14 @@
 import {createDrawerNavigator} from '@react-navigation/drawer';
 import {ROUTES} from '../constants/routes';
+import AnalyticsScreen from '../screens/AnalyticsScreen';
 import InstructionsScreen from '../screens/InstructionsScreen';
 import CarPhotosScreen from '../screens/JobDetailScreens/CarPhotosScreen';
 import VehicleConditions from '../screens/JobDetailScreens/VehicleConditions';
 import TechPayAnalysisScreen from '../screens/TechPay/TechPayAnalysisScreen';
 import TechPayScreen from '../screens/TechPay/TechPayScreen';
-import AddNotesScreen from '../screens/jobListScreens/AddNotesScreen';
-import ReviewScreen from '../screens/jobListScreens/ReviewScreen';
-import TimerScreen from '../screens/jobListScreens/TimerScreen';
+import AddNotesScreen from '../screens/batchingScreens/AddNotesScreen';
+import ReviewScreen from '../screens/batchingScreens/ReviewScreen';
+import TimerScreen from '../screens/batchingScreens/TimerScreen';
 import {COLORS} from '../utils/ui-constants';
 import JobDetailTopTabs from './JobDetailTopTabs';
 import JobListStack from './jobListNavigations/JobListStack';
@@ -48,6 +49,10 @@ export default function DrawerNavigator() {
       <Drawer.Screen
         name={ROUTES.TECH_PAY_ANALYSIS}
         component={TechPayAnalysisScreen}
+      />
+      <Drawer.Screen
+        name={ROUTES.ANALYTICS_SCREEN}
+        component={AnalyticsScreen}
       />
     </Drawer.Navigator>
   );
