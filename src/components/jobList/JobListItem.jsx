@@ -27,7 +27,7 @@ export default function JobListItem({item}) {
             {/* FIXME: ask the property name for color */}
             {/* {` (${color})`} */}
 
-            {` (white HARDCODED)`}
+            {' (white HARDCODED)'}
           </Text>
         </View>
         {/* icon */}

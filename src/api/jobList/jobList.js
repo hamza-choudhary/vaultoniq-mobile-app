@@ -9,6 +9,7 @@ export async function getJobListRequest(cancelToken) {
       cancelToken,
     });
   } catch (error) {
+    // FIXME: how the errors are sent by API
     throw new Error(error.response?.data?.message || MESSAGES.ERRORS.API);
   }
 }

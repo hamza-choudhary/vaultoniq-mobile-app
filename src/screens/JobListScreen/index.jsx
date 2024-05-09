@@ -5,8 +5,6 @@ import {getJobListRequest} from '../../api';
 import ErrorMessage from '../../components/ErrorMessage';
 import JobListItem from '../../components/jobList/JobListItem';
 import LoadingSpinner from '../../components/LoadingSpinner';
-import NavigationButtons from '../../components/NavigationButtons';
-import {JOB_LIST_DUMMY_DATA} from '../../constants/dummy-data';
 import {COLORS, FONT_SIZE, FONTS} from '../../utils/ui-constants';
 
 export default function JobListScreen() {
@@ -17,7 +15,7 @@ export default function JobListScreen() {
   useEffect(() => {
     const source = axios.CancelToken.source();
 
-    const fetchData = async () => {
+    (async () => {
       setIsLoading(true);
       try {
         const response = await getJobListRequest(source.token);
@@ -28,9 +26,7 @@ export default function JobListScreen() {
       } finally {
         setIsLoading(false);
       }
-    };
-
-    fetchData();
+    })();
 
     return () => {
       source.cancel('JobList unmounted');
@@ -51,10 +47,6 @@ export default function JobListScreen() {
             keyExtractor={item => item.id}
             renderItem={({item}) => <JobListItem item={item} />}
           />
-          {/* FIXME: ask if there is need for next and back buttons */}
-          {/* <View style={styles.button}>
-        <NavigationButtons />
-      </View> */}
         </>
       )}
     </SafeAreaView>
