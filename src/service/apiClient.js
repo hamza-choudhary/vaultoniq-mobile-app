@@ -4,7 +4,7 @@ import {ACCESS_TOKEN} from '../constants/constants';
 import {API_ROUTES} from './apiRoutes';
 
 const instance = axios.create({
-  baseURL: API_ROUTES.ROOT,
+  baseURL: process.env.API_URL,
 });
 
 const getToken = async () => {
@@ -58,23 +58,3 @@ export const performPatchRequest = (url, payload = {}, params = {}) =>
 
 export const performDeleteRequest = (url, payload = {}, params = {}) =>
   instance.delete(url, {data: payload, params});
-
-// import axios from 'axios';
-// import {API_ROUTES} from './apiRoutes';
-
-// const getUrl = relativeUrl => `${API_ROUTES.ROOT}${relativeUrl}`;
-
-// export const performGetRequest = ({url, params = {}, signal}) =>
-//   axios.get(getUrl(url), {params, signal});
-
-// export const performPostRequest = ({url, payload = {}, params = {}}) =>
-//   axios.post(getUrl(url), payload, {params});
-
-// export const performPutRequest = (url, payload = {}, params = {}) =>
-//   axios.put(getUrl(url), payload, {params});
-
-// export const performPatchRequest = (url, payload = {}, params = {}) =>
-//   axios.patch(getUrl(url), payload, {params});
-
-// export const performDeleteRequest = (url, payload = {}, params = {}) =>
-//   axios.delete(getUrl(url), payload, {params});
