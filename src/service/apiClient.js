@@ -34,6 +34,16 @@ instance.interceptors.request.use(
   error => Promise.reject(error),
 );
 
+instance.interceptors.response.use(
+  response => response,
+  async error => {
+    if (error.response?.status === 401) {
+      //TODO: logout() and navigateToLogin();
+    }
+    return Promise.reject(error);
+  },
+);
+
 export const performGetRequest = ({url, params = {}, cancelToken}) =>
   instance.get(url, {params, cancelToken});
 

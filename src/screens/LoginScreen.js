@@ -13,6 +13,7 @@ import {
 import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
 import AppButton from '../components/AppButton';
 
+import {loginRequest} from '../api';
 import {ACCESS_TOKEN, REFRESH_TOKEN} from '../constants/constants';
 import {MESSAGES} from '../constants/messages';
 import {ROUTES} from '../constants/routes';
@@ -22,7 +23,6 @@ import {
   FONTS,
   MID_BORDER_RADIUS,
 } from '../utils/ui-constants';
-import { loginRequest } from '../api';
 
 const InputItem = ({label, placeholder, secureTextEntry, value, onChange}) => {
   return (
@@ -59,16 +59,16 @@ const LoginScreen = () => {
 
   async function handleSubmit() {
     //FIXME: add validation for both input fields + define minimum length
-    // if (inputs.username.length < 2 || inputs.password.length < 2) {
-    //   return;
-    // }
+    if (inputs.username.length < 2 || inputs.password.length < 2) {
+      return;
+    }
     try {
       setIsLoading(true);
 
-      // const {data} = await loginRequest(inputs.username, inputs.password);
-      // const {refresh, access} = data;
-      // await AsyncStorage.setItem(REFRESH_TOKEN, refresh);
-      // await AsyncStorage.setItem(ACCESS_TOKEN, access);
+      const {data} = await loginRequest(inputs.username, inputs.password);
+      const {refresh, access} = data;
+      await AsyncStorage.setItem(REFRESH_TOKEN, refresh);
+      await AsyncStorage.setItem(ACCESS_TOKEN, access);
 
       navigation.navigate(ROUTES.BOTTOM_NAVIGATOR);
     } catch (err) {
