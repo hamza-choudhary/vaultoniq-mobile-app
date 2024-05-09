@@ -10,14 +10,14 @@ export default function LoadingSpinner({isLoading, style}) {
 
   return (
     <View style={[styles.container, style]}>
-      <ActivityIndicator size="large" color={COLORS.LOADING_SPINNER} />
+      <ActivityIndicator size="large" color={COLORS.WHITE} />
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
-    // ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFillObject,
     justifyContent: 'center',
     alignItems: 'center',
     zIndex: 50,

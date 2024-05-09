@@ -14,7 +14,7 @@ const AppButton = ({btnText, onPress, isLoading = false}) => {
     <TouchableOpacity onPress={onPress} style={styles.appBtn}>
       <View style={styles.btnContainer}>
         <Text style={styles.appBtnText}>{btnText}</Text>
-        {isLoading && <ActivityIndicator size="small" color="#0000ff" />}
+        {isLoading && <ActivityIndicator size="small" color={COLORS.WHITE} />}
       </View>
     </TouchableOpacity>
   );
