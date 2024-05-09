@@ -13,7 +13,7 @@ export const FONT_SIZE = {
 };
 
 export const FONTS = {
-  BASE: 'Montserrat-VariableFont_wght',
+  BASE: 'Montserrat-500',
   LIGHT: 'Poppins-Light',
   BOLD: 'Poppins-Bold',
   // BOLD: 'FiraCodeNerdFont-Bold',
