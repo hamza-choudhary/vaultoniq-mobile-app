@@ -38,6 +38,15 @@
 		EAD4C80A9459483283EB9AF3 /* Poppins-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 440BF071C71847C1B29CB470 /* Poppins-Regular.ttf */; };
 		455C004E980F4E7EB98CD041 /* FiraCodeNerdFont-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 761919F47AAF4DDCBFD26A3D /* FiraCodeNerdFont-Bold.ttf */; };
 		77DDCA2B779343219D99E46B /* Montserrat-VariableFont_wght.ttf in Resources */ = {isa = PBXBuildFile; fileRef = CB85BF369CBE46F981FAD9B2 /* Montserrat-VariableFont_wght.ttf */; };
+		7F674DBA97C54F879E6D19A3 /* Montserrat-100.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 682BD2599CCC45E0A14F6242 /* Montserrat-100.ttf */; };
+		E5A1DD674072429B9554AC3E /* Montserrat-200.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 8403D2C5B0E04BEC8D6D592D /* Montserrat-200.ttf */; };
+		16068A0C02C341129D154F1D /* Montserrat-300.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 0EEFC6B93F87484DAF72ED9A /* Montserrat-300.ttf */; };
+		CF19D3A4673B4EDF96CE366F /* Montserrat-400.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 61A56E01BDB040F3B5360D13 /* Montserrat-400.ttf */; };
+		FC71A3A6A51B46C4BA3DB5F1 /* Montserrat-500.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A91AFAC28778441DA5081C4F /* Montserrat-500.ttf */; };
+		934D0982128A431C9F279F33 /* Montserrat-600.ttf in Resources */ = {isa = PBXBuildFile; fileRef = B2C9758985404CEA8200F753 /* Montserrat-600.ttf */; };
+		9FCF8FA557C1497AA25C25C4 /* Montserrat-700.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 370DE26455B54296AE7D4E34 /* Montserrat-700.ttf */; };
+		9C7768D667B643989CC9C0BB /* Montserrat-800.ttf in Resources */ = {isa = PBXBuildFile; fileRef = D5BEBACCB03E4C83878F6CC0 /* Montserrat-800.ttf */; };
+		554765AC385E43E9A8D968EB /* Montserrat-900.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 4439B5873D3B4A6BA236398A /* Montserrat-900.ttf */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -62,12 +71,12 @@
 		13B07FB71A68108700A75B9A /* main.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = main.m; path = Vaultoniq/main.m; sourceTree = "<group>"; };
 		19F6CBCC0A4E27FBF8BF4A61 /* libPods-Vaultoniq-VaultoniqTests.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-Vaultoniq-VaultoniqTests.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		3B4392A12AC88292D35C810B /* Pods-Vaultoniq.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Vaultoniq.debug.xcconfig"; path = "Target Support Files/Pods-Vaultoniq/Pods-Vaultoniq.debug.xcconfig"; sourceTree = "<group>"; };
-		440BF071C71847C1B29CB470 /* Poppins-Regular.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Poppins-Regular.ttf"; path = "../assets/fonts/Poppins-Regular.ttf"; sourceTree = "<group>"; };
+		440BF071C71847C1B29CB470 /* Poppins-Regular.ttf */ = {isa = PBXFileReference; name = "Poppins-Regular.ttf"; path = "../assets/fonts/Poppins-Regular.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
 		5709B34CF0A7D63546082F79 /* Pods-Vaultoniq.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Vaultoniq.release.xcconfig"; path = "Target Support Files/Pods-Vaultoniq/Pods-Vaultoniq.release.xcconfig"; sourceTree = "<group>"; };
 		5B7EB9410499542E8C5724F5 /* Pods-Vaultoniq-VaultoniqTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Vaultoniq-VaultoniqTests.debug.xcconfig"; path = "Target Support Files/Pods-Vaultoniq-VaultoniqTests/Pods-Vaultoniq-VaultoniqTests.debug.xcconfig"; sourceTree = "<group>"; };
 		5DCACB8F33CDC322A6C60F78 /* libPods-Vaultoniq.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-Vaultoniq.a"; sourceTree = BUILT_PRODUCTS_DIR; };
-		5DFC62D0734E4DABB60C9014 /* Poppins-Bold.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Poppins-Bold.ttf"; path = "../assets/fonts/Poppins-Bold.ttf"; sourceTree = "<group>"; };
-		68DB54F43BB143F9B3C95FCD /* Poppins-Light.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Poppins-Light.ttf"; path = "../assets/fonts/Poppins-Light.ttf"; sourceTree = "<group>"; };
+		5DFC62D0734E4DABB60C9014 /* Poppins-Bold.ttf */ = {isa = PBXFileReference; name = "Poppins-Bold.ttf"; path = "../assets/fonts/Poppins-Bold.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		68DB54F43BB143F9B3C95FCD /* Poppins-Light.ttf */ = {isa = PBXFileReference; name = "Poppins-Light.ttf"; path = "../assets/fonts/Poppins-Light.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
 		81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = LaunchScreen.storyboard; path = Vaultoniq/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		89C6BE57DB24E9ADA2F236DE /* Pods-Vaultoniq-VaultoniqTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Vaultoniq-VaultoniqTests.release.xcconfig"; path = "Target Support Files/Pods-Vaultoniq-VaultoniqTests/Pods-Vaultoniq-VaultoniqTests.release.xcconfig"; sourceTree = "<group>"; };
 		A538720E2BD288A60075A554 /* AntDesign.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = AntDesign.ttf; sourceTree = "<group>"; };
@@ -90,11 +99,17 @@
 		A538721F2BD288A60075A554 /* SimpleLineIcons.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = SimpleLineIcons.ttf; sourceTree = "<group>"; };
 		A53872202BD288A60075A554 /* Zocial.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = Zocial.ttf; sourceTree = "<group>"; };
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
-		5DFC62D0734E4DABB60C9014 /* Poppins-Bold.ttf */ = {isa = PBXFileReference; name = "Poppins-Bold.ttf"; path = "../assets/fonts/Poppins-Bold.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		68DB54F43BB143F9B3C95FCD /* Poppins-Light.ttf */ = {isa = PBXFileReference; name = "Poppins-Light.ttf"; path = "../assets/fonts/Poppins-Light.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		440BF071C71847C1B29CB470 /* Poppins-Regular.ttf */ = {isa = PBXFileReference; name = "Poppins-Regular.ttf"; path = "../assets/fonts/Poppins-Regular.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
 		761919F47AAF4DDCBFD26A3D /* FiraCodeNerdFont-Bold.ttf */ = {isa = PBXFileReference; name = "FiraCodeNerdFont-Bold.ttf"; path = "../assets/fonts/FiraCodeNerdFont-Bold.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
 		CB85BF369CBE46F981FAD9B2 /* Montserrat-VariableFont_wght.ttf */ = {isa = PBXFileReference; name = "Montserrat-VariableFont_wght.ttf"; path = "../assets/fonts/Montserrat-VariableFont_wght.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		682BD2599CCC45E0A14F6242 /* Montserrat-100.ttf */ = {isa = PBXFileReference; name = "Montserrat-100.ttf"; path = "../assets/fonts/Montserrat-100.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		8403D2C5B0E04BEC8D6D592D /* Montserrat-200.ttf */ = {isa = PBXFileReference; name = "Montserrat-200.ttf"; path = "../assets/fonts/Montserrat-200.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		0EEFC6B93F87484DAF72ED9A /* Montserrat-300.ttf */ = {isa = PBXFileReference; name = "Montserrat-300.ttf"; path = "../assets/fonts/Montserrat-300.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		61A56E01BDB040F3B5360D13 /* Montserrat-400.ttf */ = {isa = PBXFileReference; name = "Montserrat-400.ttf"; path = "../assets/fonts/Montserrat-400.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		A91AFAC28778441DA5081C4F /* Montserrat-500.ttf */ = {isa = PBXFileReference; name = "Montserrat-500.ttf"; path = "../assets/fonts/Montserrat-500.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		B2C9758985404CEA8200F753 /* Montserrat-600.ttf */ = {isa = PBXFileReference; name = "Montserrat-600.ttf"; path = "../assets/fonts/Montserrat-600.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		370DE26455B54296AE7D4E34 /* Montserrat-700.ttf */ = {isa = PBXFileReference; name = "Montserrat-700.ttf"; path = "../assets/fonts/Montserrat-700.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		D5BEBACCB03E4C83878F6CC0 /* Montserrat-800.ttf */ = {isa = PBXFileReference; name = "Montserrat-800.ttf"; path = "../assets/fonts/Montserrat-800.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		4439B5873D3B4A6BA236398A /* Montserrat-900.ttf */ = {isa = PBXFileReference; name = "Montserrat-900.ttf"; path = "../assets/fonts/Montserrat-900.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -218,14 +233,26 @@
 			sourceTree = "<group>";
 		};
 		B9CF1E55CDE44F03B6DBB1F6 /* Resources */ = {
-			isa = PBXGroup;
+			isa = "PBXGroup";
 			children = (
 				5DFC62D0734E4DABB60C9014 /* Poppins-Bold.ttf */,
 				68DB54F43BB143F9B3C95FCD /* Poppins-Light.ttf */,
 				440BF071C71847C1B29CB470 /* Poppins-Regular.ttf */,
+				761919F47AAF4DDCBFD26A3D /* FiraCodeNerdFont-Bold.ttf */,
+				CB85BF369CBE46F981FAD9B2 /* Montserrat-VariableFont_wght.ttf */,
+				682BD2599CCC45E0A14F6242 /* Montserrat-100.ttf */,
+				8403D2C5B0E04BEC8D6D592D /* Montserrat-200.ttf */,
+				0EEFC6B93F87484DAF72ED9A /* Montserrat-300.ttf */,
+				61A56E01BDB040F3B5360D13 /* Montserrat-400.ttf */,
+				A91AFAC28778441DA5081C4F /* Montserrat-500.ttf */,
+				B2C9758985404CEA8200F753 /* Montserrat-600.ttf */,
+				370DE26455B54296AE7D4E34 /* Montserrat-700.ttf */,
+				D5BEBACCB03E4C83878F6CC0 /* Montserrat-800.ttf */,
+				4439B5873D3B4A6BA236398A /* Montserrat-900.ttf */,
 			);
 			name = Resources;
 			sourceTree = "<group>";
+			path = "";
 		};
 		BBD78D7AC51CEA395F1C20DB /* Pods */ = {
 			isa = PBXGroup;
@@ -237,19 +264,6 @@
 			);
 			path = Pods;
 			sourceTree = "<group>";
-		};
-		B9CF1E55CDE44F03B6DBB1F6 /* Resources */ = {
-			isa = "PBXGroup";
-			children = (
-				5DFC62D0734E4DABB60C9014 /* Poppins-Bold.ttf */,
-				68DB54F43BB143F9B3C95FCD /* Poppins-Light.ttf */,
-				440BF071C71847C1B29CB470 /* Poppins-Regular.ttf */,
-				761919F47AAF4DDCBFD26A3D /* FiraCodeNerdFont-Bold.ttf */,
-				CB85BF369CBE46F981FAD9B2 /* Montserrat-VariableFont_wght.ttf */,
-			);
-			name = Resources;
-			sourceTree = "<group>";
-			path = "";
 		};
 /* End PBXGroup section */
 
@@ -370,6 +384,15 @@
 				A53872312BD288A60075A554 /* MaterialIcons.ttf in Resources */,
 				455C004E980F4E7EB98CD041 /* FiraCodeNerdFont-Bold.ttf in Resources */,
 				77DDCA2B779343219D99E46B /* Montserrat-VariableFont_wght.ttf in Resources */,
+				7F674DBA97C54F879E6D19A3 /* Montserrat-100.ttf in Resources */,
+				E5A1DD674072429B9554AC3E /* Montserrat-200.ttf in Resources */,
+				16068A0C02C341129D154F1D /* Montserrat-300.ttf in Resources */,
+				CF19D3A4673B4EDF96CE366F /* Montserrat-400.ttf in Resources */,
+				FC71A3A6A51B46C4BA3DB5F1 /* Montserrat-500.ttf in Resources */,
+				934D0982128A431C9F279F33 /* Montserrat-600.ttf in Resources */,
+				9FCF8FA557C1497AA25C25C4 /* Montserrat-700.ttf in Resources */,
+				9C7768D667B643989CC9C0BB /* Montserrat-800.ttf in Resources */,
+				554765AC385E43E9A8D968EB /* Montserrat-900.ttf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
