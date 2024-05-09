@@ -1,5 +1,6 @@
 import {createDrawerNavigator} from '@react-navigation/drawer';
 import {ROUTES} from '../constants/routes';
+import AnalyticsScreen from '../screens/AnalyticsScreen';
 import InstructionsScreen from '../screens/InstructionsScreen';
 import CarPhotosScreen from '../screens/JobDetailScreens/CarPhotosScreen';
 import VehicleConditions from '../screens/JobDetailScreens/VehicleConditions';
@@ -48,6 +49,10 @@ export default function DrawerNavigator() {
       <Drawer.Screen
         name={ROUTES.TECH_PAY_ANALYSIS}
         component={TechPayAnalysisScreen}
+      />
+      <Drawer.Screen
+        name={ROUTES.ANALYTICS_SCREEN}
+        component={AnalyticsScreen}
       />
     </Drawer.Navigator>
   );

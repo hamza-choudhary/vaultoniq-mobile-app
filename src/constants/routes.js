@@ -26,4 +26,5 @@ export const ROUTES = {
   VEHICLE_CONDITIONS: 'VehicleConditions',
   TECH_PAY: 'TechPayScreen',
   TECH_PAY_ANALYSIS: 'TechPayAnalysisScreen',
+  ANALYTICS_SCREEN: 'AnalyticsScreen',
 };
