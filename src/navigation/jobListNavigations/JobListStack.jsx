@@ -4,7 +4,7 @@ import AddNotesScreen from '../../screens/batchingScreens/AddNotesScreen';
 import QRScreen from '../../screens/batchingScreens/QRScreen';
 import ReviewScreen from '../../screens/batchingScreens/ReviewScreen';
 import TimerScreen from '../../screens/batchingScreens/TimerScreen';
-import JobListScreen from '../../screens/JobListScreen';
+import JobListScreen from '../../screens/JobListScreen/JobListScreen';
 import JobListTopTabs from './JobListTopTabs';
 
 const Stack = createNativeStackNavigator();
