@@ -1,16 +1,10 @@
 import React from 'react';
-import {FlatList, SafeAreaView, StyleSheet} from 'react-native';
+import {FlatList, SafeAreaView, ScrollView, StyleSheet} from 'react-native';
 import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
 
-import {COLORS} from '../../utils/ui-constants';
 import ExteriorSection from '../../components/jobDetail/CarPhotos/ExteriorSection';
 import PhotosSection from '../../components/jobDetail/CarPhotos/PhotosSection';
-
-const data = [
-  {type: 'ExteriorSection', key: '1'},
-  {type: 'InteriorSection', key: '2'},
-  {type: 'DamagedSection', key: '3'},
-];
+import {COLORS} from '../../utils/ui-constants';
 
 const renderItem = ({item}) => {
   // Check the type of component to render based on the item's type
@@ -29,11 +23,11 @@ const renderItem = ({item}) => {
 const CarPhotosScreen = () => {
   return (
     <SafeAreaView style={styles.container}>
-      <FlatList
-        data={data}
-        renderItem={renderItem}
-        keyExtractor={item => item.key}
-      />
+      <ScrollView>
+        <ExteriorSection />
+        <PhotosSection title={'Interior'} />
+        <PhotosSection title={'Damaged'} />
+      </ScrollView>
     </SafeAreaView>
   );
 };
