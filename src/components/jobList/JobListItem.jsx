@@ -11,16 +11,18 @@ import {
 } from '../../utils/ui-constants';
 
 export default function JobListItem({item}) {
-  // FIXME: property name for status + all posible values for status
-  const {Icon, iconBackground} = getStatusIconAndColor('stop');
+  const status = item?.tasks[0]?.severity;
+  const {Icon, iconBackground} = getStatusIconAndColor(status);
 
   let description =
     item?.car?.year + ' ' + item?.car?.brand?.name + ' ' + item?.car?.model;
 
   description =
-    description.length > 23
-      ? description.substring(0, 23) + '...'
+    description.length > 35
+      ? description.substring(0, 35) + '...'
       : description;
+
+  const typeOfJob = item?.tasks[0]?.step?.department;
 
   return (
     <>
@@ -28,15 +30,9 @@ export default function JobListItem({item}) {
         <View style={styles.body}>
           <View style={styles.cardHeading}>
             <Text style={styles.h1}>RO {item.ro_number}</Text>
-            <Text style={styles.text}>{'Mechinical HARDCODED'}</Text>
+            <Text style={styles.text}>{typeOfJob}</Text>
           </View>
-          <Text style={styles.text}>
-            {description}
-            {/* FIXME: ask the property name for color */}
-            {/* {` (${color})`} */}
-
-            {' (white) HC'}
-          </Text>
+          <Text style={styles.text}>{description}</Text>
         </View>
         {/* icon */}
         <View style={[styles.iconContainer, {backgroundColor: iconBackground}]}>
