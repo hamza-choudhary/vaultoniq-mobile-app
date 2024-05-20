@@ -1,22 +1,16 @@
 import PropTypes from 'prop-types';
 import {useReducer} from 'react';
 import {PhotosContext} from '../contexts';
+import {
+  ADD_DAMAGED_IMG,
+  ADD_EXTERIOR_IMG,
+  ADD_INTERIOR_IMG,
+} from './actionTypesPhotos';
+import {PHOTOS_EXTERIOR} from './photosExterior';
 
-// Initial state
 const initialState = {
   exterior: {
-    left: '',
-    right: '',
-    front: '',
-    rear: '',
-    leftFront: '',
-    rightFront: '',
-    leftFender: '',
-    rightFender: '',
-    leftQP: '',
-    rightQP: '',
-    leftRear: '',
-    rightRear: '',
+    ...PHOTOS_EXTERIOR,
   },
   interior: [
     // { label: 'seat', image: '' },
@@ -26,9 +20,32 @@ const initialState = {
   ],
 };
 
-function carPhotosReducer(state, action) {}
+function carPhotosReducer(state, action) {
+  switch (action.type) {
+    case ADD_INTERIOR_IMG:
+      return {
+        ...state,
+        interior: [...state.interior, action.payload],
+      };
+    case ADD_DAMAGED_IMG:
+      return {
+        ...state,
+        damaged: [...state.damaged, action.payload],
+      };
+    case ADD_EXTERIOR_IMG:
+      return {
+        ...state,
+        exterior: {
+          ...state.exterior,
+          [action.payload.label]: action.payload.image,
+        },
+      };
+    default:
+      return state;
+  }
+}
 
-export default function PhotosScreenContext({children}) {
+export function PhotosScreenContext({children}) {
   const [photos, dispatch] = useReducer(carPhotosReducer, initialState);
 
   return (

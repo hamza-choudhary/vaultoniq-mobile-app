@@ -1,15 +1,54 @@
-import {StyleSheet, Text, View, TouchableOpacity} from 'react-native';
-import React, {useRef} from 'react';
+import React, {useState} from 'react';
+import {StyleSheet, Text, TouchableOpacity, View} from 'react-native';
 import RBSheet from 'react-native-raw-bottom-sheet';
+import {
+  heightPercentageToDP as hp,
+  widthPercentageToDP as wp,
+} from 'react-native-responsive-screen';
+import FontAwesome from 'react-native-vector-icons/FontAwesome';
 import FA6Icon from 'react-native-vector-icons/FontAwesome6';
+
+import {err} from 'react-native-svg';
+import {PHOTOS_INTERIOR} from '../constants/constants';
+import {
+  DUMMY_DROPDOWN_EXTERIOR,
+  DUMMY_DROPDOWN_INTERIOR,
+} from '../constants/dummy-data';
 import {COLORS, FONT_SIZE, FONTS, MID_SPACING} from '../utils/ui-constants';
-import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
+import Dropdown from './dropdown/Dropdown';
+import ErrorMessage from './ErrorMessage';
 
 const ImageUploadOptionsSheet = ({
   refRBSheet,
   cameraOnPress,
   galleryOnPress,
+  category,
 }) => {
+  const [label, setLabel] = useState(null);
+  const [error, setError] = useState('');
+
+  const DROPDOWN_LABELS =
+    category === PHOTOS_INTERIOR
+      ? DUMMY_DROPDOWN_INTERIOR
+      : DUMMY_DROPDOWN_EXTERIOR;
+
+  function changeHandler(item) {
+    setLabel(item.value);
+    setError('');
+    console.log(item);
+  }
+
+  function handleButtonPress(cameraHandler) {
+    if (!label) {
+      setError('* Label is required');
+    } else {
+      cameraHandler(label);
+      setLabel(null);
+    }
+  }
+
+  const isDisabled = !label;
+
   return (
     <View>
       <RBSheet
@@ -27,28 +66,71 @@ const ImageUploadOptionsSheet = ({
           animationType: 'slide',
           statusBarTranslucent: true,
         }}
+        height={hp(50)}
         customAvoidingViewProps={{
           enabled: false,
         }}>
-        <View style={styles.imageUploadOptionsSheet}>
-          <Text style={styles.imageUploadOptionsTitle}>Add image</Text>
+        <View style={styles.container}>
+          <View>
+            <Text style={styles.title}>Select label</Text>
+            <View style={styles.dropdownContainer}>
+              <Dropdown
+                changeHandler={changeHandler}
+                value={label}
+                data={DROPDOWN_LABELS}
+                placeholder="Select Label"
+                placeholderStyle={{color: COLORS.BLACK}}
+                maxHeight={hp(32)}
+                search={true}
+                searchPlaceholder="Search"
+                inputSearchStyle={styles.inputSearchStyle}
+                iconColor={COLORS.BLACK}
+                selectedTextStyle={{color: COLORS.BLACK}}
+              />
+            </View>
+            <ErrorMessage message={error} />
+          </View>
 
-          <TouchableOpacity
-            style={styles.imageUploadOptionsContainer}
-            onPress={cameraOnPress}>
-            <FA6Icon name="camera" size={hp('2.75%')} color={COLORS.BLACK} />
-            <Text style={styles.imageUploadOptionsText}>Take picture</Text>
-          </TouchableOpacity>
-          <View style={styles.imageUploadOptionsSeparator} />
+          <View>
+            <Text style={styles.title}>Add image</Text>
+            <TouchableOpacity
+              // disabled={isDisabled}
+              style={[styles.button, isDisabled && styles.disabledButton]}
+              onPress={() => handleButtonPress(cameraOnPress)}>
+              <FA6Icon
+                name="camera"
+                size={hp('2.75%')}
+                color={isDisabled ? COLORS.GREY : COLORS.BLACK}
+              />
+              <Text
+                style={[
+                  styles.imageUploadOptionsText,
+                  isDisabled && styles.disabledText,
+                ]}>
+                Take picture
+              </Text>
+            </TouchableOpacity>
 
-          <TouchableOpacity
-            style={styles.imageUploadOptionsContainer}
-            onPress={galleryOnPress}>
-            <FA6Icon name="camera" size={hp('2.75%')} color={COLORS.BLACK} />
-            <Text style={styles.imageUploadOptionsText}>
-              Upload from gallery
-            </Text>
-          </TouchableOpacity>
+            <View style={styles.separator} />
+
+            <TouchableOpacity
+              // disabled={isDisabled}
+              style={[styles.button, isDisabled && styles.disabledButton]}
+              onPress={() => handleButtonPress(galleryOnPress)}>
+              <FontAwesome
+                name="image"
+                size={hp('2.75%')}
+                color={isDisabled ? COLORS.GREY : COLORS.BLACK}
+              />
+              <Text
+                style={[
+                  styles.imageUploadOptionsText,
+                  isDisabled && styles.disabledText,
+                ]}>
+                Upload from gallery
+              </Text>
+            </TouchableOpacity>
+          </View>
         </View>
       </RBSheet>
     </View>
@@ -58,31 +140,50 @@ const ImageUploadOptionsSheet = ({
 export default ImageUploadOptionsSheet;
 
 const styles = StyleSheet.create({
-  imageUploadOptionsSheet: {
+  container: {
+    flex: 1,
     padding: MID_SPACING,
-    gap: hp('2.5%'),
+    gap: 20,
   },
-  imageUploadOptionsTitle: {
+  title: {
     color: COLORS.BLACK,
-    // fontSize: hp('2.5%'),
-    marginBottom: hp('1.75%'),
     fontFamily: FONTS.BASE,
     fontSize: FONT_SIZE.LARGE,
+    marginVertical: 8,
   },
-  imageUploadOptionsContainer: {
+  button: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 10,
   },
-  imageUploadOptionsSeparator: {
+  separator: {
     width: '100%',
     height: 1,
     backgroundColor: '#cecece',
+    marginVertical: 12,
   },
   imageUploadOptionsText: {
-    // fontSize: hp('2.25%'),
     color: COLORS.BLACK,
     fontFamily: FONTS.BASE,
     fontSize: FONT_SIZE.MEDIUM,
+  },
+  dropdownContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+  },
+  dropdown: {
+    flex: 1,
+  },
+  label: {
+    color: COLORS.BLACK,
+    fontFamily: FONTS.BASE,
+    fontSize: FONT_SIZE.BASE,
+  },
+  inputSearchStyle: {
+    color: COLORS.WHITE,
+  },
+  disabledText: {
+    color: COLORS.GREY,
   },
 });
