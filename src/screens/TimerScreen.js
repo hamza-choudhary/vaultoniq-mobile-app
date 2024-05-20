@@ -10,10 +10,12 @@ import React, {useEffect, useRef, useState} from 'react';
 import {Color} from '../utils/colors';
 import Fa6Icon from 'react-native-vector-icons/FontAwesome6';
 import MCIcon from 'react-native-vector-icons/MaterialCommunityIcons';
-import NavigationButtons from '../components/NavigationButtons';
-// colors =>
-//success => #5d854a
-//danger => #9b2e28
+import NavigationButtons from '../../components/NavigationButtons';
+import {COLORS, FONT_SIZE, FONTS} from '../../utils/ui-constants';
+import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+
+const STORAGE_KEY = 'timerData';
 
 const InputItem = ({value, onChangeText}) => {
   return (
@@ -51,10 +53,16 @@ const TimerScreen = () => {
     const baseValue = index === 'hours' ? 99 : 59;
     const newValue = Math.min(value, baseValue);
 
-    setTime(prevTime => ({
-      ...prevTime,
-      [index]: newValue.toString(),
-    }));
+    setTime(prevTime => {
+      const newTime = {
+        ...prevTime,
+        [index]: newValue.toString(),
+      };
+
+      AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(newTime));
+
+      return newTime;
+    });
   };
 
   const handleContainerPress = () => {
@@ -67,14 +75,20 @@ const TimerScreen = () => {
     if (isRunning) {
       interval = setInterval(() => {
         setTime(prevTime => {
-          const newSeconds = prevTime.seconds + 1;
-          const newMinutes = prevTime.minutes + Math.floor(newSeconds / 60);
-          const newHours = prevTime.hours + Math.floor(newMinutes / 60);
-          return {
-            hours: newHours % 24,
-            minutes: newMinutes % 60,
-            seconds: newSeconds % 60,
+          const newSeconds = +prevTime.seconds + 1;
+          const newMinutes = +prevTime.minutes + Math.floor(newSeconds / 60);
+          const newHours = +prevTime.hours + Math.floor(newMinutes / 60);
+
+          const updatedTime = {
+            hours: (newHours % 24).toString(),
+            minutes: (newMinutes % 60).toString(),
+            seconds: (newSeconds % 60).toString(),
           };
+
+          // Save to AsyncStorage on every second update
+          AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(updatedTime));
+
+          return updatedTime;
         });
       }, 1000);
     } else {
@@ -96,8 +110,21 @@ const TimerScreen = () => {
 
   const handleReset = () => {
     setIsRunning(false);
-    setTime({hours: 0, minutes: 0, seconds: 0});
+    setTime({hours: '00', minutes: '00', seconds: '00'});
+    AsyncStorage.removeItem(STORAGE_KEY); // Remove stored timer data on reset
   };
+
+  useEffect(() => {
+    // Retrieve stored timer data when component mounts
+    AsyncStorage.getItem(STORAGE_KEY)
+      .then(data => {
+        if (data) {
+          const storedTime = JSON.parse(data);
+          setTime(storedTime);
+        }
+      })
+      .catch(error => console.error('Error retrieving data:', error));
+  }, []);
 
   if (manualTime)
     return (
@@ -132,7 +159,9 @@ const TimerScreen = () => {
         </Text>
         <View style={styles.primaryBtnsContainer}>
           {!isRunning &&
-            (time.hours !== 0 || time.minutes !== 0 || time.seconds !== 0) && (
+            time.hours !== '00' &&
+            time.minutes !== '00' &&
+            time.seconds !== '00' && (
               <TouchableOpacity onPress={handleReset} style={styles.resetBtn}>
                 <Fa6IconComponent name={'arrow-rotate-left'} />
                 <Text style={styles.buttonText}>Reset</Text>
