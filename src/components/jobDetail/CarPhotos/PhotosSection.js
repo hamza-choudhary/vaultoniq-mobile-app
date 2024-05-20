@@ -1,29 +1,40 @@
-import React, {useRef, useState} from 'react';
+import React, {useContext, useRef, useState} from 'react';
 import {StyleSheet, Text, TouchableOpacity, View} from 'react-native';
 import ImagePicker from 'react-native-image-crop-picker';
-import {launchCamera, launchImageLibrary} from 'react-native-image-picker';
-import RBSheet from 'react-native-raw-bottom-sheet';
+import {launchCamera} from 'react-native-image-picker';
 import {
   heightPercentageToDP as hp,
   widthPercentageToDP as wp,
 } from 'react-native-responsive-screen';
-import FA6Icon from 'react-native-vector-icons/FontAwesome6';
 import Icon from 'react-native-vector-icons/MaterialIcons';
+import {PHOTOS_INTERIOR} from '../../../constants/constants';
+import {PhotosContext} from '../../../contexts';
+import {
+  ADD_DAMAGED_IMG,
+  ADD_INTERIOR_IMG,
+} from '../../../contexts/PhotosScreenContext/actionTypesPhotos';
 import {
   COLORS,
   DEFAULT_BORDER_RADIUS,
   FONT_SIZE,
   FONTS,
   MID_BORDER_RADIUS,
-  MID_SPACING,
 } from '../../../utils/ui-constants';
+import ErrorMessage from '../../ErrorMessage';
 import ImageUploadOptionsSheet from '../../ImageUploadOptionsSheet';
 import PhotosScreenImageContainer from './PhotosScreenImageContainer';
 
 const PhotosSection = ({title, category}) => {
-  const [images, setImages] = useState([]);
   const [error, setError] = useState(null);
   const refRBSheet = useRef();
+
+  const {dispatch, photos} = useContext(PhotosContext);
+
+  const pictures =
+    category === PHOTOS_INTERIOR ? photos.interior : photos.damaged;
+
+  const type =
+    category === PHOTOS_INTERIOR ? ADD_INTERIOR_IMG : ADD_DAMAGED_IMG;
 
   async function cameraPressHandler(label) {
     try {
@@ -40,7 +51,8 @@ const PhotosSection = ({title, category}) => {
         label: label,
         url: response.assets[0].uri,
       };
-      setImages(prevImages => [...prevImages, newImage]);
+
+      dispatch({type: type, payload: newImage});
     } catch (err) {
       setError('Failed to launch camera');
     } finally {
@@ -54,11 +66,11 @@ const PhotosSection = ({title, category}) => {
         multiple: false,
       });
 
-      const imgPath = {
+      const newImage = {
         label: label,
         url: galleryImg.path,
       };
-      setImages(prevImages => [...prevImages, imgPath]);
+      dispatch({type: type, payload: newImage});
     } catch (err) {
       setError('Failed to pick images from gallery');
     } finally {
@@ -71,12 +83,13 @@ const PhotosSection = ({title, category}) => {
       {/* section header */}
       <View style={styles.photosSectionHeader}>
         <Text style={styles.sectionTitle}>{title}</Text>
+        <ErrorMessage message={error} />
       </View>
       {/* images container */}
       <View style={styles.photosSectionImagesContainer}>
-        {images?.length > 0 && (
+        {pictures?.length > 0 && (
           <>
-            {images?.map((img, index) => {
+            {pictures?.map((img, index) => {
               return (
                 <PhotosScreenImageContainer
                   label={img.label}
@@ -129,11 +142,7 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.BG_DARK,
     gap: 10,
   },
-  photosSectionHeader: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-  },
+  photosSectionHeader: {},
   photosSectionImagesContainer: {
     flexDirection: 'row',
     flexWrap: 'wrap',
