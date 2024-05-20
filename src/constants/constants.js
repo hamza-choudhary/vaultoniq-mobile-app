@@ -1,3 +1,8 @@
-export const WORK_IN_PROGRESS = 'work';
-export const WORK_COMPLETED = 'completed';
-export const WORK_STOPPED = 'stop';
+export const RO_GOOD = 'good';
+export const RO_WARNING = 'warning';
+export const RO_OVERTIME = 'overtime';
+export const TECH_PAY_EXTRA_TIME_ALLOWED = 1;
+export const ADDITIONAL_TECH_PAY = 'Scheduler Additional';
+export const ORIGINAL_TECH_PAY = 'Original Schedule';
+export const ACCESS_TOKEN = '@accessToken';
+export const REFRESH_TOKEN = '@refreshToken';

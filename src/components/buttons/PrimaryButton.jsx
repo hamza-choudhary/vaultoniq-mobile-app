@@ -1,18 +1,27 @@
 import PropTypes from 'prop-types';
-import {StyleSheet, Text, TouchableOpacity} from 'react-native';
-import {DEFAULT_BORDER_RADIUS} from '../../utils/ui-constants';
+import {StyleSheet, Text, TouchableOpacity, View} from 'react-native';
+import {
+  DEFAULT_BORDER_RADIUS,
+  FONT_SIZE,
+  FONTS,
+} from '../../utils/ui-constants';
+import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
 
 PrimaryButton.propTypes = {
   title: PropTypes.string,
   style: PropTypes.object,
+  icon: PropTypes.any,
 };
 
 export default function PrimaryButton(props) {
-  const {title, style, ...properties} = props;
+  const {title, style, icon, ...properties} = props;
 
   return (
     <TouchableOpacity style={[styles.button, style]} {...properties}>
-      <Text style={styles.text}>{title}</Text>
+      <View style={styles.innerBtn}>
+        {icon}
+        <Text style={styles.text}>{title}</Text>
+      </View>
     </TouchableOpacity>
   );
 }
@@ -21,13 +30,22 @@ const styles = StyleSheet.create({
   button: {
     borderRadius: DEFAULT_BORDER_RADIUS,
     backgroundColor: '#3f6ca6',
+    // display: 'f/lex',
+    // width: '100%',
   },
   text: {
     color: '#fff',
-    paddingVertical: 16,
+    paddingVertical: hp(1.75),
     // display: 'flex',
     textAlign: 'center',
-    fontWeight: 'bold',
-    fontSize: 20,
+    fontSize: FONT_SIZE.MEDIUM,
+    fontFamily: FONTS.BASE,
+  },
+  innerBtn: {
+    display: 'flex',
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+    gap: 5,
   },
 });
