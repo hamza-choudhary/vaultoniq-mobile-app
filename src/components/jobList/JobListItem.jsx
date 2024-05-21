@@ -1,5 +1,4 @@
 import PropTypes from 'prop-types';
-import {useState} from 'react';
 import {StyleSheet, Text, TouchableOpacity, View} from 'react-native';
 import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
 import {getStatusIconAndColor} from '../../helpers/getStatusIconAndColor';

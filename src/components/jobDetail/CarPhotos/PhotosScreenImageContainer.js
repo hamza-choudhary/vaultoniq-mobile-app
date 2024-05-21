@@ -1,10 +1,10 @@
+import React from 'react';
 import {
   ImageBackground,
   StyleSheet,
   Text,
   TouchableOpacity,
 } from 'react-native';
-import React from 'react';
 import {
   heightPercentageToDP as hp,
   widthPercentageToDP as wp,
@@ -17,14 +17,21 @@ import {
   MID_BORDER_RADIUS,
 } from '../../../utils/ui-constants';
 
-const PhotosScreenImageContainer = ({label, image, width, height}) => {
+const PhotosScreenImageContainer = ({
+  label,
+  image,
+  width,
+  height,
+  onPressHandler,
+}) => {
   return (
     <TouchableOpacity
+      onPress={onPressHandler ? () => onPressHandler(label) : null}
       style={[
         styles.imgContainer,
         {width: width || '100%', height: height || hp('11.5%')},
       ]}>
-      {image ? (
+      {image?.uri ? (
         <ImageBackground
           source={image}
           resizeMode="cover"

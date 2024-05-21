@@ -1,17 +1,17 @@
 import PropTypes from 'prop-types';
 import {useReducer} from 'react';
+import {PHOTOS_EXTERIOR} from '../../constants/constants';
 import {PhotosContext} from '../contexts';
 import {
   ADD_DAMAGED_IMG,
   ADD_EXTERIOR_IMG,
   ADD_INTERIOR_IMG,
 } from './actionTypesPhotos';
-import {PHOTOS_EXTERIOR} from './photosExterior';
 
 const initialState = {
-  exterior: {
-    ...PHOTOS_EXTERIOR,
-  },
+  exterior: Object.fromEntries(
+    Object.values(PHOTOS_EXTERIOR).map(key => [key, null]),
+  ),
   interior: [
     // { label: 'seat', image: '' },
   ],
@@ -37,7 +37,7 @@ function carPhotosReducer(state, action) {
         ...state,
         exterior: {
           ...state.exterior,
-          [action.payload.label]: action.payload.image,
+          [action.payload.label]: action.payload.url,
         },
       };
     default:

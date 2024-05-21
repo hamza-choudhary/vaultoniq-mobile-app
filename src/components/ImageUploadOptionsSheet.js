@@ -8,7 +8,6 @@ import {
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
 import FA6Icon from 'react-native-vector-icons/FontAwesome6';
 
-import {err} from 'react-native-svg';
 import {PHOTOS_INTERIOR} from '../constants/constants';
 import {
   DUMMY_DROPDOWN_EXTERIOR,
