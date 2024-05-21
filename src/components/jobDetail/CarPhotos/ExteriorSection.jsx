@@ -80,34 +80,34 @@ export default function ExteriorSection() {
         <View style={styles.col1}>
           <PhotosScreenImageContainer
             label={PHOTOS_EXTERIOR.leftFront}
-            onPressHandler={onPressHandler}
+            onPressHandler={() => onPressHandler(PHOTOS_EXTERIOR.leftFront)}
             image={{uri: photos?.exterior?.leftFront}}
           />
           <PhotosScreenImageContainer
             label={PHOTOS_EXTERIOR.leftFender}
-            onPressHandler={onPressHandler}
+            onPressHandler={() => onPressHandler(PHOTOS_EXTERIOR.leftFender)}
             image={{uri: photos?.exterior?.leftFender}}
           />
           <PhotosScreenImageContainer
             label={PHOTOS_EXTERIOR.left}
-            onPressHandler={onPressHandler}
+            onPressHandler={() => onPressHandler(PHOTOS_EXTERIOR.left)}
             image={{uri: photos?.exterior?.left}}
           />
           <PhotosScreenImageContainer
             label={PHOTOS_EXTERIOR.leftQP}
-            onPressHandler={onPressHandler}
+            onPressHandler={() => onPressHandler(PHOTOS_EXTERIOR.leftQP)}
             image={{uri: photos?.exterior?.leftQP}}
           />
           <PhotosScreenImageContainer
             label={PHOTOS_EXTERIOR.leftRear}
-            onPressHandler={onPressHandler}
+            onPressHandler={() => onPressHandler(PHOTOS_EXTERIOR.leftRear)}
             image={{uri: photos?.exterior?.leftRear}}
           />
         </View>
         <View style={styles.col2}>
           <PhotosScreenImageContainer
             label={PHOTOS_EXTERIOR.front}
-            onPressHandler={onPressHandler}
+            onPressHandler={() => onPressHandler(PHOTOS_EXTERIOR.front)}
             image={{uri: photos?.exterior?.front}}
           />
           <Image
@@ -116,34 +116,34 @@ export default function ExteriorSection() {
           />
           <PhotosScreenImageContainer
             label={PHOTOS_EXTERIOR.rear}
-            onPressHandler={onPressHandler}
+            onPressHandler={() => onPressHandler(PHOTOS_EXTERIOR.rear)}
             image={{uri: photos?.exterior?.rear}}
           />
         </View>
         <View style={styles.col3}>
           <PhotosScreenImageContainer
             label={PHOTOS_EXTERIOR.rightFront}
-            onPressHandler={onPressHandler}
+            onPressHandler={() => onPressHandler(PHOTOS_EXTERIOR.rightFront)}
             image={{uri: photos?.exterior?.rightFront}}
           />
           <PhotosScreenImageContainer
             label={PHOTOS_EXTERIOR.rightFender}
-            onPressHandler={onPressHandler}
+            onPressHandler={() => onPressHandler(PHOTOS_EXTERIOR.rightFender)}
             image={{uri: photos?.exterior?.rightFender}}
           />
           <PhotosScreenImageContainer
             label={PHOTOS_EXTERIOR.right}
-            onPressHandler={onPressHandler}
+            onPressHandler={() => onPressHandler(PHOTOS_EXTERIOR.right)}
             image={{uri: photos?.exterior?.right}}
           />
           <PhotosScreenImageContainer
             label={PHOTOS_EXTERIOR.rightQP}
-            onPressHandler={onPressHandler}
+            onPressHandler={() => onPressHandler(PHOTOS_EXTERIOR.rightQP)}
             image={{uri: photos?.exterior?.rightQP}}
           />
           <PhotosScreenImageContainer
             label={PHOTOS_EXTERIOR.rightRear}
-            onPressHandler={onPressHandler}
+            onPressHandler={() => onPressHandler(PHOTOS_EXTERIOR.rightRear)}
             image={{uri: photos?.exterior?.rightRear}}
           />
         </View>

@@ -6,6 +6,8 @@ import {
   ADD_DAMAGED_IMG,
   ADD_EXTERIOR_IMG,
   ADD_INTERIOR_IMG,
+  DELETE_DAMAGED_IMG,
+  DELETE_INTERIOR_IMG,
 } from './actionTypesPhotos';
 
 const initialState = {
@@ -39,6 +41,20 @@ function carPhotosReducer(state, action) {
           ...state.exterior,
           [action.payload.label]: action.payload.url,
         },
+      };
+    case DELETE_INTERIOR_IMG:
+      return {
+        ...state,
+        interior: state.interior.filter(
+          (_item, index) => !action.payload.indices.includes(index),
+        ),
+      };
+    case DELETE_DAMAGED_IMG:
+      return {
+        ...state,
+        damaged: state.damaged.filter(
+          (_item, index) => !action.payload.indices.includes(index),
+        ),
       };
     default:
       return state;

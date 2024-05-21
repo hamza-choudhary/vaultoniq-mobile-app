@@ -1,4 +1,6 @@
-import React, {useContext, useRef, useState} from 'react';
+import PropTypes from 'prop-types';
+import {useContext, useRef, useState} from 'react';
+
 import {StyleSheet, Text, TouchableOpacity, View} from 'react-native';
 import ImagePicker from 'react-native-image-crop-picker';
 import {launchCamera} from 'react-native-image-picker';
@@ -6,12 +8,17 @@ import {
   heightPercentageToDP as hp,
   widthPercentageToDP as wp,
 } from 'react-native-responsive-screen';
-import Icon from 'react-native-vector-icons/MaterialIcons';
+import IonIcons from 'react-native-vector-icons/Ionicons';
+import MCIcon from 'react-native-vector-icons/MaterialCommunityIcons';
+import MaterialIcon from 'react-native-vector-icons/MaterialIcons';
+
 import {PHOTOS_INTERIOR} from '../../../constants/constants';
 import {PhotosContext} from '../../../contexts';
 import {
   ADD_DAMAGED_IMG,
   ADD_INTERIOR_IMG,
+  DELETE_DAMAGED_IMG,
+  DELETE_INTERIOR_IMG,
 } from '../../../contexts/PhotosScreenContext/actionTypesPhotos';
 import {
   COLORS,
@@ -24,8 +31,11 @@ import ErrorMessage from '../../ErrorMessage';
 import ImageUploadOptionsSheet from '../../ImageUploadOptionsSheet';
 import PhotosScreenImageContainer from './PhotosScreenImageContainer';
 
-const PhotosSection = ({title, category}) => {
+export default function PhotosSection({title, category}) {
   const [error, setError] = useState(null);
+  const [selectedIndices, setSelectedIndices] = useState([]);
+  const [isSelectMode, setIsSelectMode] = useState(false);
+
   const refRBSheet = useRef();
 
   const {dispatch, photos} = useContext(PhotosContext);
@@ -35,6 +45,9 @@ const PhotosSection = ({title, category}) => {
 
   const type =
     category === PHOTOS_INTERIOR ? ADD_INTERIOR_IMG : ADD_DAMAGED_IMG;
+
+  const deleteType =
+    category === PHOTOS_INTERIOR ? DELETE_INTERIOR_IMG : DELETE_DAMAGED_IMG;
 
   async function cameraPressHandler(label) {
     try {
@@ -78,11 +91,47 @@ const PhotosSection = ({title, category}) => {
     }
   }
 
+  function handleImagePress(index) {
+    setSelectedIndices(prevIndices =>
+      prevIndices.includes(index)
+        ? prevIndices.filter(i => i !== index)
+        : [...prevIndices, index],
+    );
+  }
+
+  function selectModeHandler() {
+    setIsSelectMode(prev => !prev);
+    setSelectedIndices([]);
+  }
+
+  function deleteHandler() {
+    dispatch({type: deleteType, payload: {indices: selectedIndices}});
+    setIsSelectMode(false);
+    setSelectedIndices([]);
+    //TODO: add logic to send api request to delete
+  }
+
   return (
     <View style={styles.photosSectionContainer}>
       {/* section header */}
-      <View style={styles.photosSectionHeader}>
-        <Text style={styles.sectionTitle}>{title}</Text>
+      <View>
+        <View style={styles.headingSection}>
+          <Text style={styles.sectionTitle}>{title}</Text>
+          <View style={styles.iconContainer}>
+            {selectedIndices.length > 0 && (
+              <TouchableOpacity onPress={deleteHandler}>
+                <IonIcons name="trash-outline" size={24} color={COLORS.WHITE} />
+              </TouchableOpacity>
+            )}
+            <TouchableOpacity onPress={selectModeHandler}>
+              <MCIcon
+                name="checkbox-multiple-blank-outline"
+                size={24}
+                color={isSelectMode ? COLORS.BLUE : COLORS.WHITE}
+              />
+            </TouchableOpacity>
+          </View>
+        </View>
         <ErrorMessage message={error} />
       </View>
       {/* images container */}
@@ -92,6 +141,10 @@ const PhotosSection = ({title, category}) => {
             {pictures?.map((img, index) => {
               return (
                 <PhotosScreenImageContainer
+                  onPressHandler={
+                    isSelectMode ? () => handleImagePress(index) : null
+                  }
+                  isSelected={selectedIndices.includes(index)}
                   label={img.label}
                   image={{
                     uri: img.url,
@@ -108,7 +161,11 @@ const PhotosSection = ({title, category}) => {
         <TouchableOpacity
           onPress={() => refRBSheet.current.open()}
           style={styles.photosSectionAddImageBtn}>
-          <Icon name="add-circle" size={hp('3.5')} color={COLORS.WHITE} />
+          <MaterialIcon
+            name="add-circle"
+            size={hp('3.5')}
+            color={COLORS.WHITE}
+          />
         </TouchableOpacity>
       </View>
 
@@ -121,9 +178,7 @@ const PhotosSection = ({title, category}) => {
       />
     </View>
   );
-};
-
-export default PhotosSection;
+}
 
 const styles = StyleSheet.create({
   // photos section styles
@@ -142,12 +197,22 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.BG_DARK,
     gap: 10,
   },
-  photosSectionHeader: {},
+  headingSection: {
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    flexDirection: 'row',
+  },
   photosSectionImagesContainer: {
     flexDirection: 'row',
     flexWrap: 'wrap',
     alignContent: 'center',
     gap: 10,
+  },
+  iconContainer: {
+    flexDirection: 'row',
+    gap: 15,
+    alignItems: 'center',
+    justifyContent: 'flex-end',
   },
   photosSectionAddImageBtn: {
     width: wp('25%'),
@@ -159,3 +224,8 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
 });
+
+PhotosSection.propTypes = {
+  title: PropTypes.string,
+  category: PropTypes.string,
+};

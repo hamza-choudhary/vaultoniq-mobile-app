@@ -23,20 +23,28 @@ const PhotosScreenImageContainer = ({
   width,
   height,
   onPressHandler,
+  isSelected = false,
 }) => {
   return (
     <TouchableOpacity
-      onPress={onPressHandler ? () => onPressHandler(label) : null}
+      onPress={onPressHandler}
       style={[
         styles.imgContainer,
         {width: width || '100%', height: height || hp('11.5%')},
+        isSelected && styles.selectedImgContainer,
       ]}>
       {image?.uri ? (
         <ImageBackground
           source={image}
           resizeMode="cover"
           style={styles.imgBackground}>
-          <Text style={styles.imgBackgroundText}>{label}</Text>
+          <Text
+            style={[
+              styles.imgBackgroundText,
+              isSelected && styles.selectedImgBackgroundText,
+            ]}>
+            {label}
+          </Text>
         </ImageBackground>
       ) : (
         <Text style={styles.imgText}>{label}</Text>
@@ -57,7 +65,9 @@ const styles = StyleSheet.create({
     justifyContent: 'flex-end',
     overflow: 'hidden',
   },
-
+  selectedImgContainer: {
+    borderColor: COLORS.BLUE,
+  },
   imgBackground: {
     width: '100%',
     height: '100%',
@@ -75,9 +85,11 @@ const styles = StyleSheet.create({
     fontFamily: FONTS.BASE,
     fontSize: FONT_SIZE.BASE,
     backgroundColor: 'rgba(0, 0, 0, 0.5)',
-    // padding: '7%',
     padding: hp('0.75%'),
     width: '100%',
     textAlign: 'center',
+  },
+  selectedImgBackgroundText: {
+    backgroundColor: 'rgba(41, 133, 209, 0.5)',
   },
 });
