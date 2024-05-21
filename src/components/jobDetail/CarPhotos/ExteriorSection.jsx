@@ -23,7 +23,6 @@ export default function ExteriorSection() {
   const {dispatch, photos} = useContext(PhotosContext);
 
   function onPressHandler(label) {
-    console.log(label);
     setSelectedLabel(label);
     refRBSheet.current.open();
   }
@@ -51,8 +50,6 @@ export default function ExteriorSection() {
       refRBSheet.current.close();
     }
   }
-
-  console.log(photos.exterior);
 
   async function galleryPressHandler() {
     try {

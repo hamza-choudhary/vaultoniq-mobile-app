@@ -34,7 +34,6 @@ const ImageUploadOptionsSheet = ({
   function changeHandler(item) {
     setLabel(item.value);
     setError('');
-    console.log(item);
   }
 
   function handleButtonPress(cameraHandler) {
