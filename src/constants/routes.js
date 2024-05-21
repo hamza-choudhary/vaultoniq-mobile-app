@@ -10,6 +10,7 @@ export const ROUTES = {
   TIMER: 'TimerScreen',
   QR: 'QRScreen',
   REVIEW: 'ReviewScreen',
+  LOCATION: 'LocationScreen',
   ADD_NOTES: 'AddNotesScreen',
   JOB_LIST_STACK: 'JobListStack',
   JOB_LIST_SCREEN: 'JobListScreen',
