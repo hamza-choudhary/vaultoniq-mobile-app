@@ -39,22 +39,14 @@ export default function ExteriorImgUploadSheet({
         <View style={styles.container}>
           <Text style={styles.title}>Add image</Text>
           <TouchableOpacity style={styles.button} onPress={cameraOnPress}>
-            <FA6Icon
-              name="camera"
-              size={hp('2.75%')}
-              color={COLORS.LIGHT_GREY}
-            />
+            <FA6Icon name="camera" size={hp('2.75%')} color={COLORS.WHITE} />
             <Text style={styles.imageUploadOptionsText}>Take picture</Text>
           </TouchableOpacity>
 
           <View style={styles.separator} />
 
           <TouchableOpacity style={styles.button} onPress={galleryOnPress}>
-            <FontAwesome
-              name="image"
-              size={hp('2.75%')}
-              color={COLORS.LIGHT_GREY}
-            />
+            <FontAwesome name="image" size={hp('2.75%')} color={COLORS.WHITE} />
             <Text style={styles.imageUploadOptionsText}>
               Upload from gallery
             </Text>
@@ -72,7 +64,7 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.BG_DARK,
   },
   title: {
-    color: COLORS.LIGHT_GREY,
+    color: COLORS.WHITE,
     fontFamily: FONTS.BASE,
     fontSize: FONT_SIZE.LARGE,
     marginVertical: 8,
@@ -86,11 +78,11 @@ const styles = StyleSheet.create({
   separator: {
     width: '100%',
     height: 1,
-    backgroundColor: COLORS.LIGHT_GREY,
+    backgroundColor: COLORS.WHITE,
     marginVertical: 12,
   },
   imageUploadOptionsText: {
-    color: COLORS.LIGHT_GREY,
+    color: COLORS.WHITE,
     fontFamily: FONTS.BASE,
     fontSize: FONT_SIZE.MEDIUM,
   },

@@ -78,13 +78,13 @@ const ImageUploadOptionsSheet = ({
                 value={label}
                 data={DROPDOWN_LABELS}
                 placeholder="Select Label"
-                placeholderStyle={{color: COLORS.BLACK}}
+                placeholderStyle={{color: COLORS.GREY}}
                 maxHeight={hp(32)}
                 search={true}
                 searchPlaceholder="Search"
                 inputSearchStyle={styles.inputSearchStyle}
-                iconColor={COLORS.BLACK}
-                selectedTextStyle={{color: COLORS.BLACK}}
+                iconColor={COLORS.LIGHT_GREY}
+                selectedTextStyle={{color: COLORS.WHITE}}
               />
             </View>
             <ErrorMessage message={error} />
@@ -99,7 +99,7 @@ const ImageUploadOptionsSheet = ({
               <FA6Icon
                 name="camera"
                 size={hp('2.75%')}
-                color={isDisabled ? COLORS.GREY : COLORS.BLACK}
+                color={isDisabled ? COLORS.GREY : COLORS.WHITE}
               />
               <Text
                 style={[
@@ -119,7 +119,7 @@ const ImageUploadOptionsSheet = ({
               <FontAwesome
                 name="image"
                 size={hp('2.75%')}
-                color={isDisabled ? COLORS.GREY : COLORS.BLACK}
+                color={isDisabled ? COLORS.GREY : COLORS.WHITE}
               />
               <Text
                 style={[
@@ -141,11 +141,12 @@ export default ImageUploadOptionsSheet;
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+    backgroundColor: COLORS.BG_DARK,
     padding: MID_SPACING,
     gap: 20,
   },
   title: {
-    color: COLORS.BLACK,
+    color: COLORS.WHITE,
     fontFamily: FONTS.BASE,
     fontSize: FONT_SIZE.LARGE,
     marginVertical: 8,
@@ -158,11 +159,11 @@ const styles = StyleSheet.create({
   separator: {
     width: '100%',
     height: 1,
-    backgroundColor: '#cecece',
+    backgroundColor: COLORS.LIGHT_GREY,
     marginVertical: 12,
   },
   imageUploadOptionsText: {
-    color: COLORS.BLACK,
+    color: COLORS.WHITE,
     fontFamily: FONTS.BASE,
     fontSize: FONT_SIZE.MEDIUM,
   },
@@ -175,7 +176,7 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   label: {
-    color: COLORS.BLACK,
+    color: COLORS.WHITE,
     fontFamily: FONTS.BASE,
     fontSize: FONT_SIZE.BASE,
   },
