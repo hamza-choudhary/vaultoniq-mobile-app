@@ -72,10 +72,10 @@ const LoginScreen = () => {
 
       navigation.navigate(ROUTES.BOTTOM_NAVIGATOR);
     } catch (err) {
-      const errorMessage = err.response?.data?.detail ?? MESSAGES.ERRORS.LOGIN;
-      setError(errorMessage);
+      // const errorMessage = err.response?.data?.detail ?? MESSAGES.ERRORS.LOGIN;
+      // setError(errorMessage);
     } finally {
-      setIsLoading(false);
+      // setIsLoading(false);
     }
   }
 

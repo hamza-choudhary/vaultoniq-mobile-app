@@ -12,6 +12,7 @@ import TimerScreen from '../screens/batchingScreens/TimerScreen';
 import {COLORS} from '../utils/ui-constants';
 import JobDetailTopTabs from './JobDetailTopTabs';
 import JobListStack from './jobListNavigations/JobListStack';
+import LocationScreen from '../screens/Location/LocationScreen';
 
 const Drawer = createDrawerNavigator();
 
@@ -45,6 +46,7 @@ export default function DrawerNavigator() {
       <Drawer.Screen name={ROUTES.INSTRUCTION} component={InstructionsScreen} />
       <Drawer.Screen name={ROUTES.REVIEW} component={ReviewScreen} />
       <Drawer.Screen name={ROUTES.TIMER} component={TimerScreen} />
+      <Drawer.Screen name={ROUTES.LOCATION} component={LocationScreen} />
       <Drawer.Screen name={ROUTES.TECH_PAY} component={TechPayScreen} />
       <Drawer.Screen
         name={ROUTES.TECH_PAY_ANALYSIS}
