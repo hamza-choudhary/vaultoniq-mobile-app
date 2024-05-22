@@ -364,3 +364,23 @@ export const ANALYTICS_DAYS = [
     value: 145,
   },
 ];
+
+export const DUMMY_DROPDOWN_INTERIOR = [
+  {label: 'Dashboard', value: 'dasboard'},
+  {label: 'Steering Weel1', value: 'steeringWeel1'},
+  {label: 'Dashboard1', value: 'dasboard2'},
+  {label: 'Steering Weel2', value: 'steeringWeel3'},
+  {label: 'Dashboard2', value: 'dasboard4'},
+  {label: 'Steering Weel4', value: 'steeringWeel4'},
+  {label: 'Dashboard5', value: 'dasboard5'},
+  {label: 'Steering Weel6', value: 'steeringWeel6'},
+  {label: 'Dashboard7', value: 'dasboard'},
+  {label: 'Steering Weel8', value: 'steeringWeel7'},
+  {label: 'Dashboard9', value: 'dasboard'},
+  {label: 'Steering Weel74', value: 'steeringWeel7'},
+];
+
+export const DUMMY_DROPDOWN_EXTERIOR = [
+  {label: 'Bumper', value: 'Bumper'},
+  {label: 'Head Light', value: 'headLight'},
+];
