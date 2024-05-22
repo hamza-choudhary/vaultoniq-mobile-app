@@ -16,24 +16,30 @@ import {
 
 Dropdown.propTypes = {
   data: PropTypes.array,
+  value: PropTypes.string,
+  changeHandler: PropTypes.func,
 };
 
-export default function Dropdown({data, ...dropdownProps}) {
-  function changeHandler(item) {
-    setValue(item.value);
-  }
-
-  //FIXME: in final code it should be controlled by parent
-  const [value, setValue] = useState(null);
-
+export default function Dropdown({
+  data,
+  value,
+  changeHandler,
+  ...dropdownProps
+}) {
   return (
     <NativeDropdown
       style={styles.dropdown}
-      placeholderStyle={styles.placeholderStyle}
+      placeholderStyle={[
+        styles.placeholderStyle,
+        dropdownProps['placeholderStyle'],
+      ]}
       containerStyle={styles.dropdownContainer}
       itemContainerStyle={styles.itemsView}
       itemTextStyle={styles.itemsText}
-      selectedTextStyle={styles.selectedText}
+      selectedTextStyle={[
+        styles.selectedText,
+        dropdownProps['selectedTextStyle'],
+      ]}
       activeColor={COLORS.BG_DARK}
       data={data}
       maxHeight={hp(28)} //dropdown height
@@ -41,12 +47,12 @@ export default function Dropdown({data, ...dropdownProps}) {
       valueField="value" //key
       placeholder="Select item"
       value={value}
-      onChange={item => changeHandler(item)}
+      onChange={changeHandler}
       renderRightIcon={visible => (
         <MaterialIcons
           name={`${visible ? 'arrow-drop-up' : 'arrow-drop-down'}`}
           size={hp('2.75%')}
-          color={COLORS.WHITE}
+          color={dropdownProps['iconColor'] ?? COLORS.WHITE}
         />
       )}
       {...dropdownProps}
