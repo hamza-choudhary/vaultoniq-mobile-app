@@ -1,6 +1,6 @@
 import {ScrollView, StyleSheet, View} from 'react-native';
 import React, {useState} from 'react';
-import {COLORS, MID_SPACING} from '../../utils/ui-constants';
+import {COLORS, MID_SPACING, XSM_SPACING} from '../../utils/ui-constants';
 import DriveStatusSection from '../../components/VehicleConditions/Sections/DriveStatusSection';
 import ConditionSection from '../../components/VehicleConditions/Sections/ConditionSection';
 import LicensePlateSection from '../../components/VehicleConditions/Sections/LicensePlateSection';
@@ -73,6 +73,6 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: COLORS.BG_BASE,
-    padding: MID_SPACING,
+    // padding: XSM_SPACING,
   },
 });

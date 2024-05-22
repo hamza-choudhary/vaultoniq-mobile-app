@@ -28,4 +28,5 @@ export const ROUTES = {
   TECH_PAY: 'TechPayScreen',
   TECH_PAY_ANALYSIS: 'TechPayAnalysisScreen',
   ANALYTICS_SCREEN: 'AnalyticsScreen',
+  QC_CHECKLIST: 'QcChecklistScreen',
 };

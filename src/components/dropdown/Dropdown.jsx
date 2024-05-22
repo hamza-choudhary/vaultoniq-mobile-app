@@ -18,9 +18,16 @@ Dropdown.propTypes = {
   data: PropTypes.array,
 };
 
-export default function Dropdown({data, ...dropdownProps}) {
+export default function Dropdown({
+  data,
+  controlled,
+  setControlValue,
+  handleOptionPress,
+  ...dropdownProps
+}) {
   function changeHandler(item) {
     setValue(item.value);
+    if (controlled) handleOptionPress(item.value);
   }
 
   //FIXME: in final code it should be controlled by parent
