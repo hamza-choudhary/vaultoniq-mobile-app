@@ -9,14 +9,9 @@ import {JOB_LIST_DUMMY_DATA} from '../../constants/dummy-data';
 import {COLORS, FONT_SIZE, FONTS} from '../../utils/ui-constants';
 import {JOB_LIST_DUMMY_DATA} from '../../constants/dummy-data';
 
-<<<<<<< HEAD
 export default function JobListScreen({navigation}) {
   const [jobList, setJobList] = useState([]);
   // const [jobList, setJobList] = useState(JOB_LIST_DUMMY_DATA);
-=======
-export default function JobListScreen() {
-  const [jobList, setJobList] = useState(JOB_LIST_DUMMY_DATA);
->>>>>>> development
   const [error, setError] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
 

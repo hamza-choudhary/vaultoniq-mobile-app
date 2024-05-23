@@ -32,17 +32,14 @@ export default function OverviewScreen({route}) {
   const [isLoading, setIsLoading] = useState(false);
 
   const {taskId} = route.params;
-  console.log('task id: ', taskId);
 
   useEffect(() => {
     const source = axios.CancelToken.source();
 
     (async () => {
       setIsLoading(true);
-      console.log('inside of API Call function');
       try {
         const response = await getJobDetailsRequest(taskId, source.token);
-        console.log('res.data: ', response.data);
         setJobDetails(response.data);
         setError(null);
         setIsLoading(false);
@@ -56,8 +53,6 @@ export default function OverviewScreen({route}) {
       source.cancel('JobList unmounted');
     };
   }, [taskId]);
-
-  console.log('job details: ', jobDetails);
 
   const Icon1 = <Fontisto name="person" color={COLORS.WHITE} size={30} />;
   const Icon2 = <Octicons name="shield-check" color={COLORS.WHITE} size={30} />;

@@ -28,7 +28,6 @@ export default function JobListItem({item, navigation}) {
       <TouchableOpacity
         style={styles.card}
         onPress={() => {
-          console.log('1st screen se id: ', item.id);
           navigation.navigate(ROUTES.JOB_DETAIL_TOP_TABS, {
             screen: ROUTES.JOB_DETAIL_OVERVIEW,
             params: {
