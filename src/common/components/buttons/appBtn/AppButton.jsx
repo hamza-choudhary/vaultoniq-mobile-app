@@ -1,3 +1,4 @@
+import {COLORS, FONT_SIZE, FONTS} from '@constants';
 import React from 'react';
 import {
   ActivityIndicator,
@@ -7,9 +8,8 @@ import {
   View,
 } from 'react-native';
 import {widthPercentageToDP as wp} from 'react-native-responsive-screen';
-import {COLORS, FONT_SIZE, FONTS} from '../constants/ui';
 
-const AppButton = ({btnText, onPress, isLoading = false}) => {
+export function AppButton({btnText, onPress, isLoading = false}) {
   return (
     <TouchableOpacity onPress={onPress} style={styles.appBtn}>
       <View style={styles.btnContainer}>
@@ -18,9 +18,7 @@ const AppButton = ({btnText, onPress, isLoading = false}) => {
       </View>
     </TouchableOpacity>
   );
-};
-
-export default AppButton;
+}
 
 const styles = StyleSheet.create({
   appBtn: {

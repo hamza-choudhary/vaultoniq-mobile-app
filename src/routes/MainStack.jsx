@@ -1,7 +1,7 @@
 import {createNativeStackNavigator} from '@react-navigation/native-stack';
 import {ROUTES} from '../constants/routes';
 import InstructionsScreen from '../screens/InstructionsScreen';
-import LoginScreen from '../screens/LoginScreen';
+import LoginScreen from '../screens/login/Login';
 import SplashScreen from '../screens/SplashScreen';
 import BottomNavigator from './BottomNavigator';
 

@@ -5,7 +5,7 @@ import {Image, StyleSheet, Text, View} from 'react-native';
 import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
 import MCIcon from 'react-native-vector-icons/MaterialCommunityIcons';
 import Icon from 'react-native-vector-icons/MaterialIcons';
-import AppButton from '../components/AppButton';
+import AppButton from '../common/components/buttons/appBtn/AppButton';
 import {COLORS, FONT_SIZE, FONTS} from '../constants/ui';
 const listIconSize = 16;
 const listIconColor = COLORS.WHITE;

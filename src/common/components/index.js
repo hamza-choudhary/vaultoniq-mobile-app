@@ -1,3 +1,4 @@
+export {AppButton} from './buttons/appBtn/AppButton';
 export {BackButton} from './buttons/back/BackButton';
 export {NavigationButtons} from './buttons/navigation/NavigationButtons';
 export {PrimaryButton} from './buttons/primary/PrimaryButton';

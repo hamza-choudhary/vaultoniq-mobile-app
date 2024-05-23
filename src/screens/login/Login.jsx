@@ -1,40 +1,22 @@
+import {loginRequest} from '@api';
+import {AppButton} from '@common/components';
+import {
+  ACCESS_TOKEN,
+  COLORS,
+  FONT_SIZE,
+  FONTS,
+  MESSAGES,
+  MID_BORDER_RADIUS,
+  REFRESH_TOKEN,
+  ROUTES,
+} from '@constants';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {useNavigation} from '@react-navigation/native';
 import React, {useState} from 'react';
-import {
-  Image,
-  SafeAreaView,
-  StyleSheet,
-  Text,
-  TextInput,
-  View,
-} from 'react-native';
+import {Image, StyleSheet, Text, View} from 'react-native';
+import InputItem from './components/InputItem';
 
-import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
-import AppButton from '../components/AppButton';
-
-import {loginRequest} from '../api';
-import {ACCESS_TOKEN, REFRESH_TOKEN} from '../constants/general';
-import {MESSAGES} from '../constants/messages';
-import {ROUTES} from '../constants/routes';
-import {COLORS, FONT_SIZE, FONTS, MID_BORDER_RADIUS} from '../constants/ui';
-
-const InputItem = ({label, placeholder, secureTextEntry, value, onChange}) => {
-  return (
-    <SafeAreaView style={styles.inputItem}>
-      <Text style={styles.inputLabel}>{label}</Text>
-      <TextInput
-        placeholder={placeholder}
-        value={value}
-        onChangeText={onChange}
-        style={styles.input}
-        secureTextEntry={secureTextEntry}
-      />
-    </SafeAreaView>
-  );
-};
-
-const LoginScreen = () => {
+export default function Login() {
   const [inputs, setInputs] = useState({
     username: '',
     password: '',
@@ -54,23 +36,23 @@ const LoginScreen = () => {
 
   async function handleSubmit() {
     //FIXME: add validation for both input fields + define minimum length
-    // if (inputs.username.length < 2 || inputs.password.length < 2) {
-    //   return;
-    // }
+    if (inputs.username.length < 2 || inputs.password.length < 2) {
+      return;
+    }
     try {
-      // setIsLoading(true);
+      setIsLoading(true);
 
-      // const {data} = await loginRequest(inputs.username, inputs.password);
-      // const {refresh, access} = data;
-      // await AsyncStorage.setItem(REFRESH_TOKEN, refresh);
-      // await AsyncStorage.setItem(ACCESS_TOKEN, access);
+      const {data} = await loginRequest(inputs.username, inputs.password);
+      const {refresh, access} = data;
+      await AsyncStorage.setItem(REFRESH_TOKEN, refresh);
+      await AsyncStorage.setItem(ACCESS_TOKEN, access);
 
       navigation.navigate(ROUTES.BOTTOM_NAVIGATOR);
     } catch (err) {
-      // const errorMessage = err.response?.data?.detail ?? MESSAGES.ERRORS.LOGIN;
-      // setError(errorMessage);
+      const errorMessage = err.response?.data?.detail ?? MESSAGES.ERRORS.LOGIN;
+      setError(errorMessage);
     } finally {
-      // setIsLoading(false);
+      setIsLoading(false);
     }
   }
 
@@ -111,7 +93,7 @@ const LoginScreen = () => {
       </View>
     </View>
   );
-};
+}
 
 const styles = StyleSheet.create({
   container: {
@@ -141,27 +123,6 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     fontFamily: FONTS.BOLD,
   },
-
-  // input item styles
-  inputItem: {
-    gap: 5,
-    width: '100%',
-  },
-  inputLabel: {
-    // fontSize: 16,
-    fontSize: hp(1.9),
-    fontWeight: '600',
-    color: COLORS.WHITE,
-    fontFamily: FONTS.BASE,
-  },
-  input: {
-    backgroundColor: COLORS.WHITE,
-    borderRadius: MID_BORDER_RADIUS,
-    padding: '4%',
-    fontFamily: FONTS.BASE,
-    color: COLORS.BG_DARK,
-    textAlignVertical: 'bottom',
-  },
   error: {
     color: COLORS.RED,
     fontFamily: FONTS.BASE,
@@ -173,5 +134,3 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
   },
 });
-
-export default LoginScreen;
