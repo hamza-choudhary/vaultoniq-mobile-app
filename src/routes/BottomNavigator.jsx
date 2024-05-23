@@ -3,7 +3,7 @@ import {ROUTES} from '../constants/routes';
 import PartsScreen from '../screens/parts/Parts';
 import {bottomNavConfig} from '../utils/bottomNavConfig';
 // import DrawerNavigator from './DrawerNavigator';
-import QRScreen from '../screens/batchingScreens/QRScreen';
+import QRScreen from '../screens/qr/QR';
 import DrawerNavigator from './DrawerNavigator';
 
 const BottomTab = createBottomTabNavigator();

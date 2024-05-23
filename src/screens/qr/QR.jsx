@@ -1,5 +1,5 @@
 import {useEffect, useState} from 'react';
-import {Image, StyleSheet, Text, TouchableOpacity, View} from 'react-native';
+import {StyleSheet, Text, TouchableOpacity, View} from 'react-native';
 import {
   Camera,
   useCameraDevice,
@@ -7,7 +7,7 @@ import {
   useCodeScanner,
 } from 'react-native-vision-camera';
 
-export default function QRScreen() {
+export default function QR() {
   const [qrData, setQRData] = useState('');
   const [scanningActive, setScanningActive] = useState(true);
   const {hasPermission, requestPermission} = useCameraPermission();

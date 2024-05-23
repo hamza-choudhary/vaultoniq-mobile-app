@@ -1,9 +1,9 @@
 import {createNativeStackNavigator} from '@react-navigation/native-stack';
 import {ROUTES} from '../../constants/routes';
-import QRScreen from '../../screens/batchingScreens/QRScreen';
 import ReviewScreen from '../../screens/batchingScreens/ReviewScreen';
 import JobListScreen from '../../screens/jobList/JobList';
 import AddNotesScreen from '../../screens/notes/Notes';
+import QRScreen from '../../screens/qr/QR';
 import TimerScreen from '../../screens/timer/Timer';
 import JobListTopTabs from './JobListTopTabs';
 
