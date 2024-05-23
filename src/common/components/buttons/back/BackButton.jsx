@@ -1,8 +1,8 @@
+import {COLORS} from '@constants';
 import {StyleSheet, Text, TouchableOpacity, View} from 'react-native';
 import Icon from 'react-native-vector-icons/MaterialIcons';
-import {COLORS} from '../../utils/ui-constants';
 
-export default function BackButton(...props) {
+export function BackButton(...props) {
   return (
     <TouchableOpacity {...props}>
       <View style={styles.backBtnContainer}>

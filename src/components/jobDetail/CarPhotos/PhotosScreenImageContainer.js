@@ -15,7 +15,7 @@ import {
   FONT_SIZE,
   FONTS,
   MID_BORDER_RADIUS,
-} from '../../../utils/ui-constants';
+} from '../../../constants/ui';
 
 const PhotosScreenImageContainer = ({
   label,

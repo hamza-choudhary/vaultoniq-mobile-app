@@ -1,5 +1,5 @@
 import {StyleSheet, Text} from 'react-native';
-import {COLORS, FONT_SIZE, FONTS} from '../utils/ui-constants';
+import {COLORS, FONT_SIZE, FONTS} from '../constants/ui';
 
 const AppDescription = ({description}) => {
   return <Text style={styles.description}>{description}</Text>;

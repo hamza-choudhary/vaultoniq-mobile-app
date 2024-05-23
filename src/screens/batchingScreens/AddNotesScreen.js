@@ -1,7 +1,7 @@
 import React, {useState} from 'react';
 import {StyleSheet, Text, TextInput, View} from 'react-native';
 import NavigationButtons from '../../components/NavigationButtons';
-import {COLORS, FONT_SIZE, FONTS} from '../../utils/ui-constants';
+import {COLORS, FONT_SIZE, FONTS} from '../../constants/ui';
 
 const AddNotesScreen = () => {
   const [value, setValue] = useState('');

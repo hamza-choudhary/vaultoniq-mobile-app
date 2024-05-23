@@ -1,9 +1,9 @@
+import {COLORS} from '@constants';
 import PropTypes from 'prop-types';
 import React from 'react';
 import {ActivityIndicator, StyleSheet, View} from 'react-native';
-import {COLORS} from '../../utils/ui-constants';
 
-export default function LoadingSpinner({isLoading, style}) {
+export function LoadingSpinner({isLoading, style}) {
   if (!isLoading) {
     return null;
   }

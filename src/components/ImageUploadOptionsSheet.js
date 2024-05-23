@@ -8,14 +8,14 @@ import {
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
 import FA6Icon from 'react-native-vector-icons/FontAwesome6';
 
-import {PHOTOS_INTERIOR} from '../constants/constants';
+import ErrorMessage from '../common/components/errorMessage';
 import {
   DUMMY_DROPDOWN_EXTERIOR,
   DUMMY_DROPDOWN_INTERIOR,
 } from '../constants/dummy-data';
-import {COLORS, FONT_SIZE, FONTS, MID_SPACING} from '../utils/ui-constants';
+import {PHOTOS_INTERIOR} from '../constants/general';
+import {COLORS, FONT_SIZE, FONTS, MID_SPACING} from '../constants/ui';
 import Dropdown from './dropdown/Dropdown';
-import ErrorMessage from './ErrorMessage';
 
 const ImageUploadOptionsSheet = ({
   refRBSheet,

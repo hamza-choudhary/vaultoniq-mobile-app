@@ -1,19 +1,19 @@
-import {Image, StyleSheet, Text, TextInput, View} from 'react-native';
 import React, {useRef} from 'react';
-import VehicleConditionsWrappper from '../VehicleConditionsWrappper';
+import {Image, StyleSheet, Text, TextInput, View} from 'react-native';
+import {
+  heightPercentageToDP as hp,
+  widthPercentageToDP as wp,
+} from 'react-native-responsive-screen';
 import {
   COLORS,
   DEFAULT_BORDER_RADIUS,
   FONT_SIZE,
   FONTS,
-} from '../../../utils/ui-constants';
-import {
-  heightPercentageToDP as hp,
-  widthPercentageToDP as wp,
-} from 'react-native-responsive-screen';
+} from '../../../constants/ui';
+import VehicleConditionsWrappper from '../VehicleConditionsWrappper';
 
-import ImageUploadOptionsSheet from '../../ImageUploadOptionsSheet';
 import {handleAddImagesPress} from '../../../helpers/handleAddImagePress';
+import ImageUploadOptionsSheet from '../../ImageUploadOptionsSheet';
 import ImageContainer from '../ImageContainer';
 
 const OdometerSection = ({odometerData, setOdometerData}) => {

@@ -14,15 +14,10 @@ import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
 import AppButton from '../components/AppButton';
 
 import {loginRequest} from '../api';
-import {ACCESS_TOKEN, REFRESH_TOKEN} from '../constants/constants';
+import {ACCESS_TOKEN, REFRESH_TOKEN} from '../constants/general';
 import {MESSAGES} from '../constants/messages';
 import {ROUTES} from '../constants/routes';
-import {
-  COLORS,
-  FONT_SIZE,
-  FONTS,
-  MID_BORDER_RADIUS,
-} from '../utils/ui-constants';
+import {COLORS, FONT_SIZE, FONTS, MID_BORDER_RADIUS} from '../constants/ui';
 
 const InputItem = ({label, placeholder, secureTextEntry, value, onChange}) => {
   return (

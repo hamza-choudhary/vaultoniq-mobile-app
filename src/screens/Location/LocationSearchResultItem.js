@@ -1,15 +1,15 @@
-import {Image, StyleSheet, Text, View} from 'react-native';
 import React from 'react';
-import AppDescription from '../../components/AppDescription';
+import {Image, StyleSheet, Text, View} from 'react-native';
 import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
+import IonIcons from 'react-native-vector-icons/Ionicons';
+import AppDescription from '../../components/AppDescription';
 import {
   COLORS,
   DEFAULT_BORDER_RADIUS,
   FONT_SIZE,
   FONTS,
   MID_SPACING,
-} from '../../utils/ui-constants';
-import IonIcons from 'react-native-vector-icons/Ionicons';
+} from '../../constants/ui';
 const LocationSearchResultItem = ({data}) => {
   return (
     <View style={styles.container}>

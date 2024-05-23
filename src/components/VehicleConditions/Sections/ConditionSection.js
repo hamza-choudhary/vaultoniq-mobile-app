@@ -1,9 +1,9 @@
-import {StyleSheet, TouchableOpacity, View} from 'react-native';
 import React from 'react';
-import VehicleConditionsWrappper from '../VehicleConditionsWrappper';
-import {COLORS, MID_BORDER_RADIUS} from '../../../utils/ui-constants';
+import {StyleSheet, TouchableOpacity, View} from 'react-native';
 import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
 import Icon from 'react-native-vector-icons/FontAwesome';
+import {COLORS, MID_BORDER_RADIUS} from '../../../constants/ui';
+import VehicleConditionsWrappper from '../VehicleConditionsWrappper';
 
 const ConditionSection = ({condition, setCondition}) => {
   const maxRating = 5;

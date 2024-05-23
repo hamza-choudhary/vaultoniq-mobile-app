@@ -1,9 +1,9 @@
+import {COLORS, FONT_SIZE, FONTS} from '@constants';
 import {StyleSheet, Text, TouchableOpacity, View} from 'react-native';
 import Icon from 'react-native-vector-icons/MaterialIcons';
-import {COLORS, FONT_SIZE, FONTS} from '../utils/ui-constants';
-import PrimaryButton from './buttons/PrimaryButton';
+import {PrimaryButton} from '../primary/PrimaryButton';
 
-export default function NavigationButtons({border, primaryBtnText = 'Next'}) {
+export function NavigationButtons({border, primaryBtnText = 'Next'}) {
   return (
     <View style={[styles.container, border && {borderTopWidth: 1}]}>
       <TouchableOpacity style={styles.backBtn}>

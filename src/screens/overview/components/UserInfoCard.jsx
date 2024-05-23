@@ -1,15 +1,6 @@
+import {COLORS, FONT_SIZE, FONTS} from '@constants';
 import PropTypes from 'prop-types';
 import {StyleSheet, Text, View} from 'react-native';
-import {COLORS, FONT_SIZE, FONTS} from '../../utils/ui-constants';
-
-UserInfoCard.propTypes = {
-  title: PropTypes.string,
-  subTitle: PropTypes.string,
-  contact: PropTypes.string,
-  email: PropTypes.string,
-  icon: PropTypes.any,
-  borderBottom: PropTypes.bool,
-};
 
 export default function UserInfoCard({
   title,
@@ -59,3 +50,12 @@ const styles = StyleSheet.create({
     paddingVertical: 15,
   },
 });
+
+UserInfoCard.propTypes = {
+  title: PropTypes.string,
+  subTitle: PropTypes.string,
+  contact: PropTypes.string,
+  email: PropTypes.string,
+  icon: PropTypes.any,
+  borderBottom: PropTypes.bool,
+};

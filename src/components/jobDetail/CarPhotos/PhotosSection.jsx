@@ -12,7 +12,15 @@ import IonIcons from 'react-native-vector-icons/Ionicons';
 import MCIcon from 'react-native-vector-icons/MaterialCommunityIcons';
 import MaterialIcon from 'react-native-vector-icons/MaterialIcons';
 
-import {PHOTOS_INTERIOR} from '../../../constants/constants';
+import ErrorMessage from '../../../common/components/errorMessage';
+import {PHOTOS_INTERIOR} from '../../../constants/general';
+import {
+  COLORS,
+  DEFAULT_BORDER_RADIUS,
+  FONT_SIZE,
+  FONTS,
+  MID_BORDER_RADIUS,
+} from '../../../constants/ui';
 import {PhotosContext} from '../../../contexts';
 import {
   ADD_DAMAGED_IMG,
@@ -20,14 +28,6 @@ import {
   DELETE_DAMAGED_IMG,
   DELETE_INTERIOR_IMG,
 } from '../../../contexts/PhotosScreenContext/actionTypesPhotos';
-import {
-  COLORS,
-  DEFAULT_BORDER_RADIUS,
-  FONT_SIZE,
-  FONTS,
-  MID_BORDER_RADIUS,
-} from '../../../utils/ui-constants';
-import ErrorMessage from '../../ErrorMessage';
 import ImageUploadOptionsSheet from '../../ImageUploadOptionsSheet';
 import PhotosScreenImageContainer from './PhotosScreenImageContainer';
 

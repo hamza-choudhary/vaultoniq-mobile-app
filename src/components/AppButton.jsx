@@ -7,7 +7,7 @@ import {
   View,
 } from 'react-native';
 import {widthPercentageToDP as wp} from 'react-native-responsive-screen';
-import {COLORS, FONT_SIZE, FONTS} from '../utils/ui-constants';
+import {COLORS, FONT_SIZE, FONTS} from '../constants/ui';
 
 const AppButton = ({btnText, onPress, isLoading = false}) => {
   return (

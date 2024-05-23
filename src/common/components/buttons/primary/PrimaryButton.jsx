@@ -1,19 +1,9 @@
+import {DEFAULT_BORDER_RADIUS, FONT_SIZE, FONTS} from '@constants';
 import PropTypes from 'prop-types';
 import {StyleSheet, Text, TouchableOpacity, View} from 'react-native';
-import {
-  DEFAULT_BORDER_RADIUS,
-  FONT_SIZE,
-  FONTS,
-} from '../../utils/ui-constants';
 import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
 
-PrimaryButton.propTypes = {
-  title: PropTypes.string,
-  style: PropTypes.object,
-  icon: PropTypes.any,
-};
-
-export default function PrimaryButton(props) {
+export function PrimaryButton(props) {
   const {title, style, icon, ...properties} = props;
 
   return (
@@ -49,3 +39,9 @@ const styles = StyleSheet.create({
     gap: 5,
   },
 });
+
+PrimaryButton.propTypes = {
+  title: PropTypes.string,
+  style: PropTypes.object,
+  icon: PropTypes.any,
+};

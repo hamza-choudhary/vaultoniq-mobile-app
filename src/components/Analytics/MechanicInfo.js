@@ -1,10 +1,10 @@
-import {StyleSheet, Text, View} from 'react-native';
 import React, {useState} from 'react';
+import {StyleSheet, Text, View} from 'react-native';
+import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
 import IonIcon from 'react-native-vector-icons/Ionicons';
-import {COLORS, FONT_SIZE, MID_SPACING} from '../../utils/ui-constants';
+import {COLORS, FONT_SIZE, MID_SPACING} from '../../constants/ui';
 import Dropdown from '../dropdown/Dropdown';
 import DateItem from './DateItem';
-import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
 
 const MechanicInfo = () => {
   const [currentDate, setCurrentDate] = useState({

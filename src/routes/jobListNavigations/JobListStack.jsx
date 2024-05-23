@@ -3,8 +3,8 @@ import {ROUTES} from '../../constants/routes';
 import AddNotesScreen from '../../screens/batchingScreens/AddNotesScreen';
 import QRScreen from '../../screens/batchingScreens/QRScreen';
 import ReviewScreen from '../../screens/batchingScreens/ReviewScreen';
-import TimerScreen from '../../screens/batchingScreens/TimerScreen';
-import JobListScreen from '../../screens/JobListScreen/JobListScreen';
+import JobListScreen from '../../screens/jobList/JobList';
+import TimerScreen from '../../screens/timer/Timer';
 import JobListTopTabs from './JobListTopTabs';
 
 const Stack = createNativeStackNavigator();

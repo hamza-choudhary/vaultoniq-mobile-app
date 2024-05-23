@@ -1,7 +1,7 @@
 import PropTypes from 'prop-types';
 import {StyleSheet, View} from 'react-native';
-import {WORK_COMPLETED} from '../../constants/constants';
-import {COLORS, DEFAULT_BORDER_RADIUS} from '../../utils/ui-constants';
+import {WORK_COMPLETED} from '../../constants/general';
+import {COLORS, DEFAULT_BORDER_RADIUS} from '../../constants/ui';
 import DropdownListItem from './DropdownListItem';
 
 JobListDropdown.propTypes = {

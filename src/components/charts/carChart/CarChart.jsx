@@ -5,7 +5,7 @@ import {
   heightPercentageToDP as hp,
   widthPercentageToDP as wp,
 } from 'react-native-responsive-screen';
-import {COLORS, FONT_SIZE, FONTS} from '../../../utils/ui-constants';
+import {COLORS, FONT_SIZE, FONTS} from '../../../constants/ui';
 
 CarChart.propTypes = {
   activeIndexes: PropTypes.arrayOf(PropTypes.number).isRequired,

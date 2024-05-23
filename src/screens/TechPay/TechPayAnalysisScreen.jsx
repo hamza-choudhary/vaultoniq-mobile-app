@@ -1,10 +1,10 @@
 import {SafeAreaView, StyleSheet, Text, View} from 'react-native';
 import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
 import MCIcon from 'react-native-vector-icons/MaterialCommunityIcons';
-import BackButton from '../../components/buttons/BackButton';
+import BackButton from '../../common/buttons/back/BackButton';
 import AnalysisBarChart from '../../components/techpay/AnalysisBarChart';
 import CarWorkDone from '../../components/techpay/CarWorkDone';
-import {COLORS, FONT_SIZE, FONTS} from '../../utils/ui-constants';
+import {COLORS, FONT_SIZE, FONTS} from '../../constants/ui';
 
 const DUMMY_FETCH_WEEK = {
   additional: {

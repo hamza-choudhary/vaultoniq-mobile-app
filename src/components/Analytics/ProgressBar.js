@@ -1,7 +1,7 @@
-import {StyleSheet, Text, View} from 'react-native';
 import React from 'react';
-import {COLORS, FONT_SIZE} from '../../utils/ui-constants';
+import {StyleSheet, Text, View} from 'react-native';
 import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
+import {COLORS, FONT_SIZE} from '../../constants/ui';
 
 const ProgressBar = ({value, gap}) => {
   const bgColor =

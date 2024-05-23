@@ -14,7 +14,7 @@ import {
   widthPercentageToDP as wp,
 } from 'react-native-responsive-screen';
 import NavigationButtons from '../../components/NavigationButtons';
-import {COLORS, FONT_SIZE, FONTS, MID_SPACING} from '../../utils/ui-constants';
+import {COLORS, FONT_SIZE, FONTS, MID_SPACING} from '../../constants/ui';
 
 const ReviewScreen = () => {
   return (

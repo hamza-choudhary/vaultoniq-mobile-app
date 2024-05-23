@@ -1,6 +1,6 @@
 import PropTypes from 'prop-types';
 import {Animated, StyleSheet, TouchableOpacity, View} from 'react-native';
-import {COLORS, FONT_SIZE, FONTS} from '../../utils/ui-constants';
+import {COLORS, FONT_SIZE, FONTS} from '../../constants/ui';
 
 JobListTopBar.propTypes = {
   state: PropTypes.object,

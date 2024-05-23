@@ -5,11 +5,8 @@ import {
   heightPercentageToDP as hp,
   widthPercentageToDP as wp,
 } from 'react-native-responsive-screen';
-import {
-  ADDITIONAL_TECH_PAY,
-  ORIGINAL_TECH_PAY,
-} from '../../constants/constants';
-import {DEFAULT_BORDER_RADIUS} from '../../utils/ui-constants';
+import {ADDITIONAL_TECH_PAY, ORIGINAL_TECH_PAY} from '../../constants/general';
+import {DEFAULT_BORDER_RADIUS} from '../../constants/ui';
 import AnalysisBarChartInnerInfo from './AnalysisBarChartInnerInfo';
 
 AnalysisBarChart.propTypes = {

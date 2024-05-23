@@ -1,6 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import axios from 'axios';
-import {ACCESS_TOKEN} from '../constants/constants';
+import {ACCESS_TOKEN} from '../constants/general';
 import {API_ROUTES} from './apiRoutes';
 
 const instance = axios.create({

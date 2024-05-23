@@ -1,14 +1,13 @@
+import {getJobListRequest} from '@api';
+import {ErrorMessage, LoadingSpinner} from '@common/components';
+import {COLORS, FONT_SIZE, FONTS} from '@constants';
+import {JOB_LIST_DUMMY_DATA} from '@constants/dummy-data';
 import axios from 'axios';
 import {useEffect, useState} from 'react';
 import {FlatList, SafeAreaView, StyleSheet, Text, View} from 'react-native';
-import {getJobListRequest} from '../../api';
-import ErrorMessage from '../../components/ErrorMessage';
-import JobListItem from '../../components/jobList/JobListItem';
-import LoadingSpinner from '../../components/LoadingSpinner';
-import {JOB_LIST_DUMMY_DATA} from '../../constants/dummy-data';
-import {COLORS, FONT_SIZE, FONTS} from '../../utils/ui-constants';
+import JobListItem from './components/JobListItem';
 
-export default function JobListScreen() {
+export default function JobList() {
   const [jobList, setJobList] = useState(JOB_LIST_DUMMY_DATA);
   const [error, setError] = useState(null);
   const [isLoading, setIsLoading] = useState(false);

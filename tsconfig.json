@@ -1,3 +1,32 @@
 {
-  "extends": "@react-native/typescript-config/tsconfig.json"
+  "extends": "@react-native/typescript-config/tsconfig.json",
+  "compilerOptions": {
+    "baseUrl": "./" /* Base directory to resolve non-absolute module names. */,
+    "paths": {
+      "@assets/*": ["./src/assets/*"],
+      "@services/*": ["./src/services/*"],
+      // "@utils/*": ["./src/utils/*"],
+      "@screens/*": ["./src/screens/*"],
+      // "@routes/*": ["./src/routes/*"],
+      "@common/*": ["./src/common/*"],
+      "@helpers/*": ["./src/helpers/*"],
+      "@constants/*": ["./src/constants/*"],
+      "@contexts/*": ["./src/contexts/*"],
+      "@api/*": ["./src/api/*"]
+    }
+  },
+  "include": ["./src/**/*"]
+  // "include": [
+  //   "./src/*",
+  //   "./src/assets/*",
+  //   "./src/services/*",
+  //   "./src/utils/*",
+  //   "./src/screens/*",
+  //   "./src/routes/*",
+  //   "./src/common/*",
+  //   "./src/helpers/*",
+  //   "./src/constants/*",
+  //   "./src/contexts/*",
+  //   "./src/api/*"
+  // ]
 }

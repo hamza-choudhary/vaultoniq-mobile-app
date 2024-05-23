@@ -1,5 +1,4 @@
 import {FlatList, SafeAreaView, StyleSheet} from 'react-native';
-import {COLORS, FONT_SIZE} from '../utils/ui-constants';
 import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
 import MechanicInfo from '../components/Analytics/MechanicInfo';
 import OverallEfficeincy from '../components/Analytics/OverallEfficeincy';
@@ -9,6 +8,7 @@ import {
   ANALYTICS_MANUFACTURERS,
   ANALYTICS_MONTHS,
 } from '../constants/dummy-data';
+import {COLORS, FONT_SIZE} from '../constants/ui';
 
 const data = [
   {type: 'MechanicInfo', key: '1'},

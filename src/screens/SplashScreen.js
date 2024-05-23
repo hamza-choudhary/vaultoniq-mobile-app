@@ -1,9 +1,9 @@
-import React, {useEffect} from 'react';
-import {View, StyleSheet, Image} from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {useNavigation} from '@react-navigation/native';
-import {COLORS} from '../utils/ui-constants';
+import React, {useEffect} from 'react';
+import {Image, StyleSheet, View} from 'react-native';
 import {widthPercentageToDP as wp} from 'react-native-responsive-screen';
+import {COLORS} from '../constants/ui';
 
 const SplashScreen = () => {
   const navigation = useNavigation();

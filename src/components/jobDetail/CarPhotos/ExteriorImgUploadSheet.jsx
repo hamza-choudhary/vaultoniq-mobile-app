@@ -4,12 +4,7 @@ import RBSheet from 'react-native-raw-bottom-sheet';
 import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
 import FA6Icon from 'react-native-vector-icons/FontAwesome6';
-import {
-  COLORS,
-  FONT_SIZE,
-  FONTS,
-  MID_SPACING,
-} from '../../../utils/ui-constants';
+import {COLORS, FONT_SIZE, FONTS, MID_SPACING} from '../../../constants/ui';
 
 export default function ExteriorImgUploadSheet({
   refRBSheet,

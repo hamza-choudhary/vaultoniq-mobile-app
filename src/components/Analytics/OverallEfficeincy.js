@@ -1,11 +1,11 @@
 import {StyleSheet, Text, View} from 'react-native';
 
-import {COLORS, FONT_SIZE, MID_SPACING} from '../../utils/ui-constants';
 import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
+import {COLORS, FONT_SIZE, MID_SPACING} from '../../constants/ui';
 import GraphContainer from './GraphContainer';
 
-import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import {useState} from 'react';
+import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 
 const OverallEfficeincy = () => {
   const [currentData, setCurrentData] = useState([

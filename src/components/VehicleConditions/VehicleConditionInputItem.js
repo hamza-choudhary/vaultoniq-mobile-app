@@ -1,3 +1,4 @@
+import React from 'react';
 import {
   StyleSheet,
   Text,
@@ -5,15 +6,14 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
-import React from 'react';
+import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
+import Ionicons from 'react-native-vector-icons/Ionicons';
 import {
   COLORS,
   DEFAULT_BORDER_RADIUS,
   FONT_SIZE,
   FONTS,
-} from '../../utils/ui-constants';
-import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
-import Ionicons from 'react-native-vector-icons/Ionicons';
+} from '../../constants/ui';
 
 const VehicleConditionInputItem = ({label, value, isDateItem, setOpen}) => {
   return (

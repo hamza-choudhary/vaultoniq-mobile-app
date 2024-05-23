@@ -1,8 +1,8 @@
+import {COLORS, FONT_SIZE, FONTS} from '@constants';
 import PropTypes from 'prop-types';
 import {StyleSheet, Text, View} from 'react-native';
-import {COLORS, FONT_SIZE, FONTS} from '../../utils/ui-constants';
 
-export default function ErrorMessage({message}) {
+export function ErrorMessage({message}) {
   if (!message) {
     return null;
   }

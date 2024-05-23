@@ -8,7 +8,7 @@ import {
   FONTS,
   MID_SPACING,
   XSM_SPACING,
-} from '../../utils/ui-constants';
+} from '../../constants/ui';
 
 const LocationSearchHeader = ({value, setValue}) => {
   return (

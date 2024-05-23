@@ -1,11 +1,11 @@
-import {Image, StyleSheet, TouchableOpacity, View} from 'react-native';
 import React from 'react';
-import {COLORS, MID_BORDER_RADIUS} from '../../utils/ui-constants';
+import {Image, StyleSheet, TouchableOpacity, View} from 'react-native';
 import {
   heightPercentageToDP as hp,
   widthPercentageToDP as wp,
 } from 'react-native-responsive-screen';
 import MIcon from 'react-native-vector-icons/MaterialIcons';
+import {COLORS, MID_BORDER_RADIUS} from '../../constants/ui';
 
 const ImageContainer = ({onPress, imageUrl}) => {
   return (

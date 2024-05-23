@@ -1,12 +1,12 @@
 import {useState} from 'react';
 import {SafeAreaView, StyleSheet, View} from 'react-native';
 
-import {COLORS, MID_SPACING} from '../../utils/ui-constants';
-import LocationSearchHeader from './LocationSearchHeader';
-import LocationResultsContent from './LocationResultsContent';
-import LocationSearchResults from './LocationSearchResults';
 import AppTitle from '../../components/AppTitle';
 import ItemSeparator from '../../components/ItemSeparator';
+import {COLORS, MID_SPACING} from '../../constants/ui';
+import LocationResultsContent from './LocationResultsContent';
+import LocationSearchHeader from './LocationSearchHeader';
+import LocationSearchResults from './LocationSearchResults';
 
 const LocationScreen = () => {
   const [value, setValue] = useState('');

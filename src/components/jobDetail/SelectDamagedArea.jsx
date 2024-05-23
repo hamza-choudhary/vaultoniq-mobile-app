@@ -9,7 +9,7 @@ import {
   DEFAULT_BORDER_RADIUS,
   FONT_SIZE,
   FONTS,
-} from '../../utils/ui-constants';
+} from '../../constants/ui';
 import CarChart from '../charts/carChart/CarChart';
 import Dropdown from '../dropdown/Dropdown';
 

@@ -7,7 +7,7 @@ import {
   DEFAULT_BORDER_RADIUS,
   FONT_SIZE,
   FONTS,
-} from '../../utils/ui-constants';
+} from '../../constants/ui';
 
 DropdownListItem.propTypes = {
   part: PropTypes.object,

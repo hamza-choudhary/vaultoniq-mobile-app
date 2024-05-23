@@ -1,13 +1,13 @@
-import {StyleSheet, Text, View} from 'react-native';
 import React from 'react';
+import {StyleSheet, Text, View} from 'react-native';
+import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
 import {
   COLORS,
   DEFAULT_BORDER_RADIUS,
   FONT_SIZE,
   FONTS,
   MID_SPACING,
-} from '../../utils/ui-constants';
-import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
+} from '../../constants/ui';
 
 const VehicleConditionsWrappper = ({children, headerTitle}) => {
   return (

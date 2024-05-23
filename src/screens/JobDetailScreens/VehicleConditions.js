@@ -1,14 +1,14 @@
-import {ScrollView, StyleSheet, View} from 'react-native';
 import React, {useState} from 'react';
-import {COLORS, MID_SPACING} from '../../utils/ui-constants';
-import DriveStatusSection from '../../components/VehicleConditions/Sections/DriveStatusSection';
+import {ScrollView, StyleSheet, View} from 'react-native';
 import ConditionSection from '../../components/VehicleConditions/Sections/ConditionSection';
-import LicensePlateSection from '../../components/VehicleConditions/Sections/LicensePlateSection';
+import DriveStatusSection from '../../components/VehicleConditions/Sections/DriveStatusSection';
 import ExteriorSection from '../../components/VehicleConditions/Sections/ExteriorSection';
-import InteriorSection from '../../components/VehicleConditions/Sections/InteriorSection';
-import OdometerSection from '../../components/VehicleConditions/Sections/OdometerSection';
 import FuelSection from '../../components/VehicleConditions/Sections/FuelSection';
+import InteriorSection from '../../components/VehicleConditions/Sections/InteriorSection';
+import LicensePlateSection from '../../components/VehicleConditions/Sections/LicensePlateSection';
+import OdometerSection from '../../components/VehicleConditions/Sections/OdometerSection';
 import SelectDamagedArea from '../../components/jobDetail/SelectDamagedArea';
+import {COLORS, MID_SPACING} from '../../constants/ui';
 
 const VehicleConditions = () => {
   const [driveStatus, setDriveStatus] = useState('');

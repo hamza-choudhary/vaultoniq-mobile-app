@@ -1,17 +1,17 @@
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import React, {useEffect, useRef, useState} from 'react';
 import {
+  SafeAreaView,
   StyleSheet,
   Text,
-  View,
-  TouchableOpacity,
   TextInput,
-  SafeAreaView,
+  TouchableOpacity,
+  View,
 } from 'react-native';
-import React, {useEffect, useRef, useState} from 'react';
-import {COLORS} from '../../utils/ui-constants';
 import Fa6Icon from 'react-native-vector-icons/FontAwesome6';
 import MCIcon from 'react-native-vector-icons/MaterialCommunityIcons';
 import NavigationButtons from '../../components/NavigationButtons';
-import AsyncStorage from '@react-native-async-storage/async-storage';
+import {COLORS} from '@constants';
 
 const STORAGE_KEY = 'timerData';
 
@@ -31,7 +31,7 @@ const Fa6IconComponent = ({name}) => {
   return <Fa6Icon name={name} size={20} color={'#fff'} />;
 };
 
-const TimerScreen = () => {
+export default function Timer() {
   const [time, setTime] = useState({hours: 0, minutes: 0, seconds: 0});
   const [isRunning, setIsRunning] = useState(false);
   const [initialTime, setInitialTime] = useState(null);
@@ -189,9 +189,7 @@ const TimerScreen = () => {
         )}
     </SafeAreaView>
   );
-};
-
-export default TimerScreen;
+}
 
 const styles = StyleSheet.create({
   container: {

@@ -2,13 +2,13 @@ import PropTypes from 'prop-types';
 import {useState} from 'react';
 import {StyleSheet, Text, TouchableOpacity, View} from 'react-native';
 import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
-import {getStatusIconAndColor} from '../../helpers/getStatusIconAndColor';
 import {
   COLORS,
   DEFAULT_BORDER_RADIUS,
   FONT_SIZE,
   FONTS,
-} from '../../utils/ui-constants';
+} from '../../constants/ui';
+import {getStatusIconAndColor} from '../../helpers/getStatusIconAndColor';
 import JobListDropdown from './JobListDropdown';
 
 JobBatchingItem.propTypes = {

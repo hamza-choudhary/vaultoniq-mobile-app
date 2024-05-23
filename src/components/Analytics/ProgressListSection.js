@@ -1,9 +1,9 @@
-import {FlatList, StyleSheet, Text, View} from 'react-native';
 import React from 'react';
-import {COLORS, FONT_SIZE, MID_SPACING} from '../../utils/ui-constants';
-import {ANALYTICS_MANUFACTURERS} from '../../constants/dummy-data';
-import ProgressBar from './ProgressBar';
+import {FlatList, StyleSheet, Text, View} from 'react-native';
 import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
+import {ANALYTICS_MANUFACTURERS} from '../../constants/dummy-data';
+import {COLORS, FONT_SIZE, MID_SPACING} from '../../constants/ui';
+import ProgressBar from './ProgressBar';
 
 const ByManufacturer = ({title, data}) => {
   return (

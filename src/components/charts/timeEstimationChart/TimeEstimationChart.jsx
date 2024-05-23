@@ -4,13 +4,13 @@ import {
   heightPercentageToDP as hp,
   widthPercentageToDP as wp,
 } from 'react-native-responsive-screen';
-import {TECH_PAY_EXTRA_TIME_ALLOWED} from '../../../constants/constants';
+import {TECH_PAY_EXTRA_TIME_ALLOWED} from '../../../constants/general';
 import {
   COLORS,
   DEFAULT_BORDER_RADIUS,
   FONT_SIZE,
   FONTS,
-} from '../../../utils/ui-constants';
+} from '../../../constants/ui';
 import TechPayBarChartInnerInfo from '../../techpay/TechPayBarChartInnerInfo';
 
 export default function TimeEstimationChart() {

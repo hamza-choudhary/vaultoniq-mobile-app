@@ -1,14 +1,14 @@
+import {PrimaryButton} from '@common/components';
+import {COLORS, FONT_SIZE, FONTS} from '@constants';
 import {SafeAreaView, StyleSheet, View} from 'react-native';
+import {widthPercentageToDP as wp} from 'react-native-responsive-screen';
 import Entypo from 'react-native-vector-icons/Entypo';
 import Fontisto from 'react-native-vector-icons/Fontisto';
 import Octicons from 'react-native-vector-icons/Octicons';
-import PrimaryButton from '../../components/buttons/PrimaryButton';
-import UserInfoCard from '../../components/jobDetail/UserInfoCard';
-import VehicleOverview from '../../components/jobDetail/VehicleOverview';
-import {COLORS, FONT_SIZE, FONTS} from '../../utils/ui-constants';
-import {widthPercentageToDP as wp} from 'react-native-responsive-screen';
+import UserInfoCard from './components/UserInfoCard';
+import VehicleOverview from './components/VehicleOverview';
 
-export default function OverviewScreen() {
+export default function Overview() {
   const DUMMY_DATA = {
     id: 'ro 18398',
     name: '2016 Jeep Grand Cherokee Limited RWD 4d utv',

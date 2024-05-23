@@ -1,6 +1,6 @@
 import PropTypes from 'prop-types';
 import {FlatList, StyleSheet, Text, View} from 'react-native';
-import {COLORS} from '../../utils/ui-constants';
+import {COLORS} from '../../constants/ui';
 
 export default function CarWorkDone({data}) {
   return (

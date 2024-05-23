@@ -1,11 +1,11 @@
 import PropTypes from 'prop-types';
 import {useState} from 'react';
 import {FlatList, SafeAreaView, StyleSheet, Text, View} from 'react-native';
-import PrimaryButton from '../../components/buttons/PrimaryButton';
-import JobListItem from '../../components/jobList/JobListItem';
+import PrimaryButton from '../../common/buttons/primary/PrimaryButton';
 import NavigationButtons from '../../components/NavigationButtons';
 import {JOB_LIST_DUMMY_DATA} from '../../constants/dummy-data';
-import {COLORS, FONT_SIZE, FONTS} from '../../utils/ui-constants';
+import {COLORS, FONT_SIZE, FONTS} from '../../constants/ui';
+import JobListItem from '../jobList/components/JobListItem';
 
 // batchItems = [
 //   {vehicleId: '123', partId: '345'},

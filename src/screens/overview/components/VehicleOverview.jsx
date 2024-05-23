@@ -1,19 +1,7 @@
+import {COLORS, DEFAULT_BORDER_RADIUS, FONT_SIZE, FONTS} from '@constants';
 import PropTypes from 'prop-types';
 import {Image, StyleSheet, Text, View} from 'react-native';
-import {
-  COLORS,
-  DEFAULT_BORDER_RADIUS,
-  FONT_SIZE,
-  FONTS,
-} from '../../utils/ui-constants';
 import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
-
-VehicleOverview.propTypes = {
-  id: PropTypes.string,
-  name: PropTypes.string,
-  vin: PropTypes.string,
-  imgURI: PropTypes.string,
-};
 
 export default function VehicleOverview({id, name, vin, imgURI}) {
   return (
@@ -63,3 +51,10 @@ const styles = StyleSheet.create({
     fontSize: FONT_SIZE.MEDIUM,
   },
 });
+
+VehicleOverview.propTypes = {
+  id: PropTypes.string,
+  name: PropTypes.string,
+  vin: PropTypes.string,
+  imgURI: PropTypes.string,
+};

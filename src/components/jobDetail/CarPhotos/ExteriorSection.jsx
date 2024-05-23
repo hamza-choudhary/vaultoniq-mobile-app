@@ -3,15 +3,15 @@ import {Image, StyleSheet, Text, View} from 'react-native';
 import ImageCropPicker from 'react-native-image-crop-picker';
 import {launchCamera} from 'react-native-image-picker';
 import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
-import {PHOTOS_EXTERIOR} from '../../../constants/constants';
-import {PhotosContext} from '../../../contexts';
-import {ADD_EXTERIOR_IMG} from '../../../contexts/PhotosScreenContext/actionTypesPhotos';
+import {PHOTOS_EXTERIOR} from '../../../constants/general';
 import {
   COLORS,
   DEFAULT_BORDER_RADIUS,
   FONT_SIZE,
   FONTS,
-} from '../../../utils/ui-constants';
+} from '../../../constants/ui';
+import {PhotosContext} from '../../../contexts';
+import {ADD_EXTERIOR_IMG} from '../../../contexts/PhotosScreenContext/actionTypesPhotos';
 import ExteriorImgUploadSheet from './ExteriorImgUploadSheet';
 import PhotosScreenImageContainer from './PhotosScreenImageContainer';
 

@@ -1,18 +1,18 @@
 import {createDrawerNavigator} from '@react-navigation/drawer';
 import {ROUTES} from '../constants/routes';
+import {COLORS} from '../constants/ui';
 import AnalyticsScreen from '../screens/AnalyticsScreen';
 import InstructionsScreen from '../screens/InstructionsScreen';
 import CarPhotosScreen from '../screens/JobDetailScreens/CarPhotosScreen';
 import VehicleConditions from '../screens/JobDetailScreens/VehicleConditions';
+import LocationScreen from '../screens/Location/LocationScreen';
 import TechPayAnalysisScreen from '../screens/TechPay/TechPayAnalysisScreen';
 import TechPayScreen from '../screens/TechPay/TechPayScreen';
 import AddNotesScreen from '../screens/batchingScreens/AddNotesScreen';
 import ReviewScreen from '../screens/batchingScreens/ReviewScreen';
-import TimerScreen from '../screens/batchingScreens/TimerScreen';
-import {COLORS} from '../utils/ui-constants';
+import TimerScreen from '../screens/timer/Timer';
 import JobDetailTopTabs from './JobDetailTopTabs';
 import JobListStack from './jobListNavigations/JobListStack';
-import LocationScreen from '../screens/Location/LocationScreen';
 
 const Drawer = createDrawerNavigator();
 

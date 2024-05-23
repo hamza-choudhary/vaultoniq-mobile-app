@@ -12,7 +12,7 @@ import {
   DEFAULT_BORDER_RADIUS,
   FONT_SIZE,
   FONTS,
-} from '../../utils/ui-constants';
+} from '../../constants/ui';
 
 Dropdown.propTypes = {
   data: PropTypes.array,

@@ -1,13 +1,15 @@
 import {useState} from 'react';
 import {StyleSheet, Text, View} from 'react-native';
-import {TouchableOpacity} from 'react-native-gesture-handler';
 import DatePicker from 'react-native-date-picker';
-import {GestureHandlerRootView} from 'react-native-gesture-handler';
+import {
+  GestureHandlerRootView,
+  TouchableOpacity,
+} from 'react-native-gesture-handler';
 import {
   heightPercentageToDP as hp,
   widthPercentageToDP as wp,
 } from 'react-native-responsive-screen';
-import {COLORS, FONT_SIZE, MID_BORDER_RADIUS} from '../../utils/ui-constants';
+import {COLORS, FONT_SIZE, MID_BORDER_RADIUS} from '../../constants/ui';
 const DateItem = ({
   periodName,
   date,

@@ -3,9 +3,9 @@ import {SafeAreaView, ScrollView, StyleSheet, View} from 'react-native';
 import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
 import ExteriorSection from '../../components/jobDetail/CarPhotos/ExteriorSection';
 import PhotosSection from '../../components/jobDetail/CarPhotos/PhotosSection';
-import {PHOTOS_DAMAGED, PHOTOS_INTERIOR} from '../../constants/constants';
+import {PHOTOS_DAMAGED, PHOTOS_INTERIOR} from '../../constants/general';
+import {COLORS} from '../../constants/ui';
 import {PhotosScreenContext} from '../../contexts';
-import {COLORS} from '../../utils/ui-constants';
 
 export default function CarPhotosScreen() {
   return (

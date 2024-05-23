@@ -1,14 +1,14 @@
-import {StyleSheet, Text, TouchableOpacity, View} from 'react-native';
 import React from 'react';
-import VehicleConditionsWrappper from '../VehicleConditionsWrappper';
+import {StyleSheet, Text, TouchableOpacity, View} from 'react-native';
+import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
 import {
   COLORS,
   FONT_SIZE,
   FONTS,
   MID_BORDER_RADIUS,
   MID_SPACING,
-} from '../../../utils/ui-constants';
-import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
+} from '../../../constants/ui';
+import VehicleConditionsWrappper from '../VehicleConditionsWrappper';
 
 const DriveStatusSection = ({driveStatus, setDriveStatus}) => {
   return (

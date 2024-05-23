@@ -6,8 +6,8 @@ import CarPhotosScreen from '../screens/JobDetailScreens/CarPhotosScreen';
 import EstimateScreen from '../screens/JobDetailScreens/EstimateScreen';
 import JobDetailPartsScreen from '../screens/JobDetailScreens/JobDetailPartsScreen';
 import OptionScreen from '../screens/JobDetailScreens/OptionScreen';
-import OverviewScreen from '../screens/JobDetailScreens/OverviewScreen';
 import VehicleScreen from '../screens/JobDetailScreens/VehicleScreen';
+import OverviewScreen from '../screens/overview/Overview';
 
 const TopTabs = createMaterialTopTabNavigator();
 
