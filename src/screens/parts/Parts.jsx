@@ -4,7 +4,7 @@ import {FlatList, SafeAreaView, StyleSheet, Text, View} from 'react-native';
 import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
 import JobDetailPartItem from './components/JobDetailPartItem';
 
-export default function Parts(params) {
+export default function Parts() {
   return (
     <SafeAreaView style={styles.container}>
       <View style={styles.innerContainer}>

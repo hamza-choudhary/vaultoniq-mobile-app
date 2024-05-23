@@ -1,11 +1,12 @@
+import {COLORS, FONT_SIZE, FONTS} from '@constants';
 import {SafeAreaView, StyleSheet, Text, View} from 'react-native';
 import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
 import CarIcon from 'react-native-vector-icons/FontAwesome5';
-import BackButton from '../../common/buttons/back/BackButton';
-import TimeEstimationChart from '../../components/charts/timeEstimationChart/TimeEstimationChart';
-import {COLORS, FONT_SIZE, FONTS} from '../../constants/ui';
 
-export default function TechPayScreen(params) {
+import {BackButton} from '@common/components';
+import TimeEstimationChart from './components/TimeEstimationChart';
+
+export default function TechPay() {
   return (
     <SafeAreaView style={styles.container}>
       <View style={styles.heading}>

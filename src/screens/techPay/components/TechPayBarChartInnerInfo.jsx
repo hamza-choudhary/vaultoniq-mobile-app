@@ -1,8 +1,8 @@
+import {COLORS, FONTS} from '@constants';
 import {StyleSheet, Text, View} from 'react-native';
 import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
 import ClipboardIcon from 'react-native-vector-icons/MaterialCommunityIcons';
 import StopWatchIcon from 'react-native-vector-icons/Octicons';
-import {COLORS, FONT_SIZE, FONTS} from '../../constants/ui';
 
 export default function TechPayBarChartInnerInfo(item, index) {
   const {data} = item;

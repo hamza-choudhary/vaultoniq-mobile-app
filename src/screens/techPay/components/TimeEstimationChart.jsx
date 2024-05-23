@@ -1,17 +1,17 @@
+import {
+  COLORS,
+  DEFAULT_BORDER_RADIUS,
+  FONT_SIZE,
+  FONTS,
+  TECH_PAY_EXTRA_TIME_ALLOWED,
+} from '@constants';
 import {StyleSheet, View} from 'react-native';
 import {BarChart} from 'react-native-gifted-charts';
 import {
   heightPercentageToDP as hp,
   widthPercentageToDP as wp,
 } from 'react-native-responsive-screen';
-import {TECH_PAY_EXTRA_TIME_ALLOWED} from '../../../constants/general';
-import {
-  COLORS,
-  DEFAULT_BORDER_RADIUS,
-  FONT_SIZE,
-  FONTS,
-} from '../../../constants/ui';
-import TechPayBarChartInnerInfo from '../../techpay/TechPayBarChartInnerInfo';
+import TechPayBarChartInnerInfo from './TechPayBarChartInnerInfo';
 
 export default function TimeEstimationChart() {
   const DUMMY_FETCH = {
