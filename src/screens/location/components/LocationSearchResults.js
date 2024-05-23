@@ -1,8 +1,7 @@
+import {ItemSeparator} from '@common/components';
+import {MID_SPACING} from '@constants';
 import React from 'react';
-import {FlatList, StyleSheet, Text, View} from 'react-native';
-import AppTitle from '../../components/AppTitle';
-import ItemSeparator from '../../components/ItemSeparator';
-import {COLORS, MID_SPACING, XSM_SPACING} from '../../constants/ui';
+import {FlatList, StyleSheet, View} from 'react-native';
 import LocationSearchResultItem from './LocationSearchResultItem';
 
 const CAR_DATA = [

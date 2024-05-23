@@ -1,11 +1,9 @@
+import {COLORS, XSM_SPACING} from '@constants';
 import {StyleSheet, View} from 'react-native';
-import {COLORS, XSM_SPACING} from '../constants/ui';
 
-const ItemSeparator = () => {
+export function ItemSeparator() {
   return <View style={styles.separator} />;
-};
-
-export default ItemSeparator;
+}
 
 const styles = StyleSheet.create({
   separator: {

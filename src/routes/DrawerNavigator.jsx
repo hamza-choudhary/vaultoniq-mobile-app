@@ -5,7 +5,7 @@ import ReviewScreen from '../screens/batchJobs/ReviewScreen';
 import AnalyticsScreen from '../screens/efficiency/Efficiency';
 import InstructionsScreen from '../screens/instructions/Instructions';
 import VehicleConditions from '../screens/JobDetailScreens/VehicleConditions';
-import LocationScreen from '../screens/Location/LocationScreen';
+import LocationScreen from '../screens/location/Location';
 import AddNotesScreen from '../screens/notes/Notes';
 import CarPhotosScreen from '../screens/photos/Photos';
 import TechPayScreen from '../screens/techPay/TechPay';

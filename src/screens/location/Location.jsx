@@ -1,14 +1,12 @@
+import {AppTitle, ItemSeparator} from '@common/components';
+import {COLORS, MID_SPACING} from '@constants';
 import {useState} from 'react';
 import {SafeAreaView, StyleSheet, View} from 'react-native';
+import LocationResultsContent from './components/LocationResultsContent';
+import LocationSearchHeader from './components/LocationSearchHeader';
+import LocationSearchResults from './components/LocationSearchResults';
 
-import AppTitle from '../../components/AppTitle';
-import ItemSeparator from '../../components/ItemSeparator';
-import {COLORS, MID_SPACING} from '../../constants/ui';
-import LocationResultsContent from './LocationResultsContent';
-import LocationSearchHeader from './LocationSearchHeader';
-import LocationSearchResults from './LocationSearchResults';
-
-const LocationScreen = () => {
+export default function Location() {
   const [value, setValue] = useState('');
   return (
     <SafeAreaView style={styles.container}>
@@ -21,9 +19,7 @@ const LocationScreen = () => {
       <LocationSearchResults />
     </SafeAreaView>
   );
-};
-
-export default LocationScreen;
+}
 
 const styles = StyleSheet.create({
   container: {

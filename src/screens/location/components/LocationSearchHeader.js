@@ -1,6 +1,3 @@
-import {StyleSheet, TextInput, View} from 'react-native';
-import AntIcons from 'react-native-vector-icons/AntDesign';
-
 import {
   COLORS,
   DEFAULT_BORDER_RADIUS,
@@ -8,7 +5,9 @@ import {
   FONTS,
   MID_SPACING,
   XSM_SPACING,
-} from '../../constants/ui';
+} from '@constants';
+import {StyleSheet, TextInput, View} from 'react-native';
+import AntIcons from 'react-native-vector-icons/AntDesign';
 
 const LocationSearchHeader = ({value, setValue}) => {
   return (

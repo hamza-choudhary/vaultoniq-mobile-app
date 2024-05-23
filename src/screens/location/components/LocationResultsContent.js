@@ -1,8 +1,8 @@
+import {AppDescription} from '@common/components';
+import {COLORS, FONT_SIZE, FONTS, MID_SPACING} from '@constants';
 import React from 'react';
 import {StyleSheet, Text, View} from 'react-native';
 import AntIcons from 'react-native-vector-icons/AntDesign';
-import AppDescription from '../../components/AppDescription';
-import {COLORS, FONT_SIZE, FONTS, MID_SPACING} from '../../constants/ui';
 
 const LocationResultsContent = ({resultsCount}) => {
   return (
