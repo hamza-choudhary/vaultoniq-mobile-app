@@ -1,12 +1,11 @@
-import AsyncStorage from '@react-native-async-storage/async-storage';
+import {AppButton} from '@common/components';
+import {COLORS, FONT_SIZE, FONTS} from '@constants';
 import {useNavigation} from '@react-navigation/native';
 import React from 'react';
 import {Image, StyleSheet, Text, View} from 'react-native';
 import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
 import MCIcon from 'react-native-vector-icons/MaterialCommunityIcons';
 import Icon from 'react-native-vector-icons/MaterialIcons';
-import AppButton from '../common/components/buttons/appBtn/AppButton';
-import {COLORS, FONT_SIZE, FONTS} from '../constants/ui';
 const listIconSize = 16;
 const listIconColor = COLORS.WHITE;
 const listItems = [
@@ -78,8 +77,6 @@ const ListItem = ({icon, content}) => {
           width: '90%',
           fontSize: FONT_SIZE.BASE,
           fontFamily: FONTS.BOLD,
-          // fontWeight: '800',
-          // fontSize: 16,
         }}>
         {content}
       </Text>
@@ -87,13 +84,8 @@ const ListItem = ({icon, content}) => {
   );
 };
 
-const InstructionsScreen = () => {
+export default function Instructions() {
   const navigation = useNavigation();
-  // useEffect(() => {
-  //   setTimeout(() => {
-  //     navigation.replace('CarPhotosScreen');
-  //   }, 3000);
-  // }, []);
 
   const renderItem = ({item}) => {
     return <ListItem icon={item.icon} content={item.content} />;
@@ -102,10 +94,7 @@ const InstructionsScreen = () => {
   return (
     <View style={styles.container}>
       <View style={styles.header}>
-        <Image
-          // style={{width: '100%', height: '50%', objectFit: 'contain'}}
-          source={require('../assets/superior-auto-image-logo-new.png')}
-        />
+        <Image source={require('../assets/superior-auto-image-logo-new.png')} />
         <View style={styles.headerTitleContainer}>
           <Icon name="phonelink-ring" size={hp(3.25)} color={COLORS.WHITE} />
           <Text style={styles.headerTitle}> Virtual Estimator</Text>
@@ -115,11 +104,6 @@ const InstructionsScreen = () => {
         </Text>
       </View>
       <View style={styles.content}>
-        {/* <FlatList
-          data={listItems}
-          renderItem={renderItem}
-          keyExtractor={item => item.key}
-        /> */}
         {listItems.map(item => (
           <ListItem key={item.key} icon={item.icon} content={item.content} />
         ))}
@@ -130,7 +114,7 @@ const InstructionsScreen = () => {
       />
     </View>
   );
-};
+}
 
 const styles = StyleSheet.create({
   container: {
@@ -150,14 +134,11 @@ const styles = StyleSheet.create({
     gap: 7,
   },
   headerTitle: {
-    // fontSize: 24,
-    // fontWeight: '600',
     fontFamily: FONTS.BOLD,
     fontSize: FONT_SIZE.LARGE,
     color: COLORS.WHITE,
   },
   headerSubtitle: {
-    // fontSize: 18,
     fontSize: FONT_SIZE.MEDIUM,
     fontFamily: FONTS.BASE,
     color: COLORS.WHITE,
@@ -165,10 +146,7 @@ const styles = StyleSheet.create({
   },
   content: {
     flex: 1,
-    // alignItems: 'center',
     justifyContent: 'center',
     gap: 25,
   },
 });
-
-export default InstructionsScreen;

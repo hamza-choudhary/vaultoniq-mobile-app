@@ -1,17 +1,16 @@
-import AsyncStorage from '@react-native-async-storage/async-storage';
+import {COLORS} from '@constants';
 import {useNavigation} from '@react-navigation/native';
 import React, {useEffect} from 'react';
 import {Image, StyleSheet, View} from 'react-native';
 import {widthPercentageToDP as wp} from 'react-native-responsive-screen';
-import {COLORS} from '../constants/ui';
 
-const SplashScreen = () => {
+export default function Splash() {
   const navigation = useNavigation();
   useEffect(() => {
     setTimeout(() => {
       navigation.replace('LoginScreen');
     }, 3000);
-  }, []);
+  }, [navigation]);
 
   return (
     <View style={styles.container}>
@@ -21,7 +20,7 @@ const SplashScreen = () => {
       />
     </View>
   );
-};
+}
 
 const styles = StyleSheet.create({
   container: {
@@ -35,5 +34,3 @@ const styles = StyleSheet.create({
     objectFit: 'contain',
   },
 });
-
-export default SplashScreen;

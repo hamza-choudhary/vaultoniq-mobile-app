@@ -3,7 +3,7 @@ import {ROUTES} from '../constants/routes';
 import {COLORS} from '../constants/ui';
 import ReviewScreen from '../screens/batchJobs/ReviewScreen';
 import AnalyticsScreen from '../screens/efficiency/Efficiency';
-import InstructionsScreen from '../screens/InstructionsScreen';
+import InstructionsScreen from '../screens/instructions/Instructions';
 import VehicleConditions from '../screens/JobDetailScreens/VehicleConditions';
 import LocationScreen from '../screens/Location/LocationScreen';
 import AddNotesScreen from '../screens/notes/Notes';

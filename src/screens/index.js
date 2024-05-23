@@ -1,5 +1,6 @@
 export {default as BatchJobs} from './batchJobs/BatchJobs';
 export {default as Efficiency} from './efficiency/Efficiency';
+export {default as Instructions} from './instructions/Instructions';
 export {default as JobList} from './jobList/JobList';
 export {default as Login} from './login/Login';
 export {default as Notes} from './notes/Notes';
@@ -10,6 +11,7 @@ export {default as Photos} from './photos/Photos';
 export {default as QR} from './qr/QR';
 export {default as QualityControl} from './qualityControl/QualityControl';
 export {default as Review} from './review/Review';
+export {default as Splash} from './splash/Splash';
 export {default as TechPay} from './techPay/TechPay';
 export {default as TechPayBulk} from './techPayBulk/TechPayBulk';
 export {default as Timer} from './timer/Timer';
