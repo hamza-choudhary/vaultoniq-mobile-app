@@ -1,13 +1,11 @@
+import {COLORS, FONT_SIZE, MID_SPACING} from '@constants';
+import {useState} from 'react';
 import {StyleSheet, Text, View} from 'react-native';
-
 import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
-import {COLORS, FONT_SIZE, MID_SPACING} from '../../constants/ui';
+import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import GraphContainer from './GraphContainer';
 
-import {useState} from 'react';
-import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
-
-const OverallEfficeincy = () => {
+export default function OverallEfficiency() {
   const [currentData, setCurrentData] = useState([
     {
       value: 100,
@@ -121,15 +119,10 @@ const OverallEfficeincy = () => {
       </View>
     </View>
   );
-};
-
-export default OverallEfficeincy;
+}
 
 const styles = StyleSheet.create({
   container: {
-    // flex: 1,
-    // height: hp(62),
-    backgroundColor: 'red',
     backgroundColor: COLORS.BG_BASE,
     padding: MID_SPACING,
   },

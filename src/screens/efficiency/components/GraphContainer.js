@@ -1,10 +1,7 @@
+import {COLORS, FONT_SIZE} from '@constants';
 import {StyleSheet, Text, View} from 'react-native';
 import {LineChart} from 'react-native-gifted-charts';
-import {
-  heightPercentageToDP as hp,
-  widthPercentageToDP as wp,
-} from 'react-native-responsive-screen';
-import {COLORS, FONT_SIZE} from '../../constants/ui';
+import {widthPercentageToDP as wp} from 'react-native-responsive-screen';
 import ProgressBar from './ProgressBar';
 
 const GraphContainer = ({label, data, color, value}) => {

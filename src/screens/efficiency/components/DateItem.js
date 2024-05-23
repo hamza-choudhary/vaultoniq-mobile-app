@@ -1,3 +1,4 @@
+import {COLORS, FONT_SIZE, MID_BORDER_RADIUS} from '@constants';
 import {useState} from 'react';
 import {StyleSheet, Text, View} from 'react-native';
 import DatePicker from 'react-native-date-picker';
@@ -9,14 +10,14 @@ import {
   heightPercentageToDP as hp,
   widthPercentageToDP as wp,
 } from 'react-native-responsive-screen';
-import {COLORS, FONT_SIZE, MID_BORDER_RADIUS} from '../../constants/ui';
-const DateItem = ({
+
+export default function DateItem({
   periodName,
   date,
   setDate,
   formattedDate,
   setFormattedDate,
-}) => {
+}) {
   const [open, setOpen] = useState(false);
   const [dateType, setDateType] = useState('start');
 
@@ -78,9 +79,7 @@ const DateItem = ({
       />
     </GestureHandlerRootView>
   );
-};
-
-export default DateItem;
+}
 
 const styles = StyleSheet.create({
   container: {},

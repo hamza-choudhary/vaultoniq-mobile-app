@@ -1,18 +1,17 @@
-import {FlatList, SafeAreaView, StyleSheet} from 'react-native';
-import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
-import MechanicInfo from '../components/Analytics/MechanicInfo';
-import OverallEfficeincy from '../components/Analytics/OverallEfficeincy';
-import ProgressListSection from '../components/Analytics/ProgressListSection';
+import {COLORS} from '@constants';
 import {
   ANALYTICS_DAYS,
   ANALYTICS_MANUFACTURERS,
   ANALYTICS_MONTHS,
-} from '../constants/dummy-data';
-import {COLORS, FONT_SIZE} from '../constants/ui';
+} from '@constants/dummy-data';
+import {FlatList, SafeAreaView, StyleSheet} from 'react-native';
+import MechanicInfo from './components/MechanicInfo';
+import OverallEfficiency from './components/OverallEfficiency';
+import ProgressListSection from './components/ProgressListSection';
 
 const data = [
   {type: 'MechanicInfo', key: '1'},
-  {type: 'OverallEfficeincy', key: '2'},
+  {type: 'OverallEfficiency', key: '2'},
   {type: 'Manufacturer', key: '3'},
   {type: 'Month', key: '4'},
   {type: 'Day', key: '5'},
@@ -22,8 +21,8 @@ const renderItem = ({item}) => {
   switch (item.type) {
     case 'MechanicInfo':
       return <MechanicInfo />;
-    case 'OverallEfficeincy':
-      return <OverallEfficeincy title={'Interior'} />;
+    case 'OverallEfficiency':
+      return <OverallEfficiency title={'Interior'} />;
     case 'Manufacturer':
       return (
         <ProgressListSection
@@ -45,7 +44,7 @@ const renderItem = ({item}) => {
   }
 };
 
-export default function AnalyticsScreen() {
+export default function Efficiency() {
   return (
     <SafeAreaView style={styles.container}>
       <FlatList

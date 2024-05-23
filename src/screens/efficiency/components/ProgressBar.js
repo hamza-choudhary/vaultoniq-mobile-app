@@ -1,9 +1,9 @@
+import {COLORS, FONT_SIZE} from '@constants';
 import React from 'react';
 import {StyleSheet, Text, View} from 'react-native';
 import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
-import {COLORS, FONT_SIZE} from '../../constants/ui';
 
-const ProgressBar = ({value, gap}) => {
+export default function ProgressBar({value, gap}) {
   const bgColor =
     value < 200 ? (value < 100 ? '#831f18' : '#e1c850') : 'rgb(84,219,23)';
   return (
@@ -28,9 +28,7 @@ const ProgressBar = ({value, gap}) => {
       </View>
     </View>
   );
-};
-
-export default ProgressBar;
+}
 
 const styles = StyleSheet.create({
   container: {

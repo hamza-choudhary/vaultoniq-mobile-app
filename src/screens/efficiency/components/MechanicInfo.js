@@ -1,12 +1,12 @@
+import {Dropdown} from '@common/components';
+import {COLORS, FONT_SIZE, MID_SPACING} from '@constants';
 import React, {useState} from 'react';
 import {StyleSheet, Text, View} from 'react-native';
 import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
 import IonIcon from 'react-native-vector-icons/Ionicons';
-import Dropdown from '../../common/components/dropdown/Dropdown';
-import {COLORS, FONT_SIZE, MID_SPACING} from '../../constants/ui';
 import DateItem from './DateItem';
 
-const MechanicInfo = () => {
+export default function MechanicInfo() {
   const [currentDate, setCurrentDate] = useState({
     start: new Date(),
     end: new Date(),
@@ -63,9 +63,7 @@ const MechanicInfo = () => {
       </View>
     </View>
   );
-};
-
-export default MechanicInfo;
+}
 
 const styles = StyleSheet.create({
   container: {
