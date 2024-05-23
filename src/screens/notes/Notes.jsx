@@ -1,11 +1,11 @@
+import {NavigationButtons} from '@common/components';
+import {COLORS, FONT_SIZE, FONTS} from '@constants';
 import React, {useState} from 'react';
-import {StyleSheet, Text, TextInput, View} from 'react-native';
-import NavigationButtons from '../../components/NavigationButtons';
-import {COLORS, FONT_SIZE, FONTS} from '../../constants/ui';
+import {StyleSheet, TextInput, View} from 'react-native';
 
-const AddNotesScreen = () => {
+export default function Notes() {
   const [value, setValue] = useState('');
-  console.log('value === ', value);
+
   return (
     <View style={styles.container}>
       <TextInput
@@ -20,9 +20,7 @@ const AddNotesScreen = () => {
       <NavigationButtons />
     </View>
   );
-};
-
-export default AddNotesScreen;
+}
 
 const styles = StyleSheet.create({
   container: {
