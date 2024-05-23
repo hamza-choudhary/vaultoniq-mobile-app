@@ -1,0 +1,1 @@
+export {bottomNavConfig} from './bottomNavConfig';

@@ -1,9 +1,8 @@
+import {COLORS, ROUTES} from '@constants';
 import {StyleSheet, Text} from 'react-native';
 import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
 import IonIcon from 'react-native-vector-icons/Ionicons';
 import MCIcon from 'react-native-vector-icons/MaterialCommunityIcons';
-import {ROUTES} from '../constants/routes';
-import {COLORS} from '../constants/ui';
 
 export function bottomNavConfig(route) {
   return {
