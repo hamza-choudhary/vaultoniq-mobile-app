@@ -1,3 +1,5 @@
+import {NavigationButtons} from '@common/components';
+import {COLORS, FONT_SIZE, FONTS, MID_SPACING} from '@constants';
 import React from 'react';
 import {
   Image,
@@ -13,10 +15,8 @@ import {
   heightPercentageToDP as hp,
   widthPercentageToDP as wp,
 } from 'react-native-responsive-screen';
-import NavigationButtons from '../../components/NavigationButtons';
-import {COLORS, FONT_SIZE, FONTS, MID_SPACING} from '../../constants/ui';
 
-const ReviewScreen = () => {
+export default function Review() {
   return (
     <SafeAreaView style={styles.container}>
       <View style={styles.sectionsContainer}>
@@ -97,9 +97,7 @@ const ReviewScreen = () => {
       <NavigationButtons primaryBtnText="Submit Report" />
     </SafeAreaView>
   );
-};
-
-export default ReviewScreen;
+}
 
 const styles = StyleSheet.create({
   container: {
