@@ -1,13 +1,7 @@
+import {COLORS, DEFAULT_BORDER_RADIUS} from '@constants';
 import PropTypes from 'prop-types';
 import {StyleSheet, View} from 'react-native';
-import {WORK_COMPLETED} from '../../constants/general';
-import {COLORS, DEFAULT_BORDER_RADIUS} from '../../constants/ui';
 import DropdownListItem from './DropdownListItem';
-
-JobListDropdown.propTypes = {
-  item: PropTypes.object,
-  setBatchItems: PropTypes.func,
-};
 
 export default function JobListDropdown({item, setBatchItems}) {
   const {id, parts} = item;
@@ -60,3 +54,8 @@ const styles = StyleSheet.create({
     borderBottomWidth: 1,
   },
 });
+
+JobListDropdown.propTypes = {
+  item: PropTypes.object,
+  setBatchItems: PropTypes.func,
+};

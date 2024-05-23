@@ -1,3 +1,4 @@
+export {default as BatchJobs} from './batchJobs/BatchJobs';
 export {default as Efficiency} from './efficiency/Efficiency';
 export {default as JobList} from './jobList/JobList';
 export {default as Notes} from './notes/Notes';

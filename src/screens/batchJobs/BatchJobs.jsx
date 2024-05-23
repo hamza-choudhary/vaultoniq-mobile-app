@@ -1,18 +1,17 @@
+import {PrimaryButton} from '@common/components';
+import {COLORS, FONT_SIZE, FONTS} from '@constants';
+import {JOB_LIST_DUMMY_DATA} from '@constants/dummy-data';
 import PropTypes from 'prop-types';
 import {useState} from 'react';
-import {FlatList, SafeAreaView, StyleSheet, Text, View} from 'react-native';
-import PrimaryButton from '../../common/buttons/primary/PrimaryButton';
-import NavigationButtons from '../../components/NavigationButtons';
-import {JOB_LIST_DUMMY_DATA} from '../../constants/dummy-data';
-import {COLORS, FONT_SIZE, FONTS} from '../../constants/ui';
-import JobListItem from '../jobList/components/JobListItem';
+import {FlatList, SafeAreaView, StyleSheet, View} from 'react-native';
+import BatchingItem from './components/BatchingItem';
 
 // batchItems = [
 //   {vehicleId: '123', partId: '345'},
 //   {vehicleId: '456', partId: '333'},
 // ];
 
-export default function JobListPrimeScreen() {
+export default function BatchJobs() {
   const [batchItems, setBatchItems] = useState([]);
 
   return (
@@ -21,7 +20,7 @@ export default function JobListPrimeScreen() {
         data={JOB_LIST_DUMMY_DATA}
         keyExtractor={item => item.id}
         renderItem={({item}) => (
-          <JobListItem item={item} setBatchItems={setBatchItems} />
+          <BatchingItem item={item} setBatchItems={setBatchItems} />
         )}
       />
       {/* TODO: handle functionality for batching */}

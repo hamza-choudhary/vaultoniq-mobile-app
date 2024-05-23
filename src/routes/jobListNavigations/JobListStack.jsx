@@ -1,6 +1,6 @@
 import {createNativeStackNavigator} from '@react-navigation/native-stack';
 import {ROUTES} from '../../constants/routes';
-import ReviewScreen from '../../screens/batchingScreens/ReviewScreen';
+import ReviewScreen from '../../screens/batchJobs/ReviewScreen';
 import JobListScreen from '../../screens/jobList/JobList';
 import AddNotesScreen from '../../screens/notes/Notes';
 import QRScreen from '../../screens/qr/QR';

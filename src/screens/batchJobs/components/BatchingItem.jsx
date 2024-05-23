@@ -1,22 +1,12 @@
+import {COLORS, DEFAULT_BORDER_RADIUS, FONT_SIZE, FONTS} from '@constants';
+import {getStatusIconAndColor} from '@helpers';
 import PropTypes from 'prop-types';
 import {useState} from 'react';
 import {StyleSheet, Text, TouchableOpacity, View} from 'react-native';
 import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
-import {
-  COLORS,
-  DEFAULT_BORDER_RADIUS,
-  FONT_SIZE,
-  FONTS,
-} from '../../constants/ui';
-import {getStatusIconAndColor} from '../../helpers/getStatusIconAndColor';
 import JobListDropdown from './JobListDropdown';
 
-JobBatchingItem.propTypes = {
-  item: PropTypes.object,
-  setBatchItems: PropTypes.func,
-};
-
-export default function JobBatchingItem({item, setBatchItems}) {
+export default function BatchingItem({item, setBatchItems}) {
   const [isShowDropdown, setIsShowDropdown] = useState(false);
   const {id, name, color, workType, status} = item;
   const {Icon, iconBackground} = getStatusIconAndColor(status);
@@ -111,3 +101,8 @@ const styles = StyleSheet.create({
     borderBottomWidth: 0,
   },
 });
+
+BatchingItem.propTypes = {
+  item: PropTypes.object,
+  setBatchItems: PropTypes.func,
+};

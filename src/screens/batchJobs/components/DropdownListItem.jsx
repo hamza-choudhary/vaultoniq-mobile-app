@@ -1,19 +1,8 @@
+import {COLORS, DEFAULT_BORDER_RADIUS, FONT_SIZE, FONTS} from '@constants';
 import PropTypes from 'prop-types';
 import {useState} from 'react';
 import {StyleSheet, Text, TouchableOpacity, View} from 'react-native';
 import ArrowIcon from 'react-native-vector-icons/MaterialIcons';
-import {
-  COLORS,
-  DEFAULT_BORDER_RADIUS,
-  FONT_SIZE,
-  FONTS,
-} from '../../constants/ui';
-
-DropdownListItem.propTypes = {
-  part: PropTypes.object,
-  batchHandler: PropTypes.func,
-  isLastItem: PropTypes.bool,
-};
 
 export default function DropdownListItem({part, isLastItem}) {
   const [isSelected, setIsSelected] = useState(false);
@@ -81,3 +70,9 @@ const styles = StyleSheet.create({
     borderBottomEndRadius: DEFAULT_BORDER_RADIUS - 2,
   },
 });
+
+DropdownListItem.propTypes = {
+  part: PropTypes.object,
+  batchHandler: PropTypes.func,
+  isLastItem: PropTypes.bool,
+};

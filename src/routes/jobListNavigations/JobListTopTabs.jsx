@@ -1,9 +1,9 @@
 import {createMaterialTopTabNavigator} from '@react-navigation/material-top-tabs';
 import JobListTopBar from '../../components/jobList/JobListTopBar';
 import {ROUTES} from '../../constants/routes';
-import JobListBuffScreen from '../../screens/batchingScreens/JobListBuffScreen';
-import JobListPaintScreen from '../../screens/batchingScreens/JobListPaintScreen';
-import JobListPrimeScreen from '../../screens/batchingScreens/JobListPrimeScreen';
+import JobListBuffScreen from '../../screens/batchJobs/JobListBuffScreen';
+import JobListPaintScreen from '../../screens/batchJobs/JobListPaintScreen';
+import JobListPrimeScreen from '../../screens/batchJobs/BatchJobs';
 
 const TopTabs = createMaterialTopTabNavigator();
 
