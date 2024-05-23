@@ -7,4 +7,5 @@ export {default as Photos} from './photos/Photos';
 export {default as QualityControl} from './qualityControl/QualityControl';
 export {default as Review} from './review/Review';
 export {default as TechPay} from './techPay/TechPay';
+export {default as TechPayBulk} from './techPayBulk/TechPayBulk';
 export {default as Timer} from './timer/Timer';

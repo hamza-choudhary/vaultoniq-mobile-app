@@ -1,19 +1,13 @@
-import PropTypes from 'prop-types';
-import {StyleSheet, Text, View} from 'react-native';
-import LinearGradient from 'react-native-linear-gradient';
-import {ADDITIONAL_TECH_PAY} from '../../constants/general';
 import {
+  ADDITIONAL_TECH_PAY,
   COLORS,
   DEFAULT_BORDER_RADIUS,
   FONT_SIZE,
   FONTS,
-} from '../../constants/ui';
-
-AnalysisBarChartInnerInfo.propTypes = {
-  title: PropTypes.string.isRequired,
-  hours: PropTypes.number.isRequired,
-  rate: PropTypes.number.isRequired,
-};
+} from '@constants';
+import PropTypes from 'prop-types';
+import {StyleSheet, Text, View} from 'react-native';
+import LinearGradient from 'react-native-linear-gradient';
 
 export default function AnalysisBarChartInnerInfo({title, hours, rate}) {
   let gradientColor = COLORS.BAR_BLACK_GRADIENT;
@@ -62,3 +56,9 @@ const styles = StyleSheet.create({
     borderRadius: DEFAULT_BORDER_RADIUS,
   },
 });
+
+AnalysisBarChartInnerInfo.propTypes = {
+  title: PropTypes.string.isRequired,
+  hours: PropTypes.number.isRequired,
+  rate: PropTypes.number.isRequired,
+};

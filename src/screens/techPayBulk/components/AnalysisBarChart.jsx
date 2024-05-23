@@ -1,3 +1,8 @@
+import {
+  ADDITIONAL_TECH_PAY,
+  DEFAULT_BORDER_RADIUS,
+  ORIGINAL_TECH_PAY,
+} from '@constants';
 import PropTypes from 'prop-types';
 import {Text} from 'react-native';
 import {BarChart} from 'react-native-gifted-charts';
@@ -5,13 +10,7 @@ import {
   heightPercentageToDP as hp,
   widthPercentageToDP as wp,
 } from 'react-native-responsive-screen';
-import {ADDITIONAL_TECH_PAY, ORIGINAL_TECH_PAY} from '../../constants/general';
-import {DEFAULT_BORDER_RADIUS} from '../../constants/ui';
 import AnalysisBarChartInnerInfo from './AnalysisBarChartInnerInfo';
-
-AnalysisBarChart.propTypes = {
-  data: PropTypes.object.isRequired,
-};
 
 export default function AnalysisBarChart({data}) {
   const {additional, original} = data;
@@ -65,3 +64,7 @@ export default function AnalysisBarChart({data}) {
     />
   );
 }
+
+AnalysisBarChart.propTypes = {
+  data: PropTypes.object.isRequired,
+};

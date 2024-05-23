@@ -1,10 +1,8 @@
+import {COLORS, FONT_SIZE, FONTS} from '@constants';
 import {SafeAreaView, StyleSheet, Text, View} from 'react-native';
-import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
 import MCIcon from 'react-native-vector-icons/MaterialCommunityIcons';
-import BackButton from '../../common/buttons/back/BackButton';
-import AnalysisBarChart from '../components/techpay/AnalysisBarChart';
-import CarWorkDone from '../components/techpay/CarWorkDone';
-import {COLORS, FONT_SIZE, FONTS} from '../constants/ui';
+import AnalysisBarChart from './components/AnalysisBarChart';
+import CarWorkDone from './components/CarWorkDone';
 
 const DUMMY_FETCH_WEEK = {
   additional: {
@@ -46,7 +44,7 @@ const DUMMY_CAR_WORK = [
   {id: 18, name: '205 Mustang', hours: 9.75},
 ];
 
-export default function TechPayAnalysisScreen() {
+export default function TechPayBulk() {
   return (
     <SafeAreaView style={styles.screen}>
       <View style={styles.titleContainer}>
@@ -72,9 +70,6 @@ export default function TechPayAnalysisScreen() {
         <View style={styles.flexItem}>
           <AnalysisBarChart data={DUMMY_FETCH_MONTHLY} />
         </View>
-      </View>
-      <View style={styles.btn}>
-        <BackButton />
       </View>
     </SafeAreaView>
   );
@@ -115,10 +110,6 @@ const styles = StyleSheet.create({
     fontFamily: FONTS.BOLD,
     fontSize: FONT_SIZE.MEDIUM,
     color: COLORS.WHITE,
-  },
-  btn: {
-    width: '30%',
-    paddingVertical: hp(2),
   },
   flex1: {
     flex: 1,
