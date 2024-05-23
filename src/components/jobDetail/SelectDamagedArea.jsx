@@ -3,6 +3,7 @@ import {
   heightPercentageToDP as hp,
   widthPercentageToDP as wp,
 } from 'react-native-responsive-screen';
+import Dropdown from '../../common/components/dropdown/Dropdown';
 import {DROPDOWN_DUMMY_DATA} from '../../constants/dummy-data';
 import {
   COLORS,
@@ -11,7 +12,6 @@ import {
   FONTS,
 } from '../../constants/ui';
 import CarChart from '../charts/carChart/CarChart';
-import Dropdown from '../dropdown/Dropdown';
 
 export default function SelectDamagedArea() {
   return (

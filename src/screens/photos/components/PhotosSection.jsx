@@ -1,6 +1,5 @@
 import PropTypes from 'prop-types';
 import {useContext, useRef, useState} from 'react';
-
 import {StyleSheet, Text, TouchableOpacity, View} from 'react-native';
 import ImagePicker from 'react-native-image-crop-picker';
 import {launchCamera} from 'react-native-image-picker';
@@ -11,24 +10,23 @@ import {
 import IonIcons from 'react-native-vector-icons/Ionicons';
 import MCIcon from 'react-native-vector-icons/MaterialCommunityIcons';
 import MaterialIcon from 'react-native-vector-icons/MaterialIcons';
-
-import ErrorMessage from '../../../common/components/errorMessage';
-import {PHOTOS_INTERIOR} from '../../../constants/general';
+import {ErrorMessage} from '@common/components';
 import {
   COLORS,
   DEFAULT_BORDER_RADIUS,
   FONT_SIZE,
   FONTS,
   MID_BORDER_RADIUS,
-} from '../../../constants/ui';
-import {PhotosContext} from '../../../contexts';
+  PHOTOS_INTERIOR,
+} from '@constants';
+import {PhotosContext} from '@contexts';
 import {
   ADD_DAMAGED_IMG,
   ADD_INTERIOR_IMG,
   DELETE_DAMAGED_IMG,
   DELETE_INTERIOR_IMG,
-} from '../../../contexts/PhotosScreenContext/actionTypesPhotos';
-import ImageUploadOptionsSheet from '../../ImageUploadOptionsSheet';
+} from '@contexts/PhotosScreenContext/actionTypesPhotos';
+import ImageUploadOptionsSheet from './ImageUploadOptionsSheet';
 import PhotosScreenImageContainer from './PhotosScreenImageContainer';
 
 export default function PhotosSection({title, category}) {

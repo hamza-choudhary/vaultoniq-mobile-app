@@ -1,3 +1,4 @@
+import {COLORS, FONT_SIZE, FONTS} from '@constants';
 import PropTypes from 'prop-types';
 import {useState} from 'react';
 import {StyleSheet, Text, TouchableOpacity, View} from 'react-native';
@@ -5,11 +6,6 @@ import {
   heightPercentageToDP as hp,
   widthPercentageToDP as wp,
 } from 'react-native-responsive-screen';
-import {COLORS, FONT_SIZE, FONTS} from '../../constants/ui';
-
-JobDetailPartItem.propTypes = {
-  item: PropTypes.object,
-};
 
 export default function JobDetailPartItem({item}) {
   const [isShowDropdown, setIsShowDropdown] = useState(false);
@@ -63,7 +59,6 @@ const styles = StyleSheet.create({
   card: {
     backgroundColor: COLORS.JOB_LIST_CARD_BG,
     paddingVertical: hp(1.6),
-    // paddingHorizontal: hp(1.6),
     borderTopWidth: 1,
     borderTopColor: COLORS.DEFAULT_BORDER,
   },
@@ -115,3 +110,7 @@ const styles = StyleSheet.create({
     fontSize: FONT_SIZE.BASE,
   },
 });
+
+JobDetailPartItem.propTypes = {
+  item: PropTypes.object,
+};

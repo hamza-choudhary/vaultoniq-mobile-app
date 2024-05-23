@@ -1,10 +1,10 @@
+import {COLORS, FONT_SIZE, FONTS} from '@constants';
+import {PARTS_DUMMY_DATA} from '@constants/dummy-data';
 import {FlatList, SafeAreaView, StyleSheet, Text, View} from 'react-native';
 import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
-import JobDetailPartItem from '../../components/jobDetail/JobDetailPartItem';
-import {PARTS_DUMMY_DATA} from '../../constants/dummy-data';
-import {COLORS, FONT_SIZE, FONTS} from '../../constants/ui';
+import JobDetailPartItem from './components/JobDetailPartItem';
 
-export default function JobDetailPartsScreen(params) {
+export default function Parts(params) {
   return (
     <SafeAreaView style={styles.container}>
       <View style={styles.innerContainer}>

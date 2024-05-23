@@ -1,12 +1,12 @@
-import {StyleSheet, View} from 'react-native';
 import React, {useRef, useState} from 'react';
-import VehicleConditionsWrappper from '../VehicleConditionsWrappper';
-import {widthPercentageToDP as wp} from 'react-native-responsive-screen';
-import ImageUploadOptionsSheet from '../../ImageUploadOptionsSheet';
-import {handleAddImagesPress} from '../../../helpers/handleAddImagePress';
+import {StyleSheet, View} from 'react-native';
 import DatePicker from 'react-native-date-picker';
+import {widthPercentageToDP as wp} from 'react-native-responsive-screen';
+import {handleAddImagesPress} from '../../../helpers/handleAddImagePress';
+import ImageUploadOptionsSheet from '../../../screens/photos/components/ImageUploadOptionsSheet';
 import ImageContainer from '../ImageContainer';
 import VehicleConditionInputItem from '../VehicleConditionInputItem';
+import VehicleConditionsWrappper from '../VehicleConditionsWrappper';
 
 const InteriorSection = ({interiorData, setInteriorData}) => {
   const [date, setDate] = useState(new Date());

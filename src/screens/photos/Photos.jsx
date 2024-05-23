@@ -1,13 +1,12 @@
+import {COLORS, PHOTOS_DAMAGED, PHOTOS_INTERIOR} from '@constants';
+import {PhotosScreenContext} from '@contexts';
 import React from 'react';
 import {SafeAreaView, ScrollView, StyleSheet, View} from 'react-native';
 import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
-import ExteriorSection from '../../components/jobDetail/CarPhotos/ExteriorSection';
-import PhotosSection from '../../components/jobDetail/CarPhotos/PhotosSection';
-import {PHOTOS_DAMAGED, PHOTOS_INTERIOR} from '../../constants/general';
-import {COLORS} from '../../constants/ui';
-import {PhotosScreenContext} from '../../contexts';
+import ExteriorSection from './components/ExteriorSection';
+import PhotosSection from './components/PhotosSection';
 
-export default function CarPhotosScreen() {
+export default function Photos() {
   return (
     <PhotosScreenContext>
       <SafeAreaView style={styles.container}>

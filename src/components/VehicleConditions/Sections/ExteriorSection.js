@@ -1,11 +1,11 @@
-import {StyleSheet, View} from 'react-native';
 import React, {useRef} from 'react';
-import VehicleConditionsWrappper from '../VehicleConditionsWrappper';
+import {StyleSheet, View} from 'react-native';
 import {widthPercentageToDP as wp} from 'react-native-responsive-screen';
-import ImageUploadOptionsSheet from '../../ImageUploadOptionsSheet';
 import {handleAddImagesPress} from '../../../helpers/handleAddImagePress';
+import ImageUploadOptionsSheet from '../../../screens/photos/components/ImageUploadOptionsSheet';
 import ImageContainer from '../ImageContainer';
 import VehicleConditionInputItem from '../VehicleConditionInputItem';
+import VehicleConditionsWrappper from '../VehicleConditionsWrappper';
 
 const ExteriorSection = ({exteriorData, setExteriorData}) => {
   const refRBSheet = useRef();

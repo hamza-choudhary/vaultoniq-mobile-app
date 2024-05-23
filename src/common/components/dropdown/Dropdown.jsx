@@ -1,5 +1,5 @@
+import {COLORS, DEFAULT_BORDER_RADIUS, FONT_SIZE, FONTS} from '@constants';
 import PropTypes from 'prop-types';
-import {useState} from 'react';
 import {StyleSheet} from 'react-native';
 import {Dropdown as NativeDropdown} from 'react-native-element-dropdown';
 import {
@@ -7,25 +7,8 @@ import {
   widthPercentageToDP as wp,
 } from 'react-native-responsive-screen';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
-import {
-  COLORS,
-  DEFAULT_BORDER_RADIUS,
-  FONT_SIZE,
-  FONTS,
-} from '../../constants/ui';
 
-Dropdown.propTypes = {
-  data: PropTypes.array,
-  value: PropTypes.string,
-  changeHandler: PropTypes.func,
-};
-
-export default function Dropdown({
-  data,
-  value,
-  changeHandler,
-  ...dropdownProps
-}) {
+export function Dropdown({data, value, changeHandler, ...dropdownProps}) {
   return (
     <NativeDropdown
       style={styles.dropdown}
@@ -90,3 +73,9 @@ const styles = StyleSheet.create({
     fontSize: FONT_SIZE.BASE,
   },
 });
+
+Dropdown.propTypes = {
+  data: PropTypes.array,
+  value: PropTypes.string,
+  changeHandler: PropTypes.func,
+};

@@ -1,3 +1,5 @@
+import {NavigationButtons} from '@common/components';
+import {COLORS} from '@constants';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import React, {useEffect, useRef, useState} from 'react';
 import {
@@ -10,8 +12,6 @@ import {
 } from 'react-native';
 import Fa6Icon from 'react-native-vector-icons/FontAwesome6';
 import MCIcon from 'react-native-vector-icons/MaterialCommunityIcons';
-import NavigationButtons from '../../components/NavigationButtons';
-import {COLORS} from '@constants';
 
 const STORAGE_KEY = 'timerData';
 

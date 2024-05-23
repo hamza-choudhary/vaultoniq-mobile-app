@@ -10,12 +10,7 @@ import {
   widthPercentageToDP as wp,
 } from 'react-native-responsive-screen';
 
-import {
-  COLORS,
-  FONT_SIZE,
-  FONTS,
-  MID_BORDER_RADIUS,
-} from '../../../constants/ui';
+import {COLORS, FONT_SIZE, FONTS, MID_BORDER_RADIUS} from '@constants';
 
 const PhotosScreenImageContainer = ({
   label,

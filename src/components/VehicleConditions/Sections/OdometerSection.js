@@ -13,7 +13,7 @@ import {
 import VehicleConditionsWrappper from '../VehicleConditionsWrappper';
 
 import {handleAddImagesPress} from '../../../helpers/handleAddImagePress';
-import ImageUploadOptionsSheet from '../../ImageUploadOptionsSheet';
+import ImageUploadOptionsSheet from '../../../screens/photos/components/ImageUploadOptionsSheet';
 import ImageContainer from '../ImageContainer';
 
 const OdometerSection = ({odometerData, setOdometerData}) => {
