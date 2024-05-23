@@ -12,3 +12,14 @@ export async function getJobListRequest(cancelToken) {
     throw new Error(MESSAGES.ERRORS.API);
   }
 }
+
+export async function getJobDetailsRequest(jobId, cancelToken) {
+  try {
+    return await performGetRequest({
+      url: `/tasks/jobs/${jobId}/`,
+      cancelToken,
+    });
+  } catch (error) {
+    throw new Error(MESSAGES.ERRORS.API);
+  }
+}

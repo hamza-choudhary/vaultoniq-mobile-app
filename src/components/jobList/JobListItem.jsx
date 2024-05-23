@@ -8,8 +8,8 @@ import {
   FONT_SIZE,
   FONTS,
 } from '../../utils/ui-constants';
-
-export default function JobListItem({item}) {
+import {ROUTES} from '../../constants/routes';
+export default function JobListItem({item, navigation}) {
   const status = item?.tasks[0]?.severity;
   const {Icon, iconBackground} = getStatusIconAndColor(status);
 
@@ -25,7 +25,16 @@ export default function JobListItem({item}) {
 
   return (
     <>
-      <TouchableOpacity style={styles.card}>
+      <TouchableOpacity
+        style={styles.card}
+        onPress={() => {
+          navigation.navigate(ROUTES.JOB_DETAIL_TOP_TABS, {
+            screen: ROUTES.JOB_DETAIL_OVERVIEW,
+            params: {
+              taskId: item?.id,
+            },
+          });
+        }}>
         <View style={styles.body}>
           <View style={styles.cardHeading}>
             <Text style={styles.h1}>RO {item.ro_number}</Text>

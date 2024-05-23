@@ -12,6 +12,7 @@ import Fa6Icon from 'react-native-vector-icons/FontAwesome6';
 import MCIcon from 'react-native-vector-icons/MaterialCommunityIcons';
 import NavigationButtons from '../../components/NavigationButtons';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
 
 const STORAGE_KEY = 'timerData';
 
@@ -208,7 +209,8 @@ const styles = StyleSheet.create({
     padding: '5%',
   },
   timerText: {
-    fontSize: 95,
+    // fontSize: 95,
+    fontSize: hp(11),
     color: COLORS.WHITE,
   },
   primaryBtnsContainer: {
@@ -258,12 +260,14 @@ const styles = StyleSheet.create({
     borderRadius: 5,
   },
   manualTimeInput: {
-    fontSize: 95,
+    // fontSize: 95,
+    fontSize: hp(11),
     color: COLORS.WHITE,
     flex: 1,
   },
   manualTimeSeparator: {
-    fontSize: 95,
+    // fontSize: 95,
+    fontSize: hp(11),
     color: COLORS.WHITE,
   },
 });

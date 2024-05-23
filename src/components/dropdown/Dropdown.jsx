@@ -22,10 +22,19 @@ Dropdown.propTypes = {
 
 export default function Dropdown({
   data,
-  value,
-  changeHandler,
+  controlled,
+  setControlValue,
+  handleOptionPress,
   ...dropdownProps
 }) {
+  function changeHandler(item) {
+    setValue(item.value);
+    if (controlled) handleOptionPress(item.value);
+  }
+
+  //FIXME: in final code it should be controlled by parent
+  const [value, setValue] = useState(null);
+
   return (
     <NativeDropdown
       style={styles.dropdown}

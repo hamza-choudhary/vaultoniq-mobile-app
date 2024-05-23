@@ -13,7 +13,7 @@ UserInfoCard.propTypes = {
 
 export default function UserInfoCard({
   title,
-  subTitle,
+  insured,
   contact,
   email,
   icon,
@@ -24,7 +24,9 @@ export default function UserInfoCard({
       <View>{icon}</View>
       <View>
         <Text style={styles.title}>{title}</Text>
-        <Text style={styles.subTitle}>{subTitle}</Text>
+        <Text style={styles.subTitle}>
+          Owner {insured ? ' - Insured' : ' - Not insured'}
+        </Text>
         <Text style={[styles.normalTxt, {marginTop: 5}]}>{contact}</Text>
         <Text style={styles.normalTxt}>{email}</Text>
       </View>

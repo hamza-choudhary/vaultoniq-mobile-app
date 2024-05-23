@@ -7,9 +7,11 @@ import JobListItem from '../../components/jobList/JobListItem';
 import LoadingSpinner from '../../components/LoadingSpinner';
 import {JOB_LIST_DUMMY_DATA} from '../../constants/dummy-data';
 import {COLORS, FONT_SIZE, FONTS} from '../../utils/ui-constants';
+import {JOB_LIST_DUMMY_DATA} from '../../constants/dummy-data';
 
-export default function JobListScreen() {
-  const [jobList, setJobList] = useState(JOB_LIST_DUMMY_DATA);
+export default function JobListScreen({navigation}) {
+  const [jobList, setJobList] = useState([]);
+  // const [jobList, setJobList] = useState(JOB_LIST_DUMMY_DATA);
   const [error, setError] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
 
@@ -44,7 +46,9 @@ export default function JobListScreen() {
             showsVerticalScrollIndicator={false}
             data={jobList}
             keyExtractor={item => item.id}
-            renderItem={({item}) => <JobListItem item={item} />}
+            renderItem={({item}) => (
+              <JobListItem item={item} navigation={navigation} />
+            )}
           />
         </View>
       )}

@@ -15,13 +15,14 @@ VehicleOverview.propTypes = {
   imgURI: PropTypes.string,
 };
 
-export default function VehicleOverview({id, name, vin, imgURI}) {
+export default function VehicleOverview({roNumber, name, vin, imgURI}) {
   return (
     <View style={styles.card}>
       <Image style={styles.image} source={{uri: imgURI}} />
-      <Text style={styles.id}>{id.toUpperCase()}</Text>
+      {/* <Text style={styles.id}>{id?.toUpperCase()}</Text> */}
+      <Text style={styles.id}>RO {roNumber}</Text>
       <Text style={styles.name}>{name}</Text>
-      <Text style={styles.vin}>VIN: {vin.toUpperCase()}</Text>
+      <Text style={styles.vin}>VIN: {vin?.toUpperCase()}</Text>
     </View>
   );
 }
