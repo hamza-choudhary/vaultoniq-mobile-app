@@ -1,3 +1,4 @@
+import {COLORS, FONT_SIZE, FONTS} from '@constants';
 import PropTypes from 'prop-types';
 import {
   Animated,
@@ -10,16 +11,8 @@ import {
   heightPercentageToDP as hp,
   widthPercentageToDP as wp,
 } from 'react-native-responsive-screen';
-import {COLORS, FONT_SIZE, FONTS} from '../../constants/ui';
 
-JobDetailTopBar.propTypes = {
-  state: PropTypes.object,
-  descriptors: PropTypes.object,
-  navigation: PropTypes.object,
-  position: PropTypes.object,
-};
-
-export default function JobDetailTopBar({
+export default function TopTabsList({
   state,
   descriptors,
   navigation,
@@ -116,3 +109,10 @@ const styles = StyleSheet.create({
     color: COLORS.WHITE,
   },
 });
+
+TopTabsList.propTypes = {
+  state: PropTypes.object,
+  descriptors: PropTypes.object,
+  navigation: PropTypes.object,
+  position: PropTypes.object,
+};

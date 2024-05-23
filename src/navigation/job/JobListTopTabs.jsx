@@ -1,13 +1,8 @@
 import {createMaterialTopTabNavigator} from '@react-navigation/material-top-tabs';
-import JobListTopBar from '../../components/jobList/JobListTopBar';
-import {ROUTES} from '../../constants/routes';
-import JobListBuffScreen from '../../screens/batchJobs/JobListBuffScreen';
-import JobListPaintScreen from '../../screens/batchJobs/JobListPaintScreen';
-import JobListPrimeScreen from '../../screens/batchJobs/BatchJobs';
 
 const TopTabs = createMaterialTopTabNavigator();
 
-export default function JobListTopTabs() {
+export default function JobTopTabs() {
   // TODO: if routes >= 4 they should go to separate routes file
   //FIXME: refactoring
 

@@ -1,21 +1,12 @@
 import {createMaterialTopTabNavigator} from '@react-navigation/material-top-tabs';
-import JobDetailTopBar from '../components/jobDetail/JobDetailTopBar';
-import {ROUTES} from '../constants/routes';
-import {TAB} from '../constants/tab-names';
-import EstimateScreen from '../screens/JobDetailScreens/EstimateScreen';
-import OptionScreen from '../screens/JobDetailScreens/OptionScreen';
-import VehicleScreen from '../screens/JobDetailScreens/VehicleScreen';
-import OverviewScreen from '../screens/overview/Overview';
-import JobDetailPartsScreen from '../screens/parts/Parts';
-import CarPhotosScreen from '../screens/photos/Photos';
 
 const TopTabs = createMaterialTopTabNavigator();
 
-export default function JobDetailTopTabs() {
+export default function JobTopTabs() {
   return (
     <TopTabs.Navigator
       initialRouteName={ROUTES.JOB_DETAIL_OVERVIEW}
-      tabBar={props => <JobDetailTopBar {...props} />}>
+      tabBar={props => <JobTopTabsList {...props} />}>
       <TopTabs.Screen
         name={ROUTES.JOB_DETAIL_OVERVIEW}
         component={OverviewScreen}

@@ -11,8 +11,8 @@ import CarPhotosScreen from '../screens/photos/Photos';
 import TechPayScreen from '../screens/techPay/TechPay';
 import TechPayAnalysisScreen from '../screens/TechPayAnalysisScreen';
 import TimerScreen from '../screens/timer/Timer';
-import JobDetailTopTabs from './JobDetailTopTabs';
-import JobListStack from './jobListNavigations/JobListStack';
+import JobListStack from './job/JobStack';
+import JobDetailTopTabs from './job/jobTopTabs/JobTopTabs';
 
 const Drawer = createDrawerNavigator();
 

@@ -21,9 +21,9 @@ module.exports = {
         alias: {
           '@assets': './src/assets',
           '@services': './src/services',
-          // '@utils': './src/utils',
+          '@utils': './src/utils',
           '@screens': './src/screens',
-          // '@routes': './src/routes',
+          '@navigation': './src/navigation',
           '@common': './src/common',
           '@helpers': './src/helpers',
           '@constants': './src/constants',

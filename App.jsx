@@ -1,8 +1,6 @@
-import {JobList} from '@screens';
+import Navigation from '@navigation/Navigation';
 import 'react-native-gesture-handler';
-// import Navigation from './src/routes/Navigation';
 
 export default function App() {
-  return <JobList />;
-  // return <Navigation />;
+  return <Navigation />;
 }

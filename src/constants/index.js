@@ -11,6 +11,7 @@ export {
   RO_WARNING,
   TECH_PAY_EXTRA_TIME_ALLOWED,
 } from './general';
+export {JOB_TOP_TAB_LABEL} from './jobTopTabs';
 export {MESSAGES} from './messages';
 export {ROUTES} from './routes';
 export {

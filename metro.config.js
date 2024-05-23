@@ -10,9 +10,9 @@ const config = {
   watchFolders: [
     path.resolve(__dirname, './src/assets'),
     path.resolve(__dirname, './src/services'),
-    // path.resolve(__dirname, './src/utils'),
+    path.resolve(__dirname, './src/utils'),
     path.resolve(__dirname, './src/screens'),
-    // path.resolve(__dirname, './src/routes'),
+    path.resolve(__dirname, './src/navigation'),
     path.resolve(__dirname, './src/common'),
     path.resolve(__dirname, './src/helpers'),
     path.resolve(__dirname, './src/constants'),

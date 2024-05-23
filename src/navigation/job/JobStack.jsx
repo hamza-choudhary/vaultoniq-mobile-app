@@ -9,17 +9,16 @@ import JobListTopTabs from './JobListTopTabs';
 
 const Stack = createNativeStackNavigator();
 
-export default function JobListStack() {
+export default function JobStack() {
   return (
     <Stack.Navigator
-      initialRouteName={ROUTES.JOB_LIST_TOP_TABS}
+      initialRouteName={ROUTES.JOB_TOP_TABS}
       screenOptions={{headerShown: false}}>
-      {/* <Stack.Screen
-        name={ROUTES.JOB_LIST_TOP_TABS}
+      <Stack.Screen
+        name={ROUTES.JOB_TOP_TABS}
         component={JobListTopTabs}
-      /> */}
+      />
       <Stack.Screen name={ROUTES.JOB_LIST_SCREEN} component={JobListScreen} />
-      {/* FIXME: ask where to put these screens */}
       <Stack.Screen name={ROUTES.TIMER} component={TimerScreen} />
       <Stack.Screen name={ROUTES.QR} component={QRScreen} />
       <Stack.Screen name={ROUTES.REVIEW} component={ReviewScreen} />
