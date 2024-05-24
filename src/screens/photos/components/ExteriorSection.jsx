@@ -109,7 +109,7 @@ export default function ExteriorSection() {
           />
           <Image
             style={styles.carImg}
-            source={require('../../../assets/car-icon-image.png')}
+            source={require('@assets/images/car-icon-image.png')}
           />
           <PhotosScreenImageContainer
             label={PHOTOS_EXTERIOR.rear}

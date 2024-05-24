@@ -49,7 +49,7 @@ function CenterImage() {
   return (
     <View style={styles.imageContainer}>
       <Image
-        source={require('../../../assets/car-icon-image.png')}
+        source={require('@assets/images/car-icon-image.png')}
         style={styles.image}
       />
     </View>

@@ -94,7 +94,9 @@ export default function Instructions() {
   return (
     <View style={styles.container}>
       <View style={styles.header}>
-        <Image source={require('../assets/superior-auto-image-logo-new.png')} />
+        <Image
+          source={require('@assets/images/superior-auto-image-logo-new.png')}
+        />
         <View style={styles.headerTitleContainer}>
           <Icon name="phonelink-ring" size={hp(3.25)} color={COLORS.WHITE} />
           <Text style={styles.headerTitle}> Virtual Estimator</Text>

@@ -9,13 +9,13 @@ export default function Splash() {
   useEffect(() => {
     setTimeout(() => {
       navigation.replace('LoginScreen');
-    }, 3000);
+    }, 0);
   }, [navigation]);
 
   return (
     <View style={styles.container}>
       <Image
-        source={require('../assets/vaultoniq_logo.png')}
+        source={require('@assets/images/vaultoniq_logo.png')}
         style={styles.logoImg}
       />
     </View>

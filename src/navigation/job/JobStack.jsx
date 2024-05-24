@@ -1,28 +1,38 @@
+import {ROUTES} from '@constants';
 import {createNativeStackNavigator} from '@react-navigation/native-stack';
-import {ROUTES} from '../../constants/routes';
-import ReviewScreen from '../../screens/batchJobs/ReviewScreen';
-import JobListScreen from '../../screens/jobList/JobList';
-import AddNotesScreen from '../../screens/notes/Notes';
-import QRScreen from '../../screens/qr/QR';
-import TimerScreen from '../../screens/timer/Timer';
-import JobListTopTabs from './JobListTopTabs';
+import {
+  JobList,
+  Notes,
+  Overview,
+  Parts,
+  Phases,
+  Photos,
+  QualityControl,
+  Review,
+  TechPay,
+  Timer,
+} from '@screens/index';
+import {JobTopTabs} from './JobTopTabs';
 
 const Stack = createNativeStackNavigator();
 
-export default function JobStack() {
+export function JobStack() {
   return (
     <Stack.Navigator
-      initialRouteName={ROUTES.JOB_TOP_TABS}
+      initialRouteName={ROUTES.JOB_LIST}
       screenOptions={{headerShown: false}}>
-      <Stack.Screen
-        name={ROUTES.JOB_TOP_TABS}
-        component={JobListTopTabs}
-      />
-      <Stack.Screen name={ROUTES.JOB_LIST_SCREEN} component={JobListScreen} />
-      <Stack.Screen name={ROUTES.TIMER} component={TimerScreen} />
-      <Stack.Screen name={ROUTES.QR} component={QRScreen} />
-      <Stack.Screen name={ROUTES.REVIEW} component={ReviewScreen} />
-      <Stack.Screen name={ROUTES.ADD_NOTES} component={AddNotesScreen} />
+      <Stack.Screen name={ROUTES.JOB_TOP_TABS} component={JobTopTabs} />
+      {/* FIXME: try to comment following routes and check if they stilll couse they already are in toptabs */}
+      <Stack.Screen name={ROUTES.JOB_LIST} component={JobList} />
+      {/* <Stack.Screen name={ROUTES.OVERVIEW} component={Overview} />
+      <Stack.Screen name={ROUTES.PHOTOS} component={Photos} />
+      <Stack.Screen name={ROUTES.TIMER} component={Timer} />
+      <Stack.Screen name={ROUTES.PARTS} component={Parts} />
+      <Stack.Screen name={ROUTES.PHASES} component={Phases} />
+      <Stack.Screen name={ROUTES.NOTES} component={Notes} />
+      <Stack.Screen name={ROUTES.QUALITY_CONTROL} component={QualityControl} />
+      <Stack.Screen name={ROUTES.TECH_PAY} component={TechPay} />
+      <Stack.Screen name={ROUTES.REVIEW} component={Review} /> */}
     </Stack.Navigator>
   );
 }

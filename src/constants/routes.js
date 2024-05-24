@@ -3,11 +3,15 @@ export const ROUTES = {
   SPLASH: 'SplashScreen',
   INSTRUCTION: 'InstructionScreen',
   LOGIN: 'LoginScreen',
+  //bottom navigator
   //bottom tabs
   BOTTOM_NAVIGATOR: 'BottomNavigator',
-  DRAWER_NAVIGATE: 'DrawerNavigator',
+  DRAWER_NAVIGATOR: 'DrawerNavigator',
   JOB_STACK: 'JobStack',
   EFFICIENCY_STACK: 'EfficiencyStack',
+  // Job stack
+  JOB_LIST: 'JobListScreen',
+  REVIEW: 'ReviewScreen',
   // Job top tabs screen
   JOB_TOP_TABS: 'JOB_TOP_TABS',
   OVERVIEW: 'OverviewScreen',
@@ -19,11 +23,10 @@ export const ROUTES = {
   QUALITY_CONTROL: 'QualityControlScreen',
   TECH_PAY: 'TechPayScreen',
 
+  
   ANALYTICS: 'AnalyticsScreen',
   QR: 'QRScreen',
-  REVIEW: 'ReviewScreen',
   LOCATION: 'LocationScreen',
-  JOB_LIST_SCREEN: 'JobListScreen',
   JOB_DETAIL_TOP_TABS: 'JobDetailTopTabs',
   JOB_DETAIL_VEHICLE: 'VehicleScreen',
   JOB_DETAIL_OPTIONS: 'OptionScreen',

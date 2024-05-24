@@ -1,60 +1,35 @@
+import {COLORS, ROUTES} from '@constants';
 import {createDrawerNavigator} from '@react-navigation/drawer';
-import {ROUTES} from '../constants/routes';
-import {COLORS} from '../constants/ui';
-import ReviewScreen from '../screens/batchJobs/ReviewScreen';
-import AnalyticsScreen from '../screens/efficiency/Efficiency';
-import InstructionsScreen from '../screens/instructions/Instructions';
-import VehicleConditions from '../screens/JobDetailScreens/VehicleConditions';
-import LocationScreen from '../screens/location/Location';
-import AddNotesScreen from '../screens/notes/Notes';
-import CarPhotosScreen from '../screens/photos/Photos';
-import TechPayScreen from '../screens/techPay/TechPay';
-import TechPayAnalysisScreen from '../screens/TechPayAnalysisScreen';
-import TimerScreen from '../screens/timer/Timer';
-import JobListStack from './job/JobStack';
-import JobDetailTopTabs from './job/jobTopTabs/JobTopTabs';
+import {QR} from '@screens';
+import {drawerHamburger} from './components/drawerHamburger';
+import {JobStack} from './job/JobStack';
 
 const Drawer = createDrawerNavigator();
 
-export default function DrawerNavigator() {
+export function DrawerNavigator() {
   return (
     <Drawer.Navigator
-      screenOptions={{
+      screenOptions={({navigation}) => ({
         headerStyle: {backgroundColor: COLORS.BG_DARK},
         headerTitleStyle: {color: COLORS.WHITE},
-      }}
-      initialRouteName={ROUTES.JOB_LIST_STACK}>
+        headerShadowVisible: true,
+        headerLeft: drawerHamburger(navigation.toggleDrawer),
+      })}
+      initialRouteName={ROUTES.JOB_STACK}>
       <Drawer.Screen
-        options={{headerShadowVisible: false}}
-        name={ROUTES.JOB_LIST_STACK}
-        component={JobListStack}
-      />
-      {/* FIXME: Remove following Drawer.Screen */}
-      <Drawer.Screen
-        name={ROUTES.VEHICLE_CONDITIONS}
-        component={VehicleConditions}
-      />
-      <Drawer.Screen
-        name={ROUTES.JOB_DETAIL_TOP_TABS}
-        component={JobDetailTopTabs}
-      />
-      <Drawer.Screen name={ROUTES.ADD_NOTES} component={AddNotesScreen} />
-      <Drawer.Screen
-        name={ROUTES.JOB_DETAIL_PHOTOS}
-        component={CarPhotosScreen}
-      />
-      <Drawer.Screen name={ROUTES.INSTRUCTION} component={InstructionsScreen} />
-      <Drawer.Screen name={ROUTES.REVIEW} component={ReviewScreen} />
-      <Drawer.Screen name={ROUTES.TIMER} component={TimerScreen} />
-      <Drawer.Screen name={ROUTES.LOCATION} component={LocationScreen} />
-      <Drawer.Screen name={ROUTES.TECH_PAY} component={TechPayScreen} />
-      <Drawer.Screen
-        name={ROUTES.TECH_PAY_ANALYSIS}
-        component={TechPayAnalysisScreen}
+        options={{
+          headerShadowVisible: false,
+          drawerItemStyle: {display: 'none'},
+        }}
+        name={ROUTES.JOB_STACK}
+        component={JobStack}
       />
       <Drawer.Screen
-        name={ROUTES.ANALYTICS_SCREEN}
-        component={AnalyticsScreen}
+        options={{
+          headerShadowVisible: false,
+        }}
+        name={ROUTES.QR}
+        component={QR}
       />
     </Drawer.Navigator>
   );

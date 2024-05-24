@@ -1,6 +1,7 @@
-import {PHOTOS_EXTERIOR, PhotosContext} from '@constants';
+import {PHOTOS_EXTERIOR} from '@constants';
 import PropTypes from 'prop-types';
 import {useReducer} from 'react';
+import {PhotosContext} from '..';
 import {
   ADD_DAMAGED_IMG,
   ADD_EXTERIOR_IMG,

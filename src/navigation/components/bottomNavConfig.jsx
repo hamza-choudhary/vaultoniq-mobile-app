@@ -34,7 +34,7 @@ export function bottomNavConfig(route) {
         <Text
           style={{
             fontSize: hp(1.5),
-            color: focused ? COLORS.PRIMARY : COLORS.DEFAULT_BORDER,
+            color: focused ? COLORS.PRIMARY : COLORS.GREY,
           }}>
           {label}
         </Text>

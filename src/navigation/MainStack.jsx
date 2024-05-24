@@ -1,7 +1,7 @@
 import {ROUTES} from '@constants';
 import {createNativeStackNavigator} from '@react-navigation/native-stack';
 import {Instructions, Login, Splash} from '@screens';
-import BottomNavigator from './BottomNavigator';
+import {BottomNavigator} from './BottomNavigator';
 
 const Stack = createNativeStackNavigator();
 

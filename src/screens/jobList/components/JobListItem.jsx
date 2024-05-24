@@ -1,10 +1,14 @@
 import {COLORS, DEFAULT_BORDER_RADIUS, FONT_SIZE, FONTS} from '@constants';
+import {ROUTES} from '@constants/routes';
 import {getStatusIconAndColor} from '@helpers';
+import {useNavigation} from '@react-navigation/native';
 import PropTypes from 'prop-types';
 import {StyleSheet, Text, TouchableOpacity, View} from 'react-native';
 import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
 
 export default function JobListItem({item}) {
+  const {navigate} = useNavigation();
+
   const status = item?.tasks[0]?.severity;
   const {Icon, iconBackground} = getStatusIconAndColor(status);
 
@@ -20,7 +24,9 @@ export default function JobListItem({item}) {
 
   return (
     <>
-      <TouchableOpacity style={styles.card}>
+      <TouchableOpacity
+        style={styles.card}
+        onPress={() => navigate(ROUTES.JOB_TOP_TABS)}>
         <View style={styles.body}>
           <View style={styles.cardHeading}>
             <Text style={styles.h1}>RO {item.ro_number}</Text>

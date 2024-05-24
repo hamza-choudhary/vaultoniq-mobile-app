@@ -12,12 +12,7 @@ import {
   widthPercentageToDP as wp,
 } from 'react-native-responsive-screen';
 
-export default function TopTabsList({
-  state,
-  descriptors,
-  navigation,
-  position,
-}) {
+export function TopBarList({state, descriptors, navigation, position}) {
   return (
     <View style={styles.mainContainer}>
       <FlatList
@@ -110,7 +105,7 @@ const styles = StyleSheet.create({
   },
 });
 
-TopTabsList.propTypes = {
+TopBarList.propTypes = {
   state: PropTypes.object,
   descriptors: PropTypes.object,
   navigation: PropTypes.object,
