@@ -1,6 +1,5 @@
-import {MESSAGES} from '../../constants/messages';
-import {performGetRequest} from '../../services/apiClient';
-import {API_ROUTES} from '../../services/apiRoutes';
+import {MESSAGES} from '@constants';
+import {API_ROUTES, performGetRequest} from '@services';
 
 export async function getJobListRequest(cancelToken) {
   try {

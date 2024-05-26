@@ -1,5 +1,4 @@
-import {performPostRequest} from '../../services/apiClient';
-import {API_ROUTES} from '../../services/apiRoutes';
+import {API_ROUTES, performPostRequest} from '@services';
 
 export async function loginRequest(username, password) {
   return performPostRequest({
