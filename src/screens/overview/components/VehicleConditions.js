@@ -1,16 +1,18 @@
+import {COLORS, MID_SPACING} from '@constants';
 import React, {useState} from 'react';
 import {ScrollView, StyleSheet, View} from 'react-native';
-import ConditionSection from '../../components/VehicleConditions/Sections/ConditionSection';
-import DriveStatusSection from '../../components/VehicleConditions/Sections/DriveStatusSection';
-import ExteriorSection from '../../components/VehicleConditions/Sections/ExteriorSection';
-import FuelSection from '../../components/VehicleConditions/Sections/FuelSection';
-import InteriorSection from '../../components/VehicleConditions/Sections/InteriorSection';
-import LicensePlateSection from '../../components/VehicleConditions/Sections/LicensePlateSection';
-import OdometerSection from '../../components/VehicleConditions/Sections/OdometerSection';
-import SelectDamagedArea from '../../components/jobDetail/SelectDamagedArea';
-import {COLORS, MID_SPACING} from '../../constants/ui';
+import {
+  ConditionSection,
+  DriveStatusSection,
+  ExteriorSectionOverview,
+  FuelSection,
+  InteriorSection,
+  LicensePlateSection,
+  OdometerSection,
+  SelectDamagedArea,
+} from './sections';
 
-const VehicleConditions = () => {
+export function VehicleConditions() {
   const [driveStatus, setDriveStatus] = useState('');
   const [condition, setCondition] = useState(0);
   const [fuel, setFuel] = useState(0);
@@ -49,7 +51,7 @@ const VehicleConditions = () => {
           licensePlateData={licensePlateData}
           setLicensePlateData={setLicensePlateData}
         />
-        <ExteriorSection
+        <ExteriorSectionOverview
           exteriorData={exteriorData}
           setExteriorData={setExteriorData}
         />
@@ -65,9 +67,7 @@ const VehicleConditions = () => {
       </ScrollView>
     </View>
   );
-};
-
-export default VehicleConditions;
+}
 
 const styles = StyleSheet.create({
   container: {

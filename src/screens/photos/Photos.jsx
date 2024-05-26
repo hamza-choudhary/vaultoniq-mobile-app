@@ -3,8 +3,8 @@ import {PhotosScreenContext} from '@contexts';
 import React from 'react';
 import {SafeAreaView, ScrollView, StyleSheet, View} from 'react-native';
 import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
-import ExteriorSection from './components/ExteriorSection';
-import PhotosSection from './components/PhotosSection';
+import {ExteriorSection} from './components/ExteriorSection';
+import {PhotosSection} from './components/PhotosSection';
 
 export default function Photos() {
   return (

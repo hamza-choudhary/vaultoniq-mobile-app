@@ -1,14 +1,14 @@
+import {ImageUploadSheet} from '@common/components';
+import {handleAddImagesPress} from '@helpers';
 import React, {useRef, useState} from 'react';
 import {StyleSheet, View} from 'react-native';
 import DatePicker from 'react-native-date-picker';
 import {widthPercentageToDP as wp} from 'react-native-responsive-screen';
-import {handleAddImagesPress} from '../../../helpers/handleAddImagePress';
-import ImageUploadOptionsSheet from '../../../screens/photos/components/ImageUploadOptionsSheet';
-import ImageContainer from '../ImageContainer';
-import VehicleConditionInputItem from '../VehicleConditionInputItem';
-import VehicleConditionsWrappper from '../VehicleConditionsWrappper';
+import {ImageContainer} from '../ImageContainer';
+import {VehicleConditionInputItem} from '../VehicleConditionInputItem';
+import {VehicleConditionsWrapper} from '../VehicleConditionsWrapper';
 
-const InteriorSection = ({interiorData, setInteriorData}) => {
+export function LicensePlateSection({licensePlateData, setLicensePlateData}) {
   const [date, setDate] = useState(new Date());
   const [formattedDate, setFormattedDate] = useState('');
   const [open, setOpen] = useState(false);
@@ -16,17 +16,21 @@ const InteriorSection = ({interiorData, setInteriorData}) => {
   const refRBSheet = useRef();
 
   return (
-    <VehicleConditionsWrappper headerTitle={'Interior'}>
+    <VehicleConditionsWrapper headerTitle={'License Plate'}>
       <View style={styles.licensePlateContainer}>
         <ImageContainer
           onPress={() => refRBSheet.current.open()}
-          imageUrl={interiorData?.imageUrl}
+          imageUrl={licensePlateData?.imageUrl}
         />
 
         <View style={styles.licensePlateContentContainer}>
-          <VehicleConditionInputItem label={'Color'} value={'Black'} />
           <VehicleConditionInputItem
-            label={'Production Date'}
+            label={'License Number'}
+            value={'7RUD665'}
+          />
+          <VehicleConditionInputItem label={'State'} value={'CA'} />
+          <VehicleConditionInputItem
+            label={'Expires'}
             value={formattedDate}
             isDateItem={true}
             setOpen={setOpen}
@@ -54,20 +58,18 @@ const InteriorSection = ({interiorData, setInteriorData}) => {
         </View>
       </View>
 
-      <ImageUploadOptionsSheet
+      <ImageUploadSheet
         refRBSheet={refRBSheet}
         cameraOnPress={() =>
-          handleAddImagesPress('camera', setInteriorData, refRBSheet)
+          handleAddImagesPress('camera', setLicensePlateData, refRBSheet)
         }
         galleryOnPress={() =>
-          handleAddImagesPress('gallery', setInteriorData, refRBSheet)
+          handleAddImagesPress('gallery', setLicensePlateData, refRBSheet)
         }
       />
-    </VehicleConditionsWrappper>
+    </VehicleConditionsWrapper>
   );
-};
-
-export default InteriorSection;
+}
 
 const styles = StyleSheet.create({
   licensePlateContainer: {

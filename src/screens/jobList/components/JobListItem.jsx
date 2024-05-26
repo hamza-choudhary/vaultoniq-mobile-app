@@ -22,11 +22,18 @@ export default function JobListItem({item}) {
 
   const typeOfJob = item?.tasks[0]?.step?.department;
 
+  function pressHandler() {
+    navigate(ROUTES.JOB_TOP_TABS, {
+      screen: ROUTES.OVERVIEW,
+      params: {
+        taskId: item?.id,
+      },
+    });
+  }
+
   return (
     <>
-      <TouchableOpacity
-        style={styles.card}
-        onPress={() => navigate(ROUTES.JOB_TOP_TABS)}>
+      <TouchableOpacity style={styles.card} onPress={pressHandler}>
         <View style={styles.body}>
           <View style={styles.cardHeading}>
             <Text style={styles.h1}>RO {item.ro_number}</Text>

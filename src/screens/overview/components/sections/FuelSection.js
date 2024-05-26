@@ -1,18 +1,13 @@
+import {COLORS, FONT_SIZE, FONTS, MID_BORDER_RADIUS} from '@constants';
 import React from 'react';
 import {StyleSheet, Text, TouchableOpacity, View} from 'react-native';
 import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
-import {
-  COLORS,
-  FONT_SIZE,
-  FONTS,
-  MID_BORDER_RADIUS,
-} from '../../../constants/ui';
-import VehicleConditionsWrappper from '../VehicleConditionsWrappper';
+import {VehicleConditionsWrapper} from '../VehicleConditionsWrapper';
 
-const FuelSection = ({fuel, setFuel}) => {
+export function FuelSection({fuel, setFuel}) {
   const maxFuel = 5;
   return (
-    <VehicleConditionsWrappper headerTitle={'Fuel'}>
+    <VehicleConditionsWrapper headerTitle={'Fuel'}>
       <View style={styles.fuelContainer}>
         {Array.from({length: maxFuel}).map((_, index) => (
           <TouchableOpacity
@@ -29,14 +24,11 @@ const FuelSection = ({fuel, setFuel}) => {
           </TouchableOpacity>
         ))}
       </View>
-    </VehicleConditionsWrappper>
+    </VehicleConditionsWrapper>
   );
-};
-
-export default FuelSection;
+}
 
 const styles = StyleSheet.create({
-  //   fuel styles
   fuelContainer: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -51,8 +43,6 @@ const styles = StyleSheet.create({
     borderRadius: MID_BORDER_RADIUS,
   },
   fuelItemText: {
-    // fontSize: hp('1.75%'),
-    // fontWeight: '500',
     color: COLORS.WHITE,
     fontFamily: FONTS.BASE,
     fontSize: FONT_SIZE.MEDIUM,

@@ -12,7 +12,8 @@
       "@helpers/*": ["./src/helpers/*"],
       "@constants/*": ["./src/constants/*"],
       "@contexts/*": ["./src/contexts/*"],
-      "@api/*": ["./src/api/*"]
+      "@api/*": ["./src/api/*"],
+      "@actionTypes/*": ["./src/actionTypes/*"]
     }
   },
   "include": ["./src/**/*"]

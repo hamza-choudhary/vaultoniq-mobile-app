@@ -6,11 +6,7 @@ import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
 import FA6Icon from 'react-native-vector-icons/FontAwesome6';
 
-export default function ExteriorImgUploadSheet({
-  refRBSheet,
-  cameraOnPress,
-  galleryOnPress,
-}) {
+export function ImageUploadSheet({refRBSheet, cameraOnPress, galleryOnPress}) {
   return (
     <View>
       <RBSheet
@@ -83,7 +79,7 @@ const styles = StyleSheet.create({
   },
 });
 
-ExteriorImgUploadSheet.propTypes = {
+ImageUploadSheet.propTypes = {
   refRBSheet: PropTypes.object,
   cameraOnPress: PropTypes.func,
   galleryOnPress: PropTypes.func,

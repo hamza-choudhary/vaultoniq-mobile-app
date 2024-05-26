@@ -2,14 +2,13 @@ import {COLORS, DEFAULT_BORDER_RADIUS, FONT_SIZE, FONTS} from '@constants';
 import PropTypes from 'prop-types';
 import {Image, StyleSheet, Text, View} from 'react-native';
 import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
-
-export default function VehicleOverview({id, name, vin, imgURI}) {
+export function VehicleOverview({roNumber, name, vin, imgURI}) {
   return (
     <View style={styles.card}>
       <Image style={styles.image} source={{uri: imgURI}} />
-      <Text style={styles.id}>{id.toUpperCase()}</Text>
+      <Text style={styles.id}>RO {roNumber}</Text>
       <Text style={styles.name}>{name}</Text>
-      <Text style={styles.vin}>VIN: {vin.toUpperCase()}</Text>
+      <Text style={styles.vin}>VIN: {vin?.toUpperCase()}</Text>
     </View>
   );
 }
@@ -28,7 +27,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   image: {
-    // width: 150,
     width: hp(16),
     height: hp(16),
     objectFit: 'cover',
@@ -53,7 +51,7 @@ const styles = StyleSheet.create({
 });
 
 VehicleOverview.propTypes = {
-  id: PropTypes.string,
+  roNumber: PropTypes.string,
   name: PropTypes.string,
   vin: PropTypes.string,
   imgURI: PropTypes.string,

@@ -17,6 +17,7 @@ const config = {
     path.resolve(__dirname, './src/helpers'),
     path.resolve(__dirname, './src/constants'),
     path.resolve(__dirname, './src/contexts'),
+    path.resolve(__dirname, './src/actionTypes'),
   ],
 };
 

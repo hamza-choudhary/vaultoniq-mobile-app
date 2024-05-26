@@ -1,19 +1,14 @@
+import {Dropdown} from '@common/components';
+import {COLORS, DEFAULT_BORDER_RADIUS, FONT_SIZE, FONTS} from '@constants';
+import {DROPDOWN_DUMMY_DATA} from '@constants/dummy-data';
 import {StyleSheet, Text, View} from 'react-native';
 import {
   heightPercentageToDP as hp,
   widthPercentageToDP as wp,
 } from 'react-native-responsive-screen';
-import Dropdown from '../../common/components/dropdown/Dropdown';
-import {DROPDOWN_DUMMY_DATA} from '../../constants/dummy-data';
-import {
-  COLORS,
-  DEFAULT_BORDER_RADIUS,
-  FONT_SIZE,
-  FONTS,
-} from '../../constants/ui';
-import CarChart from '../charts/carChart/CarChart';
+import {CarChart} from '../CarChart';
 
-export default function SelectDamagedArea() {
+export function SelectDamagedArea() {
   return (
     <View style={styles.card}>
       <Text style={styles.h1}>Select damaged areas</Text>

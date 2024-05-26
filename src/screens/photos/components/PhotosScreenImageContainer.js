@@ -1,3 +1,4 @@
+import {COLORS, FONT_SIZE, FONTS, MID_BORDER_RADIUS} from '@constants';
 import React from 'react';
 import {
   ImageBackground,
@@ -5,21 +6,16 @@ import {
   Text,
   TouchableOpacity,
 } from 'react-native';
-import {
-  heightPercentageToDP as hp,
-  widthPercentageToDP as wp,
-} from 'react-native-responsive-screen';
+import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
 
-import {COLORS, FONT_SIZE, FONTS, MID_BORDER_RADIUS} from '@constants';
-
-const PhotosScreenImageContainer = ({
+export function PhotosScreenImageContainer({
   label,
   image,
   width,
   height,
   onPressHandler,
   isSelected = false,
-}) => {
+}) {
   return (
     <TouchableOpacity
       onPress={onPressHandler}
@@ -46,12 +42,9 @@ const PhotosScreenImageContainer = ({
       )}
     </TouchableOpacity>
   );
-};
-
-export default PhotosScreenImageContainer;
+}
 
 const styles = StyleSheet.create({
-  // img container styles
   imgContainer: {
     borderWidth: 1,
     borderColor: COLORS.DEFAULT_BORDER,

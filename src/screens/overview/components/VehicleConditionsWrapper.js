@@ -1,15 +1,15 @@
-import React from 'react';
-import {StyleSheet, Text, View} from 'react-native';
-import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
 import {
   COLORS,
   DEFAULT_BORDER_RADIUS,
   FONT_SIZE,
   FONTS,
   MID_SPACING,
-} from '../../constants/ui';
+} from '@constants';
+import React from 'react';
+import {StyleSheet, Text, View} from 'react-native';
+import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
 
-const VehicleConditionsWrappper = ({children, headerTitle}) => {
+export function VehicleConditionsWrapper({children, headerTitle}) {
   return (
     <View style={styles.container}>
       <View style={styles.header}>
@@ -18,9 +18,7 @@ const VehicleConditionsWrappper = ({children, headerTitle}) => {
       <View style={styles.content}>{children}</View>
     </View>
   );
-};
-
-export default VehicleConditionsWrappper;
+}
 
 const styles = StyleSheet.create({
   container: {
@@ -36,7 +34,6 @@ const styles = StyleSheet.create({
     borderBottomWidth: 1,
   },
   headerText: {
-    fontSize: hp('1.75%'),
     textTransform: 'uppercase',
     color: COLORS.WHITE,
     fontFamily: FONTS.BOLD,

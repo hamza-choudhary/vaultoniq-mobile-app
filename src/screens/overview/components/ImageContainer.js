@@ -1,3 +1,4 @@
+import {COLORS, MID_BORDER_RADIUS} from '@constants';
 import React from 'react';
 import {Image, StyleSheet, TouchableOpacity, View} from 'react-native';
 import {
@@ -5,9 +6,8 @@ import {
   widthPercentageToDP as wp,
 } from 'react-native-responsive-screen';
 import MIcon from 'react-native-vector-icons/MaterialIcons';
-import {COLORS, MID_BORDER_RADIUS} from '../../constants/ui';
 
-const ImageContainer = ({onPress, imageUrl}) => {
+export function ImageContainer({onPress, imageUrl}) {
   return (
     <View style={styles.licensePlateImageContainer}>
       <TouchableOpacity
@@ -22,15 +22,12 @@ const ImageContainer = ({onPress, imageUrl}) => {
       </TouchableOpacity>
     </View>
   );
-};
-
-export default ImageContainer;
+}
 
 const styles = StyleSheet.create({
   licensePlateImageContainer: {
     flex: 0.3,
     borderRadius: MID_BORDER_RADIUS,
-    // backgroundColor: 'teal',
   },
   licensePlateImage: {
     width: '100%',

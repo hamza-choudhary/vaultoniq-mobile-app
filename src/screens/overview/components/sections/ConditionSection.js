@@ -1,14 +1,14 @@
+import {COLORS, MID_BORDER_RADIUS} from '@constants';
 import React from 'react';
 import {StyleSheet, TouchableOpacity, View} from 'react-native';
 import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
 import Icon from 'react-native-vector-icons/FontAwesome';
-import {COLORS, MID_BORDER_RADIUS} from '../../../constants/ui';
-import VehicleConditionsWrappper from '../VehicleConditionsWrappper';
+import {VehicleConditionsWrapper} from '../VehicleConditionsWrapper';
 
-const ConditionSection = ({condition, setCondition}) => {
+export function ConditionSection({condition, setCondition}) {
   const maxRating = 5;
   return (
-    <VehicleConditionsWrappper headerTitle={'Condition'}>
+    <VehicleConditionsWrapper headerTitle={'Condition'}>
       <View style={styles.conditionContainer}>
         {Array.from({length: maxRating}).map((_, index) => (
           <TouchableOpacity
@@ -26,11 +26,9 @@ const ConditionSection = ({condition, setCondition}) => {
           </TouchableOpacity>
         ))}
       </View>
-    </VehicleConditionsWrappper>
+    </VehicleConditionsWrapper>
   );
-};
-
-export default ConditionSection;
+}
 
 const styles = StyleSheet.create({
   conditionContainer: {

@@ -1,3 +1,5 @@
+import {ADD_EXTERIOR_IMG} from '@actionTypes';
+import {ImageUploadSheet} from '@common/components';
 import {
   COLORS,
   DEFAULT_BORDER_RADIUS,
@@ -6,16 +8,14 @@ import {
   PHOTOS_EXTERIOR,
 } from '@constants';
 import {PhotosContext} from '@contexts';
-import {ADD_EXTERIOR_IMG} from '@contexts/PhotosScreenContext/actionTypesPhotos';
 import React, {useContext, useRef, useState} from 'react';
 import {Image, StyleSheet, Text, View} from 'react-native';
 import ImageCropPicker from 'react-native-image-crop-picker';
 import {launchCamera} from 'react-native-image-picker';
 import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
-import ExteriorImgUploadSheet from './ExteriorImgUploadSheet';
-import PhotosScreenImageContainer from './PhotosScreenImageContainer';
+import {PhotosScreenImageContainer} from './PhotosScreenImageContainer';
 
-export default function ExteriorSection() {
+export function ExteriorSection() {
   const [selectedLabel, setSelectedLabel] = useState(null);
   const [error, setError] = useState(null);
   const refRBSheet = useRef();
@@ -145,7 +145,7 @@ export default function ExteriorSection() {
           />
         </View>
       </View>
-      <ExteriorImgUploadSheet
+      <ImageUploadSheet
         refRBSheet={refRBSheet}
         cameraOnPress={cameraPressHandler}
         galleryOnPress={galleryPressHandler}

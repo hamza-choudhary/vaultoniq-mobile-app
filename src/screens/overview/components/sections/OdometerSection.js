@@ -1,26 +1,20 @@
+import {ImageUploadSheet} from '@common/components';
+import {COLORS, DEFAULT_BORDER_RADIUS, FONT_SIZE, FONTS} from '@constants';
+import {handleAddImagesPress} from '@helpers';
 import React, {useRef} from 'react';
-import {Image, StyleSheet, Text, TextInput, View} from 'react-native';
+import {StyleSheet, Text, TextInput, View} from 'react-native';
 import {
   heightPercentageToDP as hp,
   widthPercentageToDP as wp,
 } from 'react-native-responsive-screen';
-import {
-  COLORS,
-  DEFAULT_BORDER_RADIUS,
-  FONT_SIZE,
-  FONTS,
-} from '../../../constants/ui';
-import VehicleConditionsWrappper from '../VehicleConditionsWrappper';
+import {ImageContainer} from '../ImageContainer';
+import {VehicleConditionsWrapper} from '../VehicleConditionsWrapper';
 
-import {handleAddImagesPress} from '../../../helpers/handleAddImagePress';
-import ImageUploadOptionsSheet from '../../../screens/photos/components/ImageUploadOptionsSheet';
-import ImageContainer from '../ImageContainer';
-
-const OdometerSection = ({odometerData, setOdometerData}) => {
+export function OdometerSection({odometerData, setOdometerData}) {
   const refRBSheet = useRef();
 
   return (
-    <VehicleConditionsWrappper headerTitle={'Odometer'}>
+    <VehicleConditionsWrapper headerTitle={'Odometer'}>
       <View style={styles.licensePlateContainer}>
         <ImageContainer
           onPress={() => refRBSheet.current.open()}
@@ -38,7 +32,7 @@ const OdometerSection = ({odometerData, setOdometerData}) => {
         </View>
       </View>
 
-      <ImageUploadOptionsSheet
+      <ImageUploadSheet
         refRBSheet={refRBSheet}
         cameraOnPress={() =>
           handleAddImagesPress('camera', setOdometerData, refRBSheet)
@@ -47,14 +41,11 @@ const OdometerSection = ({odometerData, setOdometerData}) => {
           handleAddImagesPress('gallery', setOdometerData, refRBSheet)
         }
       />
-    </VehicleConditionsWrappper>
+    </VehicleConditionsWrapper>
   );
-};
-
-export default OdometerSection;
+}
 
 const styles = StyleSheet.create({
-  //   License plate styles
   licensePlateContainer: {
     flexDirection: 'row',
     gap: wp('3%'),
@@ -62,13 +53,11 @@ const styles = StyleSheet.create({
   licensePlateContentContainer: {
     flex: 0.7,
     gap: 12,
-    // backgroundColor: 'tomato',
   },
   licensePlateContentItem: {
     gap: 7,
   },
   licensePlateContentItemLabel: {
-    // fontSize: hp('1.75%'),
     color: COLORS.DEFAULT_BORDER,
     fontFamily: FONTS.BASE,
     fontSize: FONT_SIZE.BASE,

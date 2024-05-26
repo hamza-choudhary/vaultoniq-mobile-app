@@ -1,3 +1,4 @@
+import {COLORS, FONTS} from '@constants';
 import PropTypes from 'prop-types';
 import {Image, StyleSheet, View} from 'react-native';
 import {PieChart} from 'react-native-gifted-charts';
@@ -5,13 +6,8 @@ import {
   heightPercentageToDP as hp,
   widthPercentageToDP as wp,
 } from 'react-native-responsive-screen';
-import {COLORS, FONT_SIZE, FONTS} from '../../../constants/ui';
 
-CarChart.propTypes = {
-  activeIndexes: PropTypes.arrayOf(PropTypes.number).isRequired,
-};
-
-export default function CarChart({activeIndexes}) {
+export function CarChart({activeIndexes}) {
   const pieData = Array(12)
     .fill()
     .map((_, index) => ({
@@ -31,14 +27,12 @@ export default function CarChart({activeIndexes}) {
       innerRadius={1}
       textColor="black"
       radius={hp(19)}
-      // textSize={FONT_SIZE.BASE}
       labelsPosition="outward"
       textBackgroundRadius={26}
       data={pieData}
       strokeColor={COLORS.DEFAULT_BORDER}
       strokeWidth={1}
       font={FONTS.BASE}
-      // innerCircleColor={'#232B5D'}
       centerLabelComponent={CenterImage}
       donut={true}
     />
@@ -69,3 +63,7 @@ const styles = StyleSheet.create({
     width: wp(24),
   },
 });
+
+CarChart.propTypes = {
+  activeIndexes: PropTypes.arrayOf(PropTypes.number).isRequired,
+};

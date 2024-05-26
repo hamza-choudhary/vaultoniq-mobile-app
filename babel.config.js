@@ -29,6 +29,7 @@ module.exports = {
           '@constants': './src/constants',
           '@contexts': './src/contexts',
           '@api': './src/api',
+          '@actionTypes': './src/actionTypes',
         },
       },
     ],

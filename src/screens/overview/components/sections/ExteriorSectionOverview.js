@@ -1,16 +1,16 @@
+import {ImageUploadSheet} from '@common/components';
+import {handleAddImagesPress} from '@helpers';
 import React, {useRef} from 'react';
 import {StyleSheet, View} from 'react-native';
 import {widthPercentageToDP as wp} from 'react-native-responsive-screen';
-import {handleAddImagesPress} from '../../../helpers/handleAddImagePress';
-import ImageUploadOptionsSheet from '../../../screens/photos/components/ImageUploadOptionsSheet';
-import ImageContainer from '../ImageContainer';
-import VehicleConditionInputItem from '../VehicleConditionInputItem';
-import VehicleConditionsWrappper from '../VehicleConditionsWrappper';
+import {ImageContainer} from '../ImageContainer';
+import {VehicleConditionInputItem} from '../VehicleConditionInputItem';
+import {VehicleConditionsWrapper} from '../VehicleConditionsWrapper';
 
-const ExteriorSection = ({exteriorData, setExteriorData}) => {
+export function ExteriorSectionOverview({exteriorData, setExteriorData}) {
   const refRBSheet = useRef();
   return (
-    <VehicleConditionsWrappper headerTitle={'Exterior'}>
+    <VehicleConditionsWrapper headerTitle={'Exterior'}>
       <View style={styles.licensePlateContainer}>
         <ImageContainer
           onPress={() => refRBSheet.current.open()}
@@ -24,7 +24,7 @@ const ExteriorSection = ({exteriorData, setExteriorData}) => {
         </View>
       </View>
 
-      <ImageUploadOptionsSheet
+      <ImageUploadSheet
         refRBSheet={refRBSheet}
         cameraOnPress={() =>
           handleAddImagesPress('camera', setExteriorData, refRBSheet)
@@ -33,11 +33,9 @@ const ExteriorSection = ({exteriorData, setExteriorData}) => {
           handleAddImagesPress('gallery', setExteriorData, refRBSheet)
         }
       />
-    </VehicleConditionsWrappper>
+    </VehicleConditionsWrapper>
   );
-};
-
-export default ExteriorSection;
+}
 
 const styles = StyleSheet.create({
   licensePlateContainer: {

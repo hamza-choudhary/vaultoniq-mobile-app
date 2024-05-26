@@ -1,18 +1,17 @@
-import React from 'react';
-import {StyleSheet, Text, TouchableOpacity, View} from 'react-native';
-import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
 import {
   COLORS,
   FONT_SIZE,
   FONTS,
   MID_BORDER_RADIUS,
   MID_SPACING,
-} from '../../../constants/ui';
-import VehicleConditionsWrappper from '../VehicleConditionsWrappper';
+} from '@constants';
+import React from 'react';
+import {StyleSheet, Text, TouchableOpacity, View} from 'react-native';
+import {VehicleConditionsWrapper} from '../VehicleConditionsWrapper';
 
-const DriveStatusSection = ({driveStatus, setDriveStatus}) => {
+export function DriveStatusSection({driveStatus, setDriveStatus}) {
   return (
-    <VehicleConditionsWrappper headerTitle={'Drive Status'}>
+    <VehicleConditionsWrapper headerTitle={'Drive Status'}>
       <View style={styles.driveStatusContainer}>
         <TouchableOpacity
           style={[
@@ -31,11 +30,9 @@ const DriveStatusSection = ({driveStatus, setDriveStatus}) => {
           <Text style={styles.btnText}>Not Drivable</Text>
         </TouchableOpacity>
       </View>
-    </VehicleConditionsWrappper>
+    </VehicleConditionsWrapper>
   );
-};
-
-export default DriveStatusSection;
+}
 
 const styles = StyleSheet.create({
   driveStatusContainer: {

@@ -1,3 +1,4 @@
+import {COLORS, DEFAULT_BORDER_RADIUS, FONT_SIZE, FONTS} from '@constants';
 import React from 'react';
 import {
   StyleSheet,
@@ -8,14 +9,8 @@ import {
 } from 'react-native';
 import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
 import Ionicons from 'react-native-vector-icons/Ionicons';
-import {
-  COLORS,
-  DEFAULT_BORDER_RADIUS,
-  FONT_SIZE,
-  FONTS,
-} from '../../constants/ui';
 
-const VehicleConditionInputItem = ({label, value, isDateItem, setOpen}) => {
+export function VehicleConditionInputItem({label, value, isDateItem, setOpen}) {
   return (
     <View style={styles.licensePlateContentItem}>
       <Text style={styles.licensePlateContentItemLabel}>{label}</Text>
@@ -34,16 +29,13 @@ const VehicleConditionInputItem = ({label, value, isDateItem, setOpen}) => {
       )}
     </View>
   );
-};
-
-export default VehicleConditionInputItem;
+}
 
 const styles = StyleSheet.create({
   licensePlateContentItem: {
     gap: 7,
   },
   licensePlateContentItemLabel: {
-    // fontSize: hp('1.75%'),
     color: COLORS.DEFAULT_BORDER,
     fontFamily: FONTS.BASE,
     fontSize: FONT_SIZE.BASE,
@@ -59,7 +51,6 @@ const styles = StyleSheet.create({
     fontSize: FONT_SIZE.BASE,
   },
   licensePlateContentItemDateText: {
-    // fontSize: hp('1.75%'),
     textAlign: 'center',
     color: COLORS.WHITE,
     fontFamily: FONTS.BASE,

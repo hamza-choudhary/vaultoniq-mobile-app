@@ -1,3 +1,19 @@
+import {
+  ADD_DAMAGED_IMG,
+  ADD_INTERIOR_IMG,
+  DELETE_DAMAGED_IMG,
+  DELETE_INTERIOR_IMG,
+} from '@actionTypes';
+import {ErrorMessage} from '@common/components';
+import {
+  COLORS,
+  DEFAULT_BORDER_RADIUS,
+  FONT_SIZE,
+  FONTS,
+  MID_BORDER_RADIUS,
+  PHOTOS_INTERIOR,
+} from '@constants';
+import {PhotosContext} from '@contexts';
 import PropTypes from 'prop-types';
 import {useContext, useRef, useState} from 'react';
 import {StyleSheet, Text, TouchableOpacity, View} from 'react-native';
@@ -10,26 +26,10 @@ import {
 import IonIcons from 'react-native-vector-icons/Ionicons';
 import MCIcon from 'react-native-vector-icons/MaterialCommunityIcons';
 import MaterialIcon from 'react-native-vector-icons/MaterialIcons';
-import {ErrorMessage} from '@common/components';
-import {
-  COLORS,
-  DEFAULT_BORDER_RADIUS,
-  FONT_SIZE,
-  FONTS,
-  MID_BORDER_RADIUS,
-  PHOTOS_INTERIOR,
-} from '@constants';
-import {PhotosContext} from '@contexts';
-import {
-  ADD_DAMAGED_IMG,
-  ADD_INTERIOR_IMG,
-  DELETE_DAMAGED_IMG,
-  DELETE_INTERIOR_IMG,
-} from '@contexts/PhotosScreenContext/actionTypesPhotos';
-import ImageUploadOptionsSheet from './ImageUploadOptionsSheet';
-import PhotosScreenImageContainer from './PhotosScreenImageContainer';
+import {ImageUploadOptionsSheet} from './ImageUploadOptionsSheet';
+import {PhotosScreenImageContainer} from './PhotosScreenImageContainer';
 
-export default function PhotosSection({title, category}) {
+export function PhotosSection({title, category}) {
   const [error, setError] = useState(null);
   const [selectedIndices, setSelectedIndices] = useState([]);
   const [isSelectMode, setIsSelectMode] = useState(false);
@@ -179,7 +179,6 @@ export default function PhotosSection({title, category}) {
 }
 
 const styles = StyleSheet.create({
-  // photos section styles
   sectionTitle: {
     color: COLORS.WHITE,
     fontFamily: FONTS.BOLD,

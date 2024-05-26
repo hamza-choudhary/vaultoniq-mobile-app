@@ -1,13 +1,3 @@
-import React, {useState} from 'react';
-import {StyleSheet, Text, TouchableOpacity, View} from 'react-native';
-import RBSheet from 'react-native-raw-bottom-sheet';
-import {
-  heightPercentageToDP as hp,
-  widthPercentageToDP as wp,
-} from 'react-native-responsive-screen';
-import FontAwesome from 'react-native-vector-icons/FontAwesome';
-import FA6Icon from 'react-native-vector-icons/FontAwesome6';
-
 import {Dropdown, ErrorMessage} from '@common/components';
 import {
   COLORS,
@@ -20,13 +10,19 @@ import {
   DUMMY_DROPDOWN_EXTERIOR,
   DUMMY_DROPDOWN_INTERIOR,
 } from '@constants/dummy-data';
+import React, {useState} from 'react';
+import {StyleSheet, Text, TouchableOpacity, View} from 'react-native';
+import RBSheet from 'react-native-raw-bottom-sheet';
+import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
+import FontAwesome from 'react-native-vector-icons/FontAwesome';
+import FA6Icon from 'react-native-vector-icons/FontAwesome6';
 
-const ImageUploadOptionsSheet = ({
+export function ImageUploadOptionsSheet({
   refRBSheet,
   cameraOnPress,
   galleryOnPress,
   category,
-}) => {
+}) {
   const [label, setLabel] = useState(null);
   const [error, setError] = useState('');
 
@@ -55,7 +51,6 @@ const ImageUploadOptionsSheet = ({
     <View>
       <RBSheet
         ref={refRBSheet}
-        // useNativeDriver={true}
         customStyles={{
           wrapper: {
             backgroundColor: 'transparent',
@@ -96,7 +91,6 @@ const ImageUploadOptionsSheet = ({
           <View>
             <Text style={styles.title}>Add image</Text>
             <TouchableOpacity
-              // disabled={isDisabled}
               style={[styles.button, isDisabled && styles.disabledButton]}
               onPress={() => handleButtonPress(cameraOnPress)}>
               <FA6Icon
@@ -116,7 +110,6 @@ const ImageUploadOptionsSheet = ({
             <View style={styles.separator} />
 
             <TouchableOpacity
-              // disabled={isDisabled}
               style={[styles.button, isDisabled && styles.disabledButton]}
               onPress={() => handleButtonPress(galleryOnPress)}>
               <FontAwesome
@@ -137,9 +130,7 @@ const ImageUploadOptionsSheet = ({
       </RBSheet>
     </View>
   );
-};
-
-export default ImageUploadOptionsSheet;
+}
 
 const styles = StyleSheet.create({
   container: {
