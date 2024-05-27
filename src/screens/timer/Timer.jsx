@@ -10,6 +10,7 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
+import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
 import Fa6Icon from 'react-native-vector-icons/FontAwesome6';
 import MCIcon from 'react-native-vector-icons/MaterialCommunityIcons';
 
@@ -206,7 +207,7 @@ const styles = StyleSheet.create({
     padding: '5%',
   },
   timerText: {
-    fontSize: 95,
+    fontSize: hp(11),
     color: COLORS.WHITE,
   },
   primaryBtnsContainer: {
@@ -256,12 +257,12 @@ const styles = StyleSheet.create({
     borderRadius: 5,
   },
   manualTimeInput: {
-    fontSize: 95,
+    fontSize: hp(11),
     color: COLORS.WHITE,
     flex: 1,
   },
   manualTimeSeparator: {
-    fontSize: 95,
+    fontSize: hp(11),
     color: COLORS.WHITE,
   },
 });

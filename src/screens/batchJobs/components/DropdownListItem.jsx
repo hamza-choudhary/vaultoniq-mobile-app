@@ -4,7 +4,7 @@ import {useState} from 'react';
 import {StyleSheet, Text, TouchableOpacity, View} from 'react-native';
 import ArrowIcon from 'react-native-vector-icons/MaterialIcons';
 
-export default function DropdownListItem({part, isLastItem}) {
+export function DropdownListItem({part, isLastItem}) {
   const [isSelected, setIsSelected] = useState(false);
 
   function selectHandler() {

@@ -4,6 +4,7 @@ import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
 import {useNavigation} from '@react-navigation/native';
 import {QR} from '@screens';
 import {DrawerNavigator} from './DrawerNavigator';
+import {BatchJobStack} from './batchJob/BatchJobStack';
 
 const BottomTab = createBottomTabNavigator();
 
@@ -23,6 +24,10 @@ export function BottomNavigator() {
             navigation.navigate(ROUTES.JOB_STACK, {screen: ROUTES.JOB_LIST});
           },
         }}
+      />
+      <BottomTab.Screen
+        name={ROUTES.BATCH_JOB_STACK}
+        component={BatchJobStack}
       />
       <BottomTab.Screen name={ROUTES.QR} component={QR} />
     </BottomTab.Navigator>

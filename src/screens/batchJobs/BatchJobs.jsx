@@ -1,10 +1,9 @@
 import {PrimaryButton} from '@common/components';
 import {COLORS, FONT_SIZE, FONTS} from '@constants';
-import {JOB_LIST_DUMMY_DATA} from '@constants/dummy-data';
-import PropTypes from 'prop-types';
+import {BATCH_JOB_LIST_DUMMY_DATA} from '@constants/dummy-data';
 import {useState} from 'react';
 import {FlatList, SafeAreaView, StyleSheet, View} from 'react-native';
-import BatchingItem from './components/BatchingItem';
+import {BatchingItem} from './components/BatchingItem';
 
 // batchItems = [
 //   {vehicleId: '123', partId: '345'},
@@ -17,7 +16,7 @@ export default function BatchJobs() {
   return (
     <SafeAreaView style={styles.container}>
       <FlatList
-        data={JOB_LIST_DUMMY_DATA}
+        data={BATCH_JOB_LIST_DUMMY_DATA}
         keyExtractor={item => item.id}
         renderItem={({item}) => (
           <BatchingItem item={item} setBatchItems={setBatchItems} />
@@ -43,7 +42,6 @@ const styles = StyleSheet.create({
     display: 'flex',
     flex: 1,
     paddingVertical: 10,
-    // zIndex: 1,
   },
   button: {
     paddingHorizontal: 70,

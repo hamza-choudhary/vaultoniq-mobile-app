@@ -4,9 +4,9 @@ import PropTypes from 'prop-types';
 import {useState} from 'react';
 import {StyleSheet, Text, TouchableOpacity, View} from 'react-native';
 import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
-import JobListDropdown from './JobListDropdown';
+import {JobListDropdown} from './JobListDropdown';
 
-export default function BatchingItem({item, setBatchItems}) {
+export function BatchingItem({item, setBatchItems}) {
   const [isShowDropdown, setIsShowDropdown] = useState(false);
   const {id, name, color, workType, status} = item;
   const {Icon, iconBackground} = getStatusIconAndColor(status);
@@ -56,7 +56,6 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    // elevation: 60,
   },
   cardBorder: {
     borderRadius: DEFAULT_BORDER_RADIUS,

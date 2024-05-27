@@ -16,7 +16,7 @@ export function bottomNavConfig(route) {
         iconName = focused ? 'checkbox' : 'checkbox-outline';
       } else if (route.name === ROUTES.QR) {
         return <MCIcon name="qrcode-scan" size={hp(2.75)} color={color} />;
-      } else if (route.name === ROUTES.PARTS) {
+      } else if (route.name === ROUTES.BATCH_JOB_STACK) {
         return <MCIcon name="car-door-lock" size={hp(2.75)} color={color} />;
       }
       return <IonIcon name={iconName} size={hp(2.75)} color={color} />;
@@ -25,10 +25,10 @@ export function bottomNavConfig(route) {
       let label;
       if (route.name === ROUTES.DRAWER_NAVIGATOR) {
         label = 'Job list';
+      } else if (route.name === ROUTES.BATCH_JOB_STACK) {
+        label = 'Batch jobs';
       } else if (route.name === ROUTES.QR) {
         label = 'Scan';
-      } else if (route.name === ROUTES.PARTS) {
-        label = 'Parts';
       }
       return (
         <Text

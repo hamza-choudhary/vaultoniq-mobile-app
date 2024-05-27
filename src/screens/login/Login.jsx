@@ -40,7 +40,7 @@ export default function Login() {
     //   return;
     // }
     try {
-      setIsLoading(true);
+      // setIsLoading(true);
 
       // const {data} = await loginRequest(inputs.username, inputs.password);
       // const {refresh, access} = data;

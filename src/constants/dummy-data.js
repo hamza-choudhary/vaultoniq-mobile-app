@@ -76,6 +76,129 @@ export const JOB_LIST_DUMMY_DATA = [
   },
 ];
 
+export const BATCH_JOB_LIST_DUMMY_DATA = [
+  {
+    id: 'car001',
+    name: '2022 Toyota Camry',
+    color: 'white',
+    workType: 'mechanical',
+    status: 'inprogress',
+    parts: [
+      {id: '123', name: 'Front Bumper (White)', status: 'complete'},
+      {id: '456', name: 'Left Headlight Assembly', status: 'stop'},
+      {id: '789', name: 'Right Taillight Assembly', status: 'inprogress'},
+    ],
+  },
+  {
+    id: 'car002',
+    name: '2023 Honda Accord',
+    color: 'black',
+    workType: 'electrical',
+    status: 'stop',
+    parts: [
+      {id: '234', name: 'Front Grille (Black)', status: 'stop'},
+      {id: '567', name: 'Left Mirror', status: 'complete'},
+      {id: '890', name: 'Rearview Camera', status: 'inprogress'},
+    ],
+  },
+  {
+    id: 'car003',
+    name: '2024 Ford Mustang',
+    color: 'red',
+    workType: 'painting',
+    status: 'complete',
+    parts: [
+      {id: '345', name: 'Rear Bumper (Red)', status: 'inprogress'},
+      {id: '678', name: 'Left Door', status: 'stop'},
+      {id: '901', name: 'Right Quarter Panel', status: 'complete'},
+    ],
+  },
+  {
+    id: 'car004',
+    name: '2025 Chevrolet Silverado',
+    color: 'blue',
+    workType: 'mechanical',
+    status: 'inprogress',
+    parts: [
+      {id: '456', name: 'Front Bumper (Blue)', status: 'inprogress'},
+      {id: '789', name: 'Left Headlight Assembly', status: 'stop'},
+      {id: '012', name: 'Right Taillight Assembly', status: 'complete'},
+    ],
+  },
+  {
+    id: 'car005',
+    name: '2023 BMW X5',
+    color: 'silver',
+    workType: 'electrical',
+    status: 'stop',
+    parts: [
+      {id: '567', name: 'Front Grille (Silver)', status: 'complete'},
+      {id: '890', name: 'Left Mirror', status: 'stop'},
+      {id: '123', name: 'Rearview Camera', status: 'inprogress'},
+    ],
+  },
+  {
+    id: 'car006',
+    name: '2024 Tesla Model S',
+    color: 'black',
+    workType: 'painting',
+    status: 'complete',
+    parts: [
+      {id: '678', name: 'Rear Bumper (Black)', status: 'inprogress'},
+      {id: '901', name: 'Left Door', status: 'stop'},
+      {id: '234', name: 'Right Quarter Panel', status: 'complete'},
+    ],
+  },
+  {
+    id: 'car007',
+    name: '2025 Mercedes-Benz E-Class',
+    color: 'white',
+    workType: 'mechanical',
+    status: 'inprogress',
+    parts: [
+      {id: '789', name: 'Front Bumper (White)', status: 'complete'},
+      {id: '012', name: 'Left Headlight Assembly', status: 'stop'},
+      {id: '345', name: 'Right Taillight Assembly', status: 'inprogress'},
+    ],
+  },
+  {
+    id: 'car008',
+    name: '2023 Audi A4',
+    color: 'blue',
+    workType: 'electrical',
+    status: 'stop',
+    parts: [
+      {id: '890', name: 'Front Grille (Blue)', status: 'stop'},
+      {id: '123', name: 'Left Mirror', status: 'complete'},
+      {id: '456', name: 'Rearview Camera', status: 'inprogress'},
+    ],
+  },
+  {
+    id: 'car009',
+    name: '2024 Subaru Outback',
+    color: 'green',
+    workType: 'painting',
+    status: 'complete',
+    parts: [
+      {id: '901', name: 'Rear Bumper (Green)', status: 'inprogress'},
+      {id: '234', name: 'Left Door', status: 'stop'},
+      {id: '567', name: 'Right Quarter Panel', status: 'complete'},
+    ],
+  },
+  {
+    id: 'car010',
+    name: '2025 Volkswagen Golf',
+    color: 'yellow',
+    workType: 'mechanical',
+    status: 'inprogress',
+    parts: [
+      {id: '012', name: 'Front Bumper (Yellow)', status: 'complete'},
+      {id: '345', name: 'Left Headlight Assembly', status: 'stop'},
+      {id: '678', name: 'Right Taillight Assembly', status: 'inprogress'},
+    ],
+  },
+];
+
 export const PARTS_DUMMY_DATA = [
   {
     partNo: 'B-239844',

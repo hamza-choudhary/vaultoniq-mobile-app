@@ -1,17 +1,6 @@
 import {ROUTES} from '@constants';
 import {createNativeStackNavigator} from '@react-navigation/native-stack';
-import {
-  JobList,
-  Notes,
-  Overview,
-  Parts,
-  Phases,
-  Photos,
-  QualityControl,
-  Review,
-  TechPay,
-  Timer,
-} from '@screens/index';
+import {JobList} from '@screens';
 import {JobTopTabs} from './JobTopTabs';
 
 const Stack = createNativeStackNavigator();

@@ -5,4 +5,4 @@ export {
   DELETE_DAMAGED_IMG,
   DELETE_EXTERIOR_IMG,
   DELETE_INTERIOR_IMG,
-} from './photosActionTypes';
+} from './photosActions';

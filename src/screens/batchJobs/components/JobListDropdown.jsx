@@ -1,9 +1,9 @@
 import {COLORS, DEFAULT_BORDER_RADIUS} from '@constants';
 import PropTypes from 'prop-types';
 import {StyleSheet, View} from 'react-native';
-import DropdownListItem from './DropdownListItem';
+import {DropdownListItem} from './DropdownListItem';
 
-export default function JobListDropdown({item, setBatchItems}) {
+export function JobListDropdown({item, setBatchItems}) {
   const {id, parts} = item;
   //TODO: ASK: we need to have some sort or part status as well in our data otherwise how can we track which part is completed or in progress or needWork
   // function batchHandler(part) {

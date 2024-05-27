@@ -23,18 +23,16 @@ export const ROUTES = {
   QUALITY_CONTROL: 'QualityControlScreen',
   TECH_PAY: 'TechPayScreen',
 
-  
-  ANALYTICS: 'AnalyticsScreen',
   QR: 'QRScreen',
   LOCATION: 'LocationScreen',
-  JOB_DETAIL_TOP_TABS: 'JobDetailTopTabs',
-  JOB_DETAIL_VEHICLE: 'VehicleScreen',
-  JOB_DETAIL_OPTIONS: 'OptionScreen',
-  JOB_DETAIL_ESTIMATE: 'EstimateScreen',
-  JOB_LIST_PRIME: 'JobListPrimeScreen',
-  JOB_LIST_PAINT: 'JobListPaintScreen',
-  JOB_LIST_BUFF: 'JobListBuffScreen',
-  VEHICLE_CONDITIONS: 'VehicleConditions',
-  TECH_PAY: 'TechPayScreen',
-  ANALYTICS_SCREEN: 'AnalyticsScreen',
+  EFFICIENCY: 'EfficiencyScreen',
+  TECH_PAY_BULK: 'TechPayBulkScreen',
+
+  BATCH_JOB: 'BatchJobScreen',
+  BATCH_JOB_STACK: 'BatchJobStack',
+  BATCH_JOB_TOP_TABS: 'BatchJobTopTabs',
+  //temporary routes
+  PRIME: 'BatchJobScreen',
+  PAINT: 'PaintScreen',
+  BUFF: 'BuffScreen',
 };
