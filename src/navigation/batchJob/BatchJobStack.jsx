@@ -14,7 +14,6 @@ export function BatchJobStack() {
         name={ROUTES.BATCH_JOB_TOP_TABS}
         component={BatchJobTopTabs}
       />
-      {/* FIXME: try to comment following routes and check if they stilll couse they already are in toptabs */}
       <Stack.Screen name={ROUTES.BATCH_JOB} component={BatchJobs} />
     </Stack.Navigator>
   );

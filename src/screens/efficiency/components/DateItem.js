@@ -11,7 +11,7 @@ import {
   widthPercentageToDP as wp,
 } from 'react-native-responsive-screen';
 
-function DateItem({
+export default function DateItem({
   periodName,
   date,
   setDate,

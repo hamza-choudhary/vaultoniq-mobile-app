@@ -18,6 +18,8 @@ export function bottomNavConfig(route) {
         return <MCIcon name="qrcode-scan" size={hp(2.75)} color={color} />;
       } else if (route.name === ROUTES.BATCH_JOB_STACK) {
         return <MCIcon name="car-door-lock" size={hp(2.75)} color={color} />;
+      } else if (route.name === ROUTES.ANALYTICS_STACK) {
+        return <MCIcon name="car-door-lock" size={hp(2.75)} color={color} />;
       }
       return <IonIcon name={iconName} size={hp(2.75)} color={color} />;
     },
@@ -29,6 +31,8 @@ export function bottomNavConfig(route) {
         label = 'Batch jobs';
       } else if (route.name === ROUTES.QR) {
         label = 'Scan';
+      } else if (route.name === ROUTES.ANALYTICS_STACK) {
+        label = 'Analytics';
       }
       return (
         <Text

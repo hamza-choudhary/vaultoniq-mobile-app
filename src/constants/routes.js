@@ -8,7 +8,6 @@ export const ROUTES = {
   BOTTOM_NAVIGATOR: 'BottomNavigator',
   DRAWER_NAVIGATOR: 'DrawerNavigator',
   JOB_STACK: 'JobStack',
-  EFFICIENCY_STACK: 'EfficiencyStack',
   // Job stack
   JOB_LIST: 'JobListScreen',
   REVIEW: 'ReviewScreen',
@@ -25,12 +24,16 @@ export const ROUTES = {
 
   QR: 'QRScreen',
   LOCATION: 'LocationScreen',
-  EFFICIENCY: 'EfficiencyScreen',
-  TECH_PAY_BULK: 'TechPayBulkScreen',
 
   BATCH_JOB: 'BatchJobScreen',
   BATCH_JOB_STACK: 'BatchJobStack',
   BATCH_JOB_TOP_TABS: 'BatchJobTopTabs',
+
+  ANALYTICS_STACK: 'AnalyticsStack',
+  ANALYTICS_TOP_TABS: 'AnalyticsTopTabs',
+  EFFICIENCY: 'EfficiencyScreen',
+  TECH_PAY_BULK: 'TechPayBulkScreen',
+
   //temporary routes
   PRIME: 'BatchJobScreen',
   PAINT: 'PaintScreen',
