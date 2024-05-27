@@ -77,7 +77,7 @@ export function TopBarList({state, descriptors, navigation, position}) {
 
 const styles = StyleSheet.create({
   mainContainer: {
-    backgroundColor: COLORS.RED,
+    backgroundColor: COLORS.BLACK,
     justifyContent: 'center',
   },
   container: {
