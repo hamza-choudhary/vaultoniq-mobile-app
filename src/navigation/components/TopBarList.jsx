@@ -18,7 +18,7 @@ export function TopBarList({state, descriptors, navigation, position}) {
       <FlatList
         showsHorizontalScrollIndicator={false}
         style={styles.container}
-        contentContainerStyle={{justifyContent: 'center'}}
+        contentContainerStyle={styles.contentContainer}
         horizontal={true}
         centerContent
         data={state.routes}
@@ -79,10 +79,15 @@ const styles = StyleSheet.create({
   mainContainer: {
     backgroundColor: COLORS.BLACK,
     justifyContent: 'center',
+    alignItems: 'center',
   },
   container: {
     marginHorizontal: wp(4),
     paddingTop: 10,
+    paddingBottom: 6,
+  },
+  contentContainer: {
+    justifyContent: 'center',
   },
   button: {
     marginHorizontal: wp(0.4),
