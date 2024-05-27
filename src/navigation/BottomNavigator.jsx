@@ -30,11 +30,11 @@ export function BottomNavigator() {
         name={ROUTES.BATCH_JOB_STACK}
         component={BatchJobStack}
       />
+      <BottomTab.Screen name={ROUTES.QR} component={QR} />
       <BottomTab.Screen
         name={ROUTES.ANALYTICS_STACK}
         component={AnalyticsStack}
       />
-      <BottomTab.Screen name={ROUTES.QR} component={QR} />
     </BottomTab.Navigator>
   );
 }

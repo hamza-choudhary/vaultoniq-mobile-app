@@ -12,26 +12,26 @@ export default function JobList() {
   const [error, setError] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
 
-  useEffect(() => {
-    const source = axios.CancelToken.source();
+  // useEffect(() => {
+  //   const source = axios.CancelToken.source();
 
-    (async () => {
-      setIsLoading(true);
-      try {
-        const response = await getJobListRequest(source.token);
-        setJobList(response.data?.results);
-        setError(null);
-        setIsLoading(response.data?.results?.length === 0);
-      } catch (catchError) {
-        setError(catchError.message);
-        setIsLoading(false);
-      }
-    })();
+  //   (async () => {
+  //     setIsLoading(true);
+  //     try {
+  //       const response = await getJobListRequest(source.token);
+  //       setJobList(response.data?.results);
+  //       setError(null);
+  //       setIsLoading(response.data?.results?.length === 0);
+  //     } catch (catchError) {
+  //       setError(catchError.message);
+  //       setIsLoading(false);
+  //     }
+  //   })();
 
-    return () => {
-      source.cancel('JobList unmounted');
-    };
-  }, []);
+  //   return () => {
+  //     source.cancel('JobList unmounted');
+  //   };
+  // }, []);
 
   return (
     <SafeAreaView style={styles.container}>

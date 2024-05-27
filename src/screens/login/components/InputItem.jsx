@@ -48,7 +48,7 @@ const styles = StyleSheet.create({
 InputItem.propTypes = {
   label: PropTypes.string,
   placeholder: PropTypes.string,
-  secureTextEntry: PropTypes.text,
+  secureTextEntry: PropTypes.bool,
   value: PropTypes.string,
   onChange: PropTypes.func,
 };

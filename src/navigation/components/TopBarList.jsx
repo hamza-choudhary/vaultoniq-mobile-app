@@ -18,7 +18,9 @@ export function TopBarList({state, descriptors, navigation, position}) {
       <FlatList
         showsHorizontalScrollIndicator={false}
         style={styles.container}
+        contentContainerStyle={{justifyContent: 'center'}}
         horizontal={true}
+        centerContent
         data={state.routes}
         keyExtractor={item => item.key}
         renderItem={({item: route, index}) => {
@@ -75,25 +77,25 @@ export function TopBarList({state, descriptors, navigation, position}) {
 
 const styles = StyleSheet.create({
   mainContainer: {
-    paddingVertical: hp(1),
-    backgroundColor: COLORS.BG_BASE,
+    backgroundColor: COLORS.RED,
+    justifyContent: 'center',
   },
   container: {
-    height: hp(5),
-    backgroundColor: COLORS.BG_BASE,
     marginHorizontal: wp(4),
+    paddingTop: 10,
   },
   button: {
     marginHorizontal: wp(0.4),
+    paddingBottom: 4,
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
-    paddingHorizontal: wp(2.2),
     borderBottomWidth: 4,
     borderBlockEndColor: COLORS.TAB_DISABLE_COLOR,
+    width: wp(24),
   },
   active: {
-    borderBlockEndColor: COLORS.TAB_ACTIVE_COLOR,
+    borderBlockEndColor: COLORS.BLUE,
   },
   text: {
     color: COLORS.GREY,

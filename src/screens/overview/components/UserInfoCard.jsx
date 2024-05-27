@@ -55,7 +55,7 @@ const styles = StyleSheet.create({
 
 UserInfoCard.propTypes = {
   title: PropTypes.string,
-  insured: PropTypes.string,
+  insured: PropTypes.bool,
   contact: PropTypes.string,
   email: PropTypes.string,
   icon: PropTypes.any,

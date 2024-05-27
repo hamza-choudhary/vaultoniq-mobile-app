@@ -48,7 +48,7 @@ export default function Overview({route}) {
     })();
 
     return () => {
-      source.cancel('JobList unmounted');
+      source.cancel('Overview unmounted');
     };
   }, [taskId]);
 

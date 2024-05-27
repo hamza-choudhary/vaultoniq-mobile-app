@@ -1,6 +1,8 @@
 import {COLORS, ROUTES} from '@constants';
 import {StyleSheet, Text} from 'react-native';
 import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
+import AntDesign from 'react-native-vector-icons/AntDesign';
+import Foundation from 'react-native-vector-icons/Foundation';
 import IonIcon from 'react-native-vector-icons/Ionicons';
 import MCIcon from 'react-native-vector-icons/MaterialCommunityIcons';
 
@@ -17,9 +19,11 @@ export function bottomNavConfig(route) {
       } else if (route.name === ROUTES.QR) {
         return <MCIcon name="qrcode-scan" size={hp(2.75)} color={color} />;
       } else if (route.name === ROUTES.BATCH_JOB_STACK) {
-        return <MCIcon name="car-door-lock" size={hp(2.75)} color={color} />;
+        return (
+          <Foundation name="clipboard-notes" size={hp(2.75)} color={color} />
+        );
       } else if (route.name === ROUTES.ANALYTICS_STACK) {
-        return <MCIcon name="car-door-lock" size={hp(2.75)} color={color} />;
+        return <AntDesign name="areachart" size={hp(2.75)} color={color} />;
       }
       return <IonIcon name={iconName} size={hp(2.75)} color={color} />;
     },
