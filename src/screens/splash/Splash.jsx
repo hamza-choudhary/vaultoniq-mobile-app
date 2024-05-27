@@ -9,6 +9,7 @@ export default function Splash() {
   useEffect(() => {
     setTimeout(() => {
       navigation.replace('LoginScreen');
+      //FIXME: add some time for production
     }, 0);
   }, [navigation]);
 

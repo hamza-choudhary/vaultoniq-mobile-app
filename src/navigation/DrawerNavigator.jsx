@@ -1,6 +1,6 @@
 import {COLORS, ROUTES} from '@constants';
 import {createDrawerNavigator} from '@react-navigation/drawer';
-import {Location} from '@screens';
+import {Instructions, Location, Review} from '@screens';
 import {drawerHamburger} from './components/drawerHamburger';
 import {JobStack} from './job/JobStack';
 
@@ -30,6 +30,20 @@ export function DrawerNavigator() {
         }}
         name={ROUTES.LOCATION}
         component={Location}
+      />
+      <Drawer.Screen
+        options={{
+          headerShadowVisible: false,
+        }}
+        name={ROUTES.REVIEW}
+        component={Review}
+      />
+      <Drawer.Screen
+        options={{
+          headerShadowVisible: false,
+        }}
+        name={ROUTES.INSTRUCTION}
+        component={Instructions}
       />
     </Drawer.Navigator>
   );
