@@ -66,7 +66,6 @@ export default function Timer() {
 
   const handleContainerPress = () => {
     inputRefs[0].current.focus();
-    setInputIndex(0);
   };
 
   useEffect(() => {
