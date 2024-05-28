@@ -1,32 +1,41 @@
 export const ROUTES = {
+  //main stack
   SPLASH: 'SplashScreen',
-  LOGIN: 'LoginScreen',
   INSTRUCTION: 'InstructionScreen',
+  LOGIN: 'LoginScreen',
+  //bottom navigator
+  //bottom tabs
   BOTTOM_NAVIGATOR: 'BottomNavigator',
   DRAWER_NAVIGATOR: 'DrawerNavigator',
-  ANALYTICS: 'AnalyticsScreen',
-  PARTS: 'PartsScreen',
-  JOB_LIST_TOP_TABS: 'JOB_LIST_TOP_TABS',
-  TIMER: 'TimerScreen',
-  QR: 'QRScreen',
+  JOB_STACK: 'JobStack',
+  // Job stack
+  JOB_LIST: 'JobListScreen',
   REVIEW: 'ReviewScreen',
-  LOCATION: 'LocationScreen',
-  ADD_NOTES: 'AddNotesScreen',
-  JOB_LIST_STACK: 'JobListStack',
-  JOB_LIST_SCREEN: 'JobListScreen',
-  JOB_DETAIL_TOP_TABS: 'JobDetailTopTabs',
-  JOB_DETAIL_OVERVIEW: 'OverViewScreen',
-  JOB_DETAIL_VEHICLE: 'VehicleScreen',
-  JOB_DETAIL_OPTIONS: 'OptionScreen',
-  JOB_DETAIL_PHOTOS: 'CarPhotosScreen',
-  JOB_DETAIL_PARTS: 'JobDetailPartsScreen',
-  JOB_DETAIL_ESTIMATE: 'EstimateScreen',
-  JOB_LIST_PRIME: 'JobListPrimeScreen',
-  JOB_LIST_PAINT: 'JobListPaintScreen',
-  JOB_LIST_BUFF: 'JobListBuffScreen',
-  VEHICLE_CONDITIONS: 'VehicleConditions',
+  // Job top tabs screen
+  JOB_TOP_TABS: 'JOB_TOP_TABS',
+  OVERVIEW: 'OverviewScreen',
+  PHOTOS: 'PhotosScreen',
+  TIMER: 'TimerScreen',
+  PARTS: 'PartsScreen',
+  PHASES: 'PhasesScreen',
+  NOTES: 'NotesScreen',
+  QUALITY_CONTROL: 'QualityControlScreen',
   TECH_PAY: 'TechPayScreen',
-  TECH_PAY_ANALYSIS: 'TechPayAnalysisScreen',
-  ANALYTICS_SCREEN: 'AnalyticsScreen',
-  QC_CHECKLIST: 'QcChecklistScreen',
+
+  QR: 'QRScreen',
+  LOCATION: 'LocationScreen',
+
+  BATCH_JOB: 'BatchJobScreen',
+  BATCH_JOB_STACK: 'BatchJobStack',
+  BATCH_JOB_TOP_TABS: 'BatchJobTopTabs',
+
+  ANALYTICS_STACK: 'AnalyticsStack',
+  ANALYTICS_TOP_TABS: 'AnalyticsTopTabs',
+  EFFICIENCY: 'EfficiencyScreen',
+  TECH_PAY_BULK: 'TechPayBulkScreen',
+
+  //temporary routes
+  PRIME: 'BatchJobScreen',
+  PAINT: 'PaintScreen',
+  BUFF: 'BuffScreen',
 };

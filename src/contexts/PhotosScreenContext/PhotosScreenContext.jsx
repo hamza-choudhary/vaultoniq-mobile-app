@@ -1,14 +1,14 @@
-import PropTypes from 'prop-types';
-import {useReducer} from 'react';
-import {PHOTOS_EXTERIOR} from '../../constants/constants';
-import {PhotosContext} from '../contexts';
 import {
   ADD_DAMAGED_IMG,
   ADD_EXTERIOR_IMG,
   ADD_INTERIOR_IMG,
   DELETE_DAMAGED_IMG,
   DELETE_INTERIOR_IMG,
-} from './actionTypesPhotos';
+} from '@actionTypes';
+import {PHOTOS_EXTERIOR} from '@constants';
+import PropTypes from 'prop-types';
+import {useReducer} from 'react';
+import {PhotosContext} from '..';
 
 const initialState = {
   exterior: Object.fromEntries(

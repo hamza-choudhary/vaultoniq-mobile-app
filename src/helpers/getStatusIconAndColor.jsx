@@ -4,8 +4,7 @@ import Entypo from 'react-native-vector-icons/Entypo';
 import Feather from 'react-native-vector-icons/Feather';
 import FontAwesome6 from 'react-native-vector-icons/FontAwesome6';
 
-import {RO_GOOD, RO_OVERTIME, RO_WARNING} from '../constants/constants';
-import {COLORS} from '../utils/ui-constants';
+import {COLORS, RO_GOOD, RO_OVERTIME, RO_WARNING} from '@constants';
 
 export function getStatusIconAndColor(status) {
   let Icon = <Text>XX</Text>;

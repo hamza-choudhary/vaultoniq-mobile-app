@@ -1,0 +1,120 @@
+import {COLORS, FONT_SIZE, FONTS} from '@constants';
+import PropTypes from 'prop-types';
+import {
+  Animated,
+  FlatList,
+  StyleSheet,
+  TouchableOpacity,
+  View,
+} from 'react-native';
+import {
+  heightPercentageToDP as hp,
+  widthPercentageToDP as wp,
+} from 'react-native-responsive-screen';
+
+export function TopBarList({state, descriptors, navigation, position}) {
+  return (
+    <View style={styles.mainContainer}>
+      <FlatList
+        showsHorizontalScrollIndicator={false}
+        style={styles.container}
+        contentContainerStyle={styles.contentContainer}
+        horizontal={true}
+        centerContent
+        data={state.routes}
+        keyExtractor={item => item.key}
+        renderItem={({item: route, index}) => {
+          const {options} = descriptors[route.key];
+          const label =
+            options.tabBarLabel !== undefined
+              ? options.tabBarLabel
+              : options.title !== undefined
+              ? options.title
+              : route.name;
+
+          const isFocused = state.index === index;
+
+          const onPress = () => {
+            const event = navigation.emit({
+              type: 'tabPress',
+              target: route.key,
+              canPreventDefault: true,
+            });
+
+            if (!isFocused && !event.defaultPrevented) {
+              navigation.navigate(route.name, route.params);
+            }
+          };
+
+          const onLongPress = () => {
+            navigation.emit({
+              type: 'tabLongPress',
+              target: route.key,
+            });
+          };
+
+          return (
+            <TouchableOpacity
+              key={label}
+              accessibilityRole="button"
+              accessibilityState={isFocused ? {selected: true} : {}}
+              accessibilityLabel={options.tabBarAccessibilityLabel}
+              testID={options.tabBarTestID}
+              onPress={onPress}
+              onLongPress={onLongPress}
+              style={[styles.button, isFocused && styles.active]}>
+              <Animated.Text
+                style={[styles.text, isFocused && styles.activeTxt]}>
+                {label}
+              </Animated.Text>
+            </TouchableOpacity>
+          );
+        }}
+      />
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  mainContainer: {
+    backgroundColor: COLORS.BLACK,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  container: {
+    marginHorizontal: wp(4),
+    paddingTop: 10,
+    paddingBottom: 6,
+  },
+  contentContainer: {
+    justifyContent: 'center',
+  },
+  button: {
+    marginHorizontal: wp(0.4),
+    paddingBottom: 4,
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderBottomWidth: 4,
+    borderBlockEndColor: COLORS.TAB_DISABLE_COLOR,
+    width: wp(24),
+  },
+  active: {
+    borderBlockEndColor: COLORS.BLUE,
+  },
+  text: {
+    color: COLORS.GREY,
+    fontFamily: FONTS.BASE,
+    fontSize: FONT_SIZE.BASE,
+  },
+  activeTxt: {
+    color: COLORS.WHITE,
+  },
+});
+
+TopBarList.propTypes = {
+  state: PropTypes.object,
+  descriptors: PropTypes.object,
+  navigation: PropTypes.object,
+  position: PropTypes.object,
+};
