@@ -31,22 +31,28 @@ export default function Overview({route}) {
 
   const {taskId} = route.params;
 
+  console.log('taskid: ', taskId);
+
   useEffect(() => {
     const source = axios.CancelToken.source();
-
+    console.log('useeffect start');
     (async () => {
       setIsLoading(true);
       try {
+        console.log('useeffect api start');
         const response = await getJobDetailsRequest(taskId, source.token);
         setJobDetails(response.data);
+        console.log(response.data);
         setError(null);
         setIsLoading(false);
       } catch (catchError) {
+        console.log('overview ka error: ', catchError);
         setError(catchError.message);
         setIsLoading(false);
       }
+      console.log('useeffect api end');
     })();
-
+    console.log('useeffect end');
     return () => {
       source.cancel('Overview unmounted');
     };

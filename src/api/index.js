@@ -1,2 +1,2 @@
 export {loginRequest} from './auth/login';
-export {getJobListRequest} from './jobList/jobList';
+export {getJobListRequest, getJobDetailsRequest} from './jobList/jobList';
