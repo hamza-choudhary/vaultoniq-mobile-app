@@ -18,8 +18,8 @@ import InputItem from './components/InputItem';
 
 export default function Login() {
   const [inputs, setInputs] = useState({
-    username: '',
-    password: '',
+    username: 'junaidM3',
+    password: 'tech1234',
   });
 
   const [error, setError] = useState(null);
