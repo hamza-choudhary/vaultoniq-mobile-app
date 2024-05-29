@@ -99,17 +99,11 @@ export default function Phases() {
       <FlatList
         data={data}
         renderItem={({item, index}) => (
-          <TimelineItem
-            item={item}
-            isLast={index === data.length - 1}
-            index={index}
-          />
+          <TimelineItem item={item} isLast={index === data.length - 1} />
         )}
         keyExtractor={item => item.id}
         ItemSeparatorComponent={() => <View style={{width: 1, height: 10}} />}
       />
-      {/* <TimelineItem key={data[0].id} item={data[0]} isLast={false} />
-      <TimelineItem key={data[1].id} item={data[1]} isLast={true} /> */}
     </View>
   );
 }
