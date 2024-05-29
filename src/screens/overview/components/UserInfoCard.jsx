@@ -5,6 +5,7 @@ import {StyleSheet, Text, View} from 'react-native';
 export function UserInfoCard({
   title,
   insured,
+  claim,
   contact,
   email,
   icon,
@@ -15,9 +16,14 @@ export function UserInfoCard({
       <View>{icon}</View>
       <View>
         <Text style={styles.title}>{title}</Text>
-        <Text style={styles.subTitle}>
-          Owner {insured ? ' - Insured' : ' - Not insured'}
-        </Text>
+
+        {insured && (
+          <Text style={styles.subTitle}>
+            Owner {insured ? ' - Insured' : ' - Not insured'}
+          </Text>
+        )}
+        {claim && <Text style={styles.subTitle}>{claim}</Text>}
+
         <Text style={[styles.normalTxt, {marginTop: 5}]}>{contact}</Text>
         <Text style={styles.normalTxt}>{email}</Text>
       </View>

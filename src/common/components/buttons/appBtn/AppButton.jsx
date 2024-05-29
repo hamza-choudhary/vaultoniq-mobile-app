@@ -9,9 +9,11 @@ import {
 } from 'react-native';
 import {widthPercentageToDP as wp} from 'react-native-responsive-screen';
 
-export function AppButton({btnText, onPress, isLoading = false}) {
+export function AppButton({btnText, onPress, isLoading = false, width}) {
   return (
-    <TouchableOpacity onPress={onPress} style={styles.appBtn}>
+    <TouchableOpacity
+      onPress={onPress}
+      style={[styles.appBtn, {width: width ? width : ''}]}>
       <View style={styles.btnContainer}>
         <Text style={styles.appBtnText}>{btnText}</Text>
         {isLoading && <ActivityIndicator size="small" color={COLORS.WHITE} />}
