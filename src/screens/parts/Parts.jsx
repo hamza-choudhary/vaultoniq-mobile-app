@@ -10,7 +10,6 @@ import {PartItem} from './components/PartItem';
 
 export default function Parts({route}) {
   const jobId = route.params?.job?.id;
-  console.log(jobId);
 
   const [partsData, setPartsData] = useState([]);
   const [error, setError] = useState(null);
