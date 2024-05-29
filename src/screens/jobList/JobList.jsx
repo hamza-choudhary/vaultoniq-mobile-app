@@ -1,7 +1,6 @@
 import {getJobListRequest} from '@api';
 import {ErrorMessage, LoadingSpinner} from '@common/components';
 import {COLORS, FONT_SIZE, FONTS} from '@constants';
-import {JOB_LIST_DUMMY_DATA} from '@constants/dummy-data';
 import axios from 'axios';
 import {useEffect, useState} from 'react';
 import {FlatList, SafeAreaView, StyleSheet, Text, View} from 'react-native';
