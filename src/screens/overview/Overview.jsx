@@ -39,6 +39,7 @@ export default function Overview({route}) {
       try {
         const response = await getJobDetailsRequest(taskId, source.token);
         setJobDetails(response.data);
+
         setError(null);
         setIsLoading(false);
       } catch (catchError) {

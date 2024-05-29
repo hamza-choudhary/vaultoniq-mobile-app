@@ -1,80 +1,76 @@
-export const JOB_LIST_DUMMY_DATA = [
-  {
-    ro_number: 1231,
-    tasks: [{step: {department: 'Mechanical'}, severity: 'good'}],
-    car: {year: 2018, brand: {name: 'Honda'}, model: 'Civic'},
-  },
-  {
-    ro_number: 1232,
-    tasks: [{step: {department: 'Electrical'}, severity: 'warning'}],
-    car: {year: 2020, brand: {name: 'Toyota'}, model: 'Corolla'},
-  },
-  {
-    ro_number: 1233,
-    tasks: [{step: {department: 'Engine'}, severity: 'overtime'}],
-    car: {year: 2015, brand: {name: 'Ford'}, model: 'Fusion'},
-  },
-  {
-    ro_number: 1234,
-    tasks: [{step: {department: 'Transmission'}, severity: 'good'}],
-    car: {year: 2019, brand: {name: 'Chevrolet'}, model: 'Malibu'},
-  },
-  {
-    ro_number: 1235,
-    tasks: [{step: {department: 'Suspension'}, severity: 'warning'}],
-    car: {year: 2017, brand: {name: 'Nissan'}, model: 'Altima'},
-  },
-  {
-    ro_number: 1236,
-    tasks: [{step: {department: 'Brakes'}, severity: 'overtime'}],
-    car: {year: 2016, brand: {name: 'Hyundai'}, model: 'Elantra'},
-  },
-  {
-    ro_number: 1237,
-    tasks: [{step: {department: 'Mechanical'}, severity: 'good'}],
-    car: {year: 2018, brand: {name: 'Kia'}, model: 'Optima'},
-  },
-  {
-    ro_number: 1238,
-    tasks: [{step: {department: 'Electrical'}, severity: 'warning'}],
-    car: {year: 2021, brand: {name: 'Volkswagen'}, model: 'Jetta'},
-  },
-  {
-    ro_number: 1239,
-    tasks: [{step: {department: 'Engine'}, severity: 'overtime'}],
-    car: {year: 2013, brand: {name: 'BMW'}, model: '3 Series'},
-  },
-  {
-    ro_number: 1240,
-    tasks: [{step: {department: 'Transmission'}, severity: 'good'}],
-    car: {year: 2014, brand: {name: 'Audi'}, model: 'A4'},
-  },
-  {
-    ro_number: 1241,
-    tasks: [{step: {department: 'Suspension'}, severity: 'warning'}],
-    car: {year: 2019, brand: {name: 'Subaru'}, model: 'Impreza'},
-  },
-  {
-    ro_number: 1242,
-    tasks: [{step: {department: 'Brakes'}, severity: 'overtime'}],
-    car: {year: 2015, brand: {name: 'Mazda'}, model: 'Mazda3'},
-  },
-  {
-    ro_number: 1243,
-    tasks: [{step: {department: 'Mechanical'}, severity: 'good'}],
-    car: {year: 2017, brand: {name: 'Lexus'}, model: 'IS'},
-  },
-  {
-    ro_number: 1244,
-    tasks: [{step: {department: 'Electrical'}, severity: 'warning'}],
-    car: {year: 2018, brand: {name: 'Acura'}, model: 'TLX'},
-  },
-  {
-    ro_number: 1245,
-    tasks: [{step: {department: 'Engine'}, severity: 'overtime'}],
-    car: {year: 2020, brand: {name: 'Tesla'}, model: 'Model 3'},
-  },
-];
+export const JOB_LIST_DUMMY_DATA = {
+  count: 2,
+  next: null,
+  previous: null,
+  results: [
+    {
+      id: 2460,
+      ro_number: '18489',
+      car: {
+        vin: '5YFBURHE6HP680179',
+        brand: {
+          name: 'TOYO',
+          description: null,
+        },
+        model:
+          'Corolla SE w/Continuously Variable Transmission 4D SED 4-1.8L Gasoline Sequential MPI Barcelona Red Met',
+        year: 2017,
+        car_type: 'other',
+      },
+      description: null,
+      notes: null,
+      tasks: [
+        {
+          task_id: 17517,
+          step: {
+            id: 3142,
+            code: '1.0',
+            department: 'Body',
+            name: 'Preop',
+          },
+          severity: 'good',
+          time_spent: '0',
+          has_active_session: false,
+          progress_status: 'Pending',
+        },
+      ],
+      simulation_end_date: null,
+    },
+    {
+      id: 2465,
+      ro_number: '18491',
+      car: {
+        vin: '4S4BTANC3L3210535',
+        brand: {
+          name: 'SUBA',
+          description: null,
+        },
+        model:
+          'Outback Limited w/Continuously Variable Transmission 4D WGN 4-2.5L Gasoline Gasoline Direct Injection Pearl white',
+        year: 2020,
+        car_type: 'other',
+      },
+      description: null,
+      notes: null,
+      tasks: [
+        {
+          task_id: 17562,
+          step: {
+            id: 3142,
+            code: '1.0',
+            department: 'Body',
+            name: 'Preop',
+          },
+          severity: 'good',
+          time_spent: '0',
+          has_active_session: false,
+          progress_status: 'Pending',
+        },
+      ],
+      simulation_end_date: null,
+    },
+  ],
+};
 
 export const BATCH_JOB_LIST_DUMMY_DATA = [
   {
