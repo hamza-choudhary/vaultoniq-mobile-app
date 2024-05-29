@@ -40,12 +40,12 @@ export default function Login() {
       return;
     }
     try {
-      setIsLoading(true);
+      // setIsLoading(true);
 
-      const {data} = await loginRequest(inputs.username, inputs.password);
-      const {refresh, access} = data;
-      await AsyncStorage.setItem(REFRESH_TOKEN, refresh);
-      await AsyncStorage.setItem(ACCESS_TOKEN, access);
+      // const {data} = await loginRequest(inputs.username, inputs.password);
+      // const {refresh, access} = data;
+      // await AsyncStorage.setItem(REFRESH_TOKEN, refresh);
+      // await AsyncStorage.setItem(ACCESS_TOKEN, access);
 
       navigation.navigate(ROUTES.BOTTOM_NAVIGATOR);
     } catch (err) {

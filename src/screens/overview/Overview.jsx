@@ -16,6 +16,7 @@ import {UserInfoCard} from './components/UserInfoCard';
 import {VehicleConditions} from './components/VehicleConditions';
 import {VehicleOverview} from './components/VehicleOverview';
 
+//FIXME: figure out why is it mounting 4 times
 export default function Overview({route}) {
   const DUMMY_DATA = {
     id: 'ro 18398',
@@ -29,7 +30,8 @@ export default function Overview({route}) {
   const [error, setError] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
 
-  const {taskId} = route.params;
+  const {job} = route.params;
+  const {id: taskId} = job;
 
   useEffect(() => {
     const source = axios.CancelToken.source();
