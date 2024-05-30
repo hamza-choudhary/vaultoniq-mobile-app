@@ -7,18 +7,26 @@ import {
   widthPercentageToDP as wp,
 } from 'react-native-responsive-screen';
 
-export default function JobDetailPartItem({item}) {
+export function PartItem({item}) {
   const [isShowDropdown, setIsShowDropdown] = useState(false);
-  const {partNo, name, quantity, category, status} = item;
+  const {
+    part_name: name,
+    workflow_state: state,
+    oem_part: partNo,
+    quantity,
+    estimated_arrival_date: arrivalDate,
+  } = item;
 
   let boxBackground = COLORS.YELLOW;
-  if (category === 'cooling') {
-    boxBackground = COLORS.BLUE;
-  } else if (category === 'maintenance') {
-    boxBackground = COLORS.RED;
-  } else if (category === 'tools') {
-    boxBackground = COLORS.GREEN;
-  }
+  // if (category === 'cooling') {
+  //   boxBackground = COLORS.BLUE;
+  // } else if (category === 'maintenance') {
+  //   boxBackground = COLORS.RED;
+  // } else if (category === 'tools') {
+  //   boxBackground = COLORS.GREEN;
+  // }
+
+  //FIXME: add limit to name + (status | arrival data)
 
   return (
     <>
@@ -31,7 +39,7 @@ export default function JobDetailPartItem({item}) {
               {name}
             </Text>
             <View style={styles.status}>
-              <Text style={styles.textDim}>{status}</Text>
+              <Text style={styles.textDim}>{state}</Text>
               <View style={[styles.box, {backgroundColor: boxBackground}]} />
             </View>
           </View>
@@ -45,7 +53,7 @@ export default function JobDetailPartItem({item}) {
               <View style={styles.detail}>
                 <Text style={styles.text}>{partNo}</Text>
                 <Text style={styles.text}>{quantity}</Text>
-                <Text style={styles.text}>{category}</Text>
+                <Text style={styles.text}>{''}</Text>
               </View>
             </View>
           )}
@@ -57,24 +65,20 @@ export default function JobDetailPartItem({item}) {
 
 const styles = StyleSheet.create({
   card: {
-    backgroundColor: COLORS.JOB_LIST_CARD_BG,
     paddingVertical: hp(1.6),
     borderTopWidth: 1,
-    borderTopColor: COLORS.DEFAULT_BORDER,
+    borderColor: COLORS.GREY,
   },
   container: {
     flex: 1,
-    display: 'flex',
     flexDirection: 'column',
   },
   header: {
-    display: 'flex',
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
   },
   status: {
-    display: 'flex',
     flexDirection: 'row',
     alignItems: 'center',
     gap: 8,
@@ -86,31 +90,30 @@ const styles = StyleSheet.create({
   },
   content: {
     marginTop: 4,
-    display: 'flex',
     flexDirection: 'row',
     gap: 10,
   },
   h2: {
     color: COLORS.WHITE,
-    fontFamily: FONTS.BASE,
+    fontFamily: FONTS.BOLD,
     fontSize: FONT_SIZE.MEDIUM,
     flexWrap: 'wrap',
     flex: 1,
   },
   text: {
-    color: COLORS.WHITE,
+    color: COLORS.LIGHT_GREY,
     fontFamily: FONTS.BASE,
     fontSize: FONT_SIZE.BASE,
     flexWrap: 'wrap',
     flex: 1,
   },
   textDim: {
-    color: COLORS.LIGHT_GREY,
+    color: COLORS.GREY,
     fontFamily: FONTS.BASE,
     fontSize: FONT_SIZE.BASE,
   },
 });
 
-JobDetailPartItem.propTypes = {
+PartItem.propTypes = {
   item: PropTypes.object,
 };

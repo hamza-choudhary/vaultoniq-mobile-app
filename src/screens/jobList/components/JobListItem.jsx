@@ -24,10 +24,7 @@ export default function JobListItem({item}) {
 
   function pressHandler() {
     navigate(ROUTES.JOB_TOP_TABS, {
-      screen: ROUTES.OVERVIEW,
-      params: {
-        taskId: item?.id,
-      },
+      job: item,
     });
   }
 

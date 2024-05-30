@@ -67,7 +67,7 @@ export default function Login() {
           <Text style={styles.title}>Sign in to your account</Text>
           <InputItem
             label={'Your user name'}
-            value={inputs.name}
+            value={inputs.username}
             placeholder={'Your user name'}
             onChange={text => handleInputChange('username', text)}
           />
