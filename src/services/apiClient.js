@@ -50,11 +50,11 @@ export const performGetRequest = ({url, params = {}, cancelToken}) =>
 export const performPostRequest = ({url, payload = {}, params = {}}) =>
   instance.post(url, payload, {params});
 
-export const performPutRequest = (url, payload = {}, params = {}) =>
+export const performPutRequest = ({url, payload = {}, params = {}}) =>
   instance.put(url, payload, {params});
 
-export const performPatchRequest = (url, payload = {}, params = {}) =>
+export const performPatchRequest = ({url, payload = {}, params = {}}) =>
   instance.patch(url, payload, {params});
 
-export const performDeleteRequest = (url, payload = {}, params = {}) =>
+export const performDeleteRequest = ({url, payload = {}, params = {}}) =>
   instance.delete(url, {data: payload, params});
