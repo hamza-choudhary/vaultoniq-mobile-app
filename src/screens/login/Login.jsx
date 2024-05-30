@@ -37,9 +37,13 @@ export default function Login() {
     successHandler,
   );
 
+  // function submitHandler() {
+  //   //FIXME: handle validation errors
+  //   mutate({payload: {username: inputs.username, password: inputs.password}});
+  // }
   function submitHandler() {
     //FIXME: handle validation errors
-    mutate({payload: {username: inputs.username, password: inputs.password}});
+    navigation.navigate(ROUTES.BOTTOM_NAVIGATOR);
   }
 
   async function successHandler(response) {

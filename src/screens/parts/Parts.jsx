@@ -1,43 +1,25 @@
-import {getJobDetailsRequest} from '@api';
-import {NoDataFound} from '@common/components';
-import {COLORS, FONT_SIZE, FONTS} from '@constants';
-import axios from 'axios';
+import {ErrorMessage, LoadingSpinner, NoDataFound} from '@common/components';
+import {useJobData} from '@common/hooks';
+import {COLORS, FONT_SIZE, FONTS, MESSAGES} from '@constants';
 import PropTypes from 'prop-types';
-import {useEffect, useState} from 'react';
 import {FlatList, SafeAreaView, StyleSheet, Text, View} from 'react-native';
 import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
 import {PartItem} from './components/PartItem';
 
 export default function Parts({route}) {
-  const jobId = route.params?.job?.id;
+  const {isError, isLoading, data} = useJobData();
 
-  const [partsData, setPartsData] = useState([]);
-  const [error, setError] = useState(null);
-  const [isLoading, setIsLoading] = useState(false);
+  if (isError) {
+    return (
+      <SafeAreaView style={styles.container}>
+        <View style={styles.innerContainer}>
+          <ErrorMessage message={MESSAGES.ERRORS.API} />
+        </View>
+      </SafeAreaView>
+    );
+  }
 
-  useEffect(() => {
-    const source = axios.CancelToken.source();
-
-    (async () => {
-      setIsLoading(true);
-      try {
-        const response = await getJobDetailsRequest(jobId, source.token);
-        setPartsData(response.data.parts);
-
-        setError(null);
-        setIsLoading(false);
-      } catch (catchError) {
-        setError(catchError.message);
-        setIsLoading(false);
-      }
-    })();
-
-    return () => {
-      source.cancel('parts unmounted');
-    };
-  }, [jobId]);
-
-  if (!isLoading && !partsData.length) {
+  if (!isLoading && data?.parts?.length === 0) {
     return <NoDataFound />;
   }
 
@@ -46,12 +28,13 @@ export default function Parts({route}) {
       <View style={styles.innerContainer}>
         <Text style={styles.h1}>Parts</Text>
         <FlatList
-          data={partsData}
+          data={data?.parts}
           keyExtractor={item => item.id}
           renderItem={({item}) => <PartItem item={item} />}
           showsVerticalScrollIndicator={false}
         />
       </View>
+      <LoadingSpinner isLoading={isLoading} />
     </SafeAreaView>
   );
 }

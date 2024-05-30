@@ -24,7 +24,7 @@ export default function JobListItem({item}) {
 
   function pressHandler() {
     navigate(ROUTES.JOB_TOP_TABS, {
-      job: item,
+      jobId: item.id,
     });
   }
 

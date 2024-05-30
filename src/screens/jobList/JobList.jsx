@@ -1,9 +1,6 @@
 import {ErrorMessage, LoadingSpinner, NoDataFound} from '@common/components';
-import {COLORS, FONT_SIZE, FONTS} from '@constants';
-import {MESSAGES} from '@constants/messages';
-import {API_ENDPOINTS} from '@services/apiEndPoints';
-import {useGetQuery} from '@services/networkRequestService';
-import {QUERY_KEYS} from '@services/queryKeys';
+import {COLORS, FONT_SIZE, FONTS, MESSAGES} from '@constants';
+import {API_ENDPOINTS, QUERY_KEYS, useGetQuery} from '@services';
 import {FlatList, SafeAreaView, StyleSheet, Text, View} from 'react-native';
 import JobListItem from './components/JobListItem';
 
