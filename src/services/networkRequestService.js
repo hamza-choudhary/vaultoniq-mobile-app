@@ -1,5 +1,4 @@
 import {useMutation, useQuery} from '@tanstack/react-query';
-
 import {
   performDeleteRequest,
   performGetRequest,
@@ -9,15 +8,11 @@ import {
 } from './apiClient';
 
 export function useGetQuery(key, url, params = {}, options = {}) {
-  const requestOptions = {
-    refetchOnWindowFocus: false,
-    retry: false,
-    ...options,
-  };
+  //? in useQueryClient make sure to add key in []
   return useQuery({
-    queryKey: [key, params],
+    queryKey: [key],
     queryFn: () => performGetRequest({url, params}),
-    ...requestOptions,
+    ...options,
   });
 }
 

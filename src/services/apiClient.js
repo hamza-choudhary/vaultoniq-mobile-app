@@ -18,7 +18,7 @@ const getToken = async () => {
 instance.interceptors.request.use(
   async config => {
     //? Don't attach token if request is for login
-    if (config.url === API_ROUTES.AUTH.LOGIN) {
+    if (config.url === API_ROUTES.LOGIN) {
       return config;
     }
 
