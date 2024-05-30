@@ -1,7 +1,7 @@
 import {ACCESS_TOKEN} from '@constants';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import axios from 'axios';
-import {API_ROUTES} from './apiRoutes';
+import {API_ENDPOINTS} from './apiEndPoints';
 
 const instance = axios.create({
   baseURL: process.env.API_URL,
@@ -18,7 +18,7 @@ const getToken = async () => {
 instance.interceptors.request.use(
   async config => {
     //? Don't attach token if request is for login
-    if (config.url === API_ROUTES.LOGIN) {
+    if (config.url === API_ENDPOINTS.LOGIN) {
       return config;
     }
 

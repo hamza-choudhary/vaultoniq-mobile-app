@@ -12,8 +12,7 @@ import {
 } from '@constants';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {useNavigation} from '@react-navigation/native';
-import {API_ROUTES} from '@services/apiRoutes';
-import {usePostMutation} from '@services/networkRequestService';
+import {API_ENDPOINTS, usePostMutation} from '@services';
 import React, {useState} from 'react';
 import {Image, StyleSheet, Text, View} from 'react-native';
 import InputItem from './components/InputItem';
@@ -34,11 +33,12 @@ export default function Login() {
   };
 
   const {mutate, isPending, isError, error} = usePostMutation(
-    API_ROUTES.LOGIN,
+    API_ENDPOINTS.LOGIN,
     successHandler,
   );
 
   function submitHandler() {
+    //FIXME: handle validation errors
     mutate({payload: {username: inputs.username, password: inputs.password}});
   }
 

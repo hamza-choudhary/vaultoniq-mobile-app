@@ -1,51 +1,45 @@
-import {getJobListRequest} from '@api';
-import {ErrorMessage, LoadingSpinner} from '@common/components';
+import {ErrorMessage, LoadingSpinner, NoDataFound} from '@common/components';
 import {COLORS, FONT_SIZE, FONTS} from '@constants';
-import axios from 'axios';
-import {useEffect, useState} from 'react';
+import {MESSAGES} from '@constants/messages';
+import {API_ENDPOINTS} from '@services/apiEndPoints';
+import {useGetQuery} from '@services/networkRequestService';
+import {QUERY_KEYS} from '@services/queryKeys';
 import {FlatList, SafeAreaView, StyleSheet, Text, View} from 'react-native';
 import JobListItem from './components/JobListItem';
 
 export default function JobList() {
-  const [jobList, setJobList] = useState([]);
-  const [error, setError] = useState(null);
-  const [isLoading, setIsLoading] = useState(false);
+  const {isLoading, isError, data} = useGetQuery(
+    QUERY_KEYS.GET_JOB_LIST,
+    API_ENDPOINTS.GET_JOB_LIST,
+  );
 
-  useEffect(() => {
-    const source = axios.CancelToken.source();
+  const jobList = data?.data?.results || [];
 
-    (async () => {
-      setIsLoading(true);
-      try {
-        const response = await getJobListRequest(source.token);
-        setJobList(response.data?.results);
-        setError(null);
-        setIsLoading(response.data?.results?.length === 0);
-      } catch (catchError) {
-        setError(catchError.message);
-        setIsLoading(false);
-      }
-    })();
+  if (isError) {
+    return (
+      <SafeAreaView style={styles.container}>
+        <View style={styles.jobs}>
+          <ErrorMessage message={MESSAGES.ERRORS.API} />
+        </View>
+      </SafeAreaView>
+    );
+  }
 
-    return () => {
-      source.cancel('JobList unmounted');
-    };
-  }, []);
+  if (jobList.length === 0 && !isLoading) {
+    return <NoDataFound />;
+  }
 
   return (
     <SafeAreaView style={styles.container}>
-      <ErrorMessage message={error} />
-      {!error && (
-        <View style={styles.jobs}>
-          <Text style={styles.h1}>Vehicle</Text>
-          <FlatList
-            showsVerticalScrollIndicator={false}
-            data={jobList}
-            keyExtractor={item => item.id}
-            renderItem={({item}) => <JobListItem item={item} />}
-          />
-        </View>
-      )}
+      <View style={styles.jobs}>
+        <Text style={styles.h1}>Vehicle</Text>
+        <FlatList
+          showsVerticalScrollIndicator={false}
+          data={jobList}
+          keyExtractor={item => item.id.toString()}
+          renderItem={({item}) => <JobListItem item={item} />}
+        />
+      </View>
       <LoadingSpinner style={styles.spinnerContainer} isLoading={isLoading} />
     </SafeAreaView>
   );
