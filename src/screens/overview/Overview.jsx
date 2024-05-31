@@ -1,4 +1,4 @@
-import {ErrorMessage, LoadingSpinner, PrimaryButton} from '@common/components';
+import {ErrorMessage, LoadingSpinner} from '@common/components';
 import {useJobData} from '@common/hooks';
 import {COLORS, FONT_SIZE, FONTS, MESSAGES, XSM_SPACING} from '@constants';
 import PropTypes from 'prop-types';
