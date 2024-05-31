@@ -21,6 +21,7 @@ export default function BatchJobs() {
         renderItem={({item}) => (
           <BatchingItem item={item} setBatchItems={setBatchItems} />
         )}
+        showsVerticalScrollIndicator={false}
       />
       {/* TODO: handle functionality for batching */}
       <View style={styles.button}>

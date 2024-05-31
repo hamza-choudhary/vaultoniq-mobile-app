@@ -1,8 +1,10 @@
-import {ROUTES} from '@constants';
+import {LoadingSpinner} from '@common/components';
+import {COLORS, ROUTES} from '@constants';
 import {bottomNavConfig} from '@navigation/components/bottomNavConfig';
 import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
 import {useNavigation} from '@react-navigation/native';
 import {QR} from '@screens';
+import {StyleSheet} from 'react-native';
 import {DrawerNavigator} from './DrawerNavigator';
 import {AnalyticsStack} from './analytics/AnalyticsStack';
 import {BatchJobStack} from './batchJob/BatchJobStack';
@@ -11,6 +13,13 @@ const BottomTab = createBottomTabNavigator();
 
 export function BottomNavigator() {
   const navigation = useNavigation();
+
+  // if (true) {
+  //   return <LoadingSpinner isLoading={true} style={styles.loadingSpinner} />;
+  // }
+
+  //create a context with a custom hook and use that hook to get data in batchjobstack + job list
+
   return (
     <BottomTab.Navigator
       screenOptions={({route}) => bottomNavConfig(route)}
@@ -38,3 +47,9 @@ export function BottomNavigator() {
     </BottomTab.Navigator>
   );
 }
+
+const styles = StyleSheet.create({
+  loadingSpinner: {
+    backgroundColor: COLORS.BG_BASE,
+  },
+});

@@ -22,3 +22,4 @@ export const PHOTOS_EXTERIOR = {
   leftRear: 'leftRear',
   rightRear: 'rightRear',
 };
+export const BATCH_REFINISH = 'Refinish';

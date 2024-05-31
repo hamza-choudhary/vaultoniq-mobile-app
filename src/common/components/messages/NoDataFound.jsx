@@ -1,10 +1,11 @@
 import {COLORS, FONT_SIZE, FONTS} from '@constants';
+import PropTypes from 'prop-types';
 import {StyleSheet, Text, View} from 'react-native';
 
-export function NoDataFound() {
+export function NoDataFound({message}) {
   return (
     <View style={styles.container}>
-      <Text style={styles.text}>No data found.</Text>
+      <Text style={styles.text}>{message ?? 'No data found.'}</Text>
     </View>
   );
 }
@@ -22,3 +23,7 @@ const styles = StyleSheet.create({
     flexWrap: 'wrap',
   },
 });
+
+NoDataFound.propTypes = {
+  message: PropTypes.string,
+};

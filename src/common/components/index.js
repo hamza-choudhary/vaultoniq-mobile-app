@@ -5,6 +5,7 @@ export {BackButton} from './buttons/back/BackButton';
 export {NavigationButtons} from './buttons/navigation/NavigationButtons';
 export {PrimaryButton} from './buttons/primary/PrimaryButton';
 export {Dropdown} from './dropdown/Dropdown';
+export {ErrorContainer} from './error/ErrorContainer';
 export {ImageUploadSheet} from './imageUploadSheet/ImageUploadSheet';
 export {ItemSeparator} from './itemSeparator/ItemSeparator';
 export {LoadingSpinner} from './loadingSpinner/LoadingSpinner';
