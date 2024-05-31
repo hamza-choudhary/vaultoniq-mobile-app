@@ -3,7 +3,7 @@ import {FONT_SIZE, FONTS} from '@constants/ui';
 import {View, Text, StyleSheet} from 'react-native';
 import {Svg, Line} from 'react-native-svg';
 
-const TimelineItem = ({item, isLast, index}) => {
+const TimelineItem = ({item, isLast}) => {
   return (
     <View
       style={[
@@ -26,10 +26,16 @@ const TimelineItem = ({item, isLast, index}) => {
       <View style={styles.contentContainer}>
         <Text style={styles.title}>{item.title}</Text>
         {item.originalDate && (
-          <Text style={styles.date}>{item.originalDate}</Text>
+          <View style={styles.dateContainer}>
+            <Text style={styles.date}>{item.originalDate}</Text>
+            <Text style={styles.date}>Original</Text>
+          </View>
         )}
         {item.actualDate && (
-          <Text style={styles.status}>{item.actualDate}</Text>
+          <View style={styles.dateContainer}>
+            <Text style={styles.status}>{item.actualDate}</Text>
+            <Text style={styles.status}>Actual</Text>
+          </View>
         )}
         <ItemSeparator />
       </View>
@@ -86,6 +92,11 @@ const styles = StyleSheet.create({
   },
   status: {
     color: 'white',
+  },
+  dateContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
   },
 });
 

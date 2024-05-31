@@ -61,14 +61,12 @@ export default function Overview({route}) {
             <UserInfoCard
               title={jobDetails?.owner?.adjuster_data?.insurance_company}
               subTitle={jobDetails?.owner?.adjuster_data?.phone_number}
+              claim={jobDetails?.owner?.claim}
               contact={jobDetails?.owner?.adjuster_data?.full_name}
               email={jobDetails?.owner?.adjuster_data?.email}
               icon={Icon2}
             />
           </View>
-        </View>
-        <View style={styles.photoBtn}>
-          <PrimaryButton title="Photos" icon={Icon3} />
         </View>
         <VehicleConditions />
       </ScrollView>
@@ -92,6 +90,7 @@ const styles = StyleSheet.create({
   },
   contentWrapper: {
     flex: 1,
+    marginBottom: 30,
   },
   userInfoCard: {
     display: 'flex',
