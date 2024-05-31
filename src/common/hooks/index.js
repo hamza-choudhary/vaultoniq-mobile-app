@@ -1,0 +1,1 @@
+export {useJobData} from './useJobDetail';

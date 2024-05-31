@@ -1,10 +1,8 @@
-import {getJobDetailsRequest} from '@api';
-import {PrimaryButton} from '@common/components';
-import {COLORS, FONT_SIZE, FONTS, XSM_SPACING} from '@constants';
-import axios from 'axios';
+import {ErrorMessage, LoadingSpinner} from '@common/components';
+import {useJobData} from '@common/hooks';
+import {COLORS, FONT_SIZE, FONTS, MESSAGES, XSM_SPACING} from '@constants';
 import PropTypes from 'prop-types';
-import {useEffect, useState} from 'react';
-import {SafeAreaView, ScrollView, StyleSheet, Text, View} from 'react-native';
+import {SafeAreaView, ScrollView, StyleSheet, View} from 'react-native';
 import {
   heightPercentageToDP as hp,
   widthPercentageToDP as wp,
@@ -18,42 +16,10 @@ import {VehicleOverview} from './components/VehicleOverview';
 
 //FIXME: figure out why is it mounting 4 times
 export default function Overview({route}) {
-  const DUMMY_DATA = {
-    id: 'ro 18398',
-    name: '2016 Jeep Grand Cherokee Limited RWD 4d utv',
-    imgURI:
-      'https://images.unsplash.com/photo-1441148345475-03a2e82f9719?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
-    vin: 'ic4re2343284',
-  };
+  const {isError, isLoading, data: jobDetails} = useJobData();
 
-  const [jobDetails, setJobDetails] = useState([]);
-  const [error, setError] = useState(null);
-  const [isLoading, setIsLoading] = useState(false);
-
-  const {job} = route.params;
-  const {id: taskId} = job;
-
-  useEffect(() => {
-    const source = axios.CancelToken.source();
-
-    (async () => {
-      setIsLoading(true);
-      try {
-        const response = await getJobDetailsRequest(taskId, source.token);
-        setJobDetails(response.data);
-
-        setError(null);
-        setIsLoading(false);
-      } catch (catchError) {
-        setError(catchError.message);
-        setIsLoading(false);
-      }
-    })();
-
-    return () => {
-      source.cancel('Overview unmounted');
-    };
-  }, [taskId]);
+  const defaultUri =
+    'https://images.unsplash.com/photo-1441148345475-03a2e82f9719?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D';
 
   const Icon1 = <Fontisto name="person" color={COLORS.WHITE} size={30} />;
   const Icon2 = <Octicons name="shield-check" color={COLORS.WHITE} size={30} />;
@@ -61,9 +27,16 @@ export default function Overview({route}) {
     <Entypo name="circle-with-plus" color={COLORS.WHITE} size={30} />
   );
 
-  if (isLoading) {
-    return <Text>Loading...</Text>;
+  if (isError) {
+    return (
+      <SafeAreaView style={styles.container}>
+        <View style={styles.jobs}>
+          <ErrorMessage message={MESSAGES.ERRORS.API} />
+        </View>
+      </SafeAreaView>
+    );
   }
+
   return (
     <SafeAreaView style={styles.container}>
       <ScrollView>
@@ -72,9 +45,7 @@ export default function Overview({route}) {
             roNumber={jobDetails?.ro_number}
             name={`${jobDetails?.car?.year} ${jobDetails?.car?.brand?.name} ${jobDetails?.car?.model}`}
             imgURI={
-              jobDetails?.cover_photo
-                ? jobDetails?.cover_photo
-                : DUMMY_DATA.imgURI
+              jobDetails?.cover_photo ? jobDetails?.cover_photo : defaultUri
             }
             vin={jobDetails?.car?.vin}
           />
@@ -99,6 +70,7 @@ export default function Overview({route}) {
         </View>
         <VehicleConditions />
       </ScrollView>
+      <LoadingSpinner isLoading={isLoading} />
     </SafeAreaView>
   );
 }

@@ -1,4 +1,3 @@
-import {loginRequest} from '@api';
 import {AppButton} from '@common/components';
 import {
   ACCESS_TOKEN,
@@ -12,6 +11,7 @@ import {
 } from '@constants';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {useNavigation} from '@react-navigation/native';
+import {API_ENDPOINTS, usePostMutation} from '@services';
 import React, {useState} from 'react';
 import {Image, StyleSheet, Text, View} from 'react-native';
 import InputItem from './components/InputItem';
@@ -22,9 +22,6 @@ export default function Login() {
     password: 'tech1234',
   });
 
-  const [error, setError] = useState(null);
-  const [isLoading, setIsLoading] = useState(false);
-
   const navigation = useNavigation();
 
   const handleInputChange = (name, value) => {
@@ -34,26 +31,22 @@ export default function Login() {
     }));
   };
 
-  async function handleSubmit() {
-    //FIXME: add validation for both input fields + define minimum length
-    if (inputs.username.length < 2 || inputs.password.length < 2) {
-      return;
-    }
-    try {
-      setIsLoading(true);
+  const {mutate, isPending, isError, error} = usePostMutation(
+    API_ENDPOINTS.LOGIN,
+    successHandler,
+  );
 
-      const {data} = await loginRequest(inputs.username, inputs.password);
-      const {refresh, access} = data;
-      await AsyncStorage.setItem(REFRESH_TOKEN, refresh);
-      await AsyncStorage.setItem(ACCESS_TOKEN, access);
+  function submitHandler() {
+    //FIXME: handle validation errors
+    mutate({payload: {username: inputs.username, password: inputs.password}});
+  }
 
-      navigation.navigate(ROUTES.BOTTOM_NAVIGATOR);
-    } catch (err) {
-      const errorMessage = err.response?.data?.detail ?? MESSAGES.ERRORS.LOGIN;
-      setError(errorMessage);
-    } finally {
-      setIsLoading(false);
-    }
+  async function successHandler(response) {
+    const {refresh, access} = response.data;
+    await AsyncStorage.setItem(REFRESH_TOKEN, refresh);
+    await AsyncStorage.setItem(ACCESS_TOKEN, access);
+
+    navigation.navigate(ROUTES.BOTTOM_NAVIGATOR);
   }
 
   return (
@@ -78,16 +71,16 @@ export default function Login() {
             onChange={text => handleInputChange('password', text)}
             secureTextEntry={true}
           />
-          {error && (
+          {isError && (
             <Text style={styles.error}>
               <Text style={styles.bold}>Error: </Text>
-              {error}
+              {error.response?.data?.detail ?? MESSAGES.ERRORS.LOGIN}
             </Text>
           )}
           <AppButton
             btnText={'Sign in'}
-            onPress={handleSubmit}
-            isLoading={isLoading}
+            onPress={submitHandler}
+            isLoading={isPending}
           />
         </View>
       </View>

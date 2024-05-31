@@ -1,15 +1,17 @@
-import {NavigationButtons} from '@common/components';
+import {useJobData} from '@common/hooks';
 import {COLORS} from '@constants';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import React, {useEffect, useState} from 'react';
 import {SafeAreaView, StyleSheet} from 'react-native';
-import ManualTime from './sections/ManualTime';
 import AutoTime from './sections/Autotime';
+import ManualTime from './sections/ManualTime';
 
 const STORAGE_KEY = 'timerData';
 
-export default function Timer({route}) {
-  const {job} = route.params;
+export default function Timer() {
+  const {data: job} = useJobData();
+  const jobId = job?.job_id;
+
   const [time, setTime] = useState({hours: 0, minutes: 0, seconds: 0});
   const [isRunning, setIsRunning] = useState(false);
   const [initialTime, setInitialTime] = useState(null);
@@ -31,7 +33,7 @@ export default function Timer({route}) {
 
           // Save to AsyncStorage on every second update
           AsyncStorage.setItem(
-            `timerData${job?.id}`,
+            `timerData${jobId}`,
             JSON.stringify(updatedTime),
           );
 
@@ -48,7 +50,7 @@ export default function Timer({route}) {
 
   useEffect(() => {
     // Retrieve stored timer data when component mounts
-    AsyncStorage.getItem(`timerData${job?.id}`)
+    AsyncStorage.getItem(`timerData${jobId}`)
       .then(data => {
         if (data) {
           const storedTime = JSON.parse(data);
@@ -64,14 +66,14 @@ export default function Timer({route}) {
         setManualTime={setManualTime}
         time={time}
         setTime={setTime}
-        STORAGE_KEY={`timerData${job?.id}`}
+        STORAGE_KEY={`timerData${jobId}`}
       />
     );
 
   return (
     <SafeAreaView style={styles.container}>
       <AutoTime
-        STORAGE_KEY={`timerData${job?.id}`}
+        STORAGE_KEY={`timerData${jobId}`}
         isRunning={isRunning}
         setIsRunning={setIsRunning}
         setInitialTime={setInitialTime}
