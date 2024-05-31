@@ -10,7 +10,7 @@ const STORAGE_KEY = 'timerData';
 
 export default function Timer() {
   const {data: job} = useJobData();
-  const {jobId} = job?.job_id;
+  const jobId = job?.job_id;
 
   const [time, setTime] = useState({hours: 0, minutes: 0, seconds: 0});
   const [isRunning, setIsRunning] = useState(false);
