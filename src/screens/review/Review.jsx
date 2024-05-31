@@ -1,6 +1,7 @@
 import {NavigationButtons} from '@common/components';
 import {COLORS, FONT_SIZE, FONTS, MID_SPACING} from '@constants';
-import React from 'react';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import React, {useEffect, useState} from 'react';
 import {
   Image,
   ImageBackground,
@@ -16,85 +17,118 @@ import {
   widthPercentageToDP as wp,
 } from 'react-native-responsive-screen';
 
-export default function Review() {
+const formatTime = value => (value < 10 ? `0${value}` : value);
+
+export default function Review({route, navigation}) {
+  const {jobData} = route.params;
+  const [jobTime, setJobTime] = useState('');
+  const [jobNotes, setJobNotes] = useState(
+    'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.',
+  );
+  // console.log('jobData from review: ', jobData);
+  // console.log('job car data: ', jobData?.car);
+  // console.log('RO #: ', jobData?.ro_number);
+  // console.log('JOBID: ', jobData?.job_id);
+  // console.log('job car data: ', jobData?.car);
+  useEffect(() => {
+    // Retrieve stored timer data when component mounts
+    AsyncStorage.getItem(`timerData${jobData?.job_id}`)
+      .then(data => {
+        if (data) {
+          const storedTime = JSON.parse(data);
+          setJobTime(storedTime);
+        }
+      })
+      .catch(error => console.error('Error retrieving data:', error));
+  }, []);
+  // console.log('RO #: ', jobData?.ro_number);
+  // console.log('JobTime: ', jobTime);
+  const carYear = jobData?.car?.year;
+  const carDetails = `${jobData?.car?.brand?.name} ${jobData?.car?.model}`;
+
+  const handleSubmitReport = () => {};
+
   return (
     <SafeAreaView style={styles.container}>
-      <View style={styles.sectionsContainer}>
-        {/* Vehicle Section */}
-        <View style={styles.sectionContainer}>
-          <Text style={styles.sectionTitle}>Vehicle</Text>
-          <View style={styles.innerSection}>
-            <Text style={styles.innerSectionTitle}>2023 Nissan Pathfinder</Text>
-            <View style={styles.innerSectionSubtitleContainer}>
-              <Text style={styles.innerSectionSubtitle}>Silver</Text>
-              <Text style={styles.innerSectionSubtitle}>RO # SF-3294113</Text>
+      <ScrollView showsVerticalScrollIndicator={false}>
+        <View style={styles.sectionsContainer}>
+          {/* Vehicle Section */}
+          <View style={styles.sectionContainer}>
+            <Text style={styles.sectionTitle}>Vehicle</Text>
+            <View style={styles.innerSection}>
+              <Text style={styles.innerSectionTitle}>
+                {carYear} {carDetails}
+              </Text>
+              <View style={styles.innerSectionSubtitleContainer}>
+                <Text style={styles.innerSectionSubtitle}>Silver</Text>
+                <Text style={styles.innerSectionSubtitle}>
+                  RO # {jobData?.ro_number}
+                </Text>
+              </View>
             </View>
           </View>
-        </View>
 
-        {/* Time Section */}
-        <View style={styles.sectionContainer}>
-          <Text style={styles.sectionTitle}>Time</Text>
-          <View style={styles.innerSection}>
-            <Text style={styles.innerSectionText}>02:46:58</Text>
+          {/* Time Section */}
+          <View style={styles.sectionContainer}>
+            <Text style={styles.sectionTitle}>Time</Text>
+            <View style={styles.innerSection}>
+              <Text style={styles.innerSectionText}>
+                {formatTime(jobTime?.hours)}:{formatTime(jobTime?.minutes)}:
+                {formatTime(jobTime?.seconds)}
+              </Text>
+            </View>
+          </View>
+
+          {/* Photos Section */}
+          <View style={styles.sectionContainer}>
+            <Text style={styles.sectionTitle}>Photos</Text>
+            <View style={styles.photosContainer}>
+              <TouchableOpacity>
+                <Image
+                  style={styles.img}
+                  source={{
+                    uri: 'https://thumbs.dreamstime.com/b/car-accident-road-30775166.jpg',
+                  }}
+                />
+              </TouchableOpacity>
+              <TouchableOpacity>
+                <Image
+                  style={styles.img}
+                  source={{
+                    uri: 'https://mileylegal.com/wp-content/uploads/2021/09/car-accident-highway-cropped-1.png',
+                  }}
+                />
+              </TouchableOpacity>
+              <TouchableOpacity>
+                <ImageBackground
+                  style={styles.img}
+                  resizeMode="cover"
+                  source={{
+                    uri: 'https://media.npr.org/assets/img/2021/06/08/20210607_184450-2e240569e1dc66bcff31f74bc88fb1d5c301686b.jpg',
+                  }}>
+                  <View style={styles.imgBackgroundOverlay}>
+                    <Text style={styles.imgsCount}>+23</Text>
+                  </View>
+                </ImageBackground>
+              </TouchableOpacity>
+            </View>
+          </View>
+
+          {/* Notes Section */}
+          <View style={styles.sectionContainer}>
+            <Text style={styles.sectionTitle}>Notes</Text>
+            <ScrollView style={[styles.innerSection]}>
+              <Text style={styles.notesText}>{jobNotes}</Text>
+            </ScrollView>
           </View>
         </View>
 
-        {/* Photos Section */}
-        <View style={styles.sectionContainer}>
-          <Text style={styles.sectionTitle}>Photos</Text>
-          <View style={styles.photosContainer}>
-            <TouchableOpacity>
-              <Image
-                style={styles.img}
-                source={{
-                  uri: 'https://thumbs.dreamstime.com/b/car-accident-road-30775166.jpg',
-                }}
-              />
-            </TouchableOpacity>
-            <TouchableOpacity>
-              <Image
-                style={styles.img}
-                source={{
-                  uri: 'https://mileylegal.com/wp-content/uploads/2021/09/car-accident-highway-cropped-1.png',
-                }}
-              />
-            </TouchableOpacity>
-            <TouchableOpacity>
-              <ImageBackground
-                style={styles.img}
-                resizeMode="cover"
-                source={{
-                  uri: 'https://media.npr.org/assets/img/2021/06/08/20210607_184450-2e240569e1dc66bcff31f74bc88fb1d5c301686b.jpg',
-                }}>
-                <View style={styles.imgBackgroundOverlay}>
-                  <Text style={styles.imgsCount}>+23</Text>
-                </View>
-              </ImageBackground>
-            </TouchableOpacity>
-          </View>
-        </View>
-
-        {/* Notes Section */}
-        <View style={styles.sectionContainer}>
-          <Text style={styles.sectionTitle}>Notes</Text>
-          <ScrollView style={[styles.innerSection, {maxHeight: hp('17%')}]}>
-            <Text style={styles.notesText}>
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
-              eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut
-              enim ad minim veniam, quis nostrud exercitation ullamco laboris
-              nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in
-              reprehenderit in voluptate velit esse cillum dolore eu fugiat
-              nulla pariatur. Excepteur sint occaecat cupidatat non proident,
-              sunt in culpa qui officia deserunt mollit anim id est laborum.
-              {/* must add new line, else cuts off the last line */}
-              {'\n'}
-            </Text>
-          </ScrollView>
-        </View>
-      </View>
-
-      <NavigationButtons primaryBtnText="Submit Report" />
+        <NavigationButtons
+          secondaryOnPress={() => navigation.goBack()}
+          primaryOnPress={handleSubmitReport}
+          primaryBtnText="Submit Report"
+        />
+      </ScrollView>
     </SafeAreaView>
   );
 }
@@ -138,7 +172,6 @@ const styles = StyleSheet.create({
     borderRadius: 7,
     backgroundColor: COLORS.BG_DARK,
     padding: hp('1.75%'),
-    paddingBottom: hp(1.2),
     // padding: '4%',
     gap: 8,
   },

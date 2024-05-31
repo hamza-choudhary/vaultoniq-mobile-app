@@ -8,6 +8,7 @@ const TimerModal = ({
   handlePressModalNo,
   handlePressModalYes,
   text,
+  jobData,
 }) => {
   return (
     <Modal

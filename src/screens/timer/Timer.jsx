@@ -8,14 +8,16 @@ import ManualTime from './sections/ManualTime';
 
 const STORAGE_KEY = 'timerData';
 
-export default function Timer() {
+export default function Timer({navigation}) {
   const {data: job} = useJobData();
   const jobId = job?.job_id;
+  const taskId = job?.task_id;
 
   const [time, setTime] = useState({hours: 0, minutes: 0, seconds: 0});
   const [isRunning, setIsRunning] = useState(false);
   const [initialTime, setInitialTime] = useState(null);
   const [manualTime, setManualTime] = useState(false);
+
   useEffect(() => {
     let interval;
     if (isRunning) {
@@ -80,6 +82,10 @@ export default function Timer() {
         setTime={setTime}
         time={time}
         setManualTime={setManualTime}
+        jobData={job}
+        navigation={navigation}
+        jobId={jobId}
+        taskId={taskId}
       />
 
       {/* {!isRunning &&

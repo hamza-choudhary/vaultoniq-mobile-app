@@ -4,10 +4,13 @@ import {StyleSheet, Text, TouchableOpacity, View} from 'react-native';
 import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
 
 export function PrimaryButton(props) {
-  const {title, style, icon, ...properties} = props;
+  const {title, style, icon, onPress, ...properties} = props;
 
   return (
-    <TouchableOpacity style={[styles.button, style]} {...properties}>
+    <TouchableOpacity
+      style={[styles.button, style]}
+      onPress={onPress}
+      {...properties}>
       <View style={styles.innerBtn}>
         {icon}
         <Text style={styles.text}>{title}</Text>
