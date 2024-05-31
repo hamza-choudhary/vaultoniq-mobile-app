@@ -1,6 +1,6 @@
 import {ErrorContainer, LoadingSpinner, NoDataFound} from '@common/components';
-import {BATCH_REFINISH} from '@constants/general';
-import {COLORS} from '@constants/ui';
+import {useJobList} from '@common/hooks';
+import {BATCH_REFINISH, COLORS} from '@constants';
 import {TopBarList} from '@navigation/components/TopBarList';
 import {createMaterialTopTabNavigator} from '@react-navigation/material-top-tabs';
 import {BatchJobs} from '@screens';
@@ -9,41 +9,55 @@ import {StyleSheet} from 'react-native';
 const TopTabs = createMaterialTopTabNavigator();
 
 export function BatchJobTopTabs() {
-  const {isError, isLoading, data} = useGetQuery(
+  const {
+    isError: isTopTabListError,
+    isTopTabListLoading,
+    data: topTabs,
+  } = useGetQuery(
     QUERY_KEYS.GET_BATCH_TOP_TABS,
     API_ENDPOINTS.GET_BATCH_TOP_TABS,
   );
+  const {
+    isLoading: isJobListLoading,
+    isError: isJobListError,
+    data: jobList,
+  } = useJobList();
 
-  const topTabsList = data?.data || [];
+  const topTabsList = topTabs?.data || [];
   // only select Refinish
-  const topTabsListFiltered = data?.data.filter(
+  const topTabsListFiltered = topTabsList.filter(
     ({department_name}) => department_name === BATCH_REFINISH,
   );
 
-  if (isError) {
+  if (isTopTabListError || isJobListError) {
     return <ErrorContainer />;
   }
 
-  if (true) {
+  if (isTopTabListLoading || isJobListLoading) {
     return <LoadingSpinner isLoading={true} style={styles.loadingSpinner} />;
   }
 
-  if (!isLoading && topTabsList.length === 0) {
+  if (
+    (!isTopTabListLoading && topTabsList.length === 0) ||
+    (!isJobListLoading && jobList.length === 0)
+  ) {
     return <NoDataFound message="No batch jobs found" />;
   }
 
-  // return (
-  //   <TopTabs.Navigator tabBar={props => <TopBarList {...props} />}>
-  //     {topTabsListFiltered.map(({id, display_name}) => (
-  //       <TopTabs.Screen
-  //         key={id}
-  //         name={`${display_name}TabScreen`}
-  //         component={BatchJobs}
-  //         options={{tabBarLabel: display_name}}
-  //       />
-  //     ))}
-  //   </TopTabs.Navigator>
-  // );
+  //filter data for every screen
+
+  return (
+    <TopTabs.Navigator tabBar={props => <TopBarList {...props} />}>
+      {topTabsListFiltered.map(({id, display_name}) => (
+        <TopTabs.Screen
+          key={id}
+          name={`${display_name}TabScreen`}
+          component={BatchJobs}
+          options={{tabBarLabel: display_name}}
+        />
+      ))}
+    </TopTabs.Navigator>
+  );
 }
 
 const styles = StyleSheet.create({

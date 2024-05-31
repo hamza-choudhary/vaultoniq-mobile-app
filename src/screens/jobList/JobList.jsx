@@ -1,25 +1,14 @@
-import {ErrorMessage, LoadingSpinner, NoDataFound} from '@common/components';
-import {COLORS, FONT_SIZE, FONTS, MESSAGES} from '@constants';
-import {API_ENDPOINTS, QUERY_KEYS, useGetQuery} from '@services';
+import {ErrorContainer, LoadingSpinner, NoDataFound} from '@common/components';
+import {useJobList} from '@common/hooks';
+import {COLORS, FONT_SIZE, FONTS} from '@constants';
 import {FlatList, SafeAreaView, StyleSheet, Text, View} from 'react-native';
 import JobListItem from './components/JobListItem';
 
 export default function JobList() {
-  const {isLoading, isError, data} = useGetQuery(
-    QUERY_KEYS.GET_JOB_LIST,
-    API_ENDPOINTS.GET_JOB_LIST,
-  );
-
-  const jobList = data?.data?.results || [];
+  const {isLoading, isError, data: jobList} = useJobList();
 
   if (isError) {
-    return (
-      <SafeAreaView style={styles.container}>
-        <View style={styles.jobs}>
-          <ErrorMessage message={MESSAGES.ERRORS.API} />
-        </View>
-      </SafeAreaView>
-    );
+    return <ErrorContainer />;
   }
 
   if (jobList.length === 0 && !isLoading) {

@@ -1,6 +1,6 @@
-// import {JobListContext} from '@contexts';
-// import {useContext} from 'react';
+import {JobListContext} from '@contexts';
+import {useContext} from 'react';
 
-// export function useJobList() {
-//   return useContext(JobListContext);
-// }
+export function useJobList() {
+  return useContext(JobListContext);
+}
