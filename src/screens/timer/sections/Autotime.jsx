@@ -40,7 +40,6 @@ const AutoTime = ({
       QUERY_KEYS.GET_WORK_SESSION(taskId),
       API_ENDPOINTS.GET_WORK_SESSION(taskId),
     );
-    console.log('fetch work session data: ', data);
     return {data, isError, isLoading};
   };
 
@@ -48,7 +47,6 @@ const AutoTime = ({
     if (!isRunning) {
       //timer is not runnning
       //   call fetchWorkSession here
-      console.log('handlestartstop me data: ', data);
       setInitialTime(time);
     }
     if (isRunning) setModalAutoVisible(true);

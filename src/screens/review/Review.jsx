@@ -25,11 +25,6 @@ export default function Review({route, navigation}) {
   const [jobNotes, setJobNotes] = useState(
     'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.',
   );
-  // console.log('jobData from review: ', jobData);
-  // console.log('job car data: ', jobData?.car);
-  // console.log('RO #: ', jobData?.ro_number);
-  // console.log('JOBID: ', jobData?.job_id);
-  // console.log('job car data: ', jobData?.car);
   useEffect(() => {
     // Retrieve stored timer data when component mounts
     AsyncStorage.getItem(`timerData${jobData?.job_id}`)
@@ -41,8 +36,6 @@ export default function Review({route, navigation}) {
       })
       .catch(error => console.error('Error retrieving data:', error));
   }, []);
-  // console.log('RO #: ', jobData?.ro_number);
-  // console.log('JobTime: ', jobTime);
   const carYear = jobData?.car?.year;
   const carDetails = `${jobData?.car?.brand?.name} ${jobData?.car?.model}`;
 

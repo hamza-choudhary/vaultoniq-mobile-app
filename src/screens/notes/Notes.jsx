@@ -14,7 +14,7 @@ export default function Notes() {
     API_ENDPOINTS.CREATE_COMMENT(taskId),
     () => {
       //onSucess
-      console.log('note created successfully');
+      //handle success logic here
     },
   );
 
