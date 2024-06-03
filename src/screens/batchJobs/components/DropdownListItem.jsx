@@ -12,12 +12,15 @@ export function DropdownListItem({part, isLastItem}) {
     // batchHandler(part);
   }
 
+  //FIXME: there is no color option to add in baseline
+  const {part_name: name, id} = part;
+
   //FIXME:
   let borderLeftColor = COLORS.RED;
 
   return (
     <TouchableOpacity
-      key={part.id}
+      key={id}
       style={[
         styles.container,
         isSelected && styles.selected,
@@ -32,7 +35,7 @@ export function DropdownListItem({part, isLastItem}) {
           color={isSelected ? COLORS.WHITE : COLORS.GREY}
         />
         <Text style={[styles.partName, isSelected && styles.selectedPartName]}>
-          {part.name}
+          {name} {'(BLACK 842 Hardcoded)'}
         </Text>
       </View>
     </TouchableOpacity>
@@ -49,13 +52,13 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     flex: 1,
     borderTopWidth: 1,
-    borderTopColor: COLORS.DEFAULT_BORDER,
+    borderTopColor: COLORS.GREY,
     paddingLeft: 5,
     paddingVertical: 15,
     gap: 5,
   },
   partName: {
-    color: COLORS.DEFAULT_BORDER,
+    color: COLORS.GREY,
     fontFamily: FONTS.BASE,
     fontSize: FONT_SIZE.BASE,
   },
