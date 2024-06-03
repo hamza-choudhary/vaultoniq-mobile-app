@@ -8,7 +8,7 @@ import Fa6Icon from 'react-native-vector-icons/FontAwesome6';
 import MCIcon from 'react-native-vector-icons/MaterialCommunityIcons';
 import TimerModal from '../components/TimerModal';
 import {ROUTES} from '@constants/routes';
-import {useGetQuery} from '@services/networkRequestService';
+import {useGetQuery, usePostMutation} from '@services/networkRequestService';
 import {QUERY_KEYS} from '@services/queryKeys';
 import {API_ENDPOINTS} from '@services/apiEndPoints';
 
@@ -34,19 +34,40 @@ const AutoTime = ({
   const [modalAutoVisible, setModalAutoVisible] = useState(false);
   const [modalManualVisible, setModalManualVisible] = useState(false);
 
-  const fetchWorkSession = () => {
-    // GET /tasks/{task_id}/work-sessions/
-    const {data, isError, isLoading} = useGetQuery(
-      QUERY_KEYS.GET_WORK_SESSION(taskId),
-      API_ENDPOINTS.GET_WORK_SESSION(taskId),
-    );
-    return {data, isError, isLoading};
-  };
+  console.log('auto timer taskId: ', taskId);
+
+  const {data, isError, isLoading} = useGetQuery(
+    QUERY_KEYS.GET_WORK_SESSION(taskId),
+    API_ENDPOINTS.GET_WORK_SESSION(taskId),
+  );
+
+  const {
+    mutate,
+    data: postData,
+    isError: postError,
+    isPending,
+  } = usePostMutation(API_ENDPOINTS.CREATE_WORK_SESSION(taskId), ({data}) => {
+    //onSucess
+    console.log('postData: ', data);
+  });
+
+  console.log('auto timer me session data: ', data?.data);
 
   const handleStartStop = () => {
     if (!isRunning) {
       //timer is not runnning
-      //   call fetchWorkSession here
+
+      const sessionExists = data?.data?.results?.length > 0;
+      if (!sessionExists) {
+        const date = new Date();
+        const isoString = date.toISOString();
+        mutate({
+          payload: {
+            started_at: isoString,
+          },
+        });
+      }
+
       setInitialTime(time);
     }
     if (isRunning) setModalAutoVisible(true);

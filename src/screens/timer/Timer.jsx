@@ -5,6 +5,9 @@ import React, {useEffect, useState} from 'react';
 import {SafeAreaView, StyleSheet} from 'react-native';
 import AutoTime from './sections/Autotime';
 import ManualTime from './sections/ManualTime';
+import {useGetQuery} from '@services/networkRequestService';
+import {QUERY_KEYS} from '@services/queryKeys';
+import {API_ENDPOINTS} from '@services/apiEndPoints';
 
 const STORAGE_KEY = 'timerData';
 
@@ -17,6 +20,17 @@ export default function Timer({navigation}) {
   const [isRunning, setIsRunning] = useState(false);
   const [initialTime, setInitialTime] = useState(null);
   const [manualTime, setManualTime] = useState(false);
+
+  // const {
+  //   data: getData,
+  //   isError: isGetError,
+  //   isLoading,
+  // } = useGetQuery(
+  //   QUERY_KEYS.GET_WORK_SESSION(taskId),
+  //   API_ENDPOINTS.GET_WORK_SESSION(taskId),
+  // );
+
+  // console.log('timer me session data: ', getData?.data?.results);
 
   useEffect(() => {
     let interval;
@@ -86,6 +100,7 @@ export default function Timer({navigation}) {
         navigation={navigation}
         jobId={jobId}
         taskId={taskId}
+        // getData={getData}
       />
 
       {/* {!isRunning &&
