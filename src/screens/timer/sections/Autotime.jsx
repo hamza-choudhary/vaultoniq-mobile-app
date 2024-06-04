@@ -34,8 +34,6 @@ const AutoTime = ({
   const [modalAutoVisible, setModalAutoVisible] = useState(false);
   const [modalManualVisible, setModalManualVisible] = useState(false);
 
-  console.log('auto timer taskId: ', taskId);
-
   const {data, isError, isLoading} = useGetQuery(
     QUERY_KEYS.GET_WORK_SESSION(taskId),
     API_ENDPOINTS.GET_WORK_SESSION(taskId),
@@ -48,10 +46,7 @@ const AutoTime = ({
     isPending,
   } = usePostMutation(API_ENDPOINTS.CREATE_WORK_SESSION(taskId), ({data}) => {
     //onSucess
-    console.log('postData: ', data);
   });
-
-  console.log('auto timer me session data: ', data?.data);
 
   const handleStartStop = () => {
     if (!isRunning) {

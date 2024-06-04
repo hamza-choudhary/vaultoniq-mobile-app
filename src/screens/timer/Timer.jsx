@@ -21,17 +21,6 @@ export default function Timer({navigation}) {
   const [initialTime, setInitialTime] = useState(null);
   const [manualTime, setManualTime] = useState(false);
 
-  // const {
-  //   data: getData,
-  //   isError: isGetError,
-  //   isLoading,
-  // } = useGetQuery(
-  //   QUERY_KEYS.GET_WORK_SESSION(taskId),
-  //   API_ENDPOINTS.GET_WORK_SESSION(taskId),
-  // );
-
-  // console.log('timer me session data: ', getData?.data?.results);
-
   useEffect(() => {
     let interval;
     if (isRunning) {
