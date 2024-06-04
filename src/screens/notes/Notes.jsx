@@ -1,10 +1,32 @@
-import {NavigationButtons} from '@common/components';
+import {AppButton, NavigationButtons} from '@common/components';
+import {useJobData} from '@common/hooks';
 import {COLORS, FONT_SIZE, FONTS} from '@constants';
+import {API_ENDPOINTS} from '@services/apiEndPoints';
+import {usePostMutation} from '@services/networkRequestService';
 import React, {useState} from 'react';
 import {StyleSheet, TextInput, View} from 'react-native';
 
 export default function Notes() {
   const [value, setValue] = useState('');
+  const {data: job} = useJobData();
+  const taskId = job?.task_id;
+  const {mutate, data, isError, isPending} = usePostMutation(
+    API_ENDPOINTS.CREATE_COMMENT(taskId),
+    () => {
+      //onSucess
+      //handle success logic here
+    },
+  );
+
+  const handleSaveNotes = () => {
+    const valueTokens = value.split(' ');
+    mutate({
+      payload: {
+        title: valueTokens[0], //first word will be treated as title,
+        text: value,
+      },
+    });
+  };
 
   return (
     <View style={styles.container}>
@@ -17,7 +39,7 @@ export default function Notes() {
         value={value}
         onChangeText={text => setValue(text)}
       />
-      <NavigationButtons />
+      <AppButton btnText={'Save notes'} onPress={handleSaveNotes} />
     </View>
   );
 }
@@ -27,6 +49,7 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: COLORS.BG_BASE,
     padding: '5%',
+    gap: 20,
   },
   input: {
     flex: 1,

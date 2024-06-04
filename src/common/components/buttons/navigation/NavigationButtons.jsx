@@ -3,10 +3,15 @@ import {StyleSheet, Text, TouchableOpacity, View} from 'react-native';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 import {PrimaryButton} from '../primary/PrimaryButton';
 
-export function NavigationButtons({border, primaryBtnText = 'Next'}) {
+export function NavigationButtons({
+  border,
+  secondaryOnPress,
+  primaryOnPress,
+  primaryBtnText = 'Next',
+}) {
   return (
     <View style={[styles.container, border && {borderTopWidth: 1}]}>
-      <TouchableOpacity style={styles.backBtn}>
+      <TouchableOpacity style={styles.backBtn} onPress={secondaryOnPress}>
         <View style={styles.backBtnContainer}>
           <Icon
             name="arrow-back-ios-new"
@@ -16,7 +21,11 @@ export function NavigationButtons({border, primaryBtnText = 'Next'}) {
           <Text style={styles.backBtnText}>Back</Text>
         </View>
       </TouchableOpacity>
-      <PrimaryButton title={primaryBtnText} style={styles.nextBtn} />
+      <PrimaryButton
+        onPress={primaryOnPress}
+        title={primaryBtnText}
+        style={styles.nextBtn}
+      />
     </View>
   );
 }
@@ -33,6 +42,7 @@ const styles = StyleSheet.create({
     borderTopWidth: 1,
     paddingTop: '1.5%',
     paddingHorizontal: '5%',
+    backgroundColor: COLORS.BG_BASE,
   },
   nextBtn: {
     flex: 2,

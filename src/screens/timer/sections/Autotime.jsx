@@ -7,6 +7,10 @@ import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
 import Fa6Icon from 'react-native-vector-icons/FontAwesome6';
 import MCIcon from 'react-native-vector-icons/MaterialCommunityIcons';
 import TimerModal from '../components/TimerModal';
+import {ROUTES} from '@constants/routes';
+import {useGetQuery} from '@services/networkRequestService';
+import {QUERY_KEYS} from '@services/queryKeys';
+import {API_ENDPOINTS} from '@services/apiEndPoints';
 
 const formatTime = value => (value < 10 ? `0${value}` : value);
 
@@ -22,12 +26,27 @@ const AutoTime = ({
   setInitialTime,
   setManualTime,
   STORAGE_KEY,
+  jobData,
+  navigation,
+  jobId,
+  taskId,
 }) => {
   const [modalAutoVisible, setModalAutoVisible] = useState(false);
   const [modalManualVisible, setModalManualVisible] = useState(false);
 
+  const fetchWorkSession = () => {
+    // GET /tasks/{task_id}/work-sessions/
+    const {data, isError, isLoading} = useGetQuery(
+      QUERY_KEYS.GET_WORK_SESSION(taskId),
+      API_ENDPOINTS.GET_WORK_SESSION(taskId),
+    );
+    return {data, isError, isLoading};
+  };
+
   const handleStartStop = () => {
     if (!isRunning) {
+      //timer is not runnning
+      //   call fetchWorkSession here
       setInitialTime(time);
     }
     if (isRunning) setModalAutoVisible(true);
@@ -46,6 +65,11 @@ const AutoTime = ({
   };
   const handlePressAutoModalYes = () => {
     setModalAutoVisible(!modalAutoVisible);
+    if (jobData) {
+      navigation.navigate(ROUTES.REVIEW, {
+        jobData,
+      });
+    }
   };
   const handlePressManualModalNo = () => {
     setModalManualVisible(!modalManualVisible);
@@ -73,6 +97,8 @@ const AutoTime = ({
         modalVisible={modalAutoVisible}
         setModalVisible={setModalAutoVisible}
         text={'Are you done with the service?'}
+        jobData={jobData}
+        navigation={navigation}
       />
       <TimerModal
         handlePressModalNo={handlePressManualModalNo}
