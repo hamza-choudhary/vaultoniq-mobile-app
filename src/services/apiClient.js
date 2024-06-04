@@ -58,3 +58,9 @@ export const performPatchRequest = ({url, payload = {}, params = {}}) =>
 
 export const performDeleteRequest = ({url, payload = {}, params = {}}) =>
   instance.delete(url, {data: payload, params});
+
+export const performMultipartRequest = ({url, payload = {}, params = {}}) =>
+  instance.post(url, payload, {
+    headers: {'Content-Type': 'multipart/form-data'},
+    params,
+  });

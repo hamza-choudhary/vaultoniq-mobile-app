@@ -5,4 +5,5 @@ export const API_ENDPOINTS = {
   GET_BATCH_TOP_TABS: '/tasks/steps/',
   GET_WORK_SESSION: task_id => `/tasks/${task_id}/work-sessions/`,
   CREATE_COMMENT: task_id => `/tasks/${task_id}/comments/`,
+  POST_JOB_PHOTOS: task_id => `/tasks/${task_id}/labeled-media/`,
 };

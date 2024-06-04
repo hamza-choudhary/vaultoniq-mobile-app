@@ -2,6 +2,7 @@ import {useMutation, useQuery} from '@tanstack/react-query';
 import {
   performDeleteRequest,
   performGetRequest,
+  performMultipartRequest,
   performPatchRequest,
   performPostRequest,
   performPutRequest,
@@ -43,6 +44,14 @@ export function usePutMutation(url, onSuccess, onError) {
 export function useDeleteMutation(url, onSuccess, onError) {
   return useMutation({
     mutationFn: createMutationFn(performDeleteRequest, url),
+    onSuccess,
+    onError,
+  });
+}
+
+export function usePostMultipartMutation(url, onSuccess, onError) {
+  return useMutation({
+    mutationFn: createMutationFn(performMultipartRequest, url),
     onSuccess,
     onError,
   });

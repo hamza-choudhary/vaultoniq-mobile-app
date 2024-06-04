@@ -26,4 +26,5 @@ const styles = StyleSheet.create({
 
 ErrorMessage.propTypes = {
   message: PropTypes.string,
+  isError: PropTypes.bool,
 };
