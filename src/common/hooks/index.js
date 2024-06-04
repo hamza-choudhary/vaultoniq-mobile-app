@@ -1,1 +1,1 @@
-export {useJobData} from './useJobDetail';
+export {useJobData} from './useJobData';

@@ -11,6 +11,7 @@ const BottomTab = createBottomTabNavigator();
 
 export function BottomNavigator() {
   const navigation = useNavigation();
+
   return (
     <BottomTab.Navigator
       screenOptions={({route}) => bottomNavConfig(route)}

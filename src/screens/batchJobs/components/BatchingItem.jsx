@@ -1,15 +1,15 @@
 import {COLORS, DEFAULT_BORDER_RADIUS, FONT_SIZE, FONTS} from '@constants';
-import {getStatusIconAndColor} from '@helpers';
 import PropTypes from 'prop-types';
 import {useState} from 'react';
 import {StyleSheet, Text, TouchableOpacity, View} from 'react-native';
-import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
 import {JobListDropdown} from './JobListDropdown';
 
 export function BatchingItem({item, setBatchItems}) {
   const [isShowDropdown, setIsShowDropdown] = useState(false);
-  const {id, name, color, workType, status} = item;
-  const {Icon, iconBackground} = getStatusIconAndColor(status);
+  const {ro_number, car, parts} = item;
+
+  let title = `RO ${ro_number} ${car?.year} ${car?.brand?.name} ${car?.model}`;
+  title = title.length > 32 ? title.substring(0, 32) + '...' : title;
 
   //!FIXME: cardBorderLeft color should be change on the basis of some status e.g if all parts are done then green else red or yellow...
   let borderLeftColor = COLORS.YELLOW;
@@ -25,23 +25,13 @@ export function BatchingItem({item, setBatchItems}) {
         ]}
         onPress={() => setIsShowDropdown(prev => !prev)}>
         <View style={styles.body}>
-          <View style={styles.cardHeading}>
-            <Text style={styles.h1}>{id}</Text>
-            <Text style={styles.text}>{workType}</Text>
-          </View>
-          <Text style={styles.text}>
-            {name}
-            {` (${color})`}
-          </Text>
-        </View>
-        {/* icon */}
-        <View style={[styles.iconContainer, {backgroundColor: iconBackground}]}>
-          {Icon}
+          <Text style={styles.h1}>{title}</Text>
+          <Text style={styles.text}>color {'(Hardcoded}'}</Text>
         </View>
       </TouchableOpacity>
       {/* DropDown */}
       {isShowDropdown && (
-        <JobListDropdown item={item} setBatchItems={setBatchItems} />
+        <JobListDropdown parts={parts} setBatchItems={setBatchItems} />
       )}
     </>
   );
@@ -71,29 +61,15 @@ const styles = StyleSheet.create({
     flex: 1,
     marginRight: 10,
   },
-  cardHeading: {
-    display: 'flex',
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-  },
   h1: {
     color: 'white',
     fontFamily: FONTS.BOLD,
     fontSize: FONT_SIZE.MEDIUM,
   },
   text: {
-    color: COLORS.DEFAULT_BORDER,
+    color: COLORS.GREY,
     fontFamily: FONTS.BASE,
     fontSize: FONT_SIZE.BASE,
-  },
-  iconContainer: {
-    backgroundColor: 'red',
-    borderRadius: DEFAULT_BORDER_RADIUS,
-    padding: hp(1.25),
-    display: 'flex',
-    justifyContent: 'center',
-    alignItems: 'center',
   },
   dropDownOpen: {
     borderBottomEndRadius: 0,

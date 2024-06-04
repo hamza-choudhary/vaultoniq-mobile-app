@@ -1,26 +1,27 @@
-import {PrimaryButton} from '@common/components';
-import {COLORS, FONT_SIZE, FONTS} from '@constants';
-import {BATCH_JOB_LIST_DUMMY_DATA} from '@constants/dummy-data';
+import {NoDataFound, PrimaryButton} from '@common/components';
+import {COLORS, FONT_SIZE, FONTS, MESSAGES} from '@constants';
+import PropTypes from 'prop-types';
 import {useState} from 'react';
 import {FlatList, SafeAreaView, StyleSheet, View} from 'react-native';
 import {BatchingItem} from './components/BatchingItem';
 
-// batchItems = [
-//   {vehicleId: '123', partId: '345'},
-//   {vehicleId: '456', partId: '333'},
-// ];
-
-export default function BatchJobs() {
+export default function BatchJobs({route}) {
   const [batchItems, setBatchItems] = useState([]);
+  const {jobs} = route.params;
+
+  if (jobs.length === 0) {
+    return <NoDataFound message={MESSAGES.NO_JOBS_FOUND} />;
+  }
 
   return (
     <SafeAreaView style={styles.container}>
       <FlatList
-        data={BATCH_JOB_LIST_DUMMY_DATA}
+        data={jobs}
         keyExtractor={item => item.id}
         renderItem={({item}) => (
           <BatchingItem item={item} setBatchItems={setBatchItems} />
         )}
+        showsVerticalScrollIndicator={false}
       />
       {/* TODO: handle functionality for batching */}
       <View style={styles.button}>
@@ -48,3 +49,7 @@ const styles = StyleSheet.create({
     marginTop: 5,
   },
 });
+
+BatchJobs.propTypes = {
+  route: PropTypes.object,
+};
