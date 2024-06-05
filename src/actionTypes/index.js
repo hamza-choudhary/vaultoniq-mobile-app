@@ -5,4 +5,5 @@ export {
   DELETE_DAMAGED_IMG,
   DELETE_EXTERIOR_IMG,
   DELETE_INTERIOR_IMG,
+  INITIALIZE_PHOTOS,
 } from './photosActions';

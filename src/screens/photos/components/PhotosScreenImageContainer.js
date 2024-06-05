@@ -16,6 +16,10 @@ export function PhotosScreenImageContainer({
   onPressHandler,
   isSelected = false,
 }) {
+  if (image?.uri?.startsWith('/')) {
+    image.uri = 'https:/' + image.uri;
+  }
+
   return (
     <TouchableOpacity
       onPress={onPressHandler}

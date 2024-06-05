@@ -6,4 +6,5 @@ export const API_ENDPOINTS = {
   GET_WORK_SESSION: task_id => `/tasks/${task_id}/work-sessions/`,
   CREATE_COMMENT: task_id => `/tasks/${task_id}/comments/`,
   POST_JOB_PHOTOS: task_id => `/tasks/${task_id}/labeled-media/`,
+  DELETE_PHOTO: ({taskId, imgId}) => `/tasks/${taskId}/media/${imgId}/`,
 };

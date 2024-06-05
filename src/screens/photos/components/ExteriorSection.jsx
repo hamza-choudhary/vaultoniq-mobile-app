@@ -16,14 +16,15 @@ import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
 import {PhotosScreenImageContainer} from './PhotosScreenImageContainer';
 
 export function ExteriorSection() {
-  const [selectedLabel, setSelectedLabel] = useState(null);
+  const [selectedImg, setSelectedImg] = useState({label: null, id: null});
   const [error, setError] = useState(null);
   const refRBSheet = useRef();
 
-  const {dispatch, photos} = useContext(PhotosContext);
+  const {dispatch, photos, deleteImgHandler} = useContext(PhotosContext);
 
-  function onPressHandler(label) {
-    setSelectedLabel(label);
+  function onPressHandler(imgObj) {
+    // console.log(imgObj, 'img obj');
+    setSelectedImg(imgObj);
     refRBSheet.current.open();
   }
 
@@ -39,11 +40,14 @@ export function ExteriorSection() {
         throw new Error(`ImagePicker Error: ${response.errorMessage}`);
       }
       const payload = {
-        label: selectedLabel,
+        label: selectedImg.label,
+        id: selectedImg?.id,
         url: response.assets[0].uri,
       };
 
-      dispatch({type: ADD_EXTERIOR_IMG, payload});
+      // console.log(payload)
+
+      dispatch({type: ADD_EXTERIOR_IMG, payload, deleteImgHandler});
     } catch (err) {
       setError('Failed to launch camera');
     } finally {
@@ -58,17 +62,20 @@ export function ExteriorSection() {
       });
 
       const payload = {
-        label: selectedLabel,
+        label: selectedImg.label,
+        id: selectedImg?.id,
         url: galleryImg.path,
       };
 
-      dispatch({type: ADD_EXTERIOR_IMG, payload});
+      dispatch({type: ADD_EXTERIOR_IMG, payload, deleteImgHandler});
     } catch (err) {
       setError('Failed to pick images from gallery');
     } finally {
       refRBSheet.current.close();
     }
   }
+
+  console.log(JSON.stringify(photos.exterior, null, 2));
 
   return (
     <View style={styles.exteriorContainer}>
@@ -77,35 +84,65 @@ export function ExteriorSection() {
         <View style={styles.col1}>
           <PhotosScreenImageContainer
             label={PHOTOS_EXTERIOR.leftFront}
-            onPressHandler={() => onPressHandler(PHOTOS_EXTERIOR.leftFront)}
-            image={{uri: photos?.exterior?.leftFront}}
+            onPressHandler={() =>
+              onPressHandler({
+                label: PHOTOS_EXTERIOR.leftFront,
+                id: photos?.exterior?.leftFront?.id,
+              })
+            }
+            image={{uri: photos?.exterior?.leftFront?.url}}
           />
           <PhotosScreenImageContainer
             label={PHOTOS_EXTERIOR.leftFender}
-            onPressHandler={() => onPressHandler(PHOTOS_EXTERIOR.leftFender)}
-            image={{uri: photos?.exterior?.leftFender}}
+            onPressHandler={() =>
+              onPressHandler({
+                label: PHOTOS_EXTERIOR.leftFender,
+                id: photos?.exterior?.leftFender?.id,
+              })
+            }
+            image={{uri: photos?.exterior?.leftFender?.url}}
           />
           <PhotosScreenImageContainer
             label={PHOTOS_EXTERIOR.left}
-            onPressHandler={() => onPressHandler(PHOTOS_EXTERIOR.left)}
-            image={{uri: photos?.exterior?.left}}
+            onPressHandler={() =>
+              onPressHandler({
+                label: PHOTOS_EXTERIOR.left,
+                id: photos?.exterior?.left?.id,
+              })
+            }
+            image={{uri: photos?.exterior?.left?.url}}
           />
           <PhotosScreenImageContainer
             label={PHOTOS_EXTERIOR.leftQP}
-            onPressHandler={() => onPressHandler(PHOTOS_EXTERIOR.leftQP)}
-            image={{uri: photos?.exterior?.leftQP}}
+            onPressHandler={() =>
+              onPressHandler({
+                label: PHOTOS_EXTERIOR.leftQP,
+                id: photos?.exterior?.leftQP?.id,
+              })
+            }
+            image={{uri: photos?.exterior?.leftQP?.url}}
           />
           <PhotosScreenImageContainer
             label={PHOTOS_EXTERIOR.leftRear}
-            onPressHandler={() => onPressHandler(PHOTOS_EXTERIOR.leftRear)}
-            image={{uri: photos?.exterior?.leftRear}}
+            onPressHandler={() =>
+              onPressHandler({
+                label: PHOTOS_EXTERIOR.leftRear,
+                id: photos?.exterior?.leftRear?.id,
+              })
+            }
+            image={{uri: photos?.exterior?.leftRear?.url}}
           />
         </View>
         <View style={styles.col2}>
           <PhotosScreenImageContainer
             label={PHOTOS_EXTERIOR.front}
-            onPressHandler={() => onPressHandler(PHOTOS_EXTERIOR.front)}
-            image={{uri: photos?.exterior?.front}}
+            onPressHandler={() =>
+              onPressHandler({
+                label: PHOTOS_EXTERIOR.front,
+                id: photos?.exterior?.front?.id,
+              })
+            }
+            image={{uri: photos?.exterior?.front?.url}}
           />
           <Image
             style={styles.carImg}
@@ -113,35 +150,65 @@ export function ExteriorSection() {
           />
           <PhotosScreenImageContainer
             label={PHOTOS_EXTERIOR.rear}
-            onPressHandler={() => onPressHandler(PHOTOS_EXTERIOR.rear)}
-            image={{uri: photos?.exterior?.rear}}
+            onPressHandler={() =>
+              onPressHandler({
+                label: PHOTOS_EXTERIOR.rear,
+                id: photos?.exterior?.rear?.id,
+              })
+            }
+            image={{uri: photos?.exterior?.rear?.url}}
           />
         </View>
         <View style={styles.col3}>
           <PhotosScreenImageContainer
             label={PHOTOS_EXTERIOR.rightFront}
-            onPressHandler={() => onPressHandler(PHOTOS_EXTERIOR.rightFront)}
-            image={{uri: photos?.exterior?.rightFront}}
+            onPressHandler={() =>
+              onPressHandler({
+                label: PHOTOS_EXTERIOR.rightFront,
+                id: photos?.exterior?.rightFront?.id,
+              })
+            }
+            image={{uri: photos?.exterior?.rightFront?.url}}
           />
           <PhotosScreenImageContainer
             label={PHOTOS_EXTERIOR.rightFender}
-            onPressHandler={() => onPressHandler(PHOTOS_EXTERIOR.rightFender)}
-            image={{uri: photos?.exterior?.rightFender}}
+            onPressHandler={() =>
+              onPressHandler({
+                label: PHOTOS_EXTERIOR.rightFender,
+                id: photos?.exterior?.rightFender?.id,
+              })
+            }
+            image={{uri: photos?.exterior?.rightFender?.url}}
           />
           <PhotosScreenImageContainer
             label={PHOTOS_EXTERIOR.right}
-            onPressHandler={() => onPressHandler(PHOTOS_EXTERIOR.right)}
-            image={{uri: photos?.exterior?.right}}
+            onPressHandler={() =>
+              onPressHandler({
+                label: PHOTOS_EXTERIOR.right,
+                id: photos?.exterior?.right?.id,
+              })
+            }
+            image={{uri: photos?.exterior?.right?.url}}
           />
           <PhotosScreenImageContainer
             label={PHOTOS_EXTERIOR.rightQP}
-            onPressHandler={() => onPressHandler(PHOTOS_EXTERIOR.rightQP)}
-            image={{uri: photos?.exterior?.rightQP}}
+            onPressHandler={() =>
+              onPressHandler({
+                label: PHOTOS_EXTERIOR.rightQP,
+                id: photos?.exterior?.rightQP?.id,
+              })
+            }
+            image={{uri: photos?.exterior?.rightQP?.url}}
           />
           <PhotosScreenImageContainer
             label={PHOTOS_EXTERIOR.rightRear}
-            onPressHandler={() => onPressHandler(PHOTOS_EXTERIOR.rightRear)}
-            image={{uri: photos?.exterior?.rightRear}}
+            onPressHandler={() =>
+              onPressHandler({
+                label: PHOTOS_EXTERIOR.rightRear,
+                id: photos?.exterior?.rightRear?.id,
+              })
+            }
+            image={{uri: photos?.exterior?.rightRear?.url}}
           />
         </View>
       </View>
