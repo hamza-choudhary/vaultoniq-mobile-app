@@ -5,6 +5,9 @@ import React, {useEffect, useState} from 'react';
 import {SafeAreaView, StyleSheet} from 'react-native';
 import AutoTime from './sections/Autotime';
 import ManualTime from './sections/ManualTime';
+import {useGetQuery} from '@services/networkRequestService';
+import {QUERY_KEYS} from '@services/queryKeys';
+import {API_ENDPOINTS} from '@services/apiEndPoints';
 
 const STORAGE_KEY = 'timerData';
 
@@ -86,6 +89,7 @@ export default function Timer({navigation}) {
         navigation={navigation}
         jobId={jobId}
         taskId={taskId}
+        // getData={getData}
       />
 
       {/* {!isRunning &&

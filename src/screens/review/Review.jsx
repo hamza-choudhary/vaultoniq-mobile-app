@@ -1,6 +1,9 @@
 import {NavigationButtons} from '@common/components';
 import {COLORS, FONT_SIZE, FONTS, MID_SPACING} from '@constants';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import {API_ENDPOINTS} from '@services/apiEndPoints';
+import {useGetQuery} from '@services/networkRequestService';
+import {QUERY_KEYS} from '@services/queryKeys';
 import React, {useEffect, useState} from 'react';
 import {
   Image,
@@ -21,11 +24,35 @@ const formatTime = value => (value < 10 ? `0${value}` : value);
 
 export default function Review({route, navigation}) {
   const {jobData} = route.params;
-  const [jobTime, setJobTime] = useState('');
-  const [jobNotes, setJobNotes] = useState(
-    'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.',
+  const taskId = jobData?.task_id;
+  const jobId = jobData?.job_id;
+
+  const {
+    data: getData,
+    isError: isGetError,
+    isLoading,
+  } = useGetQuery(
+    QUERY_KEYS.GET_WORK_SESSION(taskId),
+    API_ENDPOINTS.GET_WORK_SESSION(taskId),
   );
+
+  const [jobTime, setJobTime] = useState('');
+  const [jobNotes, setJobNotes] = useState('');
   useEffect(() => {
+    if (getData?.data?.results[0]?.notes) {
+      const notesFromServer = getData?.data?.results[0]?.notes;
+      setJobNotes(notesFromServer);
+    } else {
+      // Retrieve stored notes data when component mounts
+      AsyncStorage.getItem(`notesData${jobId}`)
+        .then(data => {
+          if (data) {
+            const storedNotes = JSON.parse(data);
+            setValue(storedNotes);
+          }
+        })
+        .catch(error => console.error('Error retrieving data:', error));
+    }
     // Retrieve stored timer data when component mounts
     AsyncStorage.getItem(`timerData${jobData?.job_id}`)
       .then(data => {
@@ -35,7 +62,7 @@ export default function Review({route, navigation}) {
         }
       })
       .catch(error => console.error('Error retrieving data:', error));
-  }, []);
+  }, [getData]);
   const carYear = jobData?.car?.year;
   const carDetails = `${jobData?.car?.brand?.name} ${jobData?.car?.model}`;
 
