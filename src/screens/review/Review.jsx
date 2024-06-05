@@ -1,4 +1,4 @@
-import {NavigationButtons} from '@common/components';
+import {LoadingSpinner, NavigationButtons} from '@common/components';
 import {COLORS, FONT_SIZE, FONTS, MID_SPACING} from '@constants';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {API_ENDPOINTS} from '@services/apiEndPoints';
@@ -30,11 +30,16 @@ export default function Review({route, navigation}) {
   const {
     data: getData,
     isError: isGetError,
-    isLoading,
+    isRefetching,
   } = useGetQuery(
     QUERY_KEYS.GET_WORK_SESSION(taskId),
     API_ENDPOINTS.GET_WORK_SESSION(taskId),
+    {},
+    {disableCaching: true},
   );
+
+  console.log('session data on review: ', getData?.data);
+  console.log('isRefetching: ', isRefetching);
 
   const [jobTime, setJobTime] = useState('');
   const [jobNotes, setJobNotes] = useState('');
@@ -48,7 +53,7 @@ export default function Review({route, navigation}) {
         .then(data => {
           if (data) {
             const storedNotes = JSON.parse(data);
-            setValue(storedNotes);
+            setJobNotes(storedNotes);
           }
         })
         .catch(error => console.error('Error retrieving data:', error));
@@ -66,10 +71,20 @@ export default function Review({route, navigation}) {
   const carYear = jobData?.car?.year;
   const carDetails = `${jobData?.car?.brand?.name} ${jobData?.car?.model}`;
 
+  // const {
+  //   mutate,
+  //   data: postData,
+  //   isError: postError,
+  //   isPending,
+  // } = usePostMutation(API_ENDPOINTS.CREATE_WORK_SESSION(taskId), ({data}) => {
+  //   //onSucess
+  // });
+
   const handleSubmitReport = () => {};
 
   return (
     <SafeAreaView style={styles.container}>
+      <LoadingSpinner isLoading={isRefetching} />
       <ScrollView showsVerticalScrollIndicator={false}>
         <View style={styles.sectionsContainer}>
           {/* Vehicle Section */}
@@ -135,20 +150,21 @@ export default function Review({route, navigation}) {
           </View>
 
           {/* Notes Section */}
-          <View style={styles.sectionContainer}>
-            <Text style={styles.sectionTitle}>Notes</Text>
-            <ScrollView style={[styles.innerSection]}>
-              <Text style={styles.notesText}>{jobNotes}</Text>
-            </ScrollView>
-          </View>
+          {jobNotes && (
+            <View style={styles.sectionContainer}>
+              <Text style={styles.sectionTitle}>Notes</Text>
+              <ScrollView style={[styles.innerSection]}>
+                <Text style={styles.notesText}>{jobNotes}</Text>
+              </ScrollView>
+            </View>
+          )}
         </View>
-
-        <NavigationButtons
-          secondaryOnPress={() => navigation.goBack()}
-          primaryOnPress={handleSubmitReport}
-          primaryBtnText="Submit Report"
-        />
       </ScrollView>
+      <NavigationButtons
+        secondaryOnPress={() => navigation.goBack()}
+        primaryOnPress={handleSubmitReport}
+        primaryBtnText="Submit Report"
+      />
     </SafeAreaView>
   );
 }

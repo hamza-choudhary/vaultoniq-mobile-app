@@ -63,7 +63,7 @@ export default function Timer({navigation}) {
         }
       })
       .catch(error => console.error('Error retrieving data:', error));
-  }, []);
+  }, [jobId]);
 
   if (manualTime)
     return (

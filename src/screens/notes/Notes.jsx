@@ -2,10 +2,11 @@ import {AppButton, NavigationButtons} from '@common/components';
 import {useJobData} from '@common/hooks';
 import {COLORS, FONT_SIZE, FONTS} from '@constants';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import {useFocusEffect} from '@react-navigation/native';
 import {API_ENDPOINTS} from '@services/apiEndPoints';
 import {useGetQuery, usePatchMutation} from '@services/networkRequestService';
 import {QUERY_KEYS} from '@services/queryKeys';
-import React, {useEffect, useState} from 'react';
+import React, {useCallback, useEffect, useState} from 'react';
 import {Alert, StyleSheet, TextInput, View} from 'react-native';
 
 export default function Notes() {
@@ -16,14 +17,48 @@ export default function Notes() {
     data: getData,
     isError: isGetError,
     isLoading,
+    refetch,
   } = useGetQuery(
     QUERY_KEYS.GET_WORK_SESSION(taskId),
     API_ENDPOINTS.GET_WORK_SESSION(taskId),
   );
 
-  const [value, setValue] = useState();
+  //get the first created session and store the notes in that
+  // storing the notes in the firdt session created to avoid ambiguities
+  const findEarliest = results => {
+    if (!results || results.length === 0) {
+      return null;
+    }
 
-  const workSessionId = getData?.data?.results[0]?.id;
+    return results.reduce((earliest, current) => {
+      return new Date(current.started_at) < new Date(earliest.started_at)
+        ? current
+        : earliest;
+    });
+  };
+
+  const earliestWorkSession = findEarliest(getData?.data?.results);
+  const [value, setValue] = useState('');
+  const [workSessionId, setWorkSessionId] = useState(earliestWorkSession?.id);
+  console.log('earliestWorkSession: ', earliestWorkSession);
+
+  // useEffect(() => {
+  // const earliestWorkSession = findEarliest(getData?.data?.results);
+  // console.log('useEffect me earliestWorkSession: ', earliestWorkSession);
+  // setValue(earliestWorkSession?.id);
+  // }, [getData, refetch]);
+
+  // const workSessionId = earliestWorkSession?.id;
+  console.log('work session id: ', workSessionId);
+
+  useFocusEffect(
+    useCallback(() => {
+      refetch();
+      const earliestWorkSession = findEarliest(getData?.data?.results);
+      console.log('useEffect me earliestWorkSession: ', earliestWorkSession);
+      setWorkSessionId(earliestWorkSession?.id);
+    }, [refetch]),
+  );
 
   const {
     mutate,
@@ -38,11 +73,16 @@ export default function Notes() {
     },
   );
 
+  // console.log('isPending: ', isPending);
+  console.log('session data on notes screen: ', getData?.data);
+
   const STORAGE_KEY = `notesData${jobId}`;
 
   useEffect(() => {
     if (getData?.data?.results[0]?.notes) {
-      const notesFromServer = getData?.data?.results[0]?.notes;
+      const earliestWorkSession = findEarliest(getData?.data?.results);
+      const notesFromServer = earliestWorkSession?.notes;
+      console.log('notes from server: ', notesFromServer);
       setValue(notesFromServer);
     } else {
       // Retrieve stored notes data when component mounts
@@ -69,6 +109,7 @@ export default function Notes() {
       return Alert.alert('Session does not exist. Start the timer please');
     else {
       //save the notes to work session
+
       mutate({
         payload: {
           notes: value,
@@ -88,7 +129,11 @@ export default function Notes() {
         value={value}
         onChangeText={text => handleChange(text)}
       />
-      <AppButton btnText={'Save notes'} onPress={handleSaveNotes} />
+      <AppButton
+        btnText={'Save notes'}
+        onPress={handleSaveNotes}
+        isLoading={isPending}
+      />
     </View>
   );
 }

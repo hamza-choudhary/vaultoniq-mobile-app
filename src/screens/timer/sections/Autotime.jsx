@@ -39,6 +39,8 @@ const AutoTime = ({
     API_ENDPOINTS.GET_WORK_SESSION(taskId),
   );
 
+  // console.log('session data from autoTimer: ', data?.data);
+
   const {
     mutate,
     data: postData,
@@ -52,16 +54,16 @@ const AutoTime = ({
     if (!isRunning) {
       //timer is not runnning
 
-      const sessionExists = data?.data?.results?.length > 0;
-      if (!sessionExists) {
-        const date = new Date();
-        const isoString = date.toISOString();
-        mutate({
-          payload: {
-            started_at: isoString,
-          },
-        });
-      }
+      // const sessionExists = data?.data?.results?.length > 0;
+      // if (!sessionExists) {
+      const date = new Date();
+      const isoString = date.toISOString();
+      mutate({
+        payload: {
+          started_at: isoString,
+        },
+      });
+      // }
 
       setInitialTime(time);
     }
