@@ -1,11 +1,13 @@
-import {NavigationButtons} from '@common/components';
+import {LoadingSpinner, NavigationButtons} from '@common/components';
 import {COLORS, FONT_SIZE, FONTS, MID_SPACING} from '@constants';
+import {ROUTES} from '@constants/routes';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {API_ENDPOINTS} from '@services/apiEndPoints';
-import {useGetQuery} from '@services/networkRequestService';
+import {useGetQuery, usePostMutation} from '@services/networkRequestService';
 import {QUERY_KEYS} from '@services/queryKeys';
 import React, {useEffect, useState} from 'react';
 import {
+  Alert,
   Image,
   ImageBackground,
   SafeAreaView,
@@ -30,11 +32,24 @@ export default function Review({route, navigation}) {
   const {
     data: getData,
     isError: isGetError,
-    isLoading,
+    isRefetching,
   } = useGetQuery(
     QUERY_KEYS.GET_WORK_SESSION(taskId),
     API_ENDPOINTS.GET_WORK_SESSION(taskId),
+    {},
+    {disableCaching: true},
   );
+
+  const {
+    mutate,
+    data: postData,
+    isError: postError,
+    isPending,
+  } = usePostMutation(API_ENDPOINTS.CREATE_WORK_SESSION(taskId), ({data}) => {
+    //onSucess
+    Alert.alert('Report Submitted');
+    navigation.navigate(ROUTES.JOB_LIST);
+  });
 
   const [jobTime, setJobTime] = useState('');
   const [jobNotes, setJobNotes] = useState('');
@@ -48,7 +63,7 @@ export default function Review({route, navigation}) {
         .then(data => {
           if (data) {
             const storedNotes = JSON.parse(data);
-            setValue(storedNotes);
+            setJobNotes(storedNotes);
           }
         })
         .catch(error => console.error('Error retrieving data:', error));
@@ -66,10 +81,25 @@ export default function Review({route, navigation}) {
   const carYear = jobData?.car?.year;
   const carDetails = `${jobData?.car?.brand?.name} ${jobData?.car?.model}`;
 
-  const handleSubmitReport = () => {};
+  const handleSubmitReport = () => {
+    const date = new Date();
+    const isoString = date.toISOString();
+    const formattedTimerTime = `${formatTime(jobTime?.hours)}:${formatTime(
+      jobTime?.minutes,
+    )}:${formatTime(jobTime?.seconds)}`;
+    mutate({
+      payload: {
+        started_at: isoString,
+        finished_at: isoString,
+        time_spent: formattedTimerTime,
+        is_task_finished: true,
+      },
+    });
+  };
 
   return (
     <SafeAreaView style={styles.container}>
+      <LoadingSpinner isLoading={isRefetching} />
       <ScrollView showsVerticalScrollIndicator={false}>
         <View style={styles.sectionsContainer}>
           {/* Vehicle Section */}
@@ -135,20 +165,22 @@ export default function Review({route, navigation}) {
           </View>
 
           {/* Notes Section */}
-          <View style={styles.sectionContainer}>
-            <Text style={styles.sectionTitle}>Notes</Text>
-            <ScrollView style={[styles.innerSection]}>
-              <Text style={styles.notesText}>{jobNotes}</Text>
-            </ScrollView>
-          </View>
+          {jobNotes && (
+            <View style={styles.sectionContainer}>
+              <Text style={styles.sectionTitle}>Notes</Text>
+              <ScrollView style={[styles.innerSection]}>
+                <Text style={styles.notesText}>{jobNotes}</Text>
+              </ScrollView>
+            </View>
+          )}
         </View>
-
-        <NavigationButtons
-          secondaryOnPress={() => navigation.goBack()}
-          primaryOnPress={handleSubmitReport}
-          primaryBtnText="Submit Report"
-        />
       </ScrollView>
+      <NavigationButtons
+        secondaryOnPress={() => navigation.goBack()}
+        primaryOnPress={handleSubmitReport}
+        primaryBtnText="Submit Report"
+        isLoading={isPending}
+      />
     </SafeAreaView>
   );
 }

@@ -13,6 +13,7 @@ export function AppButton({btnText, onPress, isLoading = false, width}) {
   return (
     <TouchableOpacity
       onPress={onPress}
+      disabled={isLoading}
       style={[styles.appBtn, {width: width ? width : ''}]}>
       <View style={styles.btnContainer}>
         <Text style={styles.appBtnText}>{btnText}</Text>
