@@ -39,8 +39,6 @@ const AutoTime = ({
     API_ENDPOINTS.GET_WORK_SESSION(taskId),
   );
 
-  // console.log('session data from autoTimer: ', data?.data);
-
   const {
     mutate,
     data: postData,

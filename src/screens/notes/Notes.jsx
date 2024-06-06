@@ -40,15 +40,11 @@ export default function Notes() {
   const earliestWorkSession = findEarliest(getData?.data?.results);
   const [value, setValue] = useState('');
   const [workSessionId, setWorkSessionId] = useState(earliestWorkSession?.id);
-  console.log('earliestWorkSession: ', earliestWorkSession);
-
-  console.log('work session id: ', workSessionId);
 
   useFocusEffect(
     useCallback(() => {
       refetch();
       const earliestWorkSession = findEarliest(getData?.data?.results);
-      console.log('useEffect me earliestWorkSession: ', earliestWorkSession);
       setWorkSessionId(earliestWorkSession?.id);
     }, [refetch]),
   );
@@ -66,16 +62,12 @@ export default function Notes() {
     },
   );
 
-  // console.log('isPending: ', isPending);
-  console.log('session data on notes screen: ', getData?.data);
-
   const STORAGE_KEY = `notesData${jobId}`;
 
   useEffect(() => {
     if (getData?.data?.results[0]?.notes) {
       const earliestWorkSession = findEarliest(getData?.data?.results);
       const notesFromServer = earliestWorkSession?.notes;
-      console.log('notes from server: ', notesFromServer);
       setValue(notesFromServer);
     } else {
       // Retrieve stored notes data when component mounts

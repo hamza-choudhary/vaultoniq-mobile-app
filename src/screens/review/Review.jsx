@@ -51,9 +51,6 @@ export default function Review({route, navigation}) {
     navigation.navigate(ROUTES.JOB_LIST);
   });
 
-  console.log('session data on review: ', getData?.data);
-  console.log('isRefetching: ', isRefetching);
-
   const [jobTime, setJobTime] = useState('');
   const [jobNotes, setJobNotes] = useState('');
   useEffect(() => {
