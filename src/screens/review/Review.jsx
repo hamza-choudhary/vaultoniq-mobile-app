@@ -1,11 +1,13 @@
 import {LoadingSpinner, NavigationButtons} from '@common/components';
 import {COLORS, FONT_SIZE, FONTS, MID_SPACING} from '@constants';
+import {ROUTES} from '@constants/routes';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {API_ENDPOINTS} from '@services/apiEndPoints';
-import {useGetQuery} from '@services/networkRequestService';
+import {useGetQuery, usePostMutation} from '@services/networkRequestService';
 import {QUERY_KEYS} from '@services/queryKeys';
 import React, {useEffect, useState} from 'react';
 import {
+  Alert,
   Image,
   ImageBackground,
   SafeAreaView,
@@ -37,6 +39,17 @@ export default function Review({route, navigation}) {
     {},
     {disableCaching: true},
   );
+
+  const {
+    mutate,
+    data: postData,
+    isError: postError,
+    isPending,
+  } = usePostMutation(API_ENDPOINTS.CREATE_WORK_SESSION(taskId), ({data}) => {
+    //onSucess
+    Alert.alert('Report Submitted');
+    navigation.navigate(ROUTES.JOB_LIST);
+  });
 
   console.log('session data on review: ', getData?.data);
   console.log('isRefetching: ', isRefetching);
@@ -71,16 +84,21 @@ export default function Review({route, navigation}) {
   const carYear = jobData?.car?.year;
   const carDetails = `${jobData?.car?.brand?.name} ${jobData?.car?.model}`;
 
-  // const {
-  //   mutate,
-  //   data: postData,
-  //   isError: postError,
-  //   isPending,
-  // } = usePostMutation(API_ENDPOINTS.CREATE_WORK_SESSION(taskId), ({data}) => {
-  //   //onSucess
-  // });
-
-  const handleSubmitReport = () => {};
+  const handleSubmitReport = () => {
+    const date = new Date();
+    const isoString = date.toISOString();
+    const formattedTimerTime = `${formatTime(jobTime?.hours)}:${formatTime(
+      jobTime?.minutes,
+    )}:${formatTime(jobTime?.seconds)}`;
+    mutate({
+      payload: {
+        started_at: isoString,
+        finished_at: isoString,
+        time_spent: formattedTimerTime,
+        is_task_finished: true,
+      },
+    });
+  };
 
   return (
     <SafeAreaView style={styles.container}>
@@ -164,6 +182,7 @@ export default function Review({route, navigation}) {
         secondaryOnPress={() => navigation.goBack()}
         primaryOnPress={handleSubmitReport}
         primaryBtnText="Submit Report"
+        isLoading={isPending}
       />
     </SafeAreaView>
   );

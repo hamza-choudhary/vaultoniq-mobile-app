@@ -42,13 +42,6 @@ export default function Notes() {
   const [workSessionId, setWorkSessionId] = useState(earliestWorkSession?.id);
   console.log('earliestWorkSession: ', earliestWorkSession);
 
-  // useEffect(() => {
-  // const earliestWorkSession = findEarliest(getData?.data?.results);
-  // console.log('useEffect me earliestWorkSession: ', earliestWorkSession);
-  // setValue(earliestWorkSession?.id);
-  // }, [getData, refetch]);
-
-  // const workSessionId = earliestWorkSession?.id;
   console.log('work session id: ', workSessionId);
 
   useFocusEffect(
@@ -109,7 +102,6 @@ export default function Notes() {
       return Alert.alert('Session does not exist. Start the timer please');
     else {
       //save the notes to work session
-
       mutate({
         payload: {
           notes: value,
