@@ -24,7 +24,7 @@ export default function JobListItem({item}) {
 
   function pressHandler() {
     navigate(ROUTES.JOB_TOP_TABS, {
-      jobId: item.id,
+      jobId: item?.id,
     });
   }
 
@@ -33,7 +33,7 @@ export default function JobListItem({item}) {
       <TouchableOpacity style={styles.card} onPress={pressHandler}>
         <View style={styles.body}>
           <View style={styles.cardHeading}>
-            <Text style={styles.h1}>RO {item.ro_number}</Text>
+            <Text style={styles.h1}>RO {item?.ro_number}</Text>
             <Text style={styles.text}>{typeOfJob}</Text>
           </View>
           <Text style={styles.text}>{description}</Text>

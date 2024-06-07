@@ -188,11 +188,8 @@ export default function Review({route, navigation}) {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    // alignItems: "center",
-    // justifyContent: "center",
     backgroundColor: COLORS.BG_BASE,
     padding: MID_SPACING,
-    // padding: '5%',
   },
 
   sectionsContainer: {
@@ -204,19 +201,14 @@ const styles = StyleSheet.create({
     gap: 10,
   },
   innerSectionText: {
-    // fontSize: hp('2.75%'),
     fontSize: FONT_SIZE.LARGE,
     fontFamily: FONTS.BASE,
-    // fontSize: 22,
     color: COLORS.WHITE,
   },
   sectionTitle: {
-    // fontSize: hp('2.25%'),
     fontSize: FONT_SIZE.MEDIUM,
     fontFamily: FONTS.BOLD,
-    // fontSize: 22,
     color: COLORS.WHITE,
-    // fontWeight: 'bold',
   },
   innerSection: {
     borderWidth: 1,
@@ -224,22 +216,16 @@ const styles = StyleSheet.create({
     borderRadius: 7,
     backgroundColor: COLORS.BG_DARK,
     padding: hp('1.75%'),
-    // padding: '4%',
     gap: 8,
   },
   notesText: {
-    // fontSize: hp('2%'),
     fontSize: FONT_SIZE.BASE,
     fontFamily: FONTS.BASE,
-    // fontSize: 20,
     color: COLORS.WHITE,
   },
   innerSectionTitle: {
-    // fontSize: hp('2.25%'),
     fontSize: FONT_SIZE.MEDIUM,
     fontFamily: FONTS.BOLD,
-    // fontSize: 20,
-    // fontWeight: 'bold',
     color: COLORS.WHITE,
   },
   innerSectionSubtitleContainer: {
@@ -248,8 +234,6 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   innerSectionSubtitle: {
-    // fontSize: hp('2%'),
-    // fontSize: 16,
     fontSize: FONT_SIZE.MEDIUM,
     fontFamily: FONTS.BASE,
     color: COLORS.DEFAULT_BORDER,
@@ -260,7 +244,6 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    // gap: 10,
   },
   img: {
     width: wp(27),
