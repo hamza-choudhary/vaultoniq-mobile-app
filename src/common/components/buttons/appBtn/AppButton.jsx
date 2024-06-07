@@ -1,4 +1,5 @@
 import {COLORS, FONT_SIZE, FONTS} from '@constants';
+import {MID_SPACING} from '@constants/ui';
 import React from 'react';
 import {
   ActivityIndicator,
@@ -25,11 +26,10 @@ export function AppButton({btnText, onPress, isLoading = false, width}) {
 
 const styles = StyleSheet.create({
   appBtn: {
-    // flex: 1,
     width: '100%',
     backgroundColor: COLORS.PRIMARY,
     borderRadius: 8,
-    padding: '4%',
+    paddingVertical: MID_SPACING,
   },
   appBtnText: {
     color: COLORS.WHITE,

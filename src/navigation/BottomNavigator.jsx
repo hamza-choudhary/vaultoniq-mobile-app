@@ -7,6 +7,7 @@ import {DrawerNavigator} from './DrawerNavigator';
 import {AnalyticsStack} from './analytics/AnalyticsStack';
 import {BatchJobStack} from './batchJob/BatchJobStack';
 import {Location} from '@screens/index';
+import ROSeach from '@screens/ROSeach/ROSearch';
 
 const BottomTab = createBottomTabNavigator();
 
@@ -32,6 +33,7 @@ export function BottomNavigator() {
         name={ROUTES.BATCH_JOB_STACK}
         component={BatchJobStack}
       />
+      <BottomTab.Screen name={ROUTES.RO_SEARCH} component={ROSeach} />
       <BottomTab.Screen name={ROUTES.LOCATION} component={Location} />
       <BottomTab.Screen
         name={ROUTES.ANALYTICS_STACK}
