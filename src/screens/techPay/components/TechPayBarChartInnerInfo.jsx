@@ -29,16 +29,18 @@ export default function TechPayBarChartInnerInfo(item, index) {
         {icon}
         <View style={styles.txtContainer}>
           <Text style={styles.top}>$</Text>
-          <Text style={[styles.rate, !index && styles.fontBold]}>
-            {rateInt}.
-          </Text>
-          <Text style={[styles.top, !index && styles.fontBold]}>
-            {rateDecimal}
-          </Text>
+          <Text style={styles.rate}>{rateInt}.</Text>
+          <Text style={styles.top}>{rateDecimal}</Text>
           <Text style={styles.rate}>/</Text>
           <Text style={styles.hour}>hr</Text>
         </View>
-        <Text style={styles.timeContent}>{timeContent}</Text>
+        <Text
+          style={[
+            styles.timeContent,
+            !index && data.time < 1 && styles.lessMargin,
+          ]}>
+          {timeContent}
+        </Text>
       </View>
     </LinearGradient>
   );
@@ -72,14 +74,14 @@ const styles = StyleSheet.create({
     color: COLORS.WHITE,
     textAlignVertical: 'bottom',
   },
-  fontBold: {
-    fontFamily: FONTS.BOLD,
-  },
   timeContent: {
     textAlign: 'center',
     color: COLORS.WHITE,
     fontFamily: FONTS.BASE,
     padding: hp(1.25),
+  },
+  lessMargin: {
+    paddingVertical: 0,
   },
   linearGradient: {
     flex: 1,

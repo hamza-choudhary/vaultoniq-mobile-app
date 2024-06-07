@@ -40,7 +40,7 @@ export default function TimeEstimationChart({data}) {
 
   const barData = [
     {
-      value: techPay.clocked.time < 1 ? 0.8 : techPay.clocked.time, //set minimum value 0.8 if clock time is very low
+      value: techPay.clocked.time < 1 ? 0.95 : techPay.clocked.time, //set minimum value 0.8 if clock time is very low
       data: techPay.clocked,
     },
     {
@@ -73,7 +73,7 @@ export default function TimeEstimationChart({data}) {
         noOfSections={noOfSections}
         stepValue={stepValue}
         // backgroundColor='red'
-        height={hp(65)}
+        height={hp(68)}
         width={wp(79)}
         barWidth={wp(36)}
         spacing={10}
