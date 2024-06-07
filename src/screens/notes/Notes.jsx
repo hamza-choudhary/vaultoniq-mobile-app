@@ -49,10 +49,6 @@ export default function Notes() {
     }, [refetch, earliestWorkSession]),
   );
 
-  console.log('notes pe get data: ', getData?.data);
-  console.log('earliestWorkSession: ', earliestWorkSession);
-  console.log('workSessionId: ', workSessionId);
-
   const {
     mutate,
     data: putData,
