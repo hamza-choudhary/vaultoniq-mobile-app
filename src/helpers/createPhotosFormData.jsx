@@ -4,6 +4,9 @@ export function createPhotosFormData(photos) {
   const formData = new FormData();
 
   for (const category of Object.keys(photos)) {
+    if (typeof photos[category] !== 'object') {
+      continue;
+    }
     const photosList = photos[category];
     if (category === 'exterior') {
       for (const key in photosList) {
@@ -18,7 +21,7 @@ export function createPhotosFormData(photos) {
               : photoUri.replace('file://', '');
           formData.append('photos', {
             uri: uri,
-            type: 'image/jpeg', // Adjust this type if necessary
+            type: 'image/jpeg',
             name: `${key}.jpg`,
           });
           formData.append('labels', category);

@@ -27,9 +27,11 @@ const initialState = {
   damaged: [
     // { label: 'door', url: '' },
   ],
+  deleteImgHandler: () => {},
 };
 
 function carPhotosReducer(state, action) {
+  const {deleteImgHandler} = state;
   switch (action.type) {
     case ADD_INTERIOR_IMG:
       return {
@@ -105,16 +107,19 @@ function carPhotosReducer(state, action) {
 }
 
 export function PhotosScreenContext({children}) {
-  const [photos, dispatch] = useReducer(carPhotosReducer, initialState);
-  const {isLoading, data: job} = useJobData();
-  const queryClient = useQueryClient();
-
   const {
     isPending: deleteIsPending,
     isError: deleteHasError,
     mutate,
     error,
   } = useDeleteMutation(onSuccess, onError);
+  const [photos, dispatch] = useReducer(carPhotosReducer, {
+    ...initialState,
+    deleteImgHandler,
+  });
+  const {isLoading, data: job} = useJobData();
+  const queryClient = useQueryClient();
+
 
   function onSuccess() {
     console.log('img deleted successfully');
