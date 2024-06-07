@@ -120,7 +120,6 @@ export function PhotosScreenContext({children}) {
   const {isLoading, data: job} = useJobData();
   const queryClient = useQueryClient();
 
-
   function onSuccess() {
     console.log('img deleted successfully');
     //we have to refetch the job-detail
@@ -174,8 +173,7 @@ export function PhotosScreenContext({children}) {
   }, [filteredPhotos]);
 
   return (
-    <PhotosContext.Provider
-      value={{photos, dispatch, deleteImgHandler, isLoading}}>
+    <PhotosContext.Provider value={{photos, dispatch, isLoading}}>
       {children}
     </PhotosContext.Provider>
   );

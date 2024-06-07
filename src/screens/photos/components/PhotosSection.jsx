@@ -37,7 +37,7 @@ export function PhotosSection({title, category}) {
 
   const refRBSheet = useRef();
 
-  const {dispatch, photos, deleteImgHandler} = usePhotos();
+  const {dispatch, photos} = usePhotos();
 
   const pictures =
     category === PHOTOS_INTERIOR ? photos.interior : photos.damaged;
@@ -107,7 +107,6 @@ export function PhotosSection({title, category}) {
     dispatch({
       type: deleteType,
       payload: {indices: selectedIndices},
-      deleteImgHandler,
     });
     setIsSelectMode(false);
     setSelectedIndices([]);

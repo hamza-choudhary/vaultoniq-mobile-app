@@ -23,7 +23,7 @@ export function PhotosScreenImageContainer({
   exterior = false,
 }) {
   const [isShowTooltip, setIsShowTooltip] = useState(false);
-  const {dispatch, deleteImgHandler} = usePhotos();
+  const {dispatch} = usePhotos();
 
   if (image?.url?.startsWith('/')) {
     image.url = 'https:/' + image.url;
@@ -39,7 +39,7 @@ export function PhotosScreenImageContainer({
       url: image.url,
       label: label,
     };
-    dispatch({type: DELETE_EXTERIOR_IMG, payload, deleteImgHandler});
+    dispatch({type: DELETE_EXTERIOR_IMG, payload});
     setIsShowTooltip(false);
   }
 

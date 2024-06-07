@@ -20,7 +20,7 @@ export function ExteriorSection() {
   const [error, setError] = useState(null);
   const refRBSheet = useRef();
 
-  const {dispatch, photos, deleteImgHandler} = useContext(PhotosContext);
+  const {dispatch, photos} = useContext(PhotosContext);
 
   function onPressHandler(imgObj) {
     setSelectedImg(imgObj);
@@ -43,7 +43,7 @@ export function ExteriorSection() {
         url: response.assets[0].uri,
       };
 
-      dispatch({type: ADD_EXTERIOR_IMG, payload, deleteImgHandler});
+      dispatch({type: ADD_EXTERIOR_IMG, payload});
     } catch (err) {
       setError('Failed to launch camera');
     } finally {
@@ -62,7 +62,7 @@ export function ExteriorSection() {
         url: galleryImg.path,
       };
 
-      dispatch({type: ADD_EXTERIOR_IMG, payload, deleteImgHandler});
+      dispatch({type: ADD_EXTERIOR_IMG, payload});
     } catch (err) {
       setError('Failed to pick images from gallery');
     } finally {
