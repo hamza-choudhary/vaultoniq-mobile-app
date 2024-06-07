@@ -1,6 +1,7 @@
 import {ErrorContainer, LoadingSpinner, NoDataFound} from '@common/components';
 import {useJobData} from '@common/hooks';
 import {COLORS, FONT_SIZE, FONTS} from '@constants';
+import {isTechPayValid} from '@helpers';
 import {SafeAreaView, StyleSheet, Text, View} from 'react-native';
 import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
 import CarIcon from 'react-native-vector-icons/FontAwesome5';
@@ -17,7 +18,7 @@ export default function TechPay() {
     return <LoadingSpinner style={styles.LoadingSpinner} isLoading={true} />;
   }
 
-  if (!isDataValid(data.tech_pay)) {
+  if (!isTechPayValid(data.tech_pay)) {
     return <NoDataFound />;
   }
 
@@ -60,19 +61,3 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.BG_BASE,
   },
 });
-
-function isDataValid(data) {
-  if (!data) {
-    return false;
-  }
-
-  const requiredFields = [
-    'hourly_pay',
-    'time_spent',
-    'estimated_time',
-    'estimated_payout',
-    'current_pay',
-  ];
-
-  return requiredFields.every(field => data[field]);
-}
