@@ -14,6 +14,7 @@ export default function ROSeach() {
     QUERY_KEYS.GET_JOB_LIST,
     API_ENDPOINTS.GET_JOB_LIST,
   );
+  const [showAlert, setShowAlert] = useState(false);
 
   const jobList = data?.data?.results || [];
 

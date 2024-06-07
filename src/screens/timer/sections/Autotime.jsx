@@ -30,6 +30,7 @@ const AutoTime = ({
   navigation,
   jobId,
   taskId,
+  mutate,
 }) => {
   const [modalAutoVisible, setModalAutoVisible] = useState(false);
   const [modalManualVisible, setModalManualVisible] = useState(false);
@@ -39,21 +40,10 @@ const AutoTime = ({
     API_ENDPOINTS.GET_WORK_SESSION(taskId),
   );
 
-  const {
-    mutate,
-    data: postData,
-    isError: postError,
-    isPending,
-  } = usePostMutation(API_ENDPOINTS.CREATE_WORK_SESSION(taskId), ({data}) => {
-    //onSucess
-  });
-
   const handleStartStop = () => {
     if (!isRunning) {
       //timer is not runnning
 
-      // const sessionExists = data?.data?.results?.length > 0;
-      // if (!sessionExists) {
       const date = new Date();
       const isoString = date.toISOString();
       mutate({
@@ -61,7 +51,6 @@ const AutoTime = ({
           started_at: isoString,
         },
       });
-      // }
 
       setInitialTime(time);
     }
