@@ -23,7 +23,6 @@ export function ExteriorSection() {
   const {dispatch, photos, deleteImgHandler} = useContext(PhotosContext);
 
   function onPressHandler(imgObj) {
-    // console.log(imgObj, 'img obj');
     setSelectedImg(imgObj);
     refRBSheet.current.open();
   }
@@ -41,11 +40,8 @@ export function ExteriorSection() {
       }
       const payload = {
         label: selectedImg.label,
-        id: selectedImg?.id,
         url: response.assets[0].uri,
       };
-
-      // console.log(payload)
 
       dispatch({type: ADD_EXTERIOR_IMG, payload, deleteImgHandler});
     } catch (err) {
@@ -63,7 +59,6 @@ export function ExteriorSection() {
 
       const payload = {
         label: selectedImg.label,
-        id: selectedImg?.id,
         url: galleryImg.path,
       };
 
@@ -74,8 +69,6 @@ export function ExteriorSection() {
       refRBSheet.current.close();
     }
   }
-
-  console.log(JSON.stringify(photos.exterior, null, 2));
 
   return (
     <View style={styles.exteriorContainer}>
@@ -90,7 +83,8 @@ export function ExteriorSection() {
                 id: photos?.exterior?.leftFront?.id,
               })
             }
-            image={{uri: photos?.exterior?.leftFront?.url}}
+            image={photos?.exterior?.leftFront}
+            exterior
           />
           <PhotosScreenImageContainer
             label={PHOTOS_EXTERIOR.leftFender}
@@ -100,7 +94,8 @@ export function ExteriorSection() {
                 id: photos?.exterior?.leftFender?.id,
               })
             }
-            image={{uri: photos?.exterior?.leftFender?.url}}
+            image={photos?.exterior?.leftFender}
+            exterior
           />
           <PhotosScreenImageContainer
             label={PHOTOS_EXTERIOR.left}
@@ -110,7 +105,8 @@ export function ExteriorSection() {
                 id: photos?.exterior?.left?.id,
               })
             }
-            image={{uri: photos?.exterior?.left?.url}}
+            image={photos?.exterior?.left}
+            exterior
           />
           <PhotosScreenImageContainer
             label={PHOTOS_EXTERIOR.leftQP}
@@ -120,7 +116,8 @@ export function ExteriorSection() {
                 id: photos?.exterior?.leftQP?.id,
               })
             }
-            image={{uri: photos?.exterior?.leftQP?.url}}
+            image={photos?.exterior?.leftQP}
+            exterior
           />
           <PhotosScreenImageContainer
             label={PHOTOS_EXTERIOR.leftRear}
@@ -130,7 +127,8 @@ export function ExteriorSection() {
                 id: photos?.exterior?.leftRear?.id,
               })
             }
-            image={{uri: photos?.exterior?.leftRear?.url}}
+            image={photos?.exterior?.leftRear}
+            exterior
           />
         </View>
         <View style={styles.col2}>
@@ -142,7 +140,8 @@ export function ExteriorSection() {
                 id: photos?.exterior?.front?.id,
               })
             }
-            image={{uri: photos?.exterior?.front?.url}}
+            image={photos?.exterior?.front}
+            exterior
           />
           <Image
             style={styles.carImg}
@@ -156,7 +155,8 @@ export function ExteriorSection() {
                 id: photos?.exterior?.rear?.id,
               })
             }
-            image={{uri: photos?.exterior?.rear?.url}}
+            image={photos?.exterior?.rear}
+            exterior
           />
         </View>
         <View style={styles.col3}>
@@ -168,7 +168,8 @@ export function ExteriorSection() {
                 id: photos?.exterior?.rightFront?.id,
               })
             }
-            image={{uri: photos?.exterior?.rightFront?.url}}
+            image={photos?.exterior?.rightFront}
+            exterior
           />
           <PhotosScreenImageContainer
             label={PHOTOS_EXTERIOR.rightFender}
@@ -178,7 +179,8 @@ export function ExteriorSection() {
                 id: photos?.exterior?.rightFender?.id,
               })
             }
-            image={{uri: photos?.exterior?.rightFender?.url}}
+            image={photos?.exterior?.rightFender}
+            exterior
           />
           <PhotosScreenImageContainer
             label={PHOTOS_EXTERIOR.right}
@@ -188,7 +190,8 @@ export function ExteriorSection() {
                 id: photos?.exterior?.right?.id,
               })
             }
-            image={{uri: photos?.exterior?.right?.url}}
+            image={photos?.exterior?.right}
+            exterior
           />
           <PhotosScreenImageContainer
             label={PHOTOS_EXTERIOR.rightQP}
@@ -198,7 +201,8 @@ export function ExteriorSection() {
                 id: photos?.exterior?.rightQP?.id,
               })
             }
-            image={{uri: photos?.exterior?.rightQP?.url}}
+            image={photos?.exterior?.rightQP}
+            exterior
           />
           <PhotosScreenImageContainer
             label={PHOTOS_EXTERIOR.rightRear}
@@ -208,7 +212,8 @@ export function ExteriorSection() {
                 id: photos?.exterior?.rightRear?.id,
               })
             }
-            image={{uri: photos?.exterior?.rightRear?.url}}
+            image={photos?.exterior?.rightRear}
+            exterior
           />
         </View>
       </View>

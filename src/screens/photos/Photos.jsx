@@ -9,6 +9,8 @@ import {COLORS, MESSAGES, PHOTOS_DAMAGED, PHOTOS_INTERIOR} from '@constants';
 import {PhotosScreenContext} from '@contexts';
 import {createPhotosFormData} from '@helpers';
 import {API_ENDPOINTS, usePostMultipartMutation} from '@services';
+import {QUERY_KEYS} from '@services/queryKeys';
+import {useQueryClient} from '@tanstack/react-query';
 import React from 'react';
 import {SafeAreaView, ScrollView, StyleSheet, View} from 'react-native';
 import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
@@ -26,8 +28,9 @@ export default function Photos() {
 }
 
 function Screen() {
-  const {isError, isLoading, data: job} = useJobData();
+  const {isError, data: job, isLoading} = useJobData();
   const {photos} = usePhotos();
+  const queryClient = useQueryClient();
 
   const {
     isError: isUploadError,
@@ -50,7 +53,9 @@ function Screen() {
   }
 
   function successHandler(data) {
-    console.log('success', JSON.stringify(data, null, 2));
+    // console.log('success', JSON.stringify(data, null, 2));
+    queryClient.invalidateQueries(QUERY_KEYS.GET_JOB_DETAIL(job.job_id));
+    console.log('img uploaded');
   }
 
   if (isError) {

@@ -8,7 +8,10 @@ export function createPhotosFormData(photos) {
     if (category === 'exterior') {
       for (const key in photosList) {
         if (photosList[key]) {
-          const photoUri = photosList[key];
+          if (photosList[key]?.id) {
+            continue;
+          }
+          const photoUri = photosList[key].url;
           const uri =
             Platform.OS === 'android'
               ? photoUri
@@ -26,6 +29,9 @@ export function createPhotosFormData(photos) {
     }
 
     for (const photoObj of photosList) {
+      if (photoObj?.id) {
+        continue;
+      }
       const photoUri = photoObj.url;
       const uri =
         Platform.OS === 'android' ? photoUri : photoUri.replace('file://', '');
@@ -38,5 +44,6 @@ export function createPhotosFormData(photos) {
       formData.append('part_labels', photoObj.label);
     }
   }
+
   return formData;
 }

@@ -6,13 +6,13 @@ import {
   DELETE_INTERIOR_IMG,
   INITIALIZE_PHOTOS,
 } from '@actionTypes';
+import {DELETE_EXTERIOR_IMG} from '@actionTypes/photosActions';
 import {useJobData} from '@common/hooks';
 import {PHOTOS_EXTERIOR} from '@constants';
 import {API_ENDPOINTS} from '@services/apiEndPoints';
-import {
-  useDeleteMutation,
-  usePostMutation,
-} from '@services/networkRequestService';
+import {useDeleteMutation} from '@services/networkRequestService';
+import {QUERY_KEYS} from '@services/queryKeys';
+import {useQueryClient} from '@tanstack/react-query';
 import PropTypes from 'prop-types';
 import {useEffect, useMemo, useReducer, useState} from 'react';
 import {PhotosContext} from '..';
@@ -42,12 +42,10 @@ function carPhotosReducer(state, action) {
         damaged: [...state.damaged, action.payload],
       };
     case ADD_EXTERIOR_IMG:
-      //TODO: add logic if image already exist and its has the id != null
-
       if (state.exterior[action.payload.label]) {
-        console.log('means id exist');
+        action.deleteImgHandler(state.exterior[action.payload.label].id);
       }
-      console.log('in reducer', action.payload);
+
       return {
         ...state,
         exterior: {
@@ -58,8 +56,24 @@ function carPhotosReducer(state, action) {
           },
         },
       };
+    case DELETE_EXTERIOR_IMG:
+      //Check if image?.id exist
+      if (action.payload?.id) {
+        action.deleteImgHandler(action.payload.id);
+      }
+      return {
+        ...state,
+        exterior: {
+          ...state.exterior,
+          [action.payload.label]: null,
+        },
+      };
     case DELETE_INTERIOR_IMG:
-      //TODO: check if we have a id in that index then remove from backend as well
+      for (const idx of action.payload.indices) {
+        if (state.interior[idx]?.id) {
+          action.deleteImgHandler(state.interior[idx]?.id);
+        }
+      }
       return {
         ...state,
         interior: state.interior.filter(
@@ -67,7 +81,11 @@ function carPhotosReducer(state, action) {
         ),
       };
     case DELETE_DAMAGED_IMG:
-      //TODO: check if we have a id in that index then remove from backend as well
+      for (const idx of action.payload.indices) {
+        if (state.damaged[idx]?.id) {
+          action.deleteImgHandler(state.damaged[idx]?.id);
+        }
+      }
       return {
         ...state,
         damaged: state.damaged.filter(
@@ -89,29 +107,31 @@ function carPhotosReducer(state, action) {
 export function PhotosScreenContext({children}) {
   const [photos, dispatch] = useReducer(carPhotosReducer, initialState);
   const {isLoading, data: job} = useJobData();
-  const [imgId, setImgId] = useState(null);
+  const queryClient = useQueryClient();
 
   const {
     isPending: deleteIsPending,
     isError: deleteHasError,
     mutate,
-  } = useDeleteMutation(
-    API_ENDPOINTS.DELETE_PHOTO({taskId: job?.task_id, imgId: imgId}),
-    onSuccess,
-    onError,
-  );
+    error,
+  } = useDeleteMutation(onSuccess, onError);
 
   function onSuccess() {
     console.log('img deleted successfully');
+    //we have to refetch the job-detail
+    queryClient.invalidateQueries(QUERY_KEYS.GET_JOB_DETAIL(job.job_id));
   }
 
   function onError(err) {
     console.log(JSON.stringify(err, null, 2), 'in context error');
   }
 
+  console.log(error, 'global error is');
+
   function deleteImgHandler(id) {
-    setImgId(id);
-    mutate();
+    mutate({
+      deleteUrl: API_ENDPOINTS.DELETE_PHOTO({taskId: job.task_id, imgId: id}),
+    });
   }
 
   const filteredPhotos = useMemo(() => {
@@ -149,7 +169,8 @@ export function PhotosScreenContext({children}) {
   }, [filteredPhotos]);
 
   return (
-    <PhotosContext.Provider value={{photos, dispatch, deleteImgHandler}}>
+    <PhotosContext.Provider
+      value={{photos, dispatch, deleteImgHandler, isLoading}}>
       {children}
     </PhotosContext.Provider>
   );

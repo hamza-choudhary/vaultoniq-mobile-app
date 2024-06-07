@@ -5,6 +5,7 @@ import {
   DELETE_INTERIOR_IMG,
 } from '@actionTypes';
 import {ErrorMessage} from '@common/components';
+import {usePhotos} from '@common/hooks';
 import {
   COLORS,
   DEFAULT_BORDER_RADIUS,
@@ -36,7 +37,7 @@ export function PhotosSection({title, category}) {
 
   const refRBSheet = useRef();
 
-  const {dispatch, photos} = useContext(PhotosContext);
+  const {dispatch, photos, deleteImgHandler} = usePhotos();
 
   const pictures =
     category === PHOTOS_INTERIOR ? photos.interior : photos.damaged;
@@ -103,7 +104,11 @@ export function PhotosSection({title, category}) {
   }
 
   function deleteHandler() {
-    dispatch({type: deleteType, payload: {indices: selectedIndices}});
+    dispatch({
+      type: deleteType,
+      payload: {indices: selectedIndices},
+      deleteImgHandler,
+    });
     setIsSelectMode(false);
     setSelectedIndices([]);
     //TODO: add logic to send api request to delete
@@ -144,9 +149,7 @@ export function PhotosSection({title, category}) {
                   }
                   isSelected={selectedIndices.includes(index)}
                   label={img.label}
-                  image={{
-                    uri: img.url,
-                  }}
+                  image={img}
                   key={index}
                   width={wp('25%')}
                   height={wp('25%')}

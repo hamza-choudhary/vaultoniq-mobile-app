@@ -41,9 +41,10 @@ export function usePutMutation(url, onSuccess, onError) {
   });
 }
 
-export function useDeleteMutation(url, onSuccess, onError) {
+export function useDeleteMutation(onSuccess, onError) {
+  //It will receive url from mutation function as it needs latest id on clicks
   return useMutation({
-    mutationFn: createMutationFn(performDeleteRequest, url),
+    mutationFn: createMutationFn(performDeleteRequest),
     onSuccess,
     onError,
   });
@@ -58,5 +59,6 @@ export function usePostMultipartMutation(url, onSuccess, onError) {
 }
 
 function createMutationFn(requestFn, url) {
-  return ({payload, params = {}}) => requestFn({url, payload, params});
+  return ({payload, params = {}, deleteUrl = ''}) =>
+    requestFn({url: url || deleteUrl, payload, params});
 }
