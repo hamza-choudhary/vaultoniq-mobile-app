@@ -9,12 +9,8 @@ import {
 import {DELETE_EXTERIOR_IMG} from '@actionTypes/photosActions';
 import {useJobData} from '@common/hooks';
 import {PHOTOS_EXTERIOR} from '@constants';
-import {API_ENDPOINTS} from '@services/apiEndPoints';
-import {useDeleteMutation} from '@services/networkRequestService';
-import {QUERY_KEYS} from '@services/queryKeys';
-import {useQueryClient} from '@tanstack/react-query';
 import PropTypes from 'prop-types';
-import {useEffect, useMemo, useReducer, useState} from 'react';
+import {useEffect, useMemo, useReducer} from 'react';
 import {PhotosContext} from '..';
 
 const initialState = {
@@ -22,16 +18,14 @@ const initialState = {
     Object.values(PHOTOS_EXTERIOR).map(key => [key, null]),
   ),
   interior: [
-    // { label: 'seat', url: '' },
+    // { id: '', label: 'seat', url: '' },
   ],
   damaged: [
-    // { label: 'door', url: '' },
+    // { id: '', label: 'door', url: '' },
   ],
-  deleteImgHandler: () => {},
 };
 
 function carPhotosReducer(state, action) {
-  const {deleteImgHandler} = state;
   switch (action.type) {
     case ADD_INTERIOR_IMG:
       return {
@@ -44,10 +38,6 @@ function carPhotosReducer(state, action) {
         damaged: [...state.damaged, action.payload],
       };
     case ADD_EXTERIOR_IMG:
-      if (state.exterior[action.payload.label]) {
-        action.deleteImgHandler(state.exterior[action.payload.label].id);
-      }
-
       return {
         ...state,
         exterior: {
@@ -59,10 +49,6 @@ function carPhotosReducer(state, action) {
         },
       };
     case DELETE_EXTERIOR_IMG:
-      //Check if image?.id exist
-      if (action.payload?.id) {
-        action.deleteImgHandler(action.payload.id);
-      }
       return {
         ...state,
         exterior: {
@@ -71,11 +57,6 @@ function carPhotosReducer(state, action) {
         },
       };
     case DELETE_INTERIOR_IMG:
-      for (const idx of action.payload.indices) {
-        if (state.interior[idx]?.id) {
-          action.deleteImgHandler(state.interior[idx]?.id);
-        }
-      }
       return {
         ...state,
         interior: state.interior.filter(
@@ -83,11 +64,6 @@ function carPhotosReducer(state, action) {
         ),
       };
     case DELETE_DAMAGED_IMG:
-      for (const idx of action.payload.indices) {
-        if (state.damaged[idx]?.id) {
-          action.deleteImgHandler(state.damaged[idx]?.id);
-        }
-      }
       return {
         ...state,
         damaged: state.damaged.filter(
@@ -107,36 +83,8 @@ function carPhotosReducer(state, action) {
 }
 
 export function PhotosScreenContext({children}) {
-  const {
-    isPending: deleteIsPending,
-    isError: deleteHasError,
-    mutate,
-    error,
-  } = useDeleteMutation(onSuccess, onError);
-  const [photos, dispatch] = useReducer(carPhotosReducer, {
-    ...initialState,
-    deleteImgHandler,
-  });
+  const [photos, dispatch] = useReducer(carPhotosReducer, initialState);
   const {isLoading, data: job} = useJobData();
-  const queryClient = useQueryClient();
-
-  function onSuccess() {
-    console.log('img deleted successfully');
-    //we have to refetch the job-detail
-    queryClient.invalidateQueries(QUERY_KEYS.GET_JOB_DETAIL(job.job_id));
-  }
-
-  function onError(err) {
-    console.log(JSON.stringify(err, null, 2), 'in context error');
-  }
-
-  console.log(error, 'global error is');
-
-  function deleteImgHandler(id) {
-    mutate({
-      deleteUrl: API_ENDPOINTS.DELETE_PHOTO({taskId: job.task_id, imgId: id}),
-    });
-  }
 
   const filteredPhotos = useMemo(() => {
     if (isLoading || !job?.images) {

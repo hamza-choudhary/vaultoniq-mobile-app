@@ -1,23 +1,25 @@
-import {
-  ADD_DAMAGED_IMG,
-  ADD_INTERIOR_IMG,
-  DELETE_DAMAGED_IMG,
-  DELETE_INTERIOR_IMG,
-} from '@actionTypes';
 import {ErrorMessage} from '@common/components';
-import {usePhotos} from '@common/hooks';
+import {useJobData, usePhotos} from '@common/hooks';
 import {
   COLORS,
   DEFAULT_BORDER_RADIUS,
   FONT_SIZE,
   FONTS,
+  MESSAGES,
   MID_BORDER_RADIUS,
-  PHOTOS_INTERIOR,
 } from '@constants';
-import {PhotosContext} from '@contexts';
+import {getCategoryDetails} from '@helpers';
+import {API_ENDPOINTS, QUERY_KEYS, useDeleteMutation} from '@services';
+import {useQueryClient} from '@tanstack/react-query';
 import PropTypes from 'prop-types';
-import {useContext, useRef, useState} from 'react';
-import {StyleSheet, Text, TouchableOpacity, View} from 'react-native';
+import {useRef, useState} from 'react';
+import {
+  ActivityIndicator,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+} from 'react-native';
 import ImagePicker from 'react-native-image-crop-picker';
 import {launchCamera} from 'react-native-image-picker';
 import {
@@ -34,19 +36,33 @@ export function PhotosSection({title, category}) {
   const [error, setError] = useState(null);
   const [selectedIndices, setSelectedIndices] = useState([]);
   const [isSelectMode, setIsSelectMode] = useState(false);
-
   const refRBSheet = useRef();
-
   const {dispatch, photos} = usePhotos();
+  const {data: job} = useJobData();
+  const queryClient = useQueryClient();
+  //FIXME: jump back to mutate once new end point is created for bulk deletion
+  const {isPending, mutateAsync} = useDeleteMutation();
 
-  const pictures =
-    category === PHOTOS_INTERIOR ? photos.interior : photos.damaged;
+  const {deleteType, pictures, type} = getCategoryDetails(category, photos);
 
-  const type =
-    category === PHOTOS_INTERIOR ? ADD_INTERIOR_IMG : ADD_DAMAGED_IMG;
+  async function deleteHandler() {
+    const deletePromises = selectedIndices.map(idx => {
+      const imgId = pictures[idx]?.id;
+      if (imgId) {
+        return mutateAsync({
+          deleteUrl: API_ENDPOINTS.DELETE_PHOTO({taskId: job.task_id, imgId}),
+        });
+      }
+    });
 
-  const deleteType =
-    category === PHOTOS_INTERIOR ? DELETE_INTERIOR_IMG : DELETE_DAMAGED_IMG;
+    setError(null);
+    try {
+      await Promise.all(deletePromises);
+      onDeleteSuccess();
+    } catch (err) {
+      setError(MESSAGES.ERRORS.API);
+    }
+  }
 
   async function cameraPressHandler(label) {
     try {
@@ -103,14 +119,15 @@ export function PhotosSection({title, category}) {
     setSelectedIndices([]);
   }
 
-  function deleteHandler() {
+  function onDeleteSuccess() {
     dispatch({
       type: deleteType,
       payload: {indices: selectedIndices},
     });
+    queryClient.invalidateQueries(QUERY_KEYS.GET_JOB_DETAIL(job.job_id));
     setIsSelectMode(false);
     setSelectedIndices([]);
-    //TODO: add logic to send api request to delete
+    //FIXME:Handle toastify here
   }
 
   return (
@@ -120,6 +137,9 @@ export function PhotosSection({title, category}) {
         <View style={styles.headingSection}>
           <Text style={styles.sectionTitle}>{title}</Text>
           <View style={styles.iconContainer}>
+            {isPending && (
+              <ActivityIndicator size="small" color={COLORS.WHITE} />
+            )}
             {selectedIndices.length > 0 && (
               <TouchableOpacity onPress={deleteHandler}>
                 <IonIcons name="trash-outline" size={24} color={COLORS.WHITE} />
