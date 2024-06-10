@@ -42,4 +42,6 @@ export const COLORS = {
   CAR_CHART_ACTIVE: '#48723A',
   BAR_BLACK_GRADIENT: ['#232429', '#1A1A1E', '#16161A'],
   BAR_GREEN_GRADIENT: ['#61964f', '#397332'],
+  BAR_YELLOW_GRADIENT: ['#dcc663', '#d4ae56', '#cd9349', '#cb8a44'],
+  BAR_RED_GRADIENT: ['#b13d37', '#932c28', '#832522'],
 };
