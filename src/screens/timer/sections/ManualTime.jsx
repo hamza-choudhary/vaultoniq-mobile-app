@@ -1,12 +1,24 @@
 import {COLORS} from '@constants';
-import {StyleSheet, Text, TouchableOpacity, View} from 'react-native';
+import {Alert, StyleSheet, Text, TouchableOpacity, View} from 'react-native';
 import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
 import MCIcon from 'react-native-vector-icons/MaterialCommunityIcons';
 import InputItem from '../components/InputItem';
 import {useRef} from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import {AppButton} from '@common/components';
+import {usePostMutation} from '@services/networkRequestService';
+import {API_ENDPOINTS} from '@services/apiEndPoints';
 
-const ManualTime = ({setManualTime, time, STORAGE_KEY, setTime}) => {
+const ManualTime = ({
+  setManualTime,
+  time,
+  STORAGE_KEY,
+  setTime,
+  taskId,
+  mutate,
+  isPending,
+  setShowAlert,
+}) => {
   const inputRefs = [useRef(), useRef(), useRef()];
 
   const handleInputChange = (number, index) => {
@@ -28,6 +40,19 @@ const ManualTime = ({setManualTime, time, STORAGE_KEY, setTime}) => {
   const handleContainerPress = () => {
     inputRefs[0].current.focus();
   };
+
+  const handleSaveTimePress = () => {
+    // save timer to session
+    const date = new Date();
+    const isoString = date.toISOString();
+    setShowAlert(true);
+    mutate({
+      payload: {
+        started_at: isoString,
+      },
+    });
+  };
+
   return (
     <View style={styles.manualContainer}>
       <TouchableOpacity
@@ -48,6 +73,14 @@ const ManualTime = ({setManualTime, time, STORAGE_KEY, setTime}) => {
           onChangeText={number => handleInputChange(number, 'seconds')}
         />
       </TouchableOpacity>
+
+      <AppButton
+        btnText={'Save Time'}
+        isLoading={isPending}
+        width={'80%'}
+        onPress={handleSaveTimePress}
+      />
+
       <TouchableOpacity
         style={styles.resetBtn}
         onPress={() => setManualTime(false)}>

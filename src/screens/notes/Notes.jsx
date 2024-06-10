@@ -46,7 +46,7 @@ export default function Notes() {
       refetch();
       const earliestWorkSession = findEarliest(getData?.data?.results);
       setWorkSessionId(earliestWorkSession?.id);
-    }, [refetch]),
+    }, [refetch, earliestWorkSession]),
   );
 
   const {
@@ -91,7 +91,9 @@ export default function Notes() {
   const handleSaveNotes = () => {
     const sessionExists = getData?.data?.results?.length > 0;
     if (!sessionExists)
-      return Alert.alert('Session does not exist. Start the timer please');
+      return Alert.alert(
+        'Session does not exist. Please start the timer or save time manually.',
+      );
     else {
       //save the notes to work session
       mutate({
