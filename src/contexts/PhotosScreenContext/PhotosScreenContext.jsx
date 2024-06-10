@@ -49,12 +49,15 @@ function carPhotosReducer(state, action) {
         },
       };
     case DELETE_EXTERIOR_IMG:
+      let updatedExterior = {...state.exterior};
+      action.payload.labels.forEach(label => {
+        if (label in updatedExterior) {
+          updatedExterior = {...updatedExterior, [label]: null};
+        }
+      });
       return {
         ...state,
-        exterior: {
-          ...state.exterior,
-          [action.payload.label]: null,
-        },
+        exterior: updatedExterior,
       };
     case DELETE_INTERIOR_IMG:
       return {

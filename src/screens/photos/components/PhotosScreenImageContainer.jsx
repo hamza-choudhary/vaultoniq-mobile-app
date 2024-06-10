@@ -1,8 +1,6 @@
-import {DELETE_EXTERIOR_IMG} from '@actionTypes';
-import {usePhotos} from '@common/hooks';
 import {COLORS, FONT_SIZE, FONTS, MID_BORDER_RADIUS} from '@constants';
 import PropTypes from 'prop-types';
-import React, {useState} from 'react';
+import React from 'react';
 import {
   ImageBackground,
   StyleSheet,
@@ -11,7 +9,6 @@ import {
   View,
 } from 'react-native';
 import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
-import Icon from 'react-native-vector-icons/MaterialIcons';
 
 export function PhotosScreenImageContainer({
   label,
@@ -20,27 +17,9 @@ export function PhotosScreenImageContainer({
   height,
   onPressHandler,
   isSelected = false,
-  exterior = false,
 }) {
-  const [isShowTooltip, setIsShowTooltip] = useState(false);
-  const {dispatch} = usePhotos();
-
   if (image?.url?.startsWith('/')) {
     image.url = 'https:/' + image.url;
-  }
-
-  function actionHandler() {
-    setIsShowTooltip(prev => !prev);
-  }
-
-  function deleteHandler() {
-    const payload = {
-      id: image?.id,
-      url: image.url,
-      label: label,
-    };
-    dispatch({type: DELETE_EXTERIOR_IMG, payload});
-    setIsShowTooltip(false);
   }
 
   return (
@@ -56,28 +35,7 @@ export function PhotosScreenImageContainer({
           source={{uri: image?.url}}
           resizeMode="cover"
           style={styles.imgBackground}>
-          <View style={[styles.innerContainer, !exterior && styles.justifyEnd]}>
-            {exterior && (
-              <View style={styles.topRow}>
-                {isShowTooltip && (
-                  <TouchableOpacity
-                    style={styles.deleteButton}
-                    onPress={deleteHandler}>
-                    <Text style={styles.deleteButtonText}>Delete</Text>
-                  </TouchableOpacity>
-                )}
-                <TouchableOpacity
-                  style={styles.moreButton}
-                  onPress={actionHandler}>
-                  <Icon
-                    style={styles.moreIcon}
-                    name="more-vert"
-                    size={24}
-                    color="#fff"
-                  />
-                </TouchableOpacity>
-              </View>
-            )}
+          <View style={styles.innerContainer}>
             <Text
               style={[
                 styles.imgBackgroundText,
@@ -135,30 +93,6 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     flex: 1,
   },
-  topRow: {
-    flexDirection: 'row',
-    justifyContent: 'flex-end',
-    width: '100%',
-  },
-  deleteButton: {
-    backgroundColor: COLORS.WHITE,
-    width: '60%',
-    borderRadius: 3,
-  },
-  deleteButtonText: {
-    color: COLORS.BLACK,
-    padding: 4,
-  },
-  moreButton: {
-    width: '40%',
-    height: '100%',
-  },
-  moreIcon: {
-    alignSelf: 'center',
-  },
-  justifyEnd: {
-    justifyContent: 'flex-end',
-  },
 });
 
 PhotosScreenImageContainer.propTypes = {
@@ -168,5 +102,4 @@ PhotosScreenImageContainer.propTypes = {
   height: PropTypes.any,
   onPressHandler: PropTypes.func,
   isSelected: PropTypes.bool,
-  exterior: PropTypes.bool,
 };

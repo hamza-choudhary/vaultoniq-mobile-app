@@ -13,23 +13,16 @@ import {API_ENDPOINTS, QUERY_KEYS, useDeleteMutation} from '@services';
 import {useQueryClient} from '@tanstack/react-query';
 import PropTypes from 'prop-types';
 import {useRef, useState} from 'react';
-import {
-  ActivityIndicator,
-  StyleSheet,
-  Text,
-  TouchableOpacity,
-  View,
-} from 'react-native';
+import {StyleSheet, Text, TouchableOpacity, View} from 'react-native';
 import ImagePicker from 'react-native-image-crop-picker';
 import {launchCamera} from 'react-native-image-picker';
 import {
   heightPercentageToDP as hp,
   widthPercentageToDP as wp,
 } from 'react-native-responsive-screen';
-import IonIcons from 'react-native-vector-icons/Ionicons';
-import MCIcon from 'react-native-vector-icons/MaterialCommunityIcons';
 import MaterialIcon from 'react-native-vector-icons/MaterialIcons';
 import {ImageUploadOptionsSheet} from './ImageUploadOptionsSheet';
+import {OptionContainer} from './OptionContainer';
 import {PhotosScreenImageContainer} from './PhotosScreenImageContainer';
 
 export function PhotosSection({title, category}) {
@@ -136,23 +129,13 @@ export function PhotosSection({title, category}) {
       <View>
         <View style={styles.headingSection}>
           <Text style={styles.sectionTitle}>{title}</Text>
-          <View style={styles.iconContainer}>
-            {isPending && (
-              <ActivityIndicator size="small" color={COLORS.WHITE} />
-            )}
-            {selectedIndices.length > 0 && (
-              <TouchableOpacity onPress={deleteHandler}>
-                <IonIcons name="trash-outline" size={24} color={COLORS.WHITE} />
-              </TouchableOpacity>
-            )}
-            <TouchableOpacity onPress={selectModeHandler}>
-              <MCIcon
-                name="checkbox-multiple-blank-outline"
-                size={24}
-                color={isSelectMode ? COLORS.BLUE : COLORS.WHITE}
-              />
-            </TouchableOpacity>
-          </View>
+          <OptionContainer
+            isPending={isPending}
+            isItemsSelected={selectedIndices.length > 0}
+            isSelectMode={isSelectMode}
+            deleteHandler={deleteHandler}
+            modeSelectHandler={selectModeHandler}
+          />
         </View>
         <ErrorMessage message={error} />
       </View>
@@ -226,12 +209,6 @@ const styles = StyleSheet.create({
     flexWrap: 'wrap',
     alignContent: 'center',
     gap: 10,
-  },
-  iconContainer: {
-    flexDirection: 'row',
-    gap: 15,
-    alignItems: 'center',
-    justifyContent: 'flex-end',
   },
   photosSectionAddImageBtn: {
     width: wp('25%'),

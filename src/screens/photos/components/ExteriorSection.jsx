@@ -1,32 +1,91 @@
-import {ADD_EXTERIOR_IMG} from '@actionTypes';
-import {ImageUploadSheet} from '@common/components';
+import {ADD_EXTERIOR_IMG, DELETE_EXTERIOR_IMG} from '@actionTypes';
+import {ErrorMessage, ImageUploadSheet} from '@common/components';
+import {useJobData, usePhotos} from '@common/hooks';
 import {
   COLORS,
   DEFAULT_BORDER_RADIUS,
   FONT_SIZE,
   FONTS,
+  MESSAGES,
   PHOTOS_EXTERIOR,
 } from '@constants';
-import {PhotosContext} from '@contexts';
-import React, {useContext, useRef, useState} from 'react';
+import {API_ENDPOINTS, QUERY_KEYS, useDeleteMutation} from '@services';
+import {useQueryClient} from '@tanstack/react-query';
+import React, {useRef, useState} from 'react';
 import {Image, StyleSheet, Text, View} from 'react-native';
 import ImageCropPicker from 'react-native-image-crop-picker';
 import {launchCamera} from 'react-native-image-picker';
 import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
+import {OptionContainer} from './OptionContainer';
 import {PhotosScreenImageContainer} from './PhotosScreenImageContainer';
 
 export function ExteriorSection() {
-  const [selectedImg, setSelectedImg] = useState({label: null, id: null});
+  const [selectedLabels, setSelectedLabels] = useState([]);
+  const [isSelectMode, setIsSelectMode] = useState(false);
   const [error, setError] = useState(null);
   const refRBSheet = useRef();
+  const {data: job} = useJobData();
+  const {dispatch, photos} = usePhotos();
+  const {isPending, mutateAsync} = useDeleteMutation();
+  const queryClient = useQueryClient();
+  const [currentLabel, setCurrentLabel] = useState(null);
 
-  const {dispatch, photos} = useContext(PhotosContext);
+  const pictures = photos?.exterior;
 
-  function onPressHandler(imgObj) {
-    setSelectedImg(imgObj);
-    refRBSheet.current.open();
+  function onPressHandler(label) {
+    setCurrentLabel(label);
+    if (!isSelectMode) {
+      refRBSheet.current.open();
+      return;
+    }
+
+    setSelectedLabels(prevLabels => {
+      if (prevLabels.includes(label) && pictures[label]) {
+        return prevLabels.filter(item => item !== label);
+      } else if (!prevLabels.includes(label) && pictures[label]) {
+        return [...prevLabels, label];
+      }
+
+      return prevLabels;
+    });
   }
 
+  function selectModeHandler() {
+    setIsSelectMode(prev => !prev);
+    setSelectedLabels([]);
+  }
+
+  function onDeleteSuccess() {
+    dispatch({
+      type: DELETE_EXTERIOR_IMG,
+      payload: {labels: selectedLabels},
+    });
+    queryClient.invalidateQueries(QUERY_KEYS.GET_JOB_DETAIL(job.job_id));
+    setIsSelectMode(false);
+    setSelectedLabels([]);
+    //FIXME:Handle toastify here
+  }
+
+  async function deleteHandler() {
+    const deletePromises = selectedLabels.map(lbl => {
+      const imgId = pictures[lbl]?.id;
+      if (imgId) {
+        return mutateAsync({
+          deleteUrl: API_ENDPOINTS.DELETE_PHOTO({taskId: job.task_id, imgId}),
+        });
+      }
+    });
+
+    setError(null);
+    try {
+      await Promise.all(deletePromises);
+      onDeleteSuccess();
+    } catch (err) {
+      setError(MESSAGES.ERRORS.API);
+    }
+  }
+
+  //this should be a helper function
   async function cameraPressHandler() {
     try {
       const response = await launchCamera({
@@ -39,7 +98,7 @@ export function ExteriorSection() {
         throw new Error(`ImagePicker Error: ${response.errorMessage}`);
       }
       const payload = {
-        label: selectedImg.label,
+        label: currentLabel,
         url: response.assets[0].uri,
       };
 
@@ -58,7 +117,7 @@ export function ExteriorSection() {
       });
 
       const payload = {
-        label: selectedImg.label,
+        label: currentLabel,
         url: galleryImg.path,
       };
 
@@ -72,76 +131,58 @@ export function ExteriorSection() {
 
   return (
     <View style={styles.exteriorContainer}>
-      <Text style={styles.sectionTitle}>Exterior</Text>
+      <View>
+        <View style={styles.headingSection}>
+          <Text style={styles.sectionTitle}>Exterior</Text>
+          <OptionContainer
+            isPending={isPending}
+            isItemsSelected={selectedLabels.length > 0}
+            isSelectMode={isSelectMode}
+            deleteHandler={deleteHandler}
+            modeSelectHandler={selectModeHandler}
+          />
+        </View>
+        <ErrorMessage message={error} />
+      </View>
       <View style={styles.imagesContainer}>
         <View style={styles.col1}>
           <PhotosScreenImageContainer
             label={PHOTOS_EXTERIOR.leftFront}
-            onPressHandler={() =>
-              onPressHandler({
-                label: PHOTOS_EXTERIOR.leftFront,
-                id: photos?.exterior?.leftFront?.id,
-              })
-            }
-            image={photos?.exterior?.leftFront}
-            exterior
+            isSelected={selectedLabels.includes(PHOTOS_EXTERIOR.leftFront)}
+            onPressHandler={() => onPressHandler(PHOTOS_EXTERIOR.leftFront)}
+            image={pictures?.leftFront}
           />
           <PhotosScreenImageContainer
             label={PHOTOS_EXTERIOR.leftFender}
-            onPressHandler={() =>
-              onPressHandler({
-                label: PHOTOS_EXTERIOR.leftFender,
-                id: photos?.exterior?.leftFender?.id,
-              })
-            }
-            image={photos?.exterior?.leftFender}
-            exterior
+            isSelected={selectedLabels.includes(PHOTOS_EXTERIOR.leftFender)}
+            onPressHandler={() => onPressHandler(PHOTOS_EXTERIOR.leftFender)}
+            image={pictures?.leftFender}
           />
           <PhotosScreenImageContainer
             label={PHOTOS_EXTERIOR.left}
-            onPressHandler={() =>
-              onPressHandler({
-                label: PHOTOS_EXTERIOR.left,
-                id: photos?.exterior?.left?.id,
-              })
-            }
-            image={photos?.exterior?.left}
-            exterior
+            isSelected={selectedLabels.includes(PHOTOS_EXTERIOR.left)}
+            onPressHandler={() => onPressHandler(PHOTOS_EXTERIOR.left)}
+            image={pictures?.left}
           />
           <PhotosScreenImageContainer
             label={PHOTOS_EXTERIOR.leftQP}
-            onPressHandler={() =>
-              onPressHandler({
-                label: PHOTOS_EXTERIOR.leftQP,
-                id: photos?.exterior?.leftQP?.id,
-              })
-            }
-            image={photos?.exterior?.leftQP}
-            exterior
+            isSelected={selectedLabels.includes(PHOTOS_EXTERIOR.leftQP)}
+            onPressHandler={() => onPressHandler(PHOTOS_EXTERIOR.leftQP)}
+            image={pictures?.leftQP}
           />
           <PhotosScreenImageContainer
             label={PHOTOS_EXTERIOR.leftRear}
-            onPressHandler={() =>
-              onPressHandler({
-                label: PHOTOS_EXTERIOR.leftRear,
-                id: photos?.exterior?.leftRear?.id,
-              })
-            }
-            image={photos?.exterior?.leftRear}
-            exterior
+            isSelected={selectedLabels.includes(PHOTOS_EXTERIOR.leftRear)}
+            onPressHandler={() => onPressHandler(PHOTOS_EXTERIOR.leftRear)}
+            image={pictures?.leftRear}
           />
         </View>
         <View style={styles.col2}>
           <PhotosScreenImageContainer
             label={PHOTOS_EXTERIOR.front}
-            onPressHandler={() =>
-              onPressHandler({
-                label: PHOTOS_EXTERIOR.front,
-                id: photos?.exterior?.front?.id,
-              })
-            }
-            image={photos?.exterior?.front}
-            exterior
+            isSelected={selectedLabels.includes(PHOTOS_EXTERIOR.front)}
+            onPressHandler={() => onPressHandler(PHOTOS_EXTERIOR.front)}
+            image={pictures?.front}
           />
           <Image
             style={styles.carImg}
@@ -149,71 +190,41 @@ export function ExteriorSection() {
           />
           <PhotosScreenImageContainer
             label={PHOTOS_EXTERIOR.rear}
-            onPressHandler={() =>
-              onPressHandler({
-                label: PHOTOS_EXTERIOR.rear,
-                id: photos?.exterior?.rear?.id,
-              })
-            }
-            image={photos?.exterior?.rear}
-            exterior
+            isSelected={selectedLabels.includes(PHOTOS_EXTERIOR.rear)}
+            onPressHandler={() => onPressHandler(PHOTOS_EXTERIOR.rear)}
+            image={pictures?.rear}
           />
         </View>
         <View style={styles.col3}>
           <PhotosScreenImageContainer
             label={PHOTOS_EXTERIOR.rightFront}
-            onPressHandler={() =>
-              onPressHandler({
-                label: PHOTOS_EXTERIOR.rightFront,
-                id: photos?.exterior?.rightFront?.id,
-              })
-            }
-            image={photos?.exterior?.rightFront}
-            exterior
+            isSelected={selectedLabels.includes(PHOTOS_EXTERIOR.rightFront)}
+            onPressHandler={() => onPressHandler(PHOTOS_EXTERIOR.rightFront)}
+            image={pictures?.rightFront}
           />
           <PhotosScreenImageContainer
             label={PHOTOS_EXTERIOR.rightFender}
-            onPressHandler={() =>
-              onPressHandler({
-                label: PHOTOS_EXTERIOR.rightFender,
-                id: photos?.exterior?.rightFender?.id,
-              })
-            }
-            image={photos?.exterior?.rightFender}
-            exterior
+            isSelected={selectedLabels.includes(PHOTOS_EXTERIOR.rightFender)}
+            onPressHandler={() => onPressHandler(PHOTOS_EXTERIOR.rightFender)}
+            image={pictures?.rightFender}
           />
           <PhotosScreenImageContainer
             label={PHOTOS_EXTERIOR.right}
-            onPressHandler={() =>
-              onPressHandler({
-                label: PHOTOS_EXTERIOR.right,
-                id: photos?.exterior?.right?.id,
-              })
-            }
-            image={photos?.exterior?.right}
-            exterior
+            isSelected={selectedLabels.includes(PHOTOS_EXTERIOR.right)}
+            onPressHandler={() => onPressHandler(PHOTOS_EXTERIOR.right)}
+            image={pictures?.right}
           />
           <PhotosScreenImageContainer
             label={PHOTOS_EXTERIOR.rightQP}
-            onPressHandler={() =>
-              onPressHandler({
-                label: PHOTOS_EXTERIOR.rightQP,
-                id: photos?.exterior?.rightQP?.id,
-              })
-            }
-            image={photos?.exterior?.rightQP}
-            exterior
+            isSelected={selectedLabels.includes(PHOTOS_EXTERIOR.rightQP)}
+            onPressHandler={() => onPressHandler(PHOTOS_EXTERIOR.rightQP)}
+            image={pictures?.rightQP}
           />
           <PhotosScreenImageContainer
             label={PHOTOS_EXTERIOR.rightRear}
-            onPressHandler={() =>
-              onPressHandler({
-                label: PHOTOS_EXTERIOR.rightRear,
-                id: photos?.exterior?.rightRear?.id,
-              })
-            }
-            image={photos?.exterior?.rightRear}
-            exterior
+            isSelected={selectedLabels.includes(PHOTOS_EXTERIOR.rightRear)}
+            onPressHandler={() => onPressHandler(PHOTOS_EXTERIOR.rightRear)}
+            image={pictures?.rightRear}
           />
         </View>
       </View>
@@ -237,7 +248,11 @@ const styles = StyleSheet.create({
     borderRadius: DEFAULT_BORDER_RADIUS,
     backgroundColor: COLORS.BG_DARK,
   },
-
+  headingSection: {
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    flexDirection: 'row',
+  },
   imagesContainer: {
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -259,13 +274,11 @@ const styles = StyleSheet.create({
     gap: 13,
     justifyContent: 'center',
   },
-
   carImg: {
     width: '100%',
     height: hp('37.55%'),
     objectFit: 'contain',
   },
-
   sectionTitle: {
     color: COLORS.WHITE,
     fontFamily: FONTS.BOLD,
