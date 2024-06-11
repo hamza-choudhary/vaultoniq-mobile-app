@@ -2,12 +2,14 @@ import {COLORS, FONT_SIZE, FONTS} from '@constants';
 import {StyleSheet, Text, TouchableOpacity, View} from 'react-native';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 import {PrimaryButton} from '../primary/PrimaryButton';
+import {AppButton} from '../appBtn/AppButton';
 
 export function NavigationButtons({
   border,
   secondaryOnPress,
   primaryOnPress,
   primaryBtnText = 'Next',
+  isLoading = false,
 }) {
   return (
     <View style={[styles.container, border && {borderTopWidth: 1}]}>
@@ -21,11 +23,19 @@ export function NavigationButtons({
           <Text style={styles.backBtnText}>Back</Text>
         </View>
       </TouchableOpacity>
-      <PrimaryButton
+      {/* <PrimaryButton
         onPress={primaryOnPress}
         title={primaryBtnText}
         style={styles.nextBtn}
-      />
+      /> */}
+      <View style={styles.nextBtn}>
+        <AppButton
+          btnText={primaryBtnText}
+          onPress={primaryOnPress}
+          isLoading={isLoading}
+          // width={'100%'}
+        />
+      </View>
     </View>
   );
 }

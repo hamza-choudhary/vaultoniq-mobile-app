@@ -2,9 +2,12 @@ import {useJobData} from '@common/hooks';
 import {COLORS} from '@constants';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import React, {useEffect, useState} from 'react';
-import {SafeAreaView, StyleSheet} from 'react-native';
+import {Alert, SafeAreaView, StyleSheet} from 'react-native';
 import AutoTime from './sections/Autotime';
 import ManualTime from './sections/ManualTime';
+import {useGetQuery, usePostMutation} from '@services/networkRequestService';
+import {QUERY_KEYS} from '@services/queryKeys';
+import {API_ENDPOINTS} from '@services/apiEndPoints';
 
 const STORAGE_KEY = 'timerData';
 
@@ -17,6 +20,19 @@ export default function Timer({navigation}) {
   const [isRunning, setIsRunning] = useState(false);
   const [initialTime, setInitialTime] = useState(null);
   const [manualTime, setManualTime] = useState(false);
+  const [showAlert, setShowAlert] = useState(false);
+  const {
+    mutate,
+    data: postData,
+    isError: postError,
+    isPending,
+  } = usePostMutation(API_ENDPOINTS.CREATE_WORK_SESSION(taskId), ({data}) => {
+    //onSucess
+    if (showAlert) {
+      Alert.alert('Timer has been saved');
+      setShowAlert(false);
+    }
+  });
 
   useEffect(() => {
     let interval;
@@ -60,7 +76,7 @@ export default function Timer({navigation}) {
         }
       })
       .catch(error => console.error('Error retrieving data:', error));
-  }, []);
+  }, [jobId]);
 
   if (manualTime)
     return (
@@ -69,6 +85,10 @@ export default function Timer({navigation}) {
         time={time}
         setTime={setTime}
         STORAGE_KEY={`timerData${jobId}`}
+        taskId={taskId}
+        mutate={mutate}
+        isPending={isPending}
+        setShowAlert={setShowAlert}
       />
     );
 
@@ -86,6 +106,8 @@ export default function Timer({navigation}) {
         navigation={navigation}
         jobId={jobId}
         taskId={taskId}
+        mutate={mutate}
+        // getData={getData}
       />
 
       {/* {!isRunning &&

@@ -1,31 +1,107 @@
 import {AppButton, NavigationButtons} from '@common/components';
 import {useJobData} from '@common/hooks';
 import {COLORS, FONT_SIZE, FONTS} from '@constants';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import {useFocusEffect} from '@react-navigation/native';
 import {API_ENDPOINTS} from '@services/apiEndPoints';
-import {usePostMutation} from '@services/networkRequestService';
-import React, {useState} from 'react';
-import {StyleSheet, TextInput, View} from 'react-native';
+import {useGetQuery, usePatchMutation} from '@services/networkRequestService';
+import {QUERY_KEYS} from '@services/queryKeys';
+import React, {useCallback, useEffect, useState} from 'react';
+import {Alert, StyleSheet, TextInput, View} from 'react-native';
 
 export default function Notes() {
-  const [value, setValue] = useState('');
   const {data: job} = useJobData();
   const taskId = job?.task_id;
-  const {mutate, data, isError, isPending} = usePostMutation(
-    API_ENDPOINTS.CREATE_COMMENT(taskId),
-    () => {
-      //onSucess
-      //handle success logic here
+  const jobId = job?.job_id;
+  const {
+    data: getData,
+    isError: isGetError,
+    isLoading,
+    refetch,
+  } = useGetQuery(
+    QUERY_KEYS.GET_WORK_SESSION(taskId),
+    API_ENDPOINTS.GET_WORK_SESSION(taskId),
+  );
+
+  //get the first created session and store the notes in that
+  // storing the notes in the firdt session created to avoid ambiguities
+  const findEarliest = results => {
+    if (!results || results.length === 0) {
+      return null;
+    }
+
+    return results.reduce((earliest, current) => {
+      return new Date(current.started_at) < new Date(earliest.started_at)
+        ? current
+        : earliest;
+    });
+  };
+
+  const earliestWorkSession = findEarliest(getData?.data?.results);
+  const [value, setValue] = useState('');
+  const [workSessionId, setWorkSessionId] = useState(earliestWorkSession?.id);
+
+  useFocusEffect(
+    useCallback(() => {
+      refetch();
+      const earliestWorkSession = findEarliest(getData?.data?.results);
+      setWorkSessionId(earliestWorkSession?.id);
+    }, [refetch, earliestWorkSession]),
+  );
+
+  const {
+    mutate,
+    data: putData,
+    isError: putError,
+    isPending,
+  } = usePatchMutation(
+    API_ENDPOINTS.UPDATE_WORK_SESSION(taskId, workSessionId),
+    ({data}) => {
+      // on success
+      Alert.alert('notes saved');
     },
   );
 
+  const STORAGE_KEY = `notesData${jobId}`;
+
+  useEffect(() => {
+    if (getData?.data?.results[0]?.notes) {
+      const earliestWorkSession = findEarliest(getData?.data?.results);
+      const notesFromServer = earliestWorkSession?.notes;
+      setValue(notesFromServer);
+    } else {
+      // Retrieve stored notes data when component mounts
+      AsyncStorage.getItem(STORAGE_KEY)
+        .then(data => {
+          if (data) {
+            const storedNotes = JSON.parse(data);
+            setValue(storedNotes);
+          }
+        })
+        .catch(error => console.error('Error retrieving data:', error));
+    }
+  }, [jobId, getData]);
+
+  const handleChange = text => {
+    setValue(text);
+    // Save notes to AsyncStorage
+    AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(text));
+  };
+
   const handleSaveNotes = () => {
-    const valueTokens = value.split(' ');
-    mutate({
-      payload: {
-        title: valueTokens[0], //first word will be treated as title,
-        text: value,
-      },
-    });
+    const sessionExists = getData?.data?.results?.length > 0;
+    if (!sessionExists)
+      return Alert.alert(
+        'Session does not exist. Please start the timer or save time manually.',
+      );
+    else {
+      //save the notes to work session
+      mutate({
+        payload: {
+          notes: value,
+        },
+      });
+    }
   };
 
   return (
@@ -37,9 +113,13 @@ export default function Notes() {
         placeholderTextColor={COLORS.DEFAULT_BORDER}
         textAlignVertical="top"
         value={value}
-        onChangeText={text => setValue(text)}
+        onChangeText={text => handleChange(text)}
       />
-      <AppButton btnText={'Save notes'} onPress={handleSaveNotes} />
+      <AppButton
+        btnText={'Save notes'}
+        onPress={handleSaveNotes}
+        isLoading={isPending}
+      />
     </View>
   );
 }

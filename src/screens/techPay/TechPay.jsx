@@ -1,22 +1,37 @@
+import {ErrorContainer, LoadingSpinner, NoDataFound} from '@common/components';
+import {useJobData} from '@common/hooks';
 import {COLORS, FONT_SIZE, FONTS} from '@constants';
+import {isTechPayValid} from '@helpers';
 import {SafeAreaView, StyleSheet, Text, View} from 'react-native';
 import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
 import CarIcon from 'react-native-vector-icons/FontAwesome5';
-
-import {BackButton} from '@common/components';
 import TimeEstimationChart from './components/TimeEstimationChart';
 
 export default function TechPay() {
+  const {data, isLoading, isError} = useJobData();
+
+  if (isError) {
+    return <ErrorContainer />;
+  }
+
+  if (isLoading) {
+    return <LoadingSpinner isLoading={true} />;
+  }
+
+  if (!isTechPayValid(data.tech_pay)) {
+    return <NoDataFound />;
+  }
+
+  let carName = `${data?.car?.year} ${data?.car?.brand?.name} ${data?.car?.model}`;
+  carName = carName.length > 26 ? carName.substring(0, 26) + '...' : carName;
+
   return (
     <SafeAreaView style={styles.container}>
       <View style={styles.heading}>
         <CarIcon name="car" color={COLORS.WHITE} size={FONT_SIZE.LARGE} />
-        <Text style={styles.h1}>2023 Chevrolet Suburban</Text>
+        <Text style={styles.h1}>{carName}</Text>
       </View>
-      <TimeEstimationChart />
-      <View style={styles.btn}>
-        <BackButton />
-      </View>
+      <TimeEstimationChart data={data?.tech_pay} />
     </SafeAreaView>
   );
 }
@@ -34,8 +49,6 @@ const styles = StyleSheet.create({
     marginTop: hp(2),
   },
   h1: {
-    // fontWeight: 'bold',
-    // fontSize: 23,
     fontSize: FONT_SIZE.LARGE,
     fontFamily: FONTS.BOLD,
     color: COLORS.WHITE,

@@ -1,8 +1,13 @@
-import {NavigationButtons} from '@common/components';
+import {LoadingSpinner, NavigationButtons} from '@common/components';
 import {COLORS, FONT_SIZE, FONTS, MID_SPACING} from '@constants';
+import {ROUTES} from '@constants/routes';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import {API_ENDPOINTS} from '@services/apiEndPoints';
+import {useGetQuery, usePostMutation} from '@services/networkRequestService';
+import {QUERY_KEYS} from '@services/queryKeys';
 import React, {useEffect, useState} from 'react';
 import {
+  Alert,
   Image,
   ImageBackground,
   SafeAreaView,
@@ -21,11 +26,48 @@ const formatTime = value => (value < 10 ? `0${value}` : value);
 
 export default function Review({route, navigation}) {
   const {jobData} = route.params;
-  const [jobTime, setJobTime] = useState('');
-  const [jobNotes, setJobNotes] = useState(
-    'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.',
+  const taskId = jobData?.task_id;
+  const jobId = jobData?.job_id;
+
+  const {
+    data: getData,
+    isError: isGetError,
+    isRefetching,
+  } = useGetQuery(
+    QUERY_KEYS.GET_WORK_SESSION(taskId),
+    API_ENDPOINTS.GET_WORK_SESSION(taskId),
+    {},
+    {disableCaching: true},
   );
+
+  const {
+    mutate,
+    data: postData,
+    isError: postError,
+    isPending,
+  } = usePostMutation(API_ENDPOINTS.CREATE_WORK_SESSION(taskId), ({data}) => {
+    //onSucess
+    Alert.alert('Report Submitted');
+    navigation.navigate(ROUTES.JOB_LIST);
+  });
+
+  const [jobTime, setJobTime] = useState('');
+  const [jobNotes, setJobNotes] = useState('');
   useEffect(() => {
+    if (getData?.data?.results[0]?.notes) {
+      const notesFromServer = getData?.data?.results[0]?.notes;
+      setJobNotes(notesFromServer);
+    } else {
+      // Retrieve stored notes data when component mounts
+      AsyncStorage.getItem(`notesData${jobId}`)
+        .then(data => {
+          if (data) {
+            const storedNotes = JSON.parse(data);
+            setJobNotes(storedNotes);
+          }
+        })
+        .catch(error => console.error('Error retrieving data:', error));
+    }
     // Retrieve stored timer data when component mounts
     AsyncStorage.getItem(`timerData${jobData?.job_id}`)
       .then(data => {
@@ -35,14 +77,29 @@ export default function Review({route, navigation}) {
         }
       })
       .catch(error => console.error('Error retrieving data:', error));
-  }, []);
+  }, [getData]);
   const carYear = jobData?.car?.year;
   const carDetails = `${jobData?.car?.brand?.name} ${jobData?.car?.model}`;
 
-  const handleSubmitReport = () => {};
+  const handleSubmitReport = () => {
+    const date = new Date();
+    const isoString = date.toISOString();
+    const formattedTimerTime = `${formatTime(jobTime?.hours)}:${formatTime(
+      jobTime?.minutes,
+    )}:${formatTime(jobTime?.seconds)}`;
+    mutate({
+      payload: {
+        started_at: isoString,
+        finished_at: isoString,
+        time_spent: formattedTimerTime,
+        is_task_finished: true,
+      },
+    });
+  };
 
   return (
     <SafeAreaView style={styles.container}>
+      <LoadingSpinner isLoading={isRefetching} />
       <ScrollView showsVerticalScrollIndicator={false}>
         <View style={styles.sectionsContainer}>
           {/* Vehicle Section */}
@@ -108,20 +165,22 @@ export default function Review({route, navigation}) {
           </View>
 
           {/* Notes Section */}
-          <View style={styles.sectionContainer}>
-            <Text style={styles.sectionTitle}>Notes</Text>
-            <ScrollView style={[styles.innerSection]}>
-              <Text style={styles.notesText}>{jobNotes}</Text>
-            </ScrollView>
-          </View>
+          {jobNotes && (
+            <View style={styles.sectionContainer}>
+              <Text style={styles.sectionTitle}>Notes</Text>
+              <ScrollView style={[styles.innerSection]}>
+                <Text style={styles.notesText}>{jobNotes}</Text>
+              </ScrollView>
+            </View>
+          )}
         </View>
-
-        <NavigationButtons
-          secondaryOnPress={() => navigation.goBack()}
-          primaryOnPress={handleSubmitReport}
-          primaryBtnText="Submit Report"
-        />
       </ScrollView>
+      <NavigationButtons
+        secondaryOnPress={() => navigation.goBack()}
+        primaryOnPress={handleSubmitReport}
+        primaryBtnText="Submit Report"
+        isLoading={isPending}
+      />
     </SafeAreaView>
   );
 }
@@ -129,11 +188,8 @@ export default function Review({route, navigation}) {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    // alignItems: "center",
-    // justifyContent: "center",
     backgroundColor: COLORS.BG_BASE,
     padding: MID_SPACING,
-    // padding: '5%',
   },
 
   sectionsContainer: {
@@ -145,19 +201,14 @@ const styles = StyleSheet.create({
     gap: 10,
   },
   innerSectionText: {
-    // fontSize: hp('2.75%'),
     fontSize: FONT_SIZE.LARGE,
     fontFamily: FONTS.BASE,
-    // fontSize: 22,
     color: COLORS.WHITE,
   },
   sectionTitle: {
-    // fontSize: hp('2.25%'),
     fontSize: FONT_SIZE.MEDIUM,
     fontFamily: FONTS.BOLD,
-    // fontSize: 22,
     color: COLORS.WHITE,
-    // fontWeight: 'bold',
   },
   innerSection: {
     borderWidth: 1,
@@ -165,22 +216,16 @@ const styles = StyleSheet.create({
     borderRadius: 7,
     backgroundColor: COLORS.BG_DARK,
     padding: hp('1.75%'),
-    // padding: '4%',
     gap: 8,
   },
   notesText: {
-    // fontSize: hp('2%'),
     fontSize: FONT_SIZE.BASE,
     fontFamily: FONTS.BASE,
-    // fontSize: 20,
     color: COLORS.WHITE,
   },
   innerSectionTitle: {
-    // fontSize: hp('2.25%'),
     fontSize: FONT_SIZE.MEDIUM,
     fontFamily: FONTS.BOLD,
-    // fontSize: 20,
-    // fontWeight: 'bold',
     color: COLORS.WHITE,
   },
   innerSectionSubtitleContainer: {
@@ -189,8 +234,6 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   innerSectionSubtitle: {
-    // fontSize: hp('2%'),
-    // fontSize: 16,
     fontSize: FONT_SIZE.MEDIUM,
     fontFamily: FONTS.BASE,
     color: COLORS.DEFAULT_BORDER,
@@ -201,7 +244,6 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    // gap: 10,
   },
   img: {
     width: wp(27),

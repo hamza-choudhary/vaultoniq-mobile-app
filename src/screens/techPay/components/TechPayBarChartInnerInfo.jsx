@@ -1,37 +1,54 @@
-import {COLORS, FONTS} from '@constants';
+import {COLORS, DEFAULT_BORDER_RADIUS, FONT_SIZE, FONTS} from '@constants';
 import {StyleSheet, Text, View} from 'react-native';
+import LinearGradient from 'react-native-linear-gradient';
 import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
 import ClipboardIcon from 'react-native-vector-icons/MaterialCommunityIcons';
 import StopWatchIcon from 'react-native-vector-icons/Octicons';
 
 export default function TechPayBarChartInnerInfo(item, index) {
   const {data} = item;
-
-  let icon = <StopWatchIcon name="stopwatch" color="#fff" size={26} />;
-  let timeContent = `${data.time} hrs clocked`;
+  let gradientColor = data.color ?? COLORS.BAR_BLACK_GRADIENT;
+  let icon = (
+    <StopWatchIcon
+      name="stopwatch"
+      color="#fff"
+      size={data.time < 1 ? 20 : 26}
+    />
+  );
+  let timeContent = `${data.time.toFixed(2)} hrs clocked`;
   if (index === 1) {
     icon = (
       <ClipboardIcon name="clipboard-text-outline" color="#fff" size={26} />
     );
-    timeContent = `${data.time} hrs estimated $${data.time * data.ratePerHour}`;
+    timeContent = `${data.time.toFixed(2)} hrs estimated $${data.payOut}`;
   }
 
   const [rateInt, rateDecimal = '00'] = data.ratePerHour.toFixed(2).split('.');
 
   return (
-    <View style={styles.container}>
-      {icon}
-      <View style={styles.txtContainer}>
-        <Text style={styles.top}>$</Text>
-        <Text style={[styles.rate, !index && styles.fontBold]}>{rateInt}.</Text>
-        <Text style={[styles.top, !index && styles.fontBold]}>
-          {rateDecimal}
+    <LinearGradient
+      start={{x: 0, y: 0}}
+      end={{x: 1, y: 0}}
+      colors={gradientColor}
+      style={styles.linearGradient}>
+      <View style={styles.container}>
+        {icon}
+        <View style={styles.txtContainer}>
+          <Text style={styles.top}>$</Text>
+          <Text style={styles.rate}>{rateInt}.</Text>
+          <Text style={styles.top}>{rateDecimal}</Text>
+          <Text style={styles.rate}>/</Text>
+          <Text style={styles.hour}>hr</Text>
+        </View>
+        <Text
+          style={[
+            styles.timeContent,
+            !index && data.time < 1 && styles.lessMargin,
+          ]}>
+          {timeContent}
         </Text>
-        <Text style={styles.rate}>/</Text>
-        <Text style={styles.hour}>hr</Text>
       </View>
-      <Text style={styles.timeContent}>{timeContent}</Text>
-    </View>
+    </LinearGradient>
   );
 }
 
@@ -47,31 +64,35 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
   },
   top: {
-    fontSize: 18,
-    // fontSize: FONT_SIZE.LARGE,
+    fontSize: FONT_SIZE.MEDIUM,
     fontFamily: FONTS.BASE,
     color: COLORS.WHITE,
     textAlignVertical: 'top',
   },
   rate: {
-    fontSize: 30,
+    fontSize: FONT_SIZE.LARGE,
     fontFamily: FONTS.BASE,
     color: COLORS.WHITE,
   },
   hour: {
-    fontSize: 17,
+    fontSize: FONT_SIZE.MEDIUM,
     fontFamily: FONTS.BASE,
     color: COLORS.WHITE,
     textAlignVertical: 'bottom',
   },
-  fontBold: {
-    fontFamily: FONTS.BOLD,
-  },
   timeContent: {
     textAlign: 'center',
     color: COLORS.WHITE,
-    // fontWeight: '300',
     fontFamily: FONTS.BASE,
     padding: hp(1.25),
+  },
+  lessMargin: {
+    paddingVertical: 0,
+  },
+  linearGradient: {
+    flex: 1,
+    width: '100%',
+    height: '100%',
+    borderRadius: DEFAULT_BORDER_RADIUS,
   },
 });

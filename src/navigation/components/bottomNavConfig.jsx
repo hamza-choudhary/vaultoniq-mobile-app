@@ -16,8 +16,10 @@ export function bottomNavConfig(route) {
       let iconName;
       if (route.name === ROUTES.DRAWER_NAVIGATOR) {
         iconName = focused ? 'checkbox' : 'checkbox-outline';
-      } else if (route.name === ROUTES.QR) {
-        return <MCIcon name="qrcode-scan" size={hp(2.75)} color={color} />;
+      } else if (route.name === ROUTES.RO_SEARCH) {
+        iconName = focused ? 'search' : 'search-outline';
+      } else if (route.name === ROUTES.LOCATION) {
+        iconName = focused ? 'location' : 'location-outline';
       } else if (route.name === ROUTES.BATCH_JOB_STACK) {
         return (
           <Foundation name="clipboard-notes" size={hp(2.75)} color={color} />
@@ -33,8 +35,10 @@ export function bottomNavConfig(route) {
         label = 'Job list';
       } else if (route.name === ROUTES.BATCH_JOB_STACK) {
         label = 'Batch jobs';
-      } else if (route.name === ROUTES.QR) {
-        label = 'Scan';
+      } else if (route.name === ROUTES.RO_SEARCH) {
+        label = 'Search ROs';
+      } else if (route.name === ROUTES.LOCATION) {
+        label = 'Location';
       } else if (route.name === ROUTES.ANALYTICS_STACK) {
         label = 'Analytics';
       }

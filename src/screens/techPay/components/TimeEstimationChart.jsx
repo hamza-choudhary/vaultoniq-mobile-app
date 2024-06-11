@@ -5,6 +5,7 @@ import {
   FONTS,
   TECH_PAY_EXTRA_TIME_ALLOWED,
 } from '@constants';
+import PropTypes from 'prop-types';
 import {StyleSheet, View} from 'react-native';
 import {BarChart} from 'react-native-gifted-charts';
 import {
@@ -13,32 +14,38 @@ import {
 } from 'react-native-responsive-screen';
 import TechPayBarChartInnerInfo from './TechPayBarChartInnerInfo';
 
-export default function TimeEstimationChart() {
-  const DUMMY_FETCH = {
-    clocked: {ratePerHour: 35.5, time: 10},
-    estimated: {ratePerHour: 50.0, time: 7},
+export default function TimeEstimationChart({data}) {
+  const techPay = {
+    clocked: {
+      ratePerHour: +data?.current_pay,
+      time: +data?.time_spent,
+    },
+    estimated: {
+      ratePerHour: +data?.hourly_pay,
+      time: +data?.estimated_time,
+      payOut: +data?.estimated_payout,
+      color: COLORS.BAR_BLACK_GRADIENT,
+    },
   };
 
-  let clockedBarColor = COLORS.RED;
-  if (DUMMY_FETCH.clocked.time < DUMMY_FETCH.estimated.time) {
-    clockedBarColor = COLORS.GREEN;
+  techPay.clocked.color = COLORS.BAR_RED_GRADIENT;
+  if (techPay.clocked.time < techPay.estimated.time) {
+    techPay.clocked.color = COLORS.BAR_GREEN_GRADIENT;
   } else if (
-    Math.abs(DUMMY_FETCH.clocked.time - DUMMY_FETCH.estimated.time) <=
+    Math.abs(techPay.clocked.time - techPay.estimated.time) <=
     TECH_PAY_EXTRA_TIME_ALLOWED
   ) {
-    clockedBarColor = COLORS.YELLOW;
+    techPay.clocked.color = COLORS.BAR_YELLOW_GRADIENT;
   }
 
   const barData = [
     {
-      value: DUMMY_FETCH.clocked.time,
-      frontColor: clockedBarColor,
-      data: DUMMY_FETCH.clocked,
+      value: techPay.clocked.time < 1 ? 0.95 : techPay.clocked.time, //set minimum value 0.8 if clock time is very low
+      data: techPay.clocked,
     },
     {
-      value: DUMMY_FETCH.estimated.time,
-      frontColor: COLORS.BLACK,
-      data: DUMMY_FETCH.estimated,
+      value: techPay.estimated.time,
+      data: techPay.estimated,
     },
   ];
 
@@ -53,8 +60,7 @@ export default function TimeEstimationChart() {
       maxValue = noOfSections * stepValue;
  */
 
-  const maxTime =
-    Math.max(DUMMY_FETCH.clocked.time, DUMMY_FETCH.estimated.time) + 1; //+1 is for 1 extra value in maximum value
+  const maxTime = Math.max(techPay.clocked.time, techPay.estimated.time) + 1; //+1 is for 1 extra value in maximum value
   const noOfSections = Math.ceil(maxTime);
   const stepValue = 1;
   const maxValue = noOfSections * stepValue;
@@ -67,7 +73,7 @@ export default function TimeEstimationChart() {
         noOfSections={noOfSections}
         stepValue={stepValue}
         // backgroundColor='red'
-        height={hp(65)}
+        height={hp(68)}
         width={wp(79)}
         barWidth={wp(36)}
         spacing={10}
@@ -78,11 +84,12 @@ export default function TimeEstimationChart() {
         yAxisLabelSuffix=" hrs"
         rulesType="solid"
         rulesThickness={1}
-        rulesColor={COLORS.DEFAULT_BORDER}
-        xAxisColor={COLORS.DEFAULT_BORDER}
+        rulesColor={COLORS.GREY}
+        xAxisColor={COLORS.GREY}
         xAxisThickness={1}
         yAxisThickness={0}
         yAxisOffset={0}
+        disableScroll
         // initialSpacing={16} //left margin of bars
       />
     </View>
@@ -105,3 +112,7 @@ const styles = StyleSheet.create({
     fontFamily: FONTS.BASE,
   },
 });
+
+TimeEstimationChart.propTypes = {
+  data: PropTypes.object,
+};
