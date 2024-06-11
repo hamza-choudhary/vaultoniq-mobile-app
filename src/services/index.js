@@ -1,7 +1,6 @@
 export {
   performDeleteRequest,
   performGetRequest,
-  performMultipartRequest,
   performPatchRequest,
   performPostRequest,
   performPutRequest,
@@ -11,7 +10,6 @@ export {
   useDeleteMutation,
   useGetQuery,
   usePatchMutation,
-  usePostMultipartMutation,
   usePostMutation,
   usePutMutation,
 } from './networkRequestService';

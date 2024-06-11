@@ -8,8 +8,7 @@ import {useJobData, usePhotos} from '@common/hooks';
 import {COLORS, MESSAGES, PHOTOS_DAMAGED, PHOTOS_INTERIOR} from '@constants';
 import {PhotosScreenContext} from '@contexts';
 import {createPhotosFormData} from '@helpers';
-import {API_ENDPOINTS, usePostMultipartMutation} from '@services';
-import {QUERY_KEYS} from '@services/queryKeys';
+import {API_ENDPOINTS, QUERY_KEYS, usePostMutation} from '@services';
 import {useQueryClient} from '@tanstack/react-query';
 import React from 'react';
 import {SafeAreaView, ScrollView, StyleSheet, View} from 'react-native';
@@ -36,10 +35,11 @@ function Screen() {
     isError: isUploadError,
     isPending: isUploadPending,
     mutate,
-  } = usePostMultipartMutation(
+  } = usePostMutation(
     API_ENDPOINTS.POST_JOB_PHOTOS(job?.task_id),
     successHandler,
-    err => console.log('error', JSON.stringify(err, null, 2)),
+    null,
+    {'Content-Type': 'multipart/form-data'},
   );
 
   function submitHandler() {
@@ -53,9 +53,8 @@ function Screen() {
   }
 
   function successHandler(data) {
-    // console.log('success', JSON.stringify(data, null, 2));
     queryClient.invalidateQueries(QUERY_KEYS.GET_JOB_DETAIL(job.job_id));
-    console.log('img uploaded');
+    //FIXME: add toaster
   }
 
   if (isError) {

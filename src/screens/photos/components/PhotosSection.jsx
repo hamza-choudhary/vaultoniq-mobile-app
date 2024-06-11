@@ -60,7 +60,6 @@ export function PhotosSection({title, category}) {
       setError(null);
       await saveImage(sourceType, label, dispatch, type);
     } catch (err) {
-      console.log(JSON.stringify(err, null, 2), 'in photos');
       setError('Failed to upload image');
     } finally {
       refRBSheet.current.close();
