@@ -1,3 +1,4 @@
+export {convertValueToLabel} from './convertValueToLabel.js';
 export {getStatusIconAndColor} from './getStatusIconAndColor';
 export {handleAddImagesPress} from './handleAddImagePress';
 export {saveImage} from './mediaSavers';

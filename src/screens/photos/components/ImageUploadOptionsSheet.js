@@ -9,9 +9,9 @@ import {
   PHOTOS_INTERIOR,
 } from '@constants';
 import {
-  DUMMY_DROPDOWN_EXTERIOR,
-  DUMMY_DROPDOWN_INTERIOR,
-} from '@constants/dummy-data';
+  DAMAGED_LABEL_DROPDOWN,
+  INTERIOR_LABEL_DROPDOWN,
+} from '@constants/general';
 import React, {useState} from 'react';
 import {StyleSheet, Text, TouchableOpacity, View} from 'react-native';
 import RBSheet from 'react-native-raw-bottom-sheet';
@@ -30,8 +30,8 @@ export function ImageUploadOptionsSheet({
 
   const DROPDOWN_LABELS =
     category === PHOTOS_INTERIOR
-      ? DUMMY_DROPDOWN_INTERIOR
-      : DUMMY_DROPDOWN_EXTERIOR;
+      ? INTERIOR_LABEL_DROPDOWN
+      : DAMAGED_LABEL_DROPDOWN;
 
   function changeHandler(item) {
     setLabel(item.value);

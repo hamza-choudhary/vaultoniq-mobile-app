@@ -1,4 +1,5 @@
 import {COLORS, FONT_SIZE, FONTS, MID_BORDER_RADIUS} from '@constants';
+import {convertValueToLabel} from '@helpers/convertValueToLabel';
 import PropTypes from 'prop-types';
 import React from 'react';
 import {
@@ -46,7 +47,7 @@ export function PhotosScreenImageContainer({
           </View>
         </ImageBackground>
       ) : (
-        <Text style={styles.imgText}>{label}</Text>
+        <Text style={styles.imgText}>{convertValueToLabel(label)}</Text>
       )}
     </TouchableOpacity>
   );
