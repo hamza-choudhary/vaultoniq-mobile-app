@@ -23,8 +23,20 @@ export default function AnalysisBarChartInnerInfo({title, hours, rate}) {
       style={styles.linearGradient}>
       <View style={styles.container}>
         <Text style={styles.title}>{title}</Text>
-        <Text style={styles.text}>{hours} hrs</Text>
-        <Text style={styles.text}>${rate}</Text>
+        <Text
+          style={[
+            styles.text,
+            title === ADDITIONAL_TECH_PAY && styles.whiteText,
+          ]}>
+          {hours} hrs
+        </Text>
+        <Text
+          style={[
+            styles.text,
+            title === ADDITIONAL_TECH_PAY && styles.whiteText,
+          ]}>
+          ${rate}
+        </Text>
       </View>
     </LinearGradient>
   );
@@ -38,7 +50,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   title: {
-    fontFamily: FONTS.BOLD,
+    fontFamily: FONTS.FONT_700,
     fontSize: FONT_SIZE.MEDIUM,
     textAlign: 'center',
     color: COLORS.WHITE,
@@ -48,6 +60,9 @@ const styles = StyleSheet.create({
     fontSize: FONT_SIZE.BASE,
     textAlign: 'center',
     color: COLORS.GREY,
+  },
+  whiteText: {
+    color: '#fff',
   },
   linearGradient: {
     flex: 1,

@@ -11,14 +11,22 @@ import {
   widthPercentageToDP as wp,
 } from 'react-native-responsive-screen';
 import AnalysisBarChartInnerInfo from './AnalysisBarChartInnerInfo';
+import {limitToTwoDecimalPlaces} from '@utils/limitToTwoDecimalPlaces';
 
 export default function AnalysisBarChart({data}) {
-  const {additional, original} = data;
+  // const {additional, original} = data;
 
-  if (!additional || !original) {
+  if (!data) {
     return <Text>No data is present</Text>;
   }
-  const maxValue = additional.hours + original.hours;
+  const original_hours = limitToTwoDecimalPlaces(data?.original_hours);
+  const additional_hours = limitToTwoDecimalPlaces(data?.additional_hours * -1);
+  const maxValue = original_hours + additional_hours;
+
+  const original_payout = limitToTwoDecimalPlaces(data?.original_payout);
+  const additional_payout = limitToTwoDecimalPlaces(
+    data?.additional_payout * -1,
+  );
 
   return (
     <BarChart
@@ -27,22 +35,22 @@ export default function AnalysisBarChart({data}) {
           stacks: [
             {
               barWidth: wp(31.4),
-              value: original.hours,
+              value: original_hours,
               innerBarComponent: () =>
                 AnalysisBarChartInnerInfo({
-                  hours: original.hours,
-                  rate: original.rate,
+                  hours: original_hours,
+                  rate: original_payout,
                   title: ORIGINAL_TECH_PAY,
                 }),
             },
             {
               barWidth: wp(31.4),
               marginBottom: 2,
-              value: additional.hours,
+              value: additional_hours,
               innerBarComponent: () =>
                 AnalysisBarChartInnerInfo({
-                  hours: additional.hours,
-                  rate: additional.rate,
+                  hours: additional_hours,
+                  rate: additional_payout,
                   title: ADDITIONAL_TECH_PAY,
                 }),
             },

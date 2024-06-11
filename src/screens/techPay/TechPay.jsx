@@ -15,7 +15,7 @@ export default function TechPay() {
   }
 
   if (isLoading) {
-    return <LoadingSpinner style={styles.LoadingSpinner} isLoading={true} />;
+    return <LoadingSpinner isLoading={true} />;
   }
 
   if (!isTechPayValid(data.tech_pay)) {
@@ -56,8 +56,5 @@ const styles = StyleSheet.create({
   btn: {
     width: '30%',
     paddingVertical: hp(2),
-  },
-  LoadingSpinner: {
-    backgroundColor: COLORS.BG_BASE,
   },
 });

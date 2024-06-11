@@ -1,0 +1,1 @@
+export {limitToTwoDecimalPlaces} from './limitToTwoDecimalPlaces';
