@@ -3,6 +3,7 @@ export const API_ENDPOINTS = {
   GET_JOB_LIST: '/tasks/jobs/',
   GET_JOB_DETAIL: id => `/tasks/jobs/${id}/`,
   GET_BATCH_TOP_TABS: '/tasks/steps/',
+  GET_TECH_PAYMENTS: '/tasks/tech-payments/',
   GET_WORK_SESSION: task_id => `/tasks/${task_id}/work-sessions/`,
   CREATE_WORK_SESSION: task_id => `/tasks/${task_id}/work-sessions/`,
   UPDATE_WORK_SESSION: (task_id, id) =>

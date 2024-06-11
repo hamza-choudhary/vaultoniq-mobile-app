@@ -3,13 +3,13 @@ import PropTypes from 'prop-types';
 import React from 'react';
 import {ActivityIndicator, StyleSheet, View} from 'react-native';
 
-export function LoadingSpinner({isLoading, style}) {
+export function LoadingSpinner({isLoading, style, hasBackground = false}) {
   if (!isLoading) {
     return null;
   }
 
   return (
-    <View style={[styles.container, style]}>
+    <View style={[styles.container, hasBackground && styles.spinnerBackground]}>
       <ActivityIndicator size="large" color={COLORS.WHITE} />
     </View>
   );
@@ -21,6 +21,9 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     zIndex: 50,
+  },
+  spinnerBackground: {
+    backgroundColor: COLORS.BG_BASE,
   },
 });
 

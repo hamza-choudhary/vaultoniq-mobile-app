@@ -3,48 +3,29 @@ import {SafeAreaView, StyleSheet, Text, View} from 'react-native';
 import MCIcon from 'react-native-vector-icons/MaterialCommunityIcons';
 import AnalysisBarChart from './components/AnalysisBarChart';
 import CarWorkDone from './components/CarWorkDone';
-
-const DUMMY_FETCH_WEEK = {
-  additional: {
-    hours: 18,
-    rate: 990,
-  },
-  original: {
-    hours: 52.75,
-    rate: 2901.25,
-  },
-};
-const DUMMY_FETCH_MONTHLY = {
-  additional: {
-    hours: 43,
-    rate: 2365,
-  },
-  original: {
-    hours: 202.5,
-    rate: 11137.5,
-  },
-};
-
-const DUMMY_CAR_WORK = [
-  {id: 1, name: '2022 Chevrolet', hours: 9.75},
-  {id: 2, name: '2018 Mercedez', hours: 8.25},
-  {id: 3, name: '2017 Infiniti', hours: 7.5},
-  {id: 4, name: '2023 Chevrolet'},
-  {id: 5, name: '2022 GMC'},
-  {id: 6, name: '2021 Hyundai', hours: 7.5},
-  {id: 7, name: '2018 Audi', hours: 22},
-  {id: 8, name: '205 Mustang', hours: 9.75},
-  {id: 11, name: '2022 Chevrolet', hours: 9.75},
-  {id: 12, name: '2018 Mercedez', hours: 8.25},
-  {id: 13, name: '2017 Infiniti', hours: 7.5},
-  {id: 14, name: '2023 Chevrolet'},
-  {id: 15, name: '2022 GMC'},
-  {id: 16, name: '2021 Hyundai', hours: 7.5},
-  {id: 17, name: '2018 Audi', hours: 22},
-  {id: 18, name: '205 Mustang', hours: 9.75},
-];
+import {useGetQuery} from '@services/networkRequestService';
+import {API_ENDPOINTS} from '@services/apiEndPoints';
+import {QUERY_KEYS} from '@services/queryKeys';
+import {ErrorContainer, LoadingSpinner} from '@common/components';
 
 export default function TechPayBulk() {
+  const {data, isLoading, isError} = useGetQuery(
+    QUERY_KEYS.GET_TECH_PAYMENTS,
+    API_ENDPOINTS.GET_TECH_PAYMENTS,
+  );
+
+  const jobsData = data?.data?.jobs;
+  const weeklyData = data?.data?.weekly;
+  const monthlyData = data?.data?.monthly;
+
+  if (isError) {
+    return <ErrorContainer />;
+  }
+
+  if (isLoading) {
+    return <LoadingSpinner isLoading={true} hasBackground={true} />;
+  }
+
   return (
     <SafeAreaView style={styles.screen}>
       <View style={styles.titleContainer}>
@@ -62,13 +43,13 @@ export default function TechPayBulk() {
       </View>
       <View style={styles.container}>
         <View style={styles.flexItem}>
-          <AnalysisBarChart data={DUMMY_FETCH_WEEK} />
+          <AnalysisBarChart data={weeklyData} />
         </View>
         <View style={styles.flexItem}>
-          <CarWorkDone data={DUMMY_CAR_WORK} />
+          <CarWorkDone data={jobsData} />
         </View>
         <View style={styles.flexItem}>
-          <AnalysisBarChart data={DUMMY_FETCH_MONTHLY} />
+          <AnalysisBarChart data={monthlyData} />
         </View>
       </View>
     </SafeAreaView>

@@ -6,6 +6,8 @@ export const MID_SPACING = hp(2.25);
 export const XSM_SPACING = hp(1.25);
 
 export const FONT_SIZE = {
+  XSM: hp(1),
+  SM: hp(1.25),
   BASE: hp(1.6),
   BASE_MD: hp(1.75),
   MEDIUM: hp(2),
@@ -14,7 +16,15 @@ export const FONT_SIZE = {
 };
 
 export const FONTS = {
+  FONT_100: 'Montserrat-100',
+  FONT_200: 'Montserrat-200',
+  FONT_300: 'Montserrat-300',
+  FONT_400: 'Montserrat-400',
   BASE: 'Montserrat-500',
+  FONT_600: 'Montserrat-600',
+  FONT_700: 'Montserrat-700',
+  FONT_800: 'Montserrat-800',
+  FONT_900: 'Montserrat-900',
   LIGHT: 'Poppins-Light',
   BOLD: 'Poppins-Bold',
   // BOLD: 'FiraCodeNerdFont-Bold',
