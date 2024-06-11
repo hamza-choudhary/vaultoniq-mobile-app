@@ -1,8 +1,10 @@
 import {Dropdown, ErrorMessage} from '@common/components';
 import {
+  CAMERA,
   COLORS,
   FONT_SIZE,
   FONTS,
+  GALLERY,
   MID_SPACING,
   PHOTOS_INTERIOR,
 } from '@constants';
@@ -36,11 +38,15 @@ export function ImageUploadOptionsSheet({
     setError('');
   }
 
-  function handleButtonPress(cameraHandler) {
+  function handleButtonPress(sourceType) {
     if (!label) {
       setError('* Label is required');
     } else {
-      cameraHandler(label);
+      if (sourceType === CAMERA) {
+        cameraOnPress(sourceType, label);
+      } else if (sourceType === GALLERY) {
+        galleryOnPress(sourceType, label);
+      }
       setLabel(null);
     }
   }
@@ -92,7 +98,7 @@ export function ImageUploadOptionsSheet({
             <Text style={styles.title}>Add image</Text>
             <TouchableOpacity
               style={[styles.button, isDisabled && styles.disabledButton]}
-              onPress={() => handleButtonPress(cameraOnPress)}>
+              onPress={() => handleButtonPress(CAMERA)}>
               <FA6Icon
                 name="camera"
                 size={hp('2.75%')}
@@ -111,7 +117,7 @@ export function ImageUploadOptionsSheet({
 
             <TouchableOpacity
               style={[styles.button, isDisabled && styles.disabledButton]}
-              onPress={() => handleButtonPress(galleryOnPress)}>
+              onPress={() => handleButtonPress(GALLERY)}>
               <FontAwesome
                 name="image"
                 size={hp('2.75%')}

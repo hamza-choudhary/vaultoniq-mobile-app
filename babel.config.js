@@ -17,7 +17,7 @@ module.exports = {
           '.ts',
           '.tsx',
         ],
-        root: ['.'],
+        root: ['./src'],
         alias: {
           '@assets': './src/assets',
           '@services': './src/services',

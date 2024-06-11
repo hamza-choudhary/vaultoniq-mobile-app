@@ -2,19 +2,20 @@ import {ADD_EXTERIOR_IMG, DELETE_EXTERIOR_IMG} from '@actionTypes';
 import {ErrorMessage, ImageUploadSheet} from '@common/components';
 import {useJobData, usePhotos} from '@common/hooks';
 import {
+  CAMERA,
   COLORS,
   DEFAULT_BORDER_RADIUS,
   FONT_SIZE,
   FONTS,
+  GALLERY,
   MESSAGES,
   PHOTOS_EXTERIOR,
 } from '@constants';
+import {saveImage} from '@helpers';
 import {API_ENDPOINTS, QUERY_KEYS, useDeleteMutation} from '@services';
 import {useQueryClient} from '@tanstack/react-query';
 import React, {useRef, useState} from 'react';
 import {Image, StyleSheet, Text, View} from 'react-native';
-import ImageCropPicker from 'react-native-image-crop-picker';
-import {launchCamera} from 'react-native-image-picker';
 import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
 import {OptionContainer} from './OptionContainer';
 import {PhotosScreenImageContainer} from './PhotosScreenImageContainer';
@@ -22,13 +23,13 @@ import {PhotosScreenImageContainer} from './PhotosScreenImageContainer';
 export function ExteriorSection() {
   const [selectedLabels, setSelectedLabels] = useState([]);
   const [isSelectMode, setIsSelectMode] = useState(false);
+  const [currentLabel, setCurrentLabel] = useState(null);
   const [error, setError] = useState(null);
   const refRBSheet = useRef();
   const {data: job} = useJobData();
   const {dispatch, photos} = usePhotos();
   const {isPending, mutateAsync} = useDeleteMutation();
   const queryClient = useQueryClient();
-  const [currentLabel, setCurrentLabel] = useState(null);
 
   const pictures = photos?.exterior;
 
@@ -85,45 +86,12 @@ export function ExteriorSection() {
     }
   }
 
-  //this should be a helper function
-  async function cameraPressHandler() {
+  async function rbSheetPressHandler(sourceType) {
     try {
-      const response = await launchCamera({
-        storageOptions: {
-          skipBackup: true,
-          path: 'images',
-        },
-      });
-      if (response.errorCode) {
-        throw new Error(`ImagePicker Error: ${response.errorMessage}`);
-      }
-      const payload = {
-        label: currentLabel,
-        url: response.assets[0].uri,
-      };
-
-      dispatch({type: ADD_EXTERIOR_IMG, payload});
+      setError(null);
+      await saveImage(sourceType, currentLabel, dispatch, ADD_EXTERIOR_IMG);
     } catch (err) {
-      setError('Failed to launch camera');
-    } finally {
-      refRBSheet.current.close();
-    }
-  }
-
-  async function galleryPressHandler() {
-    try {
-      const galleryImg = await ImageCropPicker.openPicker({
-        multiple: false,
-      });
-
-      const payload = {
-        label: currentLabel,
-        url: galleryImg.path,
-      };
-
-      dispatch({type: ADD_EXTERIOR_IMG, payload});
-    } catch (err) {
-      setError('Failed to pick images from gallery');
+      setError('Failed to upload image');
     } finally {
       refRBSheet.current.close();
     }
@@ -230,8 +198,8 @@ export function ExteriorSection() {
       </View>
       <ImageUploadSheet
         refRBSheet={refRBSheet}
-        cameraOnPress={cameraPressHandler}
-        galleryOnPress={galleryPressHandler}
+        cameraOnPress={() => rbSheetPressHandler(CAMERA)}
+        galleryOnPress={() => rbSheetPressHandler(GALLERY)}
       />
     </View>
   );

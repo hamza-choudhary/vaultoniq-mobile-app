@@ -8,14 +8,12 @@ import {
   MESSAGES,
   MID_BORDER_RADIUS,
 } from '@constants';
-import {getCategoryDetails} from '@helpers';
+import {getCategoryDetails, saveImage} from '@helpers';
 import {API_ENDPOINTS, QUERY_KEYS, useDeleteMutation} from '@services';
 import {useQueryClient} from '@tanstack/react-query';
 import PropTypes from 'prop-types';
 import {useRef, useState} from 'react';
 import {StyleSheet, Text, TouchableOpacity, View} from 'react-native';
-import ImagePicker from 'react-native-image-crop-picker';
-import {launchCamera} from 'react-native-image-picker';
 import {
   heightPercentageToDP as hp,
   widthPercentageToDP as wp,
@@ -57,43 +55,13 @@ export function PhotosSection({title, category}) {
     }
   }
 
-  async function cameraPressHandler(label) {
+  async function rbSheetPressHandler(sourceType, label) {
     try {
-      const response = await launchCamera({
-        storageOptions: {
-          skipBackup: true,
-          path: 'images',
-        },
-      });
-      if (response.errorCode) {
-        throw new Error(`ImagePicker Error: ${response.errorMessage}`);
-      }
-      const newImage = {
-        label: label,
-        url: response.assets[0].uri,
-      };
-
-      dispatch({type: type, payload: newImage});
+      setError(null);
+      await saveImage(sourceType, label, dispatch, type);
     } catch (err) {
-      setError('Failed to launch camera');
-    } finally {
-      refRBSheet.current.close();
-    }
-  }
-
-  async function galleryPressHandler(label) {
-    try {
-      const galleryImg = await ImagePicker.openPicker({
-        multiple: false,
-      });
-
-      const newImage = {
-        label: label,
-        url: galleryImg.path,
-      };
-      dispatch({type: type, payload: newImage});
-    } catch (err) {
-      setError('Failed to pick images from gallery');
+      console.log(JSON.stringify(err, null, 2), 'in photos');
+      setError('Failed to upload image');
     } finally {
       refRBSheet.current.close();
     }
@@ -175,8 +143,8 @@ export function PhotosSection({title, category}) {
       {/* image options modal */}
       <ImageUploadOptionsSheet
         refRBSheet={refRBSheet}
-        cameraOnPress={cameraPressHandler}
-        galleryOnPress={galleryPressHandler}
+        cameraOnPress={rbSheetPressHandler}
+        galleryOnPress={rbSheetPressHandler}
         category={category}
       />
     </View>

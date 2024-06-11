@@ -89,9 +89,8 @@ const styles = StyleSheet.create({
   },
   innerContainer: {
     flexDirection: 'column',
-    alignItems: 'center',
-    justifyContent: 'space-between',
     flex: 1,
+    justifyContent: 'flex-end',
   },
 });
 

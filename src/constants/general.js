@@ -24,3 +24,5 @@ export const PHOTOS_EXTERIOR = {
   rightRear: 'rightRear',
 };
 export const BATCH_DEPARTMENT_REFINISH = 'Refinish';
+export const CAMERA = 'camera';
+export const GALLERY = 'gallery';
