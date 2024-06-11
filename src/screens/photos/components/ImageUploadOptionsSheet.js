@@ -2,16 +2,14 @@ import {Dropdown, ErrorMessage} from '@common/components';
 import {
   CAMERA,
   COLORS,
+  DAMAGED_LABEL_DROPDOWN,
   FONT_SIZE,
   FONTS,
   GALLERY,
+  INTERIOR_LABEL_DROPDOWN,
   MID_SPACING,
   PHOTOS_INTERIOR,
 } from '@constants';
-import {
-  DAMAGED_LABEL_DROPDOWN,
-  INTERIOR_LABEL_DROPDOWN,
-} from '@constants/general';
 import React, {useState} from 'react';
 import {StyleSheet, Text, TouchableOpacity, View} from 'react-native';
 import RBSheet from 'react-native-raw-bottom-sheet';
