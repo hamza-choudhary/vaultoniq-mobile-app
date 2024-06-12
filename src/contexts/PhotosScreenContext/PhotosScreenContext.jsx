@@ -4,10 +4,13 @@ import {
   ADD_INTERIOR_IMG,
   DELETE_DAMAGED_IMG,
   DELETE_INTERIOR_IMG,
+  INITIALIZE_PHOTOS,
 } from '@actionTypes';
+import {DELETE_EXTERIOR_IMG} from '@actionTypes/photosActions';
+import {useJobData} from '@common/hooks';
 import {PHOTOS_EXTERIOR} from '@constants';
 import PropTypes from 'prop-types';
-import {useReducer} from 'react';
+import {useEffect, useMemo, useReducer} from 'react';
 import {PhotosContext} from '..';
 
 const initialState = {
@@ -15,10 +18,10 @@ const initialState = {
     Object.values(PHOTOS_EXTERIOR).map(key => [key, null]),
   ),
   interior: [
-    // { label: 'seat', image: '' },
+    // { id: '', label: 'seat', url: '' },
   ],
   damaged: [
-    // { label: 'door', image: '' },
+    // { id: '', label: 'door', url: '' },
   ],
 };
 
@@ -39,8 +42,22 @@ function carPhotosReducer(state, action) {
         ...state,
         exterior: {
           ...state.exterior,
-          [action.payload.label]: action.payload.url,
+          [action.payload.label]: {
+            url: action.payload.url,
+            id: action.payload?.id,
+          },
         },
+      };
+    case DELETE_EXTERIOR_IMG:
+      let updatedExterior = {...state.exterior};
+      action.payload.labels.forEach(label => {
+        if (label in updatedExterior) {
+          updatedExterior = {...updatedExterior, [label]: null};
+        }
+      });
+      return {
+        ...state,
+        exterior: updatedExterior,
       };
     case DELETE_INTERIOR_IMG:
       return {
@@ -56,6 +73,13 @@ function carPhotosReducer(state, action) {
           (_item, index) => !action.payload.indices.includes(index),
         ),
       };
+    case INITIALIZE_PHOTOS:
+      return {
+        ...state,
+        exterior: {...state.exterior, ...action?.payload?.exterior},
+        interior: action.payload.interior || state.interior,
+        damaged: action.payload.damaged || state.damaged,
+      };
     default:
       return state;
   }
@@ -63,9 +87,44 @@ function carPhotosReducer(state, action) {
 
 export function PhotosScreenContext({children}) {
   const [photos, dispatch] = useReducer(carPhotosReducer, initialState);
+  const {isLoading, data: job} = useJobData();
+
+  const filteredPhotos = useMemo(() => {
+    if (isLoading || !job?.images) {
+      return {};
+    }
+    const result = {};
+    for (const image of job.images) {
+      if (image.label === 'exterior') {
+        if (!result.exterior) {
+          result.exterior = {};
+        }
+        result.exterior[image.part_label] = {
+          id: image.id,
+          url: image.url,
+        };
+      } else {
+        if (!result[image.label]) {
+          result[image.label] = [];
+        }
+        result[image.label].push({
+          id: image.id,
+          url: image.url,
+          label: image.part_label,
+        });
+      }
+    }
+    return result;
+  }, [isLoading, job?.images]);
+
+  useEffect(() => {
+    if (Object.keys(filteredPhotos).length > 0) {
+      dispatch({type: INITIALIZE_PHOTOS, payload: filteredPhotos});
+    }
+  }, [filteredPhotos]);
 
   return (
-    <PhotosContext.Provider value={{photos, dispatch}}>
+    <PhotosContext.Provider value={{photos, dispatch, isLoading}}>
       {children}
     </PhotosContext.Provider>
   );

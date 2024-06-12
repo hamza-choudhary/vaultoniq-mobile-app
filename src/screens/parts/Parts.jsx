@@ -19,7 +19,11 @@ export default function Parts({route}) {
     );
   }
 
-  if (!isLoading && data?.parts?.length === 0) {
+  if (isLoading) {
+    <LoadingSpinner isLoading={true} />;
+  }
+
+  if (data?.parts?.length === 0) {
     return <NoDataFound />;
   }
 
@@ -34,7 +38,6 @@ export default function Parts({route}) {
           showsVerticalScrollIndicator={false}
         />
       </View>
-      <LoadingSpinner isLoading={isLoading} />
     </SafeAreaView>
   );
 }

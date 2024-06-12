@@ -1,15 +1,15 @@
 import {Dropdown, ErrorMessage} from '@common/components';
 import {
+  CAMERA,
   COLORS,
+  DAMAGED_LABEL_DROPDOWN,
   FONT_SIZE,
   FONTS,
+  GALLERY,
+  INTERIOR_LABEL_DROPDOWN,
   MID_SPACING,
   PHOTOS_INTERIOR,
 } from '@constants';
-import {
-  DUMMY_DROPDOWN_EXTERIOR,
-  DUMMY_DROPDOWN_INTERIOR,
-} from '@constants/dummy-data';
 import React, {useState} from 'react';
 import {StyleSheet, Text, TouchableOpacity, View} from 'react-native';
 import RBSheet from 'react-native-raw-bottom-sheet';
@@ -28,19 +28,23 @@ export function ImageUploadOptionsSheet({
 
   const DROPDOWN_LABELS =
     category === PHOTOS_INTERIOR
-      ? DUMMY_DROPDOWN_INTERIOR
-      : DUMMY_DROPDOWN_EXTERIOR;
+      ? INTERIOR_LABEL_DROPDOWN
+      : DAMAGED_LABEL_DROPDOWN;
 
   function changeHandler(item) {
     setLabel(item.value);
     setError('');
   }
 
-  function handleButtonPress(cameraHandler) {
+  function handleButtonPress(sourceType) {
     if (!label) {
       setError('* Label is required');
     } else {
-      cameraHandler(label);
+      if (sourceType === CAMERA) {
+        cameraOnPress(sourceType, label);
+      } else if (sourceType === GALLERY) {
+        galleryOnPress(sourceType, label);
+      }
       setLabel(null);
     }
   }
@@ -92,7 +96,7 @@ export function ImageUploadOptionsSheet({
             <Text style={styles.title}>Add image</Text>
             <TouchableOpacity
               style={[styles.button, isDisabled && styles.disabledButton]}
-              onPress={() => handleButtonPress(cameraOnPress)}>
+              onPress={() => handleButtonPress(CAMERA)}>
               <FA6Icon
                 name="camera"
                 size={hp('2.75%')}
@@ -111,7 +115,7 @@ export function ImageUploadOptionsSheet({
 
             <TouchableOpacity
               style={[styles.button, isDisabled && styles.disabledButton]}
-              onPress={() => handleButtonPress(galleryOnPress)}>
+              onPress={() => handleButtonPress(GALLERY)}>
               <FontAwesome
                 name="image"
                 size={hp('2.75%')}

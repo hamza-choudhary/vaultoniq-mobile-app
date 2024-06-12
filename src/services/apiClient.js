@@ -47,8 +47,19 @@ instance.interceptors.response.use(
 export const performGetRequest = ({url, params = {}, cancelToken}) =>
   instance.get(url, {params, cancelToken});
 
-export const performPostRequest = ({url, payload = {}, params = {}}) =>
-  instance.post(url, payload, {params});
+export const performPostRequest = ({
+  url,
+  payload = {},
+  params = {},
+  headers = {},
+}) => {
+  const options = {
+    headers,
+    params,
+  };
+
+  return instance.post(url, payload, options);
+};
 
 export const performPutRequest = ({url, payload = {}, params = {}}) =>
   instance.put(url, payload, {params});

@@ -16,9 +16,9 @@ export function useGetQuery(key, url, params = {}, options = {}) {
   });
 }
 
-export function usePostMutation(url, onSuccess, onError) {
+export function usePostMutation(url, onSuccess, onError, headerOptions) {
   return useMutation({
-    mutationFn: createMutationFn(performPostRequest, url),
+    mutationFn: createMutationFn(performPostRequest, url, headerOptions),
     onSuccess,
     onError,
   });
@@ -40,14 +40,16 @@ export function usePutMutation(url, onSuccess, onError) {
   });
 }
 
-export function useDeleteMutation(url, onSuccess, onError) {
+export function useDeleteMutation(onSuccess, onError) {
+  //It will receive url from mutation function as it needs latest id on clicks
   return useMutation({
-    mutationFn: createMutationFn(performDeleteRequest, url),
+    mutationFn: createMutationFn(performDeleteRequest),
     onSuccess,
     onError,
   });
 }
 
-function createMutationFn(requestFn, url) {
-  return ({payload, params = {}}) => requestFn({url, payload, params});
+function createMutationFn(requestFn, url, headerOptions) {
+  return ({payload, params = {}, deleteUrl = ''}) =>
+    requestFn({url: url || deleteUrl, payload, params, headers: headerOptions});
 }

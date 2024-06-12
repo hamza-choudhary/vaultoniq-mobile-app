@@ -10,7 +10,7 @@ export default function Splash() {
     setTimeout(() => {
       navigation.replace('LoginScreen');
       //FIXME: add some time for production
-    }, 3000);
+    }, 0);
   }, [navigation]);
 
   return (

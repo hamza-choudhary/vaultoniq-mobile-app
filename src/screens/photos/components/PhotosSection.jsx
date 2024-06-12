@@ -1,89 +1,66 @@
-import {
-  ADD_DAMAGED_IMG,
-  ADD_INTERIOR_IMG,
-  DELETE_DAMAGED_IMG,
-  DELETE_INTERIOR_IMG,
-} from '@actionTypes';
 import {ErrorMessage} from '@common/components';
+import {useJobData, usePhotos} from '@common/hooks';
 import {
   COLORS,
   DEFAULT_BORDER_RADIUS,
   FONT_SIZE,
   FONTS,
+  MESSAGES,
   MID_BORDER_RADIUS,
-  PHOTOS_INTERIOR,
 } from '@constants';
-import {PhotosContext} from '@contexts';
+import {getCategoryDetails, saveImage} from '@helpers';
+import {API_ENDPOINTS, QUERY_KEYS, useDeleteMutation} from '@services';
+import {useQueryClient} from '@tanstack/react-query';
 import PropTypes from 'prop-types';
-import {useContext, useRef, useState} from 'react';
+import {useRef, useState} from 'react';
 import {StyleSheet, Text, TouchableOpacity, View} from 'react-native';
-import ImagePicker from 'react-native-image-crop-picker';
-import {launchCamera} from 'react-native-image-picker';
 import {
   heightPercentageToDP as hp,
   widthPercentageToDP as wp,
 } from 'react-native-responsive-screen';
-import IonIcons from 'react-native-vector-icons/Ionicons';
-import MCIcon from 'react-native-vector-icons/MaterialCommunityIcons';
 import MaterialIcon from 'react-native-vector-icons/MaterialIcons';
 import {ImageUploadOptionsSheet} from './ImageUploadOptionsSheet';
+import {OptionContainer} from './OptionContainer';
 import {PhotosScreenImageContainer} from './PhotosScreenImageContainer';
 
 export function PhotosSection({title, category}) {
   const [error, setError] = useState(null);
   const [selectedIndices, setSelectedIndices] = useState([]);
   const [isSelectMode, setIsSelectMode] = useState(false);
-
   const refRBSheet = useRef();
+  const {dispatch, photos} = usePhotos();
+  const {data: job} = useJobData();
+  const queryClient = useQueryClient();
+  //FIXME: jump back to mutate once new end point is created for bulk deletion
+  const {isPending, mutateAsync} = useDeleteMutation();
 
-  const {dispatch, photos} = useContext(PhotosContext);
+  const {deleteType, pictures, type} = getCategoryDetails(category, photos);
 
-  const pictures =
-    category === PHOTOS_INTERIOR ? photos.interior : photos.damaged;
-
-  const type =
-    category === PHOTOS_INTERIOR ? ADD_INTERIOR_IMG : ADD_DAMAGED_IMG;
-
-  const deleteType =
-    category === PHOTOS_INTERIOR ? DELETE_INTERIOR_IMG : DELETE_DAMAGED_IMG;
-
-  async function cameraPressHandler(label) {
-    try {
-      const response = await launchCamera({
-        storageOptions: {
-          skipBackup: true,
-          path: 'images',
-        },
-      });
-      if (response.errorCode) {
-        throw new Error(`ImagePicker Error: ${response.errorMessage}`);
+  async function deleteHandler() {
+    const deletePromises = selectedIndices.map(idx => {
+      const imgId = pictures[idx]?.id;
+      if (imgId) {
+        return mutateAsync({
+          deleteUrl: API_ENDPOINTS.DELETE_PHOTO({taskId: job.task_id, imgId}),
+        });
       }
-      const newImage = {
-        label: label,
-        url: response.assets[0].uri,
-      };
+    });
 
-      dispatch({type: type, payload: newImage});
+    setError(null);
+    try {
+      await Promise.all(deletePromises);
+      onDeleteSuccess();
     } catch (err) {
-      setError('Failed to launch camera');
-    } finally {
-      refRBSheet.current.close();
+      setError(MESSAGES.ERRORS.API);
     }
   }
 
-  async function galleryPressHandler(label) {
+  async function rbSheetPressHandler(sourceType, label) {
     try {
-      const galleryImg = await ImagePicker.openPicker({
-        multiple: false,
-      });
-
-      const newImage = {
-        label: label,
-        url: galleryImg.path,
-      };
-      dispatch({type: type, payload: newImage});
+      setError(null);
+      await saveImage(sourceType, label, dispatch, type);
     } catch (err) {
-      setError('Failed to pick images from gallery');
+      setError('Failed to upload image');
     } finally {
       refRBSheet.current.close();
     }
@@ -102,11 +79,15 @@ export function PhotosSection({title, category}) {
     setSelectedIndices([]);
   }
 
-  function deleteHandler() {
-    dispatch({type: deleteType, payload: {indices: selectedIndices}});
+  function onDeleteSuccess() {
+    dispatch({
+      type: deleteType,
+      payload: {indices: selectedIndices},
+    });
+    queryClient.invalidateQueries(QUERY_KEYS.GET_JOB_DETAIL(job.job_id));
     setIsSelectMode(false);
     setSelectedIndices([]);
-    //TODO: add logic to send api request to delete
+    //FIXME:Handle toastify here
   }
 
   return (
@@ -115,20 +96,13 @@ export function PhotosSection({title, category}) {
       <View>
         <View style={styles.headingSection}>
           <Text style={styles.sectionTitle}>{title}</Text>
-          <View style={styles.iconContainer}>
-            {selectedIndices.length > 0 && (
-              <TouchableOpacity onPress={deleteHandler}>
-                <IonIcons name="trash-outline" size={24} color={COLORS.WHITE} />
-              </TouchableOpacity>
-            )}
-            <TouchableOpacity onPress={selectModeHandler}>
-              <MCIcon
-                name="checkbox-multiple-blank-outline"
-                size={24}
-                color={isSelectMode ? COLORS.BLUE : COLORS.WHITE}
-              />
-            </TouchableOpacity>
-          </View>
+          <OptionContainer
+            isPending={isPending}
+            isItemsSelected={selectedIndices.length > 0}
+            isSelectMode={isSelectMode}
+            deleteHandler={deleteHandler}
+            modeSelectHandler={selectModeHandler}
+          />
         </View>
         <ErrorMessage message={error} />
       </View>
@@ -144,9 +118,7 @@ export function PhotosSection({title, category}) {
                   }
                   isSelected={selectedIndices.includes(index)}
                   label={img.label}
-                  image={{
-                    uri: img.url,
-                  }}
+                  image={img}
                   key={index}
                   width={wp('25%')}
                   height={wp('25%')}
@@ -170,8 +142,8 @@ export function PhotosSection({title, category}) {
       {/* image options modal */}
       <ImageUploadOptionsSheet
         refRBSheet={refRBSheet}
-        cameraOnPress={cameraPressHandler}
-        galleryOnPress={galleryPressHandler}
+        cameraOnPress={rbSheetPressHandler}
+        galleryOnPress={rbSheetPressHandler}
         category={category}
       />
     </View>
@@ -204,12 +176,6 @@ const styles = StyleSheet.create({
     flexWrap: 'wrap',
     alignContent: 'center',
     gap: 10,
-  },
-  iconContainer: {
-    flexDirection: 'row',
-    gap: 15,
-    alignItems: 'center',
-    justifyContent: 'flex-end',
   },
   photosSectionAddImageBtn: {
     width: wp('25%'),

@@ -1,10 +1,13 @@
 import {COLORS, FONT_SIZE, FONTS, MID_BORDER_RADIUS} from '@constants';
+import {convertValueToLabel} from '@helpers/convertValueToLabel';
+import PropTypes from 'prop-types';
 import React from 'react';
 import {
   ImageBackground,
   StyleSheet,
   Text,
   TouchableOpacity,
+  View,
 } from 'react-native';
 import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
 
@@ -16,6 +19,10 @@ export function PhotosScreenImageContainer({
   onPressHandler,
   isSelected = false,
 }) {
+  if (image?.url?.startsWith('/')) {
+    image.url = 'https:/' + image.url;
+  }
+
   return (
     <TouchableOpacity
       onPress={onPressHandler}
@@ -24,21 +31,23 @@ export function PhotosScreenImageContainer({
         {width: width || '100%', height: height || hp('11.5%')},
         isSelected && styles.selectedImgContainer,
       ]}>
-      {image?.uri ? (
+      {image?.url ? (
         <ImageBackground
-          source={image}
+          source={{uri: image?.url}}
           resizeMode="cover"
           style={styles.imgBackground}>
-          <Text
-            style={[
-              styles.imgBackgroundText,
-              isSelected && styles.selectedImgBackgroundText,
-            ]}>
-            {label}
-          </Text>
+          <View style={styles.innerContainer}>
+            <Text
+              style={[
+                styles.imgBackgroundText,
+                isSelected && styles.selectedImgBackgroundText,
+              ]}>
+              {label}
+            </Text>
+          </View>
         </ImageBackground>
       ) : (
-        <Text style={styles.imgText}>{label}</Text>
+        <Text style={styles.imgText}>{convertValueToLabel(label)}</Text>
       )}
     </TouchableOpacity>
   );
@@ -57,10 +66,9 @@ const styles = StyleSheet.create({
     borderColor: COLORS.BLUE,
   },
   imgBackground: {
+    flex: 1,
     width: '100%',
     height: '100%',
-    alignItems: 'center',
-    justifyContent: 'flex-end',
   },
   imgText: {
     color: COLORS.WHITE,
@@ -80,4 +88,18 @@ const styles = StyleSheet.create({
   selectedImgBackgroundText: {
     backgroundColor: 'rgba(41, 133, 209, 0.5)',
   },
+  innerContainer: {
+    flexDirection: 'column',
+    flex: 1,
+    justifyContent: 'flex-end',
+  },
 });
+
+PhotosScreenImageContainer.propTypes = {
+  label: PropTypes.string,
+  image: PropTypes.object,
+  width: PropTypes.any,
+  height: PropTypes.any,
+  onPressHandler: PropTypes.func,
+  isSelected: PropTypes.bool,
+};
