@@ -109,11 +109,6 @@ export default function Timer({navigation}) {
         mutate={mutate}
         // getData={getData}
       />
-
-      {/* {!isRunning &&
-        (time.hours !== 0 || time.minutes !== 0 || time.seconds !== 0) && (
-          <NavigationButtons />
-        )} */}
     </SafeAreaView>
   );
 }

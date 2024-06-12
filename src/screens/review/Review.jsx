@@ -8,8 +8,6 @@ import {QUERY_KEYS} from '@services/queryKeys';
 import React, {useEffect, useState} from 'react';
 import {
   Alert,
-  Image,
-  ImageBackground,
   SafeAreaView,
   ScrollView,
   StyleSheet,
@@ -21,6 +19,8 @@ import {
   heightPercentageToDP as hp,
   widthPercentageToDP as wp,
 } from 'react-native-responsive-screen';
+import Ionicons from 'react-native-vector-icons/Ionicons';
+import FastImage from 'react-native-fast-image';
 
 const formatTime = value => (value < 10 ? `0${value}` : value);
 
@@ -53,6 +53,17 @@ export default function Review({route, navigation}) {
 
   const [jobTime, setJobTime] = useState('');
   const [jobNotes, setJobNotes] = useState('');
+  const [jobImages, setJobImages] = useState(jobData?.images);
+  const [showAllImages, setShowAllImages] = useState(false);
+
+  const handleShowMoreImages = () => {
+    setShowAllImages(true);
+  };
+
+  const handleShowLessImages = () => {
+    setShowAllImages(false);
+  };
+
   useEffect(() => {
     if (getData?.data?.results[0]?.notes) {
       const notesFromServer = getData?.data?.results[0]?.notes;
@@ -78,6 +89,7 @@ export default function Review({route, navigation}) {
       })
       .catch(error => console.error('Error retrieving data:', error));
   }, [getData]);
+
   const carYear = jobData?.car?.year;
   const carDetails = `${jobData?.car?.brand?.name} ${jobData?.car?.model}`;
 
@@ -132,36 +144,55 @@ export default function Review({route, navigation}) {
           {/* Photos Section */}
           <View style={styles.sectionContainer}>
             <Text style={styles.sectionTitle}>Photos</Text>
+
             <View style={styles.photosContainer}>
-              <TouchableOpacity>
-                <Image
-                  style={styles.img}
-                  source={{
-                    uri: 'https://thumbs.dreamstime.com/b/car-accident-road-30775166.jpg',
-                  }}
-                />
-              </TouchableOpacity>
-              <TouchableOpacity>
-                <Image
-                  style={styles.img}
-                  source={{
-                    uri: 'https://mileylegal.com/wp-content/uploads/2021/09/car-accident-highway-cropped-1.png',
-                  }}
-                />
-              </TouchableOpacity>
-              <TouchableOpacity>
-                <ImageBackground
-                  style={styles.img}
-                  resizeMode="cover"
-                  source={{
-                    uri: 'https://media.npr.org/assets/img/2021/06/08/20210607_184450-2e240569e1dc66bcff31f74bc88fb1d5c301686b.jpg',
-                  }}>
-                  <View style={styles.imgBackgroundOverlay}>
-                    <Text style={styles.imgsCount}>+23</Text>
-                  </View>
-                </ImageBackground>
-              </TouchableOpacity>
+              {jobImages
+                .slice(0, showAllImages ? jobImages.length : 3)
+                .map((item, index) => {
+                  if (!showAllImages && index === 2 && jobImages.length > 3) {
+                    return (
+                      <TouchableOpacity
+                        key={item.id}
+                        onPress={handleShowMoreImages}>
+                        <FastImage
+                          style={styles.img}
+                          source={{
+                            uri: item.url,
+                            priority: FastImage.priority.normal,
+                          }}
+                          resizeMode={FastImage.resizeMode.cover}>
+                          <View style={styles.imgBackgroundOverlay}>
+                            <Text style={styles.imgsCount}>
+                              +{jobImages.length - 2}
+                            </Text>
+                          </View>
+                        </FastImage>
+                      </TouchableOpacity>
+                    );
+                  }
+
+                  return (
+                    <FastImage
+                      key={item.id}
+                      style={styles.img}
+                      source={{
+                        uri: item.url,
+                        priority: FastImage.priority.normal,
+                      }}
+                      resizeMode={FastImage.resizeMode.cover}
+                    />
+                  );
+                })}
             </View>
+
+            {showAllImages && (
+              <TouchableOpacity
+                onPress={handleShowLessImages}
+                style={styles.showLessButton}>
+                <Text style={styles.showLessText}>Show Less</Text>
+                <Ionicons name="chevron-up" size={hp(2)} color={COLORS.GRAY} />
+              </TouchableOpacity>
+            )}
           </View>
 
           {/* Notes Section */}
@@ -191,12 +222,10 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.BG_BASE,
     padding: MID_SPACING,
   },
-
   sectionsContainer: {
     flex: 1,
     gap: hp('2.25%'),
   },
-
   sectionContainer: {
     gap: 10,
   },
@@ -238,12 +267,12 @@ const styles = StyleSheet.create({
     fontFamily: FONTS.BASE,
     color: COLORS.DEFAULT_BORDER,
   },
-
   photosContainer: {
     width: '100%',
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'space-between',
+    flexWrap: 'wrap',
+    gap: wp(4.25),
   },
   img: {
     width: wp(27),
@@ -261,5 +290,46 @@ const styles = StyleSheet.create({
     color: COLORS.WHITE,
     fontSize: FONT_SIZE.MEDIUM,
     fontFamily: FONTS.BASE,
+  },
+  row: {
+    justifyContent: 'space-between',
+  },
+  imageContainer: {
+    flex: 1,
+    margin: 5,
+    position: 'relative',
+  },
+  image: {
+    width: '100%',
+    height: 150,
+    borderRadius: 10,
+  },
+  overlay: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+    backgroundColor: 'rgba(0, 0, 0, 0.5)',
+    justifyContent: 'center',
+    alignItems: 'center',
+    borderRadius: 10,
+  },
+  moreText: {
+    color: 'white',
+    fontSize: 24,
+    fontWeight: 'bold',
+  },
+  showLessButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 10,
+  },
+  showLessText: {
+    color: COLORS.GRAY,
+    fontFamily: FONTS.BASE,
+    fontSize: FONT_SIZE.BASE,
+    textAlign: 'center',
   },
 });

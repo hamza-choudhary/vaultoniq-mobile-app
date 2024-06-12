@@ -44,8 +44,10 @@ instance.interceptors.response.use(
   },
 );
 
-export const performGetRequest = ({url, params = {}, cancelToken}) =>
-  instance.get(url, {params, cancelToken});
+export const performGetRequest = ({url, params = {}, cancelToken}) => {
+  console.log(`baseURL: ${process.env.API_URL}`);
+  return instance.get(url, {params, cancelToken});
+};
 
 export const performPostRequest = ({
   url,

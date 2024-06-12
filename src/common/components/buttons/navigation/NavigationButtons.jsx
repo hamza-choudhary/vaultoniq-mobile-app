@@ -50,8 +50,8 @@ const styles = StyleSheet.create({
     gap: 8,
     borderTopColor: 'gray',
     borderTopWidth: 1,
-    paddingTop: '1.5%',
-    paddingHorizontal: '5%',
+    paddingTop: '2.5%',
+    // paddingHorizontal: '5%',
     backgroundColor: COLORS.BG_BASE,
   },
   nextBtn: {

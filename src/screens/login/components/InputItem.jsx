@@ -41,7 +41,6 @@ const styles = StyleSheet.create({
     padding: '4%',
     fontFamily: FONTS.BASE,
     color: COLORS.BG_DARK,
-    textAlignVertical: 'bottom',
   },
 });
 

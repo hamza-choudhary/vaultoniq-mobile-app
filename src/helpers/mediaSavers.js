@@ -11,6 +11,7 @@ export async function saveImage(sourceType, label, dispatch, dispatchType) {
     },
     mediaType: 'photo',
     includeBase64: false,
+    quality: 0.25,
   };
 
   if (sourceType === CAMERA) {

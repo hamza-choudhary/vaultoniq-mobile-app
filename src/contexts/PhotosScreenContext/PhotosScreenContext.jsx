@@ -11,7 +11,7 @@ import {useJobData} from '@common/hooks';
 import {PHOTOS_EXTERIOR} from '@constants';
 import PropTypes from 'prop-types';
 import {useEffect, useMemo, useReducer} from 'react';
-import {PhotosContext} from '..';
+import {PhotosContext} from '@contexts';
 
 const initialState = {
   exterior: Object.fromEntries(
