@@ -26,6 +26,12 @@ export const PHOTOS_EXTERIOR = {
 export const BATCH_DEPARTMENT_REFINISH = 'Refinish';
 export const CAMERA = 'camera';
 export const GALLERY = 'gallery';
+export const PART_STATUS = {
+  BACK_ORDERED: 'back_ordered',
+  PURCHASED: 'purchased',
+  IOU: 'iou',
+  RECEIVED: 'received',
+};
 
 export const INTERIOR_LABEL_DROPDOWN = [
   {label: 'Dashboard', value: 'dashboard'},

@@ -1,4 +1,5 @@
 import {COLORS, FONT_SIZE, FONTS} from '@constants';
+import {PART_STATUS} from '@constants/general';
 import PropTypes from 'prop-types';
 import {useState} from 'react';
 import {StyleSheet, Text, TouchableOpacity, View} from 'react-native';
@@ -15,16 +16,19 @@ export function PartItem({item}) {
     oem_part: partNo,
     quantity,
     estimated_arrival_date: arrivalDate,
+    category = null,
   } = item;
 
-  let boxBackground = COLORS.YELLOW;
-  // if (category === 'cooling') {
-  //   boxBackground = COLORS.BLUE;
-  // } else if (category === 'maintenance') {
-  //   boxBackground = COLORS.RED;
-  // } else if (category === 'tools') {
-  //   boxBackground = COLORS.GREEN;
-  // }
+  let boxBackground = COLORS.BLACK;
+  if (state === PART_STATUS.RECEIVED) {
+    boxBackground = COLORS.BLUE;
+  } else if (state === PART_STATUS.IOU) {
+    boxBackground = COLORS.RED;
+  } else if (state === PART_STATUS.BACK_ORDERED) {
+    boxBackground = COLORS.GREEN;
+  } else if (state === PART_STATUS.PURCHASED) {
+    boxBackground = COLORS.YELLOW;
+  }
 
   //FIXME: add limit to name + (status | arrival data)
 
@@ -44,18 +48,25 @@ export function PartItem({item}) {
             </View>
           </View>
           {isShowDropdown && (
-            <View style={styles.content}>
-              <View style={styles.detail}>
-                <Text style={styles.textDim}>Part No.</Text>
-                <Text style={styles.textDim}>Quantity</Text>
-                <Text style={styles.textDim}>Category</Text>
+            <>
+              <View style={styles.content}>
+                <View>
+                  <Text style={styles.textDim}>Part No.</Text>
+                  <Text style={styles.textDim}>Quantity</Text>
+                  <Text style={styles.textDim}>Category</Text>
+                </View>
+                <View>
+                  <Text style={styles.text}>{partNo}</Text>
+                  <Text style={styles.text}>{quantity}</Text>
+                  <Text style={styles.text}>{category}</Text>
+                </View>
               </View>
-              <View style={styles.detail}>
-                <Text style={styles.text}>{partNo}</Text>
-                <Text style={styles.text}>{quantity}</Text>
-                <Text style={styles.text}>{''}</Text>
-              </View>
-            </View>
+              {arrivalDate && (
+                <Text style={styles.date}>
+                  Arrives <Text style={styles.text}>{arrivalDate}</Text>
+                </Text>
+              )}
+            </>
           )}
         </View>
       </TouchableOpacity>
@@ -103,14 +114,17 @@ const styles = StyleSheet.create({
   text: {
     color: COLORS.LIGHT_GREY,
     fontFamily: FONTS.BASE,
-    fontSize: FONT_SIZE.BASE,
     flexWrap: 'wrap',
     flex: 1,
   },
   textDim: {
     color: COLORS.GREY,
     fontFamily: FONTS.BASE,
-    fontSize: FONT_SIZE.BASE,
+  },
+  date: {
+    alignSelf: 'flex-end',
+    color: COLORS.GREY,
+    fontFamily: FONTS.BASE,
   },
 });
 
