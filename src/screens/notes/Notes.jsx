@@ -1,4 +1,4 @@
-import {AppButton, NavigationButtons} from '@common/components';
+import {AppButton} from '@common/components';
 import {useJobData} from '@common/hooks';
 import {COLORS, FONT_SIZE, FONTS} from '@constants';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -103,6 +103,8 @@ export default function Notes() {
       });
     }
   };
+
+  // console.log('session data on notes: ', getData?.data);
 
   return (
     <View style={styles.container}>

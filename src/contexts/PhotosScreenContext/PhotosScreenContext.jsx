@@ -12,6 +12,7 @@ import {PHOTOS_EXTERIOR} from '@constants';
 import {PhotosContext} from '@contexts';
 import PropTypes from 'prop-types';
 import {useEffect, useMemo, useReducer} from 'react';
+import {PhotosContext} from '@contexts';
 
 const initialState = {
   exterior: Object.fromEntries(
