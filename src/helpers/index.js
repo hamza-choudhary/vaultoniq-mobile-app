@@ -1,4 +1,5 @@
 export {convertValueToLabel} from './convertValueToLabel.js';
+export {findBatchJobTaskId} from './findBatchJobTaskId';
 export {getStatusIconAndColor} from './getStatusIconAndColor';
 export {handleAddImagesPress} from './handleAddImagePress';
 export {saveImage} from './mediaSavers';
