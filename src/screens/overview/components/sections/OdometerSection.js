@@ -25,8 +25,14 @@ export function OdometerSection({odometerData, setOdometerData}) {
           <View style={styles.licensePlateContentItem}>
             <Text style={styles.licensePlateContentItemLabel}>Mileage In</Text>
             <TextInput
-              value="91,308"
+              value={odometerData?.mileageIn}
               style={styles.licensePlateContentItemInput}
+              onChangeText={text =>
+                setOdometerData(prevData => ({
+                  ...prevData,
+                  mileageIn: text,
+                }))
+              }
             />
           </View>
         </View>

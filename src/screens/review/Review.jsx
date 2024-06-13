@@ -64,6 +64,51 @@ export default function Review({route, navigation}) {
     setShowAllImages(false);
   };
 
+  // const jobImages = [
+  //   {
+  //     id: 1,
+  //     url: 'https://www.libertycarz.com/_next/image/?url=%2Fimages%2Fcars-shooting-angles%2F1-front-side.jpg&w=1920&q=75',
+  //   },
+  //   {
+  //     id: 2,
+  //     url: 'https://source.roboflow.com/Rz923hNfUNW71jT3hlKSb0hPdrs2/uiAJW27uCDugi0J31zVt/original.jpg',
+  //   },
+  //   {
+  //     id: 3,
+  //     url: 'https://neural.love/cdn/ai-photostock/1eefeb58-fb4e-6842-80b8-39d7308a9653/0.jpg?Expires=1722470399&Signature=1SC8geZT~sGHJKfsA1xvySLGG0Queq8nDnSa5vHo3aobhyrNaGwMjBfgmQVc9g7IX8ZlcwBbbWkoeeIa~r7Oyp69U8XbR27JJDmihM9Y5ETWrHNXibeHIDBhavkShMQ1ApuPTBFRaIsgfMqyv0U7Kk~eopFBzNxmGTPnUs2FGlfUrSkVP8UTUf-MxqTQSRh6C3Bg8guJYt5OF1N0HIaBlJmBzq-CRZBDckEvEhN2-AGy~qETp25HratiLNhYY3IhsOkfsJ3wXUVLy5RALeTycTIOVGygW8a3OthZKV6q88udaFJymuljm9hiE3-zz5sJcg7DxA0PovZ-pOFCJwrCAQ__&Key-Pair-Id=K2RFTOXRBNSROX',
+  //   },
+  //   {
+  //     id: 4,
+  //     url: 'https://neural.love/cdn/ai-photostock/1eefe727-f13e-6daa-bd4c-8f3767589bdb/0.jpg?Expires=1722470399&Signature=G-8I7RMMRSuTIM4GT3P7fuGpfPe2ZAPKGF-SfSVSInPtFq79PlcULRbxIslvSl8IcxnW6o8Wc4Txg2ZsteDzA1kB2IZOl4~GXO5W4VO04041caCLxpccQc3U5u~fVdBvRQkeTDxCC9erv16EcpGZX4~REGnxU~yzJcEy7atUkhetyj-c2SfyNFugILCUddUOtZv413TV9zqLkJsxFAHlprPt9IVuFf5S~oYWsv4CKpXp~Evbr5P7KT06perUMLm5ld3bKxQbfAMlj9J6eX7A1MirizunuGEHS844-zS0IPeLeFc17vw1JmjusDueF2jJA7j9cO394K24n3gLeJ7BVg__&Key-Pair-Id=K2RFTOXRBNSROX',
+  //   },
+  //   {
+  //     id: 5,
+  //     url: 'https://farm4.staticflickr.com/3816/12593463593_9ef498bcc7_b.jpg',
+  //   },
+  //   {
+  //     id: 6,
+  //     url: 'https://thumbs.dreamstime.com/b/car-accident-road-30775166.jpg',
+  //   },
+  //   {
+  //     id: 7,
+  //     url: 'https://mileylegal.com/wp-content/uploads/2021/09/car-accident-highway-cropped-1.png',
+  //   },
+  //   {
+  //     id: 8,
+  //     url: 'https://media.npr.org/assets/img/2021/06/08/20210607_184450-2e240569e1dc66bcff31f74bc88fb1d5c301686b.jpg',
+  //   },
+  //   {
+  //     id: 9,
+  //     url: 'https://www.supercars.com/_next/image?url=https%3A%2F%2Fimages.ctfassets.net%2Fxd502h20t7lh%2F5blO0ewd79dwZpx5le4IRi%2F9b7da960dca632c722d9d39d1a26624e%2FEV-12-21-MH7_5618-Edit.jpeg&w=3840&q=100',
+  //   },
+  //   {
+  //     id: 10,
+  //     url: 'https://go_service.aieasypic.com/?url=https%3A%2F%2Fimage.civitai.com%2FxG1nkqKTMzGDvpLrqFT7WA%2Ff3eb775c-fdec-4822-a514-ec4f60c64310%2Fwidth%3D600%2F930826.jpeg&type=jpeg&width=512&quality=80',
+  //   },
+  // ];
+
+  console.log('jobImages: ', jobImages);
+
   useEffect(() => {
     if (getData?.data?.results[0]?.notes) {
       const notesFromServer = getData?.data?.results[0]?.notes;

@@ -7,13 +7,29 @@ import {widthPercentageToDP as wp} from 'react-native-responsive-screen';
 import {ImageContainer} from '../ImageContainer';
 import {VehicleConditionInputItem} from '../VehicleConditionInputItem';
 import {VehicleConditionsWrapper} from '../VehicleConditionsWrapper';
+import {saveImage} from '@helpers/mediaSavers';
+import {CAMERA} from '@constants/general';
+import {API_ENDPOINTS} from '@services/apiEndPoints';
 
-export function LicensePlateSection({licensePlateData, setLicensePlateData}) {
+export function LicensePlateSection({
+  licensePlateData,
+  setLicensePlateData,
+  mutate,
+}) {
   const [date, setDate] = useState(new Date());
-  const [formattedDate, setFormattedDate] = useState('');
+  const [formattedDate, setFormattedDate] = useState(
+    licensePlateData?.expiryDate,
+  );
   const [open, setOpen] = useState(false);
 
   const refRBSheet = useRef();
+
+  const handleChange = (text, name) => {
+    setLicensePlateData(prevData => ({
+      ...prevData,
+      [name]: text,
+    }));
+  };
 
   return (
     <VehicleConditionsWrapper headerTitle={'License Plate'}>
@@ -26,9 +42,16 @@ export function LicensePlateSection({licensePlateData, setLicensePlateData}) {
         <View style={styles.licensePlateContentContainer}>
           <VehicleConditionInputItem
             label={'License Number'}
-            value={'7RUD665'}
+            value={licensePlateData?.licenseNumber}
+            handleChange={handleChange}
+            name={'licenseNumber'}
           />
-          <VehicleConditionInputItem label={'State'} value={'CA'} />
+          <VehicleConditionInputItem
+            label={'State'}
+            value={licensePlateData?.state}
+            handleChange={handleChange}
+            name={'state'}
+          />
           <VehicleConditionInputItem
             label={'Expires'}
             value={formattedDate}
@@ -43,13 +66,18 @@ export function LicensePlateSection({licensePlateData, setLicensePlateData}) {
             date={date}
             onConfirm={date => {
               setOpen(false);
-              const formattedDate = date.toLocaleDateString('en-US', {
-                month: '2-digit',
-                year: 'numeric',
-              });
-              console.log(formattedDate);
+              const year = date.getFullYear();
+              const month = ('0' + (date.getMonth() + 1)).slice(-2); // Adding 1 because getMonth() returns 0-based month
+              const day = ('0' + date.getDate()).slice(-2);
+
+              const formattedDate = `${year}-${month}-${day}`;
+
               setDate(date);
               setFormattedDate(formattedDate);
+              setLicensePlateData(prevData => ({
+                ...prevData,
+                expiryDate: formattedDate,
+              }));
             }}
             onCancel={() => {
               setOpen(false);
@@ -61,7 +89,29 @@ export function LicensePlateSection({licensePlateData, setLicensePlateData}) {
       <ImageUploadSheet
         refRBSheet={refRBSheet}
         cameraOnPress={() =>
-          handleAddImagesPress('camera', setLicensePlateData, refRBSheet)
+          // handleAddImagesPress('camera', setLicensePlateData, refRBSheet)
+          saveImage(CAMERA, 'intake-license-plate', ({payload}) => {
+            console.log('license plate image paylaod: ', payload);
+            const photoUri = payload.url;
+
+            const uri =
+              Platform.OS === 'android'
+                ? photoUri
+                : photoUri.replace('file://', '');
+            const formData = new FormData();
+
+            formData.append('photos', {
+              uri: uri,
+              type: 'image/jpeg',
+              name: `${payload.label}.jpg`,
+            });
+            formData.append('labels', payload.label);
+            formData.append('part_labels', payload.label);
+
+            mutate({
+              payload: formData,
+            });
+          })
         }
         galleryOnPress={() =>
           handleAddImagesPress('gallery', setLicensePlateData, refRBSheet)

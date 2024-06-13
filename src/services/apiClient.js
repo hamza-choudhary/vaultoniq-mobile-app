@@ -58,6 +58,8 @@ export const performPostRequest = ({
     params,
   };
 
+  console.log('post url: ', url);
+
   return instance.post(url, payload, options);
 };
 

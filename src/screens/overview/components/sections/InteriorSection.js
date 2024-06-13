@@ -1,6 +1,6 @@
 import {ImageUploadSheet} from '@common/components';
 import {handleAddImagesPress} from '@helpers';
-import React, {useRef, useState} from 'react';
+import React, {useEffect, useRef, useState} from 'react';
 import {StyleSheet, View} from 'react-native';
 import DatePicker from 'react-native-date-picker';
 import {widthPercentageToDP as wp} from 'react-native-responsive-screen';
@@ -11,9 +11,21 @@ import {VehicleConditionsWrapper} from '../VehicleConditionsWrapper';
 export function InteriorSection({interiorData, setInteriorData}) {
   const [date, setDate] = useState(new Date());
   const [formattedDate, setFormattedDate] = useState('');
+
+  useEffect(() => {
+    setFormattedDate(interiorData.productionDate);
+  }, [interiorData]);
+
   const [open, setOpen] = useState(false);
 
   const refRBSheet = useRef();
+
+  const handleChange = (text, name) => {
+    setInteriorData(prevData => ({
+      ...prevData,
+      [name]: text,
+    }));
+  };
 
   return (
     <VehicleConditionsWrapper headerTitle={'Interior'}>
@@ -24,7 +36,12 @@ export function InteriorSection({interiorData, setInteriorData}) {
         />
 
         <View style={styles.licensePlateContentContainer}>
-          <VehicleConditionInputItem label={'Color'} value={'Black'} />
+          <VehicleConditionInputItem
+            label={'Color'}
+            value={interiorData?.color}
+            handleChange={handleChange}
+            name={'color'}
+          />
           <VehicleConditionInputItem
             label={'Production Date'}
             value={formattedDate}
@@ -39,13 +56,18 @@ export function InteriorSection({interiorData, setInteriorData}) {
             date={date}
             onConfirm={date => {
               setOpen(false);
-              const formattedDate = date.toLocaleDateString('en-US', {
-                month: '2-digit',
-                year: 'numeric',
-              });
-              console.log(formattedDate);
+              const year = date.getFullYear();
+              const month = ('0' + (date.getMonth() + 1)).slice(-2); // Adding 1 because getMonth() returns 0-based month
+              const day = ('0' + date.getDate()).slice(-2);
+
+              const formattedDate = `${year}-${month}-${day}`;
+
               setDate(date);
               setFormattedDate(formattedDate);
+              setInteriorData(prevData => ({
+                ...prevData,
+                productionDate: formattedDate,
+              }));
             }}
             onCancel={() => {
               setOpen(false);

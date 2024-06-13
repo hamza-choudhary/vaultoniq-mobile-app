@@ -27,6 +27,8 @@ export default function Overview({route}) {
     <Entypo name="circle-with-plus" color={COLORS.WHITE} size={30} />
   );
 
+  // console.log('jobDetails: ', jobDetails);
+
   if (isError) {
     return (
       <SafeAreaView style={styles.container}>
@@ -68,7 +70,10 @@ export default function Overview({route}) {
             />
           </View>
         </View>
-        <VehicleConditions />
+        <VehicleConditions
+          jobId={jobDetails?.job_id}
+          taskId={jobDetails?.task_id}
+        />
       </ScrollView>
       <LoadingSpinner isLoading={isLoading} />
     </SafeAreaView>

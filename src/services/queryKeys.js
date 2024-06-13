@@ -5,4 +5,5 @@ export const QUERY_KEYS = {
   GET_BATCH_TOP_TABS: 'batchJobTopTabsKey',
   GET_TECH_PAYMENTS: 'getTechPaymentsKey',
   GET_WORK_SESSION: task_id => `workSessionKey-${task_id}`,
+  GET_JOB_INTAKES: job_id => `jobIntakesKey-${job_id}`,
 };

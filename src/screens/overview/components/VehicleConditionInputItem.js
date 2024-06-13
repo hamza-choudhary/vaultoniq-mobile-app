@@ -10,12 +10,23 @@ import {
 import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 
-export function VehicleConditionInputItem({label, value, isDateItem, setOpen}) {
+export function VehicleConditionInputItem({
+  label,
+  value,
+  isDateItem,
+  setOpen,
+  handleChange,
+  name,
+}) {
   return (
     <View style={styles.licensePlateContentItem}>
       <Text style={styles.licensePlateContentItemLabel}>{label}</Text>
       {!isDateItem && (
-        <TextInput value={value} style={styles.licensePlateContentItemInput} />
+        <TextInput
+          value={value}
+          onChangeText={text => handleChange(text, name)}
+          style={styles.licensePlateContentItemInput}
+        />
       )}
       {isDateItem && (
         <View style={styles.licensePlateContentItemDateContainer}>

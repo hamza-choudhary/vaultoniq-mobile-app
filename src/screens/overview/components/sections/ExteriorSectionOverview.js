@@ -9,6 +9,14 @@ import {VehicleConditionsWrapper} from '../VehicleConditionsWrapper';
 
 export function ExteriorSectionOverview({exteriorData, setExteriorData}) {
   const refRBSheet = useRef();
+
+  const handleChange = (text, name) => {
+    setExteriorData(prevData => ({
+      ...prevData,
+      [name]: text,
+    }));
+  };
+
   return (
     <VehicleConditionsWrapper headerTitle={'Exterior'}>
       <View style={styles.licensePlateContainer}>
@@ -18,9 +26,24 @@ export function ExteriorSectionOverview({exteriorData, setExteriorData}) {
         />
 
         <View style={styles.licensePlateContentContainer}>
-          <VehicleConditionInputItem label={'Color'} value={'Grey'} />
-          <VehicleConditionInputItem label={'Paint Code'} value={'PAU'} />
-          <VehicleConditionInputItem label={'Trim Code'} value={'DLXL'} />
+          <VehicleConditionInputItem
+            label={'Color'}
+            value={exteriorData?.color}
+            handleChange={handleChange}
+            name={'color'}
+          />
+          <VehicleConditionInputItem
+            label={'Paint Code'}
+            value={exteriorData?.paintCode}
+            handleChange={handleChange}
+            name={'paintCode'}
+          />
+          <VehicleConditionInputItem
+            label={'Trim Code'}
+            value={exteriorData?.trimCode}
+            handleChange={handleChange}
+            name={'trimCode'}
+          />
         </View>
       </View>
 
