@@ -20,7 +20,7 @@ import {QUERY_KEYS} from '@services/queryKeys';
 import {API_ENDPOINTS} from '@services/apiEndPoints';
 import {AppButton, ErrorContainer, LoadingSpinner} from '@common/components';
 
-export function VehicleConditions({jobId, taskId}) {
+export function VehicleConditions({jobId, taskId, isParentLoading}) {
   const [driveStatus, setDriveStatus] = useState('');
   const [condition, setCondition] = useState(0);
   const [fuel, setFuel] = useState(0);
@@ -46,30 +46,30 @@ export function VehicleConditions({jobId, taskId}) {
     mileageIn: '',
   });
 
-  const {
-    data: getData,
-    isLoading,
-    isError: isGetError,
-    error,
-  } = useGetQuery(
-    QUERY_KEYS.GET_JOB_INTAKES(jobId),
-    API_ENDPOINTS.GET_JOB_INTAKES(jobId),
-  );
+  // const {
+  //   data: getData,
+  //   isLoading,
+  //   isError: isGetError,
+  //   error,
+  // } = useGetQuery(
+  //   QUERY_KEYS.GET_JOB_INTAKES(jobId),
+  //   API_ENDPOINTS.GET_JOB_INTAKES(jobId),
+  // );
+  // const intakeId = getData?.data?.results[0]?.id;
 
-  const intakeId = getData?.data?.results[0]?.id;
-
-  const {
-    mutate: putMutate,
-    data: putData,
-    isPending: putIsPending,
-    isError: isPutError,
-  } = usePutMutation(
-    API_ENDPOINTS.UPDATE_JOB_INTAKE(jobId, intakeId),
-    ({data}) => {
-      //on success
-      Alert.alert('Intake data saved');
-    },
-  );
+  // const {
+  //   mutate: putMutate,
+  //   data: putData,
+  //   isPending: putIsPending,
+  //   isError: isPutError,
+  //   error: putError,
+  // } = usePutMutation(
+  //   API_ENDPOINTS.UPDATE_JOB_INTAKE(jobId, intakeId),
+  //   ({data}) => {
+  //     //on success
+  //     Alert.alert('Intake data saved');
+  //   },
+  // );
 
   const {
     mutate: postMutate,
@@ -82,7 +82,7 @@ export function VehicleConditions({jobId, taskId}) {
     data => {
       //post on success
       Alert.alert('image uploaded');
-      console.log('postMutationData: ', data);
+      // console.log('postMutationData: ', data);
     },
     error => {
       console.log('postMutationError: ', error);
@@ -92,10 +92,10 @@ export function VehicleConditions({jobId, taskId}) {
     },
   );
 
-  // console.log('postData: ', postData);
-  // console.log('isPostError: ', isPostError);
-  // console.log('postIsPending: ', postIsPending);
-  // console.log('postError: ', postError);
+  // console.log('putData: ', putData);
+  // console.log('isputError: ', isPutError);
+  // console.log('putIsPending: ', putIsPending);
+  // console.log('putError: ', putError);
 
   // console.log('getData: ', getData?.data);
   // console.log('isLoading: ', isLoading);
@@ -104,72 +104,91 @@ export function VehicleConditions({jobId, taskId}) {
 
   // console.log('odometerData in parent: ', odometerData);
 
-  useEffect(() => {
-    const intakeData = getData?.data?.results[0];
-    const driveStatusData = intakeData?.drive_status;
-    const conditionData = intakeData?.condition;
-    const feulData = intakeData?.fuel_reserve;
-    const licensePlateData = {
-      imageUrl: '',
-      licenseNumber: intakeData?.license_plate,
-      state: intakeData?.license_state,
-      expiryDate: intakeData?.license_expiry,
-    };
-    const exteriorData = {
-      imageUrl: '',
-      color: intakeData?.exterior_color,
-      paintCode: intakeData?.exterior_paint_code,
-      trimCode: intakeData?.exterior_trim_code,
-    };
-    const interiorData = {
-      imageUrl: '',
-      color: intakeData?.interior_color,
-      productionDate: intakeData?.interior_prod_date,
-    };
-    const odometerData = {
-      imageUrl: '',
-      mileageIn: intakeData?.odometer_mileage,
-    };
-    if (driveStatusData) setDriveStatus(driveStatusData);
-    if (conditionData) setCondition(conditionData);
-    if (feulData) setFuel(feulData);
-    if (licensePlateData) setLicensePlateData(licensePlateData);
-    if (exteriorData) setExteriorData(exteriorData);
-    if (interiorData) setInteriorData(interiorData);
-    if (odometerData) setOdometerData(odometerData);
-  }, [getData]);
+  // useEffect(() => {
+  //   const intakeData = getData?.data?.results[0];
+  //   const driveStatusData = intakeData?.drive_status;
+  //   const conditionData = intakeData?.condition;
+  //   const feulData = intakeData?.fuel_reserve;
+  //   const licensePlateData = {
+  //     imageUrl: '',
+  //     licenseNumber: intakeData?.license_plate,
+  //     state: intakeData?.license_state,
+  //     expiryDate: intakeData?.license_expiry,
+  //   };
+  //   const exteriorData = {
+  //     imageUrl: '',
+  //     color: intakeData?.exterior_color,
+  //     paintCode: intakeData?.exterior_paint_code,
+  //     trimCode: intakeData?.exterior_trim_code,
+  //   };
+  //   const interiorData = {
+  //     imageUrl: '',
+  //     color: intakeData?.interior_color,
+  //     productionDate: intakeData?.interior_prod_date,
+  //   };
+  //   const odometerData = {
+  //     imageUrl: '',
+  //     mileageIn: intakeData?.odometer_mileage,
+  //   };
+  //   if (driveStatusData) setDriveStatus(driveStatusData);
+  //   if (conditionData) setCondition(conditionData);
+  //   if (feulData) setFuel(feulData);
+  //   if (licensePlateData) setLicensePlateData(licensePlateData);
+  //   if (exteriorData) setExteriorData(exteriorData);
+  //   if (interiorData) setInteriorData(interiorData);
+  //   if (odometerData) setOdometerData(odometerData);
+  // }, [getData]);
 
   const handleSaveIntake = () => {
+    const formData = new FormData();
+    formData.append('condition', condition);
+    formData.append('drive_status', driveStatus);
+    formData.append('exterior_color', exteriorData.color);
+    formData.append('exterior_paint_code', exteriorData.paintCode);
+    formData.append('exterior_trim_code', exteriorData.trimCode);
+    formData.append('fuel_reserve', fuel);
+    formData.append('interior_color', interiorData.color);
+    formData.append('interior_prod_date', interiorData.productionDate);
+    formData.append('license_expiry', licensePlateData.expiryDate);
+    formData.append('license_plate', licensePlateData.licenseNumber);
+    formData.append('license_state', licensePlateData.state);
+    formData.append('odometer_mileage', odometerData.mileageIn);
+
+    // const damaged_areas = getData?.data?.results[0]?.damaged_areas;
+
+    // damaged_areas.forEach((item, index) => {
+    //   damaged_areas.forEach((item, index) => {
+    //     formData.append(`damaged_areas[${index}][id]`, item.id);
+    //     formData.append(`damaged_areas[${index}][area_no]`, item.area_no);
+    //     formData.append(`damaged_areas[${index}][name]`, item.name);
+    //   });
+    // });
+
     // save intake
-    putMutate({
-      payload: {
-        condition: condition,
-        drive_status: driveStatus,
-        exterior_color: exteriorData.color,
-        exterior_paint_code: exteriorData.paintCode,
-        exterior_trim_code: exteriorData.trimCode,
-        fuel_reserve: fuel,
-        interior_color: interiorData.color,
-        interior_prod_date: interiorData.productionDate,
-        license_expiry: licensePlateData.expiryDate,
-        license_plate: licensePlateData.licenseNumber,
-        license_state: licensePlateData.state,
-        odometer_mileage: odometerData.mileageIn,
-      },
-    });
+    // putMutate({
+    //   payload: formData,
+    // });
   };
 
-  if (isGetError) {
-    return <ErrorContainer />;
-  }
+  // if (isGetError) {
+  //   return <ErrorContainer />;
+  // }
 
-  if (isLoading) {
-    return <LoadingSpinner isLoading={true} hasBackground={true} />;
-  }
+  // if (isLoading) {
+  //   return (
+  //     <LoadingSpinner
+  //       isLoading={isParentLoading ? isParentLoading : true}
+  //       hasBackground={true}
+  //     />
+  //   );
+  // }
 
   return (
     <View style={styles.container}>
       <ScrollView showsVerticalScrollIndicator={false}>
+        {/* loading for image upload */}
+        <LoadingSpinner isLoading={postIsPending} />
+        {/* <SelectDamagedArea data={getData?.data?.results[0]?.damaged_areas} /> */}
         <SelectDamagedArea />
 
         <DriveStatusSection
@@ -185,21 +204,24 @@ export function VehicleConditions({jobId, taskId}) {
         <ExteriorSectionOverview
           exteriorData={exteriorData}
           setExteriorData={setExteriorData}
+          mutate={postMutate}
         />
         <InteriorSection
           interiorData={interiorData}
           setInteriorData={setInteriorData}
+          mutate={postMutate}
         />
         <OdometerSection
           odometerData={odometerData}
           setOdometerData={setOdometerData}
+          mutate={postMutate}
         />
         <FuelSection fuel={fuel} setFuel={setFuel} />
 
         <AppButton
           btnText={'Save data'}
           onPress={handleSaveIntake}
-          isLoading={putIsPending}
+          // isLoading={putIsPending}
         />
       </ScrollView>
     </View>

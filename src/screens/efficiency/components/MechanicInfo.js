@@ -41,6 +41,7 @@ export default function MechanicInfo() {
             {label: 'Smithfield', value: 'smithfield'},
             {label: 'Mexico', value: 'mexico'},
           ]}
+          changeHandler={() => {}}
         />
         <View style={styles.dropdownSpacing}></View>
       </View>

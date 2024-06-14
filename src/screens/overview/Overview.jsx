@@ -73,9 +73,10 @@ export default function Overview({route}) {
         <VehicleConditions
           jobId={jobDetails?.job_id}
           taskId={jobDetails?.task_id}
+          isParentLoading={isLoading}
         />
       </ScrollView>
-      <LoadingSpinner isLoading={isLoading} />
+      {/* <LoadingSpinner isLoading={isLoading} /> */}
     </SafeAreaView>
   );
 }

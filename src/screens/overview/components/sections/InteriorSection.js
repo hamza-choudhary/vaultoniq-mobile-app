@@ -7,8 +7,11 @@ import {widthPercentageToDP as wp} from 'react-native-responsive-screen';
 import {ImageContainer} from '../ImageContainer';
 import {VehicleConditionInputItem} from '../VehicleConditionInputItem';
 import {VehicleConditionsWrapper} from '../VehicleConditionsWrapper';
+import {saveImage} from '@helpers/mediaSavers';
+import {CAMERA} from '@constants/general';
+import {uploadIntakeImage} from '@helpers/intakeImageUploader';
 
-export function InteriorSection({interiorData, setInteriorData}) {
+export function InteriorSection({interiorData, setInteriorData, mutate}) {
   const [date, setDate] = useState(new Date());
   const [formattedDate, setFormattedDate] = useState('');
 
@@ -79,6 +82,12 @@ export function InteriorSection({interiorData, setInteriorData}) {
       <ImageUploadSheet
         refRBSheet={refRBSheet}
         cameraOnPress={() =>
+          // uploadIntakeImage(
+          //   'intake-interior',
+          //   refRBSheet,
+          //   mutate,
+          //   setInteriorData,
+          // )
           handleAddImagesPress('camera', setInteriorData, refRBSheet)
         }
         galleryOnPress={() =>

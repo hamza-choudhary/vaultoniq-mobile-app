@@ -9,8 +9,11 @@ import {
 } from 'react-native-responsive-screen';
 import {ImageContainer} from '../ImageContainer';
 import {VehicleConditionsWrapper} from '../VehicleConditionsWrapper';
+import {saveImage} from '@helpers/mediaSavers';
+import {CAMERA} from '@constants/general';
+import {uploadIntakeImage} from '@helpers/intakeImageUploader';
 
-export function OdometerSection({odometerData, setOdometerData}) {
+export function OdometerSection({odometerData, setOdometerData, mutate}) {
   const refRBSheet = useRef();
 
   return (
@@ -41,6 +44,12 @@ export function OdometerSection({odometerData, setOdometerData}) {
       <ImageUploadSheet
         refRBSheet={refRBSheet}
         cameraOnPress={() =>
+          // uploadIntakeImage(
+          //   'intake-odometer',
+          //   refRBSheet,
+          //   mutate,
+          //   setOdometerData,
+          // )
           handleAddImagesPress('camera', setOdometerData, refRBSheet)
         }
         galleryOnPress={() =>

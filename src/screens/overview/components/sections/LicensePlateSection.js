@@ -10,6 +10,7 @@ import {VehicleConditionsWrapper} from '../VehicleConditionsWrapper';
 import {saveImage} from '@helpers/mediaSavers';
 import {CAMERA} from '@constants/general';
 import {API_ENDPOINTS} from '@services/apiEndPoints';
+import {uploadIntakeImage} from '@helpers/intakeImageUploader';
 
 export function LicensePlateSection({
   licensePlateData,
@@ -89,29 +90,13 @@ export function LicensePlateSection({
       <ImageUploadSheet
         refRBSheet={refRBSheet}
         cameraOnPress={() =>
-          // handleAddImagesPress('camera', setLicensePlateData, refRBSheet)
-          saveImage(CAMERA, 'intake-license-plate', ({payload}) => {
-            console.log('license plate image paylaod: ', payload);
-            const photoUri = payload.url;
-
-            const uri =
-              Platform.OS === 'android'
-                ? photoUri
-                : photoUri.replace('file://', '');
-            const formData = new FormData();
-
-            formData.append('photos', {
-              uri: uri,
-              type: 'image/jpeg',
-              name: `${payload.label}.jpg`,
-            });
-            formData.append('labels', payload.label);
-            formData.append('part_labels', payload.label);
-
-            mutate({
-              payload: formData,
-            });
-          })
+          // uploadIntakeImage(
+          //   'intake-license-plate',
+          //   refRBSheet,
+          //   mutate,
+          //   setLicensePlateData,
+          // )
+          handleAddImagesPress('camera', setLicensePlateData, refRBSheet)
         }
         galleryOnPress={() =>
           handleAddImagesPress('gallery', setLicensePlateData, refRBSheet)

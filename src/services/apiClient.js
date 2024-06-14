@@ -44,8 +44,10 @@ instance.interceptors.response.use(
   },
 );
 
-export const performGetRequest = ({url, params = {}, cancelToken}) =>
-  instance.get(url, {params, cancelToken});
+export const performGetRequest = ({url, params = {}, cancelToken}) => {
+  console.log(`${process.env.API_URL}${url}`);
+  return instance.get(url, {params, cancelToken});
+};
 
 export const performPostRequest = ({
   url,
@@ -63,8 +65,10 @@ export const performPostRequest = ({
   return instance.post(url, payload, options);
 };
 
-export const performPutRequest = ({url, payload = {}, params = {}}) =>
-  instance.put(url, payload, {params});
+export const performPutRequest = ({url, payload = {}, params = {}}) => {
+  console.log(`${process.env.API_URL}${url}`);
+  return instance.put(url, payload, {params});
+};
 
 export const performPatchRequest = ({url, payload = {}, params = {}}) =>
   instance.patch(url, payload, {params});

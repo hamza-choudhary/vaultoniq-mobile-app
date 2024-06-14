@@ -6,8 +6,13 @@ import {widthPercentageToDP as wp} from 'react-native-responsive-screen';
 import {ImageContainer} from '../ImageContainer';
 import {VehicleConditionInputItem} from '../VehicleConditionInputItem';
 import {VehicleConditionsWrapper} from '../VehicleConditionsWrapper';
+import {uploadIntakeImage} from '@helpers/intakeImageUploader';
 
-export function ExteriorSectionOverview({exteriorData, setExteriorData}) {
+export function ExteriorSectionOverview({
+  exteriorData,
+  setExteriorData,
+  mutate,
+}) {
   const refRBSheet = useRef();
 
   const handleChange = (text, name) => {
@@ -50,6 +55,12 @@ export function ExteriorSectionOverview({exteriorData, setExteriorData}) {
       <ImageUploadSheet
         refRBSheet={refRBSheet}
         cameraOnPress={() =>
+          // uploadIntakeImage(
+          //   'intake-exterior',
+          //   refRBSheet,
+          //   mutate,
+          //   setExteriorData,
+          // )
           handleAddImagesPress('camera', setExteriorData, refRBSheet)
         }
         galleryOnPress={() =>
