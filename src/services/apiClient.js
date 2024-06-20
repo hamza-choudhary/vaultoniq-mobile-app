@@ -65,9 +65,18 @@ export const performPostRequest = ({
   return instance.post(url, payload, options);
 };
 
-export const performPutRequest = ({url, payload = {}, params = {}}) => {
+export const performPutRequest = ({
+  url,
+  payload = {},
+  params = {},
+  headers = {},
+}) => {
   console.log(`${process.env.API_URL}${url}`);
-  return instance.put(url, payload, {params});
+  const options = {
+    headers,
+    params,
+  };
+  return instance.put(url, payload, options);
 };
 
 export const performPatchRequest = ({url, payload = {}, params = {}}) =>

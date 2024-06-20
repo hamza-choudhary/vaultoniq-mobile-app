@@ -81,14 +81,15 @@ export function InteriorSection({interiorData, setInteriorData, mutate}) {
 
       <ImageUploadSheet
         refRBSheet={refRBSheet}
-        cameraOnPress={() =>
-          // uploadIntakeImage(
-          //   'intake-interior',
-          //   refRBSheet,
-          //   mutate,
-          //   setInteriorData,
-          // )
-          handleAddImagesPress('camera', setInteriorData, refRBSheet)
+        cameraOnPress={
+          () =>
+            uploadIntakeImage(
+              'intake-interior',
+              refRBSheet,
+              mutate,
+              setInteriorData,
+            )
+          // handleAddImagesPress('camera', setInteriorData, refRBSheet)
         }
         galleryOnPress={() =>
           handleAddImagesPress('gallery', setInteriorData, refRBSheet)

@@ -43,14 +43,15 @@ export function OdometerSection({odometerData, setOdometerData, mutate}) {
 
       <ImageUploadSheet
         refRBSheet={refRBSheet}
-        cameraOnPress={() =>
-          // uploadIntakeImage(
-          //   'intake-odometer',
-          //   refRBSheet,
-          //   mutate,
-          //   setOdometerData,
-          // )
-          handleAddImagesPress('camera', setOdometerData, refRBSheet)
+        cameraOnPress={
+          () =>
+            uploadIntakeImage(
+              'intake-odometer',
+              refRBSheet,
+              mutate,
+              setOdometerData,
+            )
+          // handleAddImagesPress('camera', setOdometerData, refRBSheet)
         }
         galleryOnPress={() =>
           handleAddImagesPress('gallery', setOdometerData, refRBSheet)

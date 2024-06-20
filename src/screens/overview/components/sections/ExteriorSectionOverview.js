@@ -54,14 +54,15 @@ export function ExteriorSectionOverview({
 
       <ImageUploadSheet
         refRBSheet={refRBSheet}
-        cameraOnPress={() =>
-          // uploadIntakeImage(
-          //   'intake-exterior',
-          //   refRBSheet,
-          //   mutate,
-          //   setExteriorData,
-          // )
-          handleAddImagesPress('camera', setExteriorData, refRBSheet)
+        cameraOnPress={
+          () =>
+            uploadIntakeImage(
+              'intake-exterior',
+              refRBSheet,
+              mutate,
+              setExteriorData,
+            )
+          // handleAddImagesPress('camera', setExteriorData, refRBSheet)
         }
         galleryOnPress={() =>
           handleAddImagesPress('gallery', setExteriorData, refRBSheet)

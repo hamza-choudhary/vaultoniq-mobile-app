@@ -89,14 +89,15 @@ export function LicensePlateSection({
 
       <ImageUploadSheet
         refRBSheet={refRBSheet}
-        cameraOnPress={() =>
-          // uploadIntakeImage(
-          //   'intake-license-plate',
-          //   refRBSheet,
-          //   mutate,
-          //   setLicensePlateData,
-          // )
-          handleAddImagesPress('camera', setLicensePlateData, refRBSheet)
+        cameraOnPress={
+          () =>
+            uploadIntakeImage(
+              'intake-license-plate',
+              refRBSheet,
+              mutate,
+              setLicensePlateData,
+            )
+          // handleAddImagesPress('camera', setLicensePlateData, refRBSheet)
         }
         galleryOnPress={() =>
           handleAddImagesPress('gallery', setLicensePlateData, refRBSheet)
