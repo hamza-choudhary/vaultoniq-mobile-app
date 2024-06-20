@@ -11,11 +11,16 @@ import {saveImage} from '@helpers/mediaSavers';
 import {CAMERA, GALLERY} from '@constants/general';
 import {API_ENDPOINTS} from '@services/apiEndPoints';
 import {uploadIntakeImage} from '@helpers/intakeImageUploader';
+import {useDeleteMutation} from '@services/networkRequestService';
 
 export function LicensePlateSection({
   licensePlateData,
   setLicensePlateData,
   mutate,
+  images,
+  deleteMutate,
+  deleteOnSucess,
+  taskId,
 }) {
   const [date, setDate] = useState(new Date());
   const [formattedDate, setFormattedDate] = useState(
@@ -25,11 +30,57 @@ export function LicensePlateSection({
 
   const refRBSheet = useRef();
 
+  // const {
+  //   data: deleteData,
+  //   isPending: deleteIsPending,
+  //   mutate: deleteMutate,
+  //   isError: isDeleteError,
+  //   error: deleteError,
+  // } = useDeleteMutation(() => {
+  //   // on success
+  // });
+
   const handleChange = (text, name) => {
     setLicensePlateData(prevData => ({
       ...prevData,
       [name]: text,
     }));
+  };
+
+  const handleImagePress = variant => {
+    let mediaType;
+    if (variant === 'camera') {
+      mediaType = CAMERA;
+    } else if (variant === 'gallery') {
+      mediaType = GALLERY;
+    }
+    // check if dupliacte image with label already exits
+    const existingImage = images.find(
+      image => image.label === 'intake-license-plate',
+    );
+
+    if (existingImage) {
+      deleteOnSucess(
+        uploadIntakeImage,
+        mediaType,
+        'intake-license-plate',
+        refRBSheet,
+        mutate,
+        setLicensePlateData,
+      );
+
+      deleteMutate({
+        deleteUrl: `/tasks/${taskId}/media/${existingImage.id}/`,
+      });
+    }
+
+    uploadIntakeImage(
+      mediaType,
+      'intake-license-plate',
+      refRBSheet,
+      mutate,
+      setLicensePlateData,
+    );
   };
 
   return (
@@ -89,27 +140,8 @@ export function LicensePlateSection({
 
       <ImageUploadSheet
         refRBSheet={refRBSheet}
-        cameraOnPress={
-          () =>
-            uploadIntakeImage(
-              CAMERA,
-              'intake-license-plate',
-              refRBSheet,
-              mutate,
-              setLicensePlateData,
-            )
-          // handleAddImagesPress('camera', setLicensePlateData, refRBSheet)
-        }
-        galleryOnPress={() =>
-          // handleAddImagesPress('gallery', setLicensePlateData, refRBSheet)
-          uploadIntakeImage(
-            GALLERY,
-            'intake-license-plate',
-            refRBSheet,
-            mutate,
-            setLicensePlateData,
-          )
-        }
+        cameraOnPress={() => handleImagePress('camera')}
+        galleryOnPress={() => handleImagePress('gallery')}
       />
     </VehicleConditionsWrapper>
   );

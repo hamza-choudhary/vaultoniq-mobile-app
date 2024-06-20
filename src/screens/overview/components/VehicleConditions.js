@@ -12,6 +12,7 @@ import {
   SelectDamagedArea,
 } from './sections';
 import {
+  useDeleteMutation,
   useGetQuery,
   usePostMutation,
   usePutMutation,
@@ -85,7 +86,6 @@ export function VehicleConditions({jobId, taskId, isParentLoading, images}) {
     data => {
       //post on success
       Alert.alert('image uploaded');
-      // console.log('postMutationData: ', data);
     },
     error => {
       console.log('postMutationError: ', error);
@@ -94,18 +94,6 @@ export function VehicleConditions({jobId, taskId, isParentLoading, images}) {
       'Content-Type': 'multipart/form-data',
     },
   );
-
-  // console.log('putData: ', putData);
-  // console.log('isputError: ', isPutError);
-  // console.log('putIsPending: ', putIsPending);
-  // console.log('putError: ', JSON.stringify(putError, null, 2));
-
-  // console.log('getData: ', getData?.data);
-  // console.log('isLoading: ', isLoading);
-  // console.log('isGetError: ', isGetError);
-  // console.log('error: ', error);
-
-  console.log('images: ', images);
 
   useEffect(() => {
     const intakeData = getData?.data?.results[0];
@@ -206,6 +194,22 @@ export function VehicleConditions({jobId, taskId, isParentLoading, images}) {
     });
   };
 
+  const deleteOnSucess = (uploadIntakeImage, ...args) => {
+    if (typeof uploadIntakeImage === 'function') {
+      uploadIntakeImage(...args);
+    } else {
+      console.error('Provided argument is not a function');
+    }
+  };
+
+  const {
+    data: deleteData,
+    isPending: deleteIsPending,
+    mutate: deleteMutate,
+    isError: isDeleteError,
+    error: deleteError,
+  } = useDeleteMutation(deleteOnSucess);
+
   if (isGetError) {
     return <ErrorContainer />;
   }
@@ -223,7 +227,7 @@ export function VehicleConditions({jobId, taskId, isParentLoading, images}) {
     <View style={styles.container}>
       <ScrollView showsVerticalScrollIndicator={false}>
         {/* loading for image upload */}
-        <LoadingSpinner isLoading={postIsPending} />
+        {/* <LoadingSpinner isLoading={postIsPending} /> */}
         <SelectDamagedArea
           setDamagedAreas={setDamagedAreas}
           data={getData?.data?.results[0]?.damaged_areas}
@@ -238,25 +242,41 @@ export function VehicleConditions({jobId, taskId, isParentLoading, images}) {
           licensePlateData={licensePlateData}
           setLicensePlateData={setLicensePlateData}
           mutate={postMutate}
-          image={images.find(img => img.label === 'intake-license-plate')}
+          postIsPending={postIsPending}
+          images={images}
+          deleteMutate={deleteMutate}
+          deleteOnSucess={deleteOnSucess}
+          taskId={taskId}
         />
         <ExteriorSectionOverview
           exteriorData={exteriorData}
           setExteriorData={setExteriorData}
           mutate={postMutate}
-          image={images.find(img => img.label === 'intake-exterior')}
+          postIsPending={postIsPending}
+          images={images}
+          deleteMutate={deleteMutate}
+          deleteOnSucess={deleteOnSucess}
+          taskId={taskId}
         />
         <InteriorSection
           interiorData={interiorData}
           setInteriorData={setInteriorData}
           mutate={postMutate}
-          image={images.find(img => img.label === 'intake-interior')}
+          postIsPending={postIsPending}
+          images={images}
+          deleteMutate={deleteMutate}
+          deleteOnSucess={deleteOnSucess}
+          taskId={taskId}
         />
         <OdometerSection
           odometerData={odometerData}
           setOdometerData={setOdometerData}
           mutate={postMutate}
-          image={images.find(img => img.label === 'intake-odometer')}
+          postIsPending={postIsPending}
+          images={images}
+          deleteMutate={deleteMutate}
+          deleteOnSucess={deleteOnSucess}
+          taskId={taskId}
         />
         <FuelSection fuel={fuel} setFuel={setFuel} />
 

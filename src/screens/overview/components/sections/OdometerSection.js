@@ -13,8 +13,53 @@ import {saveImage} from '@helpers/mediaSavers';
 import {CAMERA, GALLERY} from '@constants/general';
 import {uploadIntakeImage} from '@helpers/intakeImageUploader';
 
-export function OdometerSection({odometerData, setOdometerData, mutate}) {
+export function OdometerSection({
+  odometerData,
+  setOdometerData,
+  mutate,
+  postIsPending,
+  images,
+  deleteMutate,
+  deleteOnSucess,
+  taskId,
+}) {
   const refRBSheet = useRef();
+
+  const handleImagePress = variant => {
+    let mediaType;
+    if (variant === 'camera') {
+      mediaType = CAMERA;
+    } else if (variant === 'gallery') {
+      mediaType = GALLERY;
+    }
+    // check if dupliacte image with label already exits
+    const existingImage = images.find(
+      image => image.label === 'intake-odometer',
+    );
+
+    if (existingImage) {
+      deleteOnSucess(
+        uploadIntakeImage,
+        mediaType,
+        'intake-odometer',
+        refRBSheet,
+        mutate,
+        setOdometerData,
+      );
+
+      deleteMutate({
+        deleteUrl: `/tasks/${taskId}/media/${existingImage.id}/`,
+      });
+    }
+
+    uploadIntakeImage(
+      mediaType,
+      'intake-odometer',
+      refRBSheet,
+      mutate,
+      setOdometerData,
+    );
+  };
 
   return (
     <VehicleConditionsWrapper headerTitle={'Odometer'}>
@@ -22,6 +67,7 @@ export function OdometerSection({odometerData, setOdometerData, mutate}) {
         <ImageContainer
           onPress={() => refRBSheet.current.open()}
           imageUrl={odometerData?.imageUrl}
+          postIsPending={postIsPending}
         />
 
         <View style={styles.licensePlateContentContainer}>
@@ -43,27 +89,8 @@ export function OdometerSection({odometerData, setOdometerData, mutate}) {
 
       <ImageUploadSheet
         refRBSheet={refRBSheet}
-        cameraOnPress={
-          () =>
-            uploadIntakeImage(
-              CAMERA,
-              'intake-odometer',
-              refRBSheet,
-              mutate,
-              setOdometerData,
-            )
-          // handleAddImagesPress('camera', setOdometerData, refRBSheet)
-        }
-        galleryOnPress={() =>
-          // handleAddImagesPress('gallery', setOdometerData, refRBSheet)
-          uploadIntakeImage(
-            GALLERY,
-            'intake-odometer',
-            refRBSheet,
-            mutate,
-            setOdometerData,
-          )
-        }
+        cameraOnPress={() => handleImagePress('camera')}
+        galleryOnPress={() => handleImagePress('gallery')}
       />
     </VehicleConditionsWrapper>
   );

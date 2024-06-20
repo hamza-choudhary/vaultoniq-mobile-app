@@ -11,7 +11,15 @@ import {saveImage} from '@helpers/mediaSavers';
 import {CAMERA, GALLERY} from '@constants/general';
 import {uploadIntakeImage} from '@helpers/intakeImageUploader';
 
-export function InteriorSection({interiorData, setInteriorData, mutate}) {
+export function InteriorSection({
+  interiorData,
+  setInteriorData,
+  mutate,
+  images,
+  deleteMutate,
+  deleteOnSucess,
+  taskId,
+}) {
   const [date, setDate] = useState(new Date());
   const [formattedDate, setFormattedDate] = useState('');
 
@@ -28,6 +36,42 @@ export function InteriorSection({interiorData, setInteriorData, mutate}) {
       ...prevData,
       [name]: text,
     }));
+  };
+
+  const handleImagePress = variant => {
+    let mediaType;
+    if (variant === 'camera') {
+      mediaType = CAMERA;
+    } else if (variant === 'gallery') {
+      mediaType = GALLERY;
+    }
+    // check if dupliacte image with label already exits
+    const existingImage = images.find(
+      image => image.label === 'intake-interior',
+    );
+
+    if (existingImage) {
+      deleteOnSucess(
+        uploadIntakeImage,
+        mediaType,
+        'intake-interior',
+        refRBSheet,
+        mutate,
+        setInteriorData,
+      );
+
+      deleteMutate({
+        deleteUrl: `/tasks/${taskId}/media/${existingImage.id}/`,
+      });
+    }
+
+    uploadIntakeImage(
+      mediaType,
+      'intake-interior',
+      refRBSheet,
+      mutate,
+      setInteriorData,
+    );
   };
 
   return (
@@ -81,27 +125,8 @@ export function InteriorSection({interiorData, setInteriorData, mutate}) {
 
       <ImageUploadSheet
         refRBSheet={refRBSheet}
-        cameraOnPress={
-          () =>
-            uploadIntakeImage(
-              CAMERA,
-              'intake-interior',
-              refRBSheet,
-              mutate,
-              setInteriorData,
-            )
-          // handleAddImagesPress('camera', setInteriorData, refRBSheet)
-        }
-        galleryOnPress={() =>
-          // handleAddImagesPress('gallery', setInteriorData, refRBSheet)
-          uploadIntakeImage(
-            GALLERY,
-            'intake-interior',
-            refRBSheet,
-            mutate,
-            setInteriorData,
-          )
-        }
+        cameraOnPress={() => handleImagePress('camera')}
+        galleryOnPress={() => handleImagePress('gallery')}
       />
     </VehicleConditionsWrapper>
   );

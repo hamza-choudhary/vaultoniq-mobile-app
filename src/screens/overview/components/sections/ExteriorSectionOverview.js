@@ -13,6 +13,10 @@ export function ExteriorSectionOverview({
   exteriorData,
   setExteriorData,
   mutate,
+  images,
+  deleteMutate,
+  deleteOnSucess,
+  taskId,
 }) {
   const refRBSheet = useRef();
 
@@ -21,6 +25,42 @@ export function ExteriorSectionOverview({
       ...prevData,
       [name]: text,
     }));
+  };
+
+  const handleImagePress = variant => {
+    let mediaType;
+    if (variant === 'camera') {
+      mediaType = CAMERA;
+    } else if (variant === 'gallery') {
+      mediaType = GALLERY;
+    }
+    // check if dupliacte image with label already exits
+    const existingImage = images.find(
+      image => image.label === 'intake-exterior',
+    );
+
+    if (existingImage) {
+      deleteOnSucess(
+        uploadIntakeImage,
+        mediaType,
+        'intake-exterior',
+        refRBSheet,
+        mutate,
+        setExteriorData,
+      );
+
+      deleteMutate({
+        deleteUrl: `/tasks/${taskId}/media/${existingImage.id}/`,
+      });
+    }
+
+    uploadIntakeImage(
+      mediaType,
+      'intake-exterior',
+      refRBSheet,
+      mutate,
+      setExteriorData,
+    );
   };
 
   return (
@@ -55,27 +95,8 @@ export function ExteriorSectionOverview({
 
       <ImageUploadSheet
         refRBSheet={refRBSheet}
-        cameraOnPress={
-          () =>
-            uploadIntakeImage(
-              CAMERA,
-              'intake-exterior',
-              refRBSheet,
-              mutate,
-              setExteriorData,
-            )
-          // handleAddImagesPress('camera', setExteriorData, refRBSheet)
-        }
-        galleryOnPress={() =>
-          // handleAddImagesPress('gallery', setExteriorData, refRBSheet)
-          uploadIntakeImage(
-            GALLERY,
-            'intake-exterior',
-            refRBSheet,
-            mutate,
-            setLicensePlateData,
-          )
-        }
+        cameraOnPress={() => handleImagePress('camera')}
+        galleryOnPress={() => handleImagePress('gallery')}
       />
     </VehicleConditionsWrapper>
   );

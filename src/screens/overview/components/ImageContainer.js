@@ -1,22 +1,31 @@
 import {COLORS, MID_BORDER_RADIUS} from '@constants';
 import React from 'react';
-import {Image, StyleSheet, TouchableOpacity, View} from 'react-native';
+import {
+  ActivityIndicator,
+  Image,
+  StyleSheet,
+  TouchableOpacity,
+  View,
+} from 'react-native';
 import {
   heightPercentageToDP as hp,
   widthPercentageToDP as wp,
 } from 'react-native-responsive-screen';
 import MIcon from 'react-native-vector-icons/MaterialIcons';
 
-export function ImageContainer({onPress, imageUrl}) {
+export function ImageContainer({onPress, imageUrl, postIsPending}) {
   return (
     <View style={styles.licensePlateImageContainer}>
       <TouchableOpacity
-        onPress={onPress}
+        onPress={postIsPending ? () => {} : onPress}
         style={styles.licensePlateAddImageBtn}>
-        {!imageUrl && (
+        {postIsPending && (
+          <ActivityIndicator size={'small'} color={COLORS.WHITE} />
+        )}
+        {!postIsPending && !imageUrl && (
           <MIcon name="add-circle" size={hp('3.5')} color={COLORS.WHITE} />
         )}
-        {imageUrl && (
+        {!postIsPending && imageUrl && (
           <Image source={{uri: imageUrl}} style={styles.licensePlateImage} />
         )}
       </TouchableOpacity>
