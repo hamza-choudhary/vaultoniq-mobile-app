@@ -109,3 +109,7 @@ export const DAMAGED_LABEL_DROPDOWN = [
   {label: 'License Plate Area', value: 'license_plate_area'},
   {label: 'Emblems and Badges', value: 'emblems_and_badges'},
 ];
+export const BATCH_ACTION = {
+  START: 'start',
+  STOP: 'stop',
+};

@@ -1,4 +1,5 @@
 import {NoDataFound, PrimaryButton} from '@common/components';
+import {useBatchJobs} from '@common/hooks';
 import {COLORS, FONT_SIZE, FONTS, MESSAGES} from '@constants';
 import {findBatchJobTaskId} from '@helpers';
 import PropTypes from 'prop-types';
@@ -9,20 +10,28 @@ import {TimerButtons} from './components/TimerButtons';
 
 export default function BatchJobs({route}) {
   const [taskIds, setTaskIds] = useState([]);
-  const {jobs} = route.params;
+  const [isBatch, setIsBatch] = useState(false);
+  const {screenName} = route.params;
 
-  if (jobs.length === 0) {
+  const {jobs: jobData} = useBatchJobs();
+  const jobs = jobData[screenName];
+
+  if (jobs?.length === 0) {
     return <NoDataFound message={MESSAGES.NO_JOBS_FOUND} />;
   }
 
-  //FIXME: reset setTaskIds array to [] once stop or start happens its color should also be of another color other than blue
-  function selectJobHandler(jobId) {
+  function selectTaskHandler(taskId) {
     setTaskIds(prev => {
-      if (prev.includes(jobId)) {
-        return prev.filter(id => id !== jobId);
+      if (prev.includes(taskId)) {
+        return prev.filter(id => id !== taskId);
       }
-      return [...prev, jobId];
+      return [...prev, taskId];
     });
+  }
+
+  function resetTaskIds() {
+    setTaskIds([]);
+    setIsBatch(false);
   }
 
   return (
@@ -34,19 +43,23 @@ export default function BatchJobs({route}) {
           <BatchingItem
             item={item}
             selectedJobs={taskIds}
-            selectJobHandler={selectJobHandler}
-            isSelected={taskIds.includes(findBatchJobTaskId(item.tasks))}
+            selectTaskHandler={selectTaskHandler}
+            isSelected={taskIds.includes(
+              findBatchJobTaskId(item.tasks, screenName),
+            )}
+            screenName={screenName}
           />
         )}
         showsVerticalScrollIndicator={false}
       />
       {/* TODO: handle functionality for batching */}
       <View style={styles.button}>
-        {/* <PrimaryButton title="BATCH" /> */}
-        <TimerButtons
-          selectedJobs={taskIds}
-          selectJobHandler={selectJobHandler}
-        />
+        {!isBatch && (
+          <PrimaryButton title="BATCH" onPress={() => setIsBatch(true)} />
+        )}
+        {isBatch && (
+          <TimerButtons taskIds={taskIds} resetTaskIds={resetTaskIds} />
+        )}
       </View>
     </SafeAreaView>
   );

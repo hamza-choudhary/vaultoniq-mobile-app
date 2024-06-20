@@ -37,7 +37,3 @@ export async function saveImage(sourceType, label, dispatch, dispatchType) {
 
   dispatch({type: dispatchType, payload});
 }
-
-({paylod}) => {
-  console.log(payload)
-}

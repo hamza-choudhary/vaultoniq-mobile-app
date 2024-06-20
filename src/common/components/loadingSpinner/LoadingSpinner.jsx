@@ -9,7 +9,12 @@ export function LoadingSpinner({isLoading, style, hasBackground = false}) {
   }
 
   return (
-    <View style={[styles.container, hasBackground && styles.spinnerBackground]}>
+    <View
+      style={[
+        styles.container,
+        hasBackground && styles.spinnerBackground,
+        style,
+      ]}>
       <ActivityIndicator size="large" color={COLORS.WHITE} />
     </View>
   );
@@ -29,5 +34,6 @@ const styles = StyleSheet.create({
 
 LoadingSpinner.propTypes = {
   isLoading: PropTypes.bool,
+  hasBackground: PropTypes.bool,
   style: PropTypes.object,
 };

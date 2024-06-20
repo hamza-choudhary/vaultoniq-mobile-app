@@ -1,38 +1,94 @@
-import {COLORS, DEFAULT_BORDER_RADIUS, FONT_SIZE, FONTS} from '@constants/ui';
+import {ErrorMessage} from '@common/components';
+import {
+  BATCH_ACTION,
+  COLORS,
+  DEFAULT_BORDER_RADIUS,
+  FONT_SIZE,
+  FONTS,
+  MESSAGES,
+} from '@constants';
+import {API_ENDPOINTS, QUERY_KEYS, usePostMutation} from '@services';
+import {useQueryClient} from '@tanstack/react-query';
 import PropTypes from 'prop-types';
-import {StyleSheet, Text, TouchableOpacity, View} from 'react-native';
+import {useState} from 'react';
+import {
+  ActivityIndicator,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+} from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
 import Icon from 'react-native-vector-icons/Ionicons';
 
-export function TimerButtons({selectedJobs, selectJobHandler}) {
-  console.log(selectedJobs);
+export function TimerButtons({taskIds = [], resetTaskIds}) {
+  const queryClient = useQueryClient();
+  const {isPending, isError, mutate} = usePostMutation(
+    API_ENDPOINTS.POST_BATCH_WORK_SESSION,
+    onSuccess,
+  );
+
+  const [timerAction, setTimerAction] = useState(null);
+
+  function submitHandler(action) {
+    if (taskIds.length === 0) {
+      return;
+    }
+    const payload = {
+      task_ids: taskIds,
+      action: action,
+    };
+    setTimerAction(action);
+    mutate({payload});
+  }
+
+  function onSuccess() {
+    queryClient.invalidateQueries(QUERY_KEYS.GET_JOB_LIST);
+    resetTaskIds();
+  }
+
+  //FIXME:handle error in toaster
+
   return (
-    <View style={styles.container}>
-      <TouchableOpacity style={styles.button}>
-        <LinearGradient
-          start={{x: 0, y: 0}}
-          end={{x: 0, y: 1}}
-          colors={COLORS.BAR_RED_GRADIENT}
-          style={styles.gradient}>
-          <View style={styles.txtContainer}>
-            <Icon name="stop-outline" color={COLORS.WHITE} size={20} />
-            <Text style={styles.btnTxt}>Stop</Text>
-          </View>
-        </LinearGradient>
-      </TouchableOpacity>
-      <TouchableOpacity style={styles.button}>
-        <LinearGradient
-          start={{x: 0, y: 0}}
-          end={{x: 0, y: 1}}
-          colors={COLORS.BAR_GREEN_GRADIENT}
-          style={styles.gradient}>
-          <View style={styles.txtContainer}>
-            <Icon name="play-outline" color={COLORS.WHITE} size={20} />
-            <Text style={styles.btnTxt}>Start</Text>
-          </View>
-        </LinearGradient>
-      </TouchableOpacity>
-    </View>
+    <>
+      {isError && <ErrorMessage message={MESSAGES.ERRORS.API} />}
+      <View style={styles.container}>
+        <TouchableOpacity
+          onPress={() => submitHandler(BATCH_ACTION.STOP)}
+          style={styles.button}>
+          <LinearGradient
+            start={{x: 0, y: 0}}
+            end={{x: 0, y: 1}}
+            colors={COLORS.BAR_RED_GRADIENT}
+            style={styles.gradient}>
+            <View style={styles.txtContainer}>
+              <Icon name="stop-outline" color={COLORS.WHITE} size={20} />
+              <Text style={styles.btnTxt}>Stop</Text>
+              {timerAction === BATCH_ACTION.STOP && isPending && (
+                <ActivityIndicator size="small" color={COLORS.WHITE} />
+              )}
+            </View>
+          </LinearGradient>
+        </TouchableOpacity>
+        <TouchableOpacity
+          onPress={() => submitHandler(BATCH_ACTION.START)}
+          style={styles.button}>
+          <LinearGradient
+            start={{x: 0, y: 0}}
+            end={{x: 0, y: 1}}
+            colors={COLORS.BAR_GREEN_GRADIENT}
+            style={styles.gradient}>
+            <View style={styles.txtContainer}>
+              <Icon name="play-outline" color={COLORS.WHITE} size={20} />
+              <Text style={styles.btnTxt}>Start</Text>
+              {timerAction === BATCH_ACTION.START && isPending && (
+                <ActivityIndicator size="small" color={COLORS.WHITE} />
+              )}
+            </View>
+          </LinearGradient>
+        </TouchableOpacity>
+      </View>
+    </>
   );
 }
 
@@ -62,6 +118,6 @@ const styles = StyleSheet.create({
 });
 
 TimerButtons.propTypes = {
-  selectedJobs: PropTypes.array,
-  selectJobHandler: PropTypes.func,
+  taskIds: PropTypes.array,
+  resetTaskIds: PropTypes.func,
 };

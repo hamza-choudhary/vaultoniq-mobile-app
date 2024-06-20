@@ -12,4 +12,5 @@ export const API_ENDPOINTS = {
   CREATE_WORK_SESSION: task_id => `/tasks/${task_id}/work-sessions/`,
   UPDATE_WORK_SESSION: (task_id, id) =>
     `/tasks/${task_id}/work-sessions/${id}/`,
+  POST_BATCH_WORK_SESSION: '/tasks/batch-work-session/',
 };
