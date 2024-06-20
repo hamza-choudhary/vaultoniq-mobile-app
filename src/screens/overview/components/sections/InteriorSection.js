@@ -8,7 +8,7 @@ import {ImageContainer} from '../ImageContainer';
 import {VehicleConditionInputItem} from '../VehicleConditionInputItem';
 import {VehicleConditionsWrapper} from '../VehicleConditionsWrapper';
 import {saveImage} from '@helpers/mediaSavers';
-import {CAMERA} from '@constants/general';
+import {CAMERA, GALLERY} from '@constants/general';
 import {uploadIntakeImage} from '@helpers/intakeImageUploader';
 
 export function InteriorSection({interiorData, setInteriorData, mutate}) {
@@ -84,6 +84,7 @@ export function InteriorSection({interiorData, setInteriorData, mutate}) {
         cameraOnPress={
           () =>
             uploadIntakeImage(
+              CAMERA,
               'intake-interior',
               refRBSheet,
               mutate,
@@ -92,7 +93,14 @@ export function InteriorSection({interiorData, setInteriorData, mutate}) {
           // handleAddImagesPress('camera', setInteriorData, refRBSheet)
         }
         galleryOnPress={() =>
-          handleAddImagesPress('gallery', setInteriorData, refRBSheet)
+          // handleAddImagesPress('gallery', setInteriorData, refRBSheet)
+          uploadIntakeImage(
+            GALLERY,
+            'intake-interior',
+            refRBSheet,
+            mutate,
+            setInteriorData,
+          )
         }
       />
     </VehicleConditionsWrapper>

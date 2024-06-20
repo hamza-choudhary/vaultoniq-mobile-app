@@ -8,7 +8,7 @@ import {ImageContainer} from '../ImageContainer';
 import {VehicleConditionInputItem} from '../VehicleConditionInputItem';
 import {VehicleConditionsWrapper} from '../VehicleConditionsWrapper';
 import {saveImage} from '@helpers/mediaSavers';
-import {CAMERA} from '@constants/general';
+import {CAMERA, GALLERY} from '@constants/general';
 import {API_ENDPOINTS} from '@services/apiEndPoints';
 import {uploadIntakeImage} from '@helpers/intakeImageUploader';
 
@@ -92,6 +92,7 @@ export function LicensePlateSection({
         cameraOnPress={
           () =>
             uploadIntakeImage(
+              CAMERA,
               'intake-license-plate',
               refRBSheet,
               mutate,
@@ -100,7 +101,14 @@ export function LicensePlateSection({
           // handleAddImagesPress('camera', setLicensePlateData, refRBSheet)
         }
         galleryOnPress={() =>
-          handleAddImagesPress('gallery', setLicensePlateData, refRBSheet)
+          // handleAddImagesPress('gallery', setLicensePlateData, refRBSheet)
+          uploadIntakeImage(
+            GALLERY,
+            'intake-license-plate',
+            refRBSheet,
+            mutate,
+            setLicensePlateData,
+          )
         }
       />
     </VehicleConditionsWrapper>

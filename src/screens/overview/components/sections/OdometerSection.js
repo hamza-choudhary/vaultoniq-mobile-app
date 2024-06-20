@@ -10,7 +10,7 @@ import {
 import {ImageContainer} from '../ImageContainer';
 import {VehicleConditionsWrapper} from '../VehicleConditionsWrapper';
 import {saveImage} from '@helpers/mediaSavers';
-import {CAMERA} from '@constants/general';
+import {CAMERA, GALLERY} from '@constants/general';
 import {uploadIntakeImage} from '@helpers/intakeImageUploader';
 
 export function OdometerSection({odometerData, setOdometerData, mutate}) {
@@ -46,6 +46,7 @@ export function OdometerSection({odometerData, setOdometerData, mutate}) {
         cameraOnPress={
           () =>
             uploadIntakeImage(
+              CAMERA,
               'intake-odometer',
               refRBSheet,
               mutate,
@@ -54,7 +55,14 @@ export function OdometerSection({odometerData, setOdometerData, mutate}) {
           // handleAddImagesPress('camera', setOdometerData, refRBSheet)
         }
         galleryOnPress={() =>
-          handleAddImagesPress('gallery', setOdometerData, refRBSheet)
+          // handleAddImagesPress('gallery', setOdometerData, refRBSheet)
+          uploadIntakeImage(
+            GALLERY,
+            'intake-odometer',
+            refRBSheet,
+            mutate,
+            setOdometerData,
+          )
         }
       />
     </VehicleConditionsWrapper>

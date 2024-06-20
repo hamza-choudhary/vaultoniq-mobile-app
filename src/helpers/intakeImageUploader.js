@@ -1,8 +1,13 @@
-import {CAMERA} from '@constants/general';
 import {saveImage} from './mediaSavers';
 
-export const uploadIntakeImage = (label, refRBSheet, mutate, setData) => {
-  saveImage(CAMERA, label, ({payload}) => {
+export const uploadIntakeImage = (
+  saveMode,
+  label,
+  refRBSheet,
+  mutate,
+  setData,
+) => {
+  saveImage(saveMode, label, ({payload}) => {
     const photoUri = payload.url;
 
     const uri =

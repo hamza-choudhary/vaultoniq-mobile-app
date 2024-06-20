@@ -7,6 +7,7 @@ import {ImageContainer} from '../ImageContainer';
 import {VehicleConditionInputItem} from '../VehicleConditionInputItem';
 import {VehicleConditionsWrapper} from '../VehicleConditionsWrapper';
 import {uploadIntakeImage} from '@helpers/intakeImageUploader';
+import {CAMERA, GALLERY} from '@constants/general';
 
 export function ExteriorSectionOverview({
   exteriorData,
@@ -57,6 +58,7 @@ export function ExteriorSectionOverview({
         cameraOnPress={
           () =>
             uploadIntakeImage(
+              CAMERA,
               'intake-exterior',
               refRBSheet,
               mutate,
@@ -65,7 +67,14 @@ export function ExteriorSectionOverview({
           // handleAddImagesPress('camera', setExteriorData, refRBSheet)
         }
         galleryOnPress={() =>
-          handleAddImagesPress('gallery', setExteriorData, refRBSheet)
+          // handleAddImagesPress('gallery', setExteriorData, refRBSheet)
+          uploadIntakeImage(
+            GALLERY,
+            'intake-exterior',
+            refRBSheet,
+            mutate,
+            setLicensePlateData,
+          )
         }
       />
     </VehicleConditionsWrapper>

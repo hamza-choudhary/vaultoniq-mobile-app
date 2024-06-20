@@ -20,7 +20,7 @@ import {QUERY_KEYS} from '@services/queryKeys';
 import {API_ENDPOINTS} from '@services/apiEndPoints';
 import {AppButton, ErrorContainer, LoadingSpinner} from '@common/components';
 
-export function VehicleConditions({jobId, taskId, isParentLoading}) {
+export function VehicleConditions({jobId, taskId, isParentLoading, images}) {
   const [damagedAreas, setDamagedAreas] = useState([]);
   const [driveStatus, setDriveStatus] = useState('');
   const [condition, setCondition] = useState(0);
@@ -95,17 +95,17 @@ export function VehicleConditions({jobId, taskId, isParentLoading}) {
     },
   );
 
-  console.log('putData: ', putData);
-  console.log('isputError: ', isPutError);
-  console.log('putIsPending: ', putIsPending);
-  console.log('putError: ', JSON.stringify(putError, null, 2));
+  // console.log('putData: ', putData);
+  // console.log('isputError: ', isPutError);
+  // console.log('putIsPending: ', putIsPending);
+  // console.log('putError: ', JSON.stringify(putError, null, 2));
 
   // console.log('getData: ', getData?.data);
   // console.log('isLoading: ', isLoading);
   // console.log('isGetError: ', isGetError);
   // console.log('error: ', error);
 
-  console.log('damagedAreass: ', damagedAreas);
+  console.log('images: ', images);
 
   useEffect(() => {
     const intakeData = getData?.data?.results[0];
@@ -142,6 +142,40 @@ export function VehicleConditions({jobId, taskId, isParentLoading}) {
     if (odometerData) setOdometerData(odometerData);
   }, [getData]);
 
+  useEffect(() => {
+    // Iterate through the images array and populate the state variables with corresponding image URLs
+    images?.forEach(image => {
+      switch (image?.label) {
+        case 'intake-license-plate':
+          setLicensePlateData(prevData => ({
+            ...prevData,
+            imageUrl: image?.url,
+          }));
+          break;
+        case 'intake-exterior':
+          setExteriorData(prevData => ({
+            ...prevData,
+            imageUrl: image?.url,
+          }));
+          break;
+        case 'intake-interior':
+          setInteriorData(prevData => ({
+            ...prevData,
+            imageUrl: image?.url,
+          }));
+          break;
+        case 'intake-odometer':
+          setOdometerData(prevData => ({
+            ...prevData,
+            imageUrl: image?.url,
+          }));
+          break;
+        default:
+          break;
+      }
+    });
+  }, [images]);
+
   const handleSaveIntake = () => {
     const formData = new FormData();
     formData.append('condition', condition);
@@ -157,41 +191,19 @@ export function VehicleConditions({jobId, taskId, isParentLoading}) {
     formData.append('license_state', licensePlateData.state);
     formData.append('odometer_mileage', odometerData.mileageIn);
 
-    // const damaged_areas = getData?.data?.results[0]?.damaged_areas;
-
+    // add damaged areas to thw form data
     damagedAreas.forEach((item, index) => {
-      if (item.id) formData.append(`damaged_areas[${index}][id]`, item.id);
-      formData.append(`damaged_areas[${index}][area_no]`, item.area_no);
-      formData.append(`damaged_areas[${index}][name]`, item.name);
+      if (item.area_no && item.name) {
+        if (item.id) formData.append(`damaged_areas[${index}][id]`, item.id);
+        formData.append(`damaged_areas[${index}][area_no]`, item.area_no);
+        formData.append(`damaged_areas[${index}][name]`, item.name);
+      }
     });
-
-    console.log('formData: ', formData);
 
     // save intake
     putMutate({
       payload: formData,
     });
-
-    // const payload = {
-    //   condition: condition,
-    //   drive_status: driveStatus,
-    //   exterior_color: exteriorData.color,
-    //   exterior_paint_code: exteriorData.paintCode,
-    //   exterior_trim_code: exteriorData.trimCode,
-    //   fuel_reserve: fuel,
-    //   interior_color: interiorData.color,
-    //   interior_prod_date: interiorData.productionDate,
-    //   license_expiry: licensePlateData.expiryDate,
-    //   license_plate: licensePlateData.licenseNumber,
-    //   license_state: licensePlateData.state,
-    //   odometer_mileage: odometerData.mileageIn,
-    // };
-
-    // console.log(payload);
-
-    // putMutate({
-    //   payload: payload,
-    // });
   };
 
   if (isGetError) {
@@ -216,7 +228,6 @@ export function VehicleConditions({jobId, taskId, isParentLoading}) {
           setDamagedAreas={setDamagedAreas}
           data={getData?.data?.results[0]?.damaged_areas}
         />
-        {/* <SelectDamagedArea /> */}
 
         <DriveStatusSection
           driveStatus={driveStatus}
@@ -227,21 +238,25 @@ export function VehicleConditions({jobId, taskId, isParentLoading}) {
           licensePlateData={licensePlateData}
           setLicensePlateData={setLicensePlateData}
           mutate={postMutate}
+          image={images.find(img => img.label === 'intake-license-plate')}
         />
         <ExteriorSectionOverview
           exteriorData={exteriorData}
           setExteriorData={setExteriorData}
           mutate={postMutate}
+          image={images.find(img => img.label === 'intake-exterior')}
         />
         <InteriorSection
           interiorData={interiorData}
           setInteriorData={setInteriorData}
           mutate={postMutate}
+          image={images.find(img => img.label === 'intake-interior')}
         />
         <OdometerSection
           odometerData={odometerData}
           setOdometerData={setOdometerData}
           mutate={postMutate}
+          image={images.find(img => img.label === 'intake-odometer')}
         />
         <FuelSection fuel={fuel} setFuel={setFuel} />
 

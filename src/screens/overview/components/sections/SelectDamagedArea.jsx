@@ -130,6 +130,8 @@ const CAR_AREAS = [
 export function SelectDamagedArea({data, setDamagedAreas}) {
   const [selectedAreas, setSelectedAreas] = useState([]);
   const [activeIndexes, setActiveIndexes] = useState([]);
+  // const [resetDropdownValue, setResetDropdownValue] = useState(false);
+  const [resetDropdownIndex, setResetDropdownIndex] = useState(null);
 
   useEffect(() => {
     const extractedIndexes = data?.map(item => parseInt(item.area_no));
@@ -156,9 +158,11 @@ export function SelectDamagedArea({data, setDamagedAreas}) {
     );
     const updatedAreas = [...selectedAreas];
 
-    if (isDuplicate)
+    if (isDuplicate) {
+      // setResetDropdownValue(true);
+      setResetDropdownIndex(index);
       return Alert.alert(`${value.label} has already been selected`);
-    else {
+    } else {
       updatedAreas[index] = {
         ...updatedAreas[index],
         area_no: value.value,
@@ -194,6 +198,8 @@ export function SelectDamagedArea({data, setDamagedAreas}) {
               placeholder={`Select ${
                 index === 0 ? 'Primary' : index === 1 ? 'Secondary' : 'Area'
               }`}
+              resetDropdownValue={resetDropdownIndex === index}
+              setResetDropdownValue={setResetDropdownIndex}
               changeHandler={value => handleAreaChange(index, value)}
             />
           </View>
