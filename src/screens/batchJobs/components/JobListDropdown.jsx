@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import {StyleSheet, View} from 'react-native';
 import {DropdownListItem} from './DropdownListItem';
 
-export function JobListDropdown({parts = [], setBatchItems}) {
+export function JobListDropdown({parts = []}) {
   if (parts?.length === 0) {
     return null;
   }
@@ -14,7 +14,6 @@ export function JobListDropdown({parts = [], setBatchItems}) {
         <DropdownListItem
           key={part.id}
           part={part}
-          // batchHandler={batchHandler}
           isLastItem={idx === parts?.length - 1}
         />
       ))}
@@ -42,5 +41,4 @@ const styles = StyleSheet.create({
 
 JobListDropdown.propTypes = {
   parts: PropTypes.array,
-  setBatchItems: PropTypes.func,
 };

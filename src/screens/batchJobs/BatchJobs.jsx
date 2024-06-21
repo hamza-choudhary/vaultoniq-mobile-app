@@ -1,16 +1,38 @@
 import {NoDataFound, PrimaryButton} from '@common/components';
+import {useBatchJobs} from '@common/hooks';
 import {COLORS, FONT_SIZE, FONTS, MESSAGES} from '@constants';
+import {findBatchJobTaskId} from '@helpers';
 import PropTypes from 'prop-types';
 import {useState} from 'react';
-import {FlatList, SafeAreaView, StyleSheet, View} from 'react-native';
+import {FlatList, SafeAreaView, StyleSheet} from 'react-native';
 import {BatchingItem} from './components/BatchingItem';
+import {TimerButtons} from './components/TimerButtons';
 
 export default function BatchJobs({route}) {
-  const [batchItems, setBatchItems] = useState([]);
-  const {jobs} = route.params;
+  const [taskIds, setTaskIds] = useState([]);
+  const [isBatch, setIsBatch] = useState(false);
+  const {screenName} = route.params;
 
-  if (jobs.length === 0) {
+  const {jobs: jobData, activeSessionUpdateHandler} = useBatchJobs();
+  const jobs = jobData[screenName];
+
+  if (jobs?.length === 0) {
     return <NoDataFound message={MESSAGES.NO_JOBS_FOUND} />;
+  }
+
+  function selectTaskHandler(taskId) {
+    setTaskIds(prev => {
+      if (prev.includes(taskId)) {
+        return prev.filter(id => id !== taskId);
+      }
+      return [...prev, taskId];
+    });
+  }
+
+  function resetTaskIds(status) {
+    setTaskIds([]);
+    setIsBatch(false);
+    activeSessionUpdateHandler(screenName, taskIds, status);
   }
 
   return (
@@ -19,14 +41,28 @@ export default function BatchJobs({route}) {
         data={jobs}
         keyExtractor={item => item.id}
         renderItem={({item}) => (
-          <BatchingItem item={item} setBatchItems={setBatchItems} />
+          <BatchingItem
+            item={item}
+            selectedJobs={taskIds}
+            selectTaskHandler={selectTaskHandler}
+            isSelected={taskIds.includes(
+              findBatchJobTaskId(item.tasks, screenName),
+            )}
+            screenName={screenName}
+          />
         )}
+        style={styles.list}
         showsVerticalScrollIndicator={false}
       />
-      {/* TODO: handle functionality for batching */}
-      <View style={styles.button}>
-        <PrimaryButton title="BATCH" />
-      </View>
+      {!isBatch && (
+        <PrimaryButton
+          title="BATCH"
+          onPress={taskIds.length > 0 ? () => setIsBatch(true) : null}
+        />
+      )}
+      {isBatch && (
+        <TimerButtons taskIds={taskIds} resetTaskIds={resetTaskIds} />
+      )}
     </SafeAreaView>
   );
 }
@@ -37,16 +73,17 @@ const styles = StyleSheet.create({
     fontFamily: FONTS.BOLD,
     fontSize: FONT_SIZE.LARGE,
   },
+  list: {
+    marginBottom: 8,
+    flex: 1,
+  },
   container: {
     paddingHorizontal: 10,
     backgroundColor: COLORS.BG_BASE,
     display: 'flex',
     flex: 1,
     paddingVertical: 10,
-  },
-  button: {
-    paddingHorizontal: 70,
-    marginTop: 5,
+    justifyContent: 'space-between',
   },
 });
 
