@@ -1,17 +1,9 @@
 import {COLORS, DEFAULT_BORDER_RADIUS, FONT_SIZE, FONTS} from '@constants';
 import PropTypes from 'prop-types';
-import {useState} from 'react';
-import {StyleSheet, Text, TouchableOpacity, View} from 'react-native';
+import {StyleSheet, Text, View} from 'react-native';
 import ArrowIcon from 'react-native-vector-icons/MaterialIcons';
 
 export function DropdownListItem({part, isLastItem}) {
-  const [isSelected, setIsSelected] = useState(false);
-
-  function selectHandler() {
-    setIsSelected(prev => !prev);
-    // batchHandler(part);
-  }
-
   //FIXME: there is no color option to add in baseline
   const {part_name: name, id} = part;
 
@@ -19,26 +11,24 @@ export function DropdownListItem({part, isLastItem}) {
   let borderLeftColor = COLORS.RED;
 
   return (
-    <TouchableOpacity
+    <View
       key={id}
       style={[
         styles.container,
-        isSelected && styles.selected,
         isLastItem && styles.selectedBorder,
         {borderLeftColor: borderLeftColor},
-      ]}
-      onPress={selectHandler}>
+      ]}>
       <View style={styles.body}>
         <ArrowIcon
           name="keyboard-double-arrow-right"
           size={15}
-          color={isSelected ? COLORS.WHITE : COLORS.GREY}
+          color={COLORS.GREY}
         />
-        <Text style={[styles.partName, isSelected && styles.selectedPartName]}>
+        <Text style={[styles.partName]}>
           {name} {'(BLACK 842 Hardcoded)'}
         </Text>
       </View>
-    </TouchableOpacity>
+    </View>
   );
 }
 

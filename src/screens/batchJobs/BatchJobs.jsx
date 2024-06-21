@@ -1,4 +1,4 @@
-import {LoadingSpinner, NoDataFound, PrimaryButton} from '@common/components';
+import {NoDataFound, PrimaryButton} from '@common/components';
 import {useBatchJobs} from '@common/hooks';
 import {COLORS, FONT_SIZE, FONTS, MESSAGES} from '@constants';
 import {findBatchJobTaskId} from '@helpers';
@@ -13,7 +13,7 @@ export default function BatchJobs({route}) {
   const [isBatch, setIsBatch] = useState(false);
   const {screenName} = route.params;
 
-  const {jobs: jobData, isLoading, activeSessionUpdateHandler} = useBatchJobs();
+  const {jobs: jobData, activeSessionUpdateHandler} = useBatchJobs();
   const jobs = jobData[screenName];
 
   if (jobs?.length === 0) {
@@ -55,12 +55,14 @@ export default function BatchJobs({route}) {
         showsVerticalScrollIndicator={false}
       />
       {!isBatch && (
-        <PrimaryButton title="BATCH" onPress={() => setIsBatch(true)} />
+        <PrimaryButton
+          title="BATCH"
+          onPress={taskIds.length > 0 ? () => setIsBatch(true) : null}
+        />
       )}
       {isBatch && (
         <TimerButtons taskIds={taskIds} resetTaskIds={resetTaskIds} />
       )}
-      {/* <LoadingSpinner isLoading={isLoading} /> */}
     </SafeAreaView>
   );
 }
