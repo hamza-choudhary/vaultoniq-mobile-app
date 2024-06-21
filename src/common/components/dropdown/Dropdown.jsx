@@ -14,7 +14,7 @@ export function Dropdown({
   value,
   resetDropdownValue,
   setResetDropdownValue,
-  changeHandler,
+  changeHandler = () => {},
   ...dropdownProps
 }) {
   const [dropdownvalue, setDropdownvalue] = useState('');

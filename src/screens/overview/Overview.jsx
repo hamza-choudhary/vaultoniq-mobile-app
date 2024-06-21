@@ -30,11 +30,6 @@ export default function Overview({route}) {
     <Entypo name="circle-with-plus" color={COLORS.WHITE} size={30} />
   );
 
-  console.log(
-    'jobDetails images: ',
-    JSON.stringify(jobDetails?.images, null, 2),
-  );
-
   useEffect(() => {
     const desiredLabels = [
       'intake-license-plate',
