@@ -13,7 +13,7 @@
       "@constants": ["constants"],
       "@contexts": ["contexts"],
       "@api": ["api"],
-      "@actionTypes": ["actionTypes/*"]
+      "@actionTypes": ["actionTypes"]
     }
   }
   // "include": ["./src/**/*"]
