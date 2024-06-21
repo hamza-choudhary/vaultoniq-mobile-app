@@ -42,9 +42,9 @@ export function TimerButtons({taskIds = [], resetTaskIds}) {
     mutate({payload});
   }
 
-  function onSuccess() {
+  function onSuccess(_data, variables) {
     queryClient.invalidateQueries(QUERY_KEYS.GET_JOB_LIST);
-    resetTaskIds();
+    resetTaskIds(variables.payload.action === BATCH_ACTION.START);
   }
 
   //FIXME:handle error in toaster

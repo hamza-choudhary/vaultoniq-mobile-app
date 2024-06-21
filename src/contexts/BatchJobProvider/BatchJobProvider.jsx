@@ -17,7 +17,7 @@ export function BatchJobProvider({children}) {
   );
 
   const {
-    isFetching: isJobListLoading,
+    isLoading: isJobListLoading,
     isError: isJobListError,
     data: jobListData,
   } = useGetQuery(QUERY_KEYS.GET_JOB_LIST, API_ENDPOINTS.GET_JOB_LIST);
@@ -58,6 +58,21 @@ export function BatchJobProvider({children}) {
     setBatchJobs(filteredJobs);
   }, [topTabsListFiltered, getFilteredJobs]);
 
+  function activeSessionUpdateHandler(key, taskIds, status) {
+    setBatchJobs(prevState => {
+      const updatedJobs = prevState[key].map(job => ({
+        ...job,
+        tasks: job?.tasks.map(task =>
+          taskIds.includes(task.task_id)
+            ? {...task, has_active_session: status}
+            : task,
+        ),
+      }));
+
+      return {...prevState, [key]: updatedJobs};
+    });
+  }
+
   return (
     <BatchJobContext.Provider
       value={{
@@ -65,6 +80,7 @@ export function BatchJobProvider({children}) {
         isError: isTopTabListError || isJobListError,
         jobs: batchJobs,
         topTabsList: topTabsListFiltered || [],
+        activeSessionUpdateHandler,
       }}>
       {children}
     </BatchJobContext.Provider>

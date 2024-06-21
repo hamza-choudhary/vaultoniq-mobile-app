@@ -18,12 +18,12 @@ export function BatchJobTopTabs() {
 function TopTabsNavigator() {
   const {isLoading, isError, jobs, topTabsList} = useBatchJobs();
 
-  if (isError) {
-    return <ErrorContainer />;
-  }
-
   if (isLoading) {
     return <LoadingSpinner isLoading={true} hasBackground />;
+  }
+
+  if (isError) {
+    return <ErrorContainer />;
   }
 
   if (topTabsList.length === 0 || !jobs) {

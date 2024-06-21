@@ -1,10 +1,10 @@
-import {NoDataFound, PrimaryButton} from '@common/components';
+import {LoadingSpinner, NoDataFound, PrimaryButton} from '@common/components';
 import {useBatchJobs} from '@common/hooks';
 import {COLORS, FONT_SIZE, FONTS, MESSAGES} from '@constants';
 import {findBatchJobTaskId} from '@helpers';
 import PropTypes from 'prop-types';
 import {useState} from 'react';
-import {FlatList, SafeAreaView, StyleSheet, View} from 'react-native';
+import {FlatList, SafeAreaView, StyleSheet} from 'react-native';
 import {BatchingItem} from './components/BatchingItem';
 import {TimerButtons} from './components/TimerButtons';
 
@@ -13,7 +13,7 @@ export default function BatchJobs({route}) {
   const [isBatch, setIsBatch] = useState(false);
   const {screenName} = route.params;
 
-  const {jobs: jobData} = useBatchJobs();
+  const {jobs: jobData, isLoading, activeSessionUpdateHandler} = useBatchJobs();
   const jobs = jobData[screenName];
 
   if (jobs?.length === 0) {
@@ -29,9 +29,10 @@ export default function BatchJobs({route}) {
     });
   }
 
-  function resetTaskIds() {
+  function resetTaskIds(status) {
     setTaskIds([]);
     setIsBatch(false);
+    activeSessionUpdateHandler(screenName, taskIds, status);
   }
 
   return (
@@ -50,17 +51,16 @@ export default function BatchJobs({route}) {
             screenName={screenName}
           />
         )}
+        style={styles.list}
         showsVerticalScrollIndicator={false}
       />
-      {/* TODO: handle functionality for batching */}
-      <View style={styles.button}>
-        {!isBatch && (
-          <PrimaryButton title="BATCH" onPress={() => setIsBatch(true)} />
-        )}
-        {isBatch && (
-          <TimerButtons taskIds={taskIds} resetTaskIds={resetTaskIds} />
-        )}
-      </View>
+      {!isBatch && (
+        <PrimaryButton title="BATCH" onPress={() => setIsBatch(true)} />
+      )}
+      {isBatch && (
+        <TimerButtons taskIds={taskIds} resetTaskIds={resetTaskIds} />
+      )}
+      {/* <LoadingSpinner isLoading={isLoading} /> */}
     </SafeAreaView>
   );
 }
@@ -71,16 +71,17 @@ const styles = StyleSheet.create({
     fontFamily: FONTS.BOLD,
     fontSize: FONT_SIZE.LARGE,
   },
+  list: {
+    marginBottom: 8,
+    flex: 1,
+  },
   container: {
     paddingHorizontal: 10,
     backgroundColor: COLORS.BG_BASE,
     display: 'flex',
     flex: 1,
     paddingVertical: 10,
-  },
-  button: {
-    marginTop: 5,
-    width: '100%',
+    justifyContent: 'space-between',
   },
 });
 
