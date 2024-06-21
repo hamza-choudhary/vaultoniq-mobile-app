@@ -1,15 +1,14 @@
 import {COLORS, DEFAULT_BORDER_RADIUS, FONT_SIZE, FONTS} from '@constants';
+import {findPartStatusColor} from '@helpers';
 import PropTypes from 'prop-types';
 import {StyleSheet, Text, View} from 'react-native';
 import ArrowIcon from 'react-native-vector-icons/MaterialIcons';
 
 export function DropdownListItem({part, isLastItem}) {
-  //FIXME: there is no color option to add in baseline
-  const {part_name: name, id} = part;
+  const {part_name: name, id, workflow_state: state} = part;
 
-  //FIXME:
-  let borderLeftColor = COLORS.RED;
-
+  let borderLeftColor = findPartStatusColor(state);
+  //FIXME: need part color in response of jobs
   return (
     <View
       key={id}

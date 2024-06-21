@@ -1,6 +1,6 @@
-import {ErrorMessage, LoadingSpinner, NoDataFound} from '@common/components';
+import {ErrorContainer, LoadingSpinner, NoDataFound} from '@common/components';
 import {useJobData} from '@common/hooks';
-import {COLORS, FONT_SIZE, FONTS, MESSAGES} from '@constants';
+import {COLORS, FONT_SIZE, FONTS} from '@constants';
 import PropTypes from 'prop-types';
 import {FlatList, SafeAreaView, StyleSheet, Text, View} from 'react-native';
 import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
@@ -10,13 +10,7 @@ export default function Parts({route}) {
   const {isError, isLoading, data} = useJobData();
 
   if (isError) {
-    return (
-      <SafeAreaView style={styles.container}>
-        <View style={styles.innerContainer}>
-          <ErrorMessage message={MESSAGES.ERRORS.API} />
-        </View>
-      </SafeAreaView>
-    );
+    return <ErrorContainer />;
   }
 
   if (isLoading) {

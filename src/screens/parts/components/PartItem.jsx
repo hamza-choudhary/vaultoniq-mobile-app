@@ -1,5 +1,5 @@
 import {COLORS, FONT_SIZE, FONTS} from '@constants';
-import {PART_STATUS} from '@constants/general';
+import {findPartStatusColor} from '@helpers';
 import PropTypes from 'prop-types';
 import {useState} from 'react';
 import {StyleSheet, Text, TouchableOpacity, View} from 'react-native';
@@ -19,16 +19,7 @@ export function PartItem({item}) {
     category = null,
   } = item;
 
-  let boxBackground = COLORS.BLACK;
-  if (state === PART_STATUS.RECEIVED) {
-    boxBackground = COLORS.BLUE;
-  } else if (state === PART_STATUS.IOU) {
-    boxBackground = COLORS.RED;
-  } else if (state === PART_STATUS.BACK_ORDERED) {
-    boxBackground = COLORS.GREEN;
-  } else if (state === PART_STATUS.PURCHASED) {
-    boxBackground = COLORS.YELLOW;
-  }
+  const boxBackground = findPartStatusColor(state);
 
   //FIXME: add limit to name + (status | arrival data)
 
