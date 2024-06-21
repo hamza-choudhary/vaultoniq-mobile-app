@@ -9,9 +9,57 @@ import {
 } from 'react-native-responsive-screen';
 import {ImageContainer} from '../ImageContainer';
 import {VehicleConditionsWrapper} from '../VehicleConditionsWrapper';
+import {saveImage} from '@helpers/mediaSavers';
+import {CAMERA, GALLERY} from '@constants/general';
+import {uploadIntakeImage} from '@helpers/intakeImageUploader';
 
-export function OdometerSection({odometerData, setOdometerData}) {
+export function OdometerSection({
+  odometerData,
+  setOdometerData,
+  mutate,
+  postIsPending,
+  images,
+  deleteMutate,
+  deleteOnSucess,
+  taskId,
+}) {
   const refRBSheet = useRef();
+
+  const handleImagePress = variant => {
+    let mediaType;
+    if (variant === 'camera') {
+      mediaType = CAMERA;
+    } else if (variant === 'gallery') {
+      mediaType = GALLERY;
+    }
+    // check if dupliacte image with label already exits
+    const existingImage = images.find(
+      image => image.label === 'intake-odometer',
+    );
+
+    if (existingImage) {
+      deleteOnSucess(
+        uploadIntakeImage,
+        mediaType,
+        'intake-odometer',
+        refRBSheet,
+        mutate,
+        setOdometerData,
+      );
+
+      deleteMutate({
+        deleteUrl: `/tasks/${taskId}/media/${existingImage.id}/`,
+      });
+    }
+
+    uploadIntakeImage(
+      mediaType,
+      'intake-odometer',
+      refRBSheet,
+      mutate,
+      setOdometerData,
+    );
+  };
 
   return (
     <VehicleConditionsWrapper headerTitle={'Odometer'}>
@@ -19,14 +67,21 @@ export function OdometerSection({odometerData, setOdometerData}) {
         <ImageContainer
           onPress={() => refRBSheet.current.open()}
           imageUrl={odometerData?.imageUrl}
+          postIsPending={postIsPending}
         />
 
         <View style={styles.licensePlateContentContainer}>
           <View style={styles.licensePlateContentItem}>
             <Text style={styles.licensePlateContentItemLabel}>Mileage In</Text>
             <TextInput
-              value="91,308"
+              value={odometerData?.mileageIn}
               style={styles.licensePlateContentItemInput}
+              onChangeText={text =>
+                setOdometerData(prevData => ({
+                  ...prevData,
+                  mileageIn: text,
+                }))
+              }
             />
           </View>
         </View>
@@ -34,12 +89,8 @@ export function OdometerSection({odometerData, setOdometerData}) {
 
       <ImageUploadSheet
         refRBSheet={refRBSheet}
-        cameraOnPress={() =>
-          handleAddImagesPress('camera', setOdometerData, refRBSheet)
-        }
-        galleryOnPress={() =>
-          handleAddImagesPress('gallery', setOdometerData, refRBSheet)
-        }
+        cameraOnPress={() => handleImagePress('camera')}
+        galleryOnPress={() => handleImagePress('gallery')}
       />
     </VehicleConditionsWrapper>
   );

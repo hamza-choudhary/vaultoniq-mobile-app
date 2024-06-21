@@ -32,9 +32,9 @@ export function usePatchMutation(url, onSuccess, onError) {
   });
 }
 
-export function usePutMutation(url, onSuccess, onError) {
+export function usePutMutation(url, onSuccess, onError, headerOptions) {
   return useMutation({
-    mutationFn: createMutationFn(performPutRequest, url),
+    mutationFn: createMutationFn(performPutRequest, url, headerOptions),
     onSuccess,
     onError,
   });

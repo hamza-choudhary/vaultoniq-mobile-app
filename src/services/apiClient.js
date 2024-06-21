@@ -61,8 +61,18 @@ export const performPostRequest = ({
   return instance.post(url, payload, options);
 };
 
-export const performPutRequest = ({url, payload = {}, params = {}}) =>
-  instance.put(url, payload, {params});
+export const performPutRequest = ({
+  url,
+  payload = {},
+  params = {},
+  headers = {},
+}) => {
+  const options = {
+    headers,
+    params,
+  };
+  return instance.put(url, payload, options);
+};
 
 export const performPatchRequest = ({url, payload = {}, params = {}}) =>
   instance.patch(url, payload, {params});

@@ -1,5 +1,6 @@
 import {COLORS, DEFAULT_BORDER_RADIUS, FONT_SIZE, FONTS} from '@constants';
 import PropTypes from 'prop-types';
+import {useEffect, useState} from 'react';
 import {StyleSheet} from 'react-native';
 import {Dropdown as NativeDropdown} from 'react-native-element-dropdown';
 import {
@@ -8,7 +9,25 @@ import {
 } from 'react-native-responsive-screen';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 
-export function Dropdown({data, value, changeHandler, ...dropdownProps}) {
+export function Dropdown({
+  data,
+  value,
+  resetDropdownValue,
+  setResetDropdownValue,
+  changeHandler = () => {},
+  ...dropdownProps
+}) {
+  const [dropdownvalue, setDropdownvalue] = useState('');
+  useEffect(() => {
+    if (!value) setDropdownvalue('');
+    else setDropdownvalue(value);
+  }, [value]);
+  useEffect(() => {
+    if (resetDropdownValue) {
+      setDropdownvalue(value);
+      setResetDropdownValue(null);
+    }
+  }, [resetDropdownValue]);
   return (
     <NativeDropdown
       style={styles.dropdown}
@@ -29,7 +48,7 @@ export function Dropdown({data, value, changeHandler, ...dropdownProps}) {
       labelField="label" //key
       valueField="value" //key
       placeholder="Select item"
-      value={value}
+      value={dropdownvalue}
       onChange={changeHandler}
       renderRightIcon={visible => (
         <MaterialIcons

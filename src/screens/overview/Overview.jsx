@@ -13,10 +13,13 @@ import Octicons from 'react-native-vector-icons/Octicons';
 import {UserInfoCard} from './components/UserInfoCard';
 import {VehicleConditions} from './components/VehicleConditions';
 import {VehicleOverview} from './components/VehicleOverview';
+import {useEffect, useState} from 'react';
 
 //FIXME: figure out why is it mounting 4 times
 export default function Overview({route}) {
   const {isError, isLoading, data: jobDetails} = useJobData();
+
+  const [vehicleConditionsImages, setVehicleConditionsImages] = useState([]);
 
   const defaultUri =
     'https://images.unsplash.com/photo-1441148345475-03a2e82f9719?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D';
@@ -26,6 +29,19 @@ export default function Overview({route}) {
   const Icon3 = (
     <Entypo name="circle-with-plus" color={COLORS.WHITE} size={30} />
   );
+
+  useEffect(() => {
+    const desiredLabels = [
+      'intake-license-plate',
+      'intake-exterior',
+      'intake-interior',
+      'intake-odometer',
+    ];
+    const filteredImages = jobDetails?.images?.filter(img =>
+      desiredLabels.includes(img?.label),
+    );
+    setVehicleConditionsImages(filteredImages);
+  }, [jobDetails]);
 
   if (isError) {
     return (
@@ -68,9 +84,14 @@ export default function Overview({route}) {
             />
           </View>
         </View>
-        <VehicleConditions />
+        <VehicleConditions
+          jobId={jobDetails?.job_id}
+          taskId={jobDetails?.task_id}
+          isParentLoading={isLoading}
+          images={vehicleConditionsImages}
+        />
       </ScrollView>
-      <LoadingSpinner isLoading={isLoading} />
+      {/* <LoadingSpinner isLoading={isLoading} /> */}
     </SafeAreaView>
   );
 }

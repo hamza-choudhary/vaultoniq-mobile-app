@@ -6,9 +6,63 @@ import {widthPercentageToDP as wp} from 'react-native-responsive-screen';
 import {ImageContainer} from '../ImageContainer';
 import {VehicleConditionInputItem} from '../VehicleConditionInputItem';
 import {VehicleConditionsWrapper} from '../VehicleConditionsWrapper';
+import {uploadIntakeImage} from '@helpers/intakeImageUploader';
+import {CAMERA, GALLERY} from '@constants/general';
 
-export function ExteriorSectionOverview({exteriorData, setExteriorData}) {
+export function ExteriorSectionOverview({
+  exteriorData,
+  setExteriorData,
+  mutate,
+  images,
+  deleteMutate,
+  deleteOnSucess,
+  taskId,
+}) {
   const refRBSheet = useRef();
+
+  const handleChange = (text, name) => {
+    setExteriorData(prevData => ({
+      ...prevData,
+      [name]: text,
+    }));
+  };
+
+  const handleImagePress = variant => {
+    let mediaType;
+    if (variant === 'camera') {
+      mediaType = CAMERA;
+    } else if (variant === 'gallery') {
+      mediaType = GALLERY;
+    }
+    // check if dupliacte image with label already exits
+    const existingImage = images.find(
+      image => image.label === 'intake-exterior',
+    );
+
+    if (existingImage) {
+      deleteOnSucess(
+        uploadIntakeImage,
+        mediaType,
+        'intake-exterior',
+        refRBSheet,
+        mutate,
+        setExteriorData,
+      );
+
+      deleteMutate({
+        deleteUrl: `/tasks/${taskId}/media/${existingImage.id}/`,
+      });
+    }
+
+    uploadIntakeImage(
+      mediaType,
+      'intake-exterior',
+      refRBSheet,
+      mutate,
+      setExteriorData,
+    );
+  };
+
   return (
     <VehicleConditionsWrapper headerTitle={'Exterior'}>
       <View style={styles.licensePlateContainer}>
@@ -18,20 +72,31 @@ export function ExteriorSectionOverview({exteriorData, setExteriorData}) {
         />
 
         <View style={styles.licensePlateContentContainer}>
-          <VehicleConditionInputItem label={'Color'} value={'Grey'} />
-          <VehicleConditionInputItem label={'Paint Code'} value={'PAU'} />
-          <VehicleConditionInputItem label={'Trim Code'} value={'DLXL'} />
+          <VehicleConditionInputItem
+            label={'Color'}
+            value={exteriorData?.color}
+            handleChange={handleChange}
+            name={'color'}
+          />
+          <VehicleConditionInputItem
+            label={'Paint Code'}
+            value={exteriorData?.paintCode}
+            handleChange={handleChange}
+            name={'paintCode'}
+          />
+          <VehicleConditionInputItem
+            label={'Trim Code'}
+            value={exteriorData?.trimCode}
+            handleChange={handleChange}
+            name={'trimCode'}
+          />
         </View>
       </View>
 
       <ImageUploadSheet
         refRBSheet={refRBSheet}
-        cameraOnPress={() =>
-          handleAddImagesPress('camera', setExteriorData, refRBSheet)
-        }
-        galleryOnPress={() =>
-          handleAddImagesPress('gallery', setExteriorData, refRBSheet)
-        }
+        cameraOnPress={() => handleImagePress('camera')}
+        galleryOnPress={() => handleImagePress('gallery')}
       />
     </VehicleConditionsWrapper>
   );
