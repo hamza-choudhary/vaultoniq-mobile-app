@@ -75,6 +75,10 @@ export function VehicleConditions({jobId, taskId, isParentLoading, images}) {
     {'Content-Type': 'multipart/form-data'},
   );
 
+  console.log('putIsPending: ', putIsPending);
+  console.log('isPutError: ', isPutError);
+  console.log('putError: ', JSON.stringify(putError, null, 2));
+
   const {
     mutate: postMutate,
     data: postData,

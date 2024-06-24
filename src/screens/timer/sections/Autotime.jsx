@@ -1,6 +1,6 @@
 import {COLORS} from '@constants';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import React, {useState} from 'react';
+import React, {useEffect, useState} from 'react';
 import {StyleSheet, Text, TouchableOpacity, View} from 'react-native';
 import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
 import Fa6Icon from 'react-native-vector-icons/FontAwesome6';
@@ -10,6 +10,7 @@ import {ROUTES} from '@constants/routes';
 import {useGetQuery, usePostMutation} from '@services/networkRequestService';
 import {QUERY_KEYS} from '@services/queryKeys';
 import {API_ENDPOINTS} from '@services/apiEndPoints';
+import {usePatchMutation} from '@services';
 
 const formatTime = value => (value < 10 ? `0${value}` : value);
 
@@ -30,18 +31,51 @@ const AutoTime = ({
   jobId,
   taskId,
   mutate,
+  workSessions,
 }) => {
   const [modalAutoVisible, setModalAutoVisible] = useState(false);
   const [modalManualVisible, setModalManualVisible] = useState(false);
+  const [latestWorkSession, setLatestWorkSession] = useState(null);
 
-  const {data, isError, isLoading} = useGetQuery(
-    QUERY_KEYS.GET_WORK_SESSION(taskId),
-    API_ENDPOINTS.GET_WORK_SESSION(taskId),
+  const formatTime = value => (value < 10 ? `0${value}` : value);
+
+  function findLatestSession(sessions) {
+    if (sessions?.length === 0) return null;
+
+    return sessions?.reduce((latest, session) => {
+      return new Date(session.started_at) > new Date(latest.started_at)
+        ? session
+        : latest;
+    }, sessions[0]);
+  }
+
+  useEffect(() => {
+    setLatestWorkSession(findLatestSession(workSessions));
+  }, [workSessions]);
+
+  const {
+    mutate: patchMutatae,
+    data: patchData,
+    isPending: isPatchPending,
+    isError: isPatchError,
+    error: patchError,
+  } = usePatchMutation(
+    API_ENDPOINTS.UPDATE_WORK_SESSION(taskId, latestWorkSession?.id),
+    () => {
+      // on Success
+    },
   );
+
+  // console.log('autoTime me workSessions: ', workSessions);
+  console.log('latest workSession: ', latestWorkSession);
+
+  console.log('autoTime patchIsPending: ', isPatchPending);
+  console.log('autoTime patchIsError: ', isPatchError);
+  console.log('autoTime patchError: ', JSON.stringify(patchError, null, 2));
 
   const handleStartStop = () => {
     if (!isRunning) {
-      //timer is not runnning
+      //timer is not runnning and we start it
 
       const date = new Date();
       const isoString = date.toISOString();
@@ -53,7 +87,22 @@ const AutoTime = ({
 
       setInitialTime(time);
     }
-    if (isRunning) setModalAutoVisible(true);
+
+    if (isRunning) {
+      // timer is running and we stop it
+      const date = new Date();
+      const isoString = date.toISOString();
+      const formattedTimerTime = `${formatTime(time?.hours)}:${formatTime(
+        time?.minutes,
+      )}:${formatTime(time?.seconds)}`;
+      patchMutatae({
+        payload: {
+          finished_at: isoString,
+          time_spent: formattedTimerTime,
+        },
+      });
+      setModalAutoVisible(true);
+    }
     setIsRunning(!isRunning);
   };
 
@@ -65,7 +114,7 @@ const AutoTime = ({
 
   const handlePressAutoModalNo = () => {
     setModalAutoVisible(!modalAutoVisible);
-    setIsRunning(!isRunning);
+    // setIsRunning(!isRunning);
   };
   const handlePressAutoModalYes = () => {
     setModalAutoVisible(!modalAutoVisible);
