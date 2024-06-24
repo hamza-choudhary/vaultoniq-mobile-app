@@ -6,8 +6,8 @@ import JobListItem from './components/JobListItem';
 
 export default function JobList() {
   const {isLoading, isError, data} = useGetQuery(
-    QUERY_KEYS.GET_JOB_LIST,
-    API_ENDPOINTS.GET_JOB_LIST,
+    QUERY_KEYS.GET_CLOCKED_JOB_LIST,
+    API_ENDPOINTS.GET_CLOCKED_JOB_LIST,
   );
 
   const jobList = data?.data?.results || [];
@@ -27,7 +27,7 @@ export default function JobList() {
         <FlatList
           showsVerticalScrollIndicator={false}
           data={jobList}
-          keyExtractor={item => item.id.toString()}
+          keyExtractor={item => item.job_id}
           renderItem={({item}) => <JobListItem item={item} />}
         />
       </View>
