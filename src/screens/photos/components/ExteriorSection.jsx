@@ -12,8 +12,7 @@ import {
   PHOTOS_EXTERIOR,
 } from '@constants';
 import {saveImage} from '@helpers';
-import {API_ENDPOINTS, QUERY_KEYS, useDeleteMutation} from '@services';
-import {useQueryClient} from '@tanstack/react-query';
+import {API_ENDPOINTS, useDeleteMutation} from '@services';
 import React, {useRef, useState} from 'react';
 import {Image, StyleSheet, Text, View} from 'react-native';
 import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
@@ -29,7 +28,6 @@ export function ExteriorSection() {
   const {data: job} = useJobData();
   const {dispatch, photos} = usePhotos();
   const {isPending, mutateAsync} = useDeleteMutation();
-  const queryClient = useQueryClient();
 
   const pictures = photos?.exterior;
 
@@ -61,7 +59,6 @@ export function ExteriorSection() {
       type: DELETE_EXTERIOR_IMG,
       payload: {labels: selectedLabels},
     });
-    queryClient.invalidateQueries(QUERY_KEYS.GET_JOB_DETAIL(job.job_id));
     setIsSelectMode(false);
     setSelectedLabels([]);
     //FIXME:Handle toastify here

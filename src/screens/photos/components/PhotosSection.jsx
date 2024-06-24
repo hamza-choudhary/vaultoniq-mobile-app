@@ -9,8 +9,7 @@ import {
   MID_BORDER_RADIUS,
 } from '@constants';
 import {getCategoryDetails, saveImage} from '@helpers';
-import {API_ENDPOINTS, QUERY_KEYS, useDeleteMutation} from '@services';
-import {useQueryClient} from '@tanstack/react-query';
+import {API_ENDPOINTS, useDeleteMutation} from '@services';
 import PropTypes from 'prop-types';
 import {useRef, useState} from 'react';
 import {StyleSheet, Text, TouchableOpacity, View} from 'react-native';
@@ -30,7 +29,6 @@ export function PhotosSection({title, category}) {
   const refRBSheet = useRef();
   const {dispatch, photos} = usePhotos();
   const {data: job} = useJobData();
-  const queryClient = useQueryClient();
   //FIXME: jump back to mutate once new end point is created for bulk deletion
   const {isPending, mutateAsync} = useDeleteMutation();
 
@@ -84,7 +82,6 @@ export function PhotosSection({title, category}) {
       type: deleteType,
       payload: {indices: selectedIndices},
     });
-    queryClient.invalidateQueries(QUERY_KEYS.GET_JOB_DETAIL(job.job_id));
     setIsSelectMode(false);
     setSelectedIndices([]);
     //FIXME:Handle toastify here

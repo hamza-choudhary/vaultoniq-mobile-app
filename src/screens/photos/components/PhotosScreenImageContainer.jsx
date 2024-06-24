@@ -1,14 +1,9 @@
 import {COLORS, FONT_SIZE, FONTS, MID_BORDER_RADIUS} from '@constants';
-import {convertValueToLabel} from '@helpers/convertValueToLabel';
+import {convertValueToLabel} from '@helpers';
 import PropTypes from 'prop-types';
 import React from 'react';
-import {
-  ImageBackground,
-  StyleSheet,
-  Text,
-  TouchableOpacity,
-  View,
-} from 'react-native';
+import {StyleSheet, Text, TouchableOpacity, View} from 'react-native';
+import FastImage from 'react-native-fast-image';
 import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
 
 export function PhotosScreenImageContainer({
@@ -32,22 +27,26 @@ export function PhotosScreenImageContainer({
         isSelected && styles.selectedImgContainer,
       ]}>
       {image?.url ? (
-        <ImageBackground
-          source={{uri: image?.url}}
-          resizeMode="cover"
-          style={styles.imgBackground}>
+        <View style={styles.imgBackground}>
+          <FastImage
+            onLoad={() => console.log('loading...')}
+            onLoadEnd={() => console.log('loadend!!!')}
+            source={{uri: image?.url}}
+            style={styles.imgBackground}
+            resizeMode={FastImage.resizeMode.cover}
+          />
           <View style={styles.innerContainer}>
             <Text
               style={[
                 styles.imgBackgroundText,
                 isSelected && styles.selectedImgBackgroundText,
               ]}>
-              {label}
+              {convertValueToLabel(label)}
             </Text>
           </View>
-        </ImageBackground>
+        </View>
       ) : (
-        <Text style={styles.imgText}>{convertValueToLabel(label)}</Text>
+        <Text style={styles.imgText}>{label}</Text>
       )}
     </TouchableOpacity>
   );
@@ -92,6 +91,9 @@ const styles = StyleSheet.create({
     flexDirection: 'column',
     flex: 1,
     justifyContent: 'flex-end',
+    position: 'absolute',
+    bottom: 0,
+    width: '100%',
   },
 });
 
