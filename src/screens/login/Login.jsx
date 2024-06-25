@@ -7,11 +7,10 @@ import {
   MESSAGES,
   MID_BORDER_RADIUS,
   REFRESH_TOKEN,
-  ROUTES,
 } from '@constants';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import {useNavigation} from '@react-navigation/native';
 import {API_ENDPOINTS, usePostMutation} from '@services';
+import {useAuth} from 'common/hooks';
 import React, {useState} from 'react';
 import {Image, StyleSheet, Text, View} from 'react-native';
 import InputItem from './components/InputItem';
@@ -22,7 +21,7 @@ export default function Login() {
     password: 'tech1234',
   });
 
-  const navigation = useNavigation();
+  const {login} = useAuth();
 
   const handleInputChange = (name, value) => {
     setInputs(prevInputs => ({
@@ -50,7 +49,7 @@ export default function Login() {
     await AsyncStorage.setItem(REFRESH_TOKEN, refresh);
     await AsyncStorage.setItem(ACCESS_TOKEN, access);
 
-    navigation.navigate(ROUTES.BOTTOM_NAVIGATOR);
+    login();
   }
 
   return (
