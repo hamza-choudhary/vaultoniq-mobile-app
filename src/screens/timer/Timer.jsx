@@ -8,6 +8,9 @@ import ManualTime from './sections/ManualTime';
 import {useGetQuery, usePostMutation} from '@services/networkRequestService';
 import {QUERY_KEYS} from '@services/queryKeys';
 import {API_ENDPOINTS} from '@services/apiEndPoints';
+import {useQueryClient} from '@tanstack/react-query';
+import {findLatestSession} from '@utils';
+import {AppButton} from 'common/components';
 
 const STORAGE_KEY = 'timerData';
 
@@ -21,18 +24,36 @@ export default function Timer({navigation}) {
   const [initialTime, setInitialTime] = useState(null);
   const [manualTime, setManualTime] = useState(false);
   const [showAlert, setShowAlert] = useState(false);
+
+  const queryClient = useQueryClient();
+
   const {
     mutate,
     data: postData,
-    isError: postError,
+    isError: isPostError,
+    error: postError,
     isPending,
   } = usePostMutation(API_ENDPOINTS.CREATE_WORK_SESSION(taskId), ({data}) => {
     //onSucess
+
+    //refire refetch session to fetch the latest session
+    queryClient.invalidateQueries(QUERY_KEYS.GET_WORK_SESSION(taskId));
+
     if (showAlert) {
       Alert.alert('Timer has been saved');
       setShowAlert(false);
     }
   });
+
+  const {
+    data: getData,
+    isError: isGetError,
+    error: getError,
+    isLoading: isGetLoading,
+  } = useGetQuery(
+    QUERY_KEYS.GET_WORK_SESSION(taskId),
+    API_ENDPOINTS.GET_WORK_SESSION(taskId),
+  );
 
   useEffect(() => {
     let interval;
@@ -78,37 +99,52 @@ export default function Timer({navigation}) {
       .catch(error => console.error('Error retrieving data:', error));
   }, [jobId]);
 
-  if (manualTime)
-    return (
-      <ManualTime
-        setManualTime={setManualTime}
-        time={time}
-        setTime={setTime}
-        STORAGE_KEY={`timerData${jobId}`}
-        taskId={taskId}
-        mutate={mutate}
-        isPending={isPending}
-        setShowAlert={setShowAlert}
-      />
-    );
+  useEffect(() => {
+    // Sync stored timer data with the time coming from the backend if it exists
+    if (getData) {
+      const sessions = getData?.data?.results;
+      const latestWorkSession = findLatestSession(sessions);
+
+      if (latestWorkSession?.time_spent) {
+        const [hours, minutes, seconds] =
+          latestWorkSession?.time_spent?.split(':');
+        setTime({hours, minutes, seconds});
+      }
+    }
+  }, [getData]);
 
   return (
     <SafeAreaView style={styles.container}>
-      <AutoTime
-        STORAGE_KEY={`timerData${jobId}`}
-        isRunning={isRunning}
-        setIsRunning={setIsRunning}
-        setInitialTime={setInitialTime}
-        setTime={setTime}
-        time={time}
-        setManualTime={setManualTime}
-        jobData={job}
-        navigation={navigation}
-        jobId={jobId}
-        taskId={taskId}
-        mutate={mutate}
-        // getData={getData}
-      />
+      {manualTime ? (
+        <ManualTime
+          setManualTime={setManualTime}
+          time={time}
+          setTime={setTime}
+          STORAGE_KEY={`timerData${jobId}`}
+          taskId={taskId}
+          mutate={mutate}
+          isPending={isPending}
+          setShowAlert={setShowAlert}
+          navigation={navigation}
+          jobData={job}
+        />
+      ) : (
+        <AutoTime
+          STORAGE_KEY={`timerData${jobId}`}
+          isRunning={isRunning}
+          setIsRunning={setIsRunning}
+          setInitialTime={setInitialTime}
+          setTime={setTime}
+          time={time}
+          setManualTime={setManualTime}
+          jobData={job}
+          navigation={navigation}
+          jobId={jobId}
+          taskId={taskId}
+          mutate={mutate}
+          workSessions={getData?.data?.results}
+        />
+      )}
     </SafeAreaView>
   );
 }

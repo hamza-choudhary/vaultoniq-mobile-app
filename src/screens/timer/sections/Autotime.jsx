@@ -1,8 +1,11 @@
 import {COLORS} from '@constants';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import React, {useState} from 'react';
+import React, {useEffect, useState} from 'react';
 import {StyleSheet, Text, TouchableOpacity, View} from 'react-native';
-import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
+import {
+  heightPercentageToDP as hp,
+  widthPercentageToDP as wp,
+} from 'react-native-responsive-screen';
 import Fa6Icon from 'react-native-vector-icons/FontAwesome6';
 import MCIcon from 'react-native-vector-icons/MaterialCommunityIcons';
 import TimerModal from '../components/TimerModal';
@@ -10,6 +13,8 @@ import {ROUTES} from '@constants/routes';
 import {useGetQuery, usePostMutation} from '@services/networkRequestService';
 import {QUERY_KEYS} from '@services/queryKeys';
 import {API_ENDPOINTS} from '@services/apiEndPoints';
+import {usePatchMutation} from '@services';
+import {AppButton} from 'common/components';
 
 const formatTime = value => (value < 10 ? `0${value}` : value);
 
@@ -30,18 +35,47 @@ const AutoTime = ({
   jobId,
   taskId,
   mutate,
+  workSessions,
 }) => {
   const [modalAutoVisible, setModalAutoVisible] = useState(false);
   const [modalManualVisible, setModalManualVisible] = useState(false);
+  const [latestWorkSession, setLatestWorkSession] = useState(null);
 
-  const {data, isError, isLoading} = useGetQuery(
-    QUERY_KEYS.GET_WORK_SESSION(taskId),
-    API_ENDPOINTS.GET_WORK_SESSION(taskId),
+  const formatTime = value => {
+    if (value?.length === 2) return value;
+    return value < 10 ? `0${value}` : value;
+  };
+
+  function findLatestSession(sessions) {
+    if (sessions?.length === 0) return null;
+
+    return sessions?.reduce((latest, session) => {
+      return new Date(session.started_at) > new Date(latest.started_at)
+        ? session
+        : latest;
+    }, sessions[0]);
+  }
+
+  useEffect(() => {
+    setLatestWorkSession(findLatestSession(workSessions));
+  }, [workSessions]);
+
+  const {
+    mutate: patchMutatae,
+    data: patchData,
+    isPending: isPatchPending,
+    isError: isPatchError,
+    error: patchError,
+  } = usePatchMutation(
+    API_ENDPOINTS.UPDATE_WORK_SESSION(taskId, latestWorkSession?.id),
+    () => {
+      // on Success
+    },
   );
 
   const handleStartStop = () => {
     if (!isRunning) {
-      //timer is not runnning
+      //timer is not runnning and we start it
 
       const date = new Date();
       const isoString = date.toISOString();
@@ -53,7 +87,22 @@ const AutoTime = ({
 
       setInitialTime(time);
     }
-    if (isRunning) setModalAutoVisible(true);
+
+    if (isRunning) {
+      // timer is running and we stop it
+      const date = new Date();
+      const isoString = date.toISOString();
+      const formattedTimerTime = `${formatTime(time?.hours)}:${formatTime(
+        time?.minutes,
+      )}:${formatTime(time?.seconds)}`;
+      patchMutatae({
+        payload: {
+          finished_at: isoString,
+          time_spent: formattedTimerTime,
+        },
+      });
+      setModalAutoVisible(true);
+    }
     setIsRunning(!isRunning);
   };
 
@@ -65,7 +114,6 @@ const AutoTime = ({
 
   const handlePressAutoModalNo = () => {
     setModalAutoVisible(!modalAutoVisible);
-    setIsRunning(!isRunning);
   };
   const handlePressAutoModalYes = () => {
     setModalAutoVisible(!modalAutoVisible);
@@ -144,6 +192,19 @@ const AutoTime = ({
           <MCIcon name="square-edit-outline" size={20} color={COLORS.WHITE} />
           <Text style={styles.buttonText}>Enter time manually</Text>
         </TouchableOpacity>
+
+        {!isRunning &&
+          (time.hours > 0 || time.minutes > 0 || time.seconds > 0) && (
+            <AppButton
+              btnText={'Proceed to Review'}
+              width={wp(90)}
+              onPress={() => {
+                navigation.navigate(ROUTES.REVIEW, {
+                  jobData,
+                });
+              }}
+            />
+          )}
       </View>
     </>
   );
@@ -177,7 +238,7 @@ const styles = StyleSheet.create({
   startBtn: {
     flex: 1,
     padding: '5%',
-    backgroundColor: '#5d854a',
+    backgroundColor: COLORS.BTN_GREEN,
     borderRadius: 10,
     flexDirection: 'row',
     alignItems: 'center',

@@ -1,9 +1,12 @@
 import {AppButton} from '@common/components';
-import {COLORS, FONT_SIZE, FONTS} from '@constants';
+import {COLORS, FONT_SIZE, FONTS, MID_SPACING} from '@constants';
 import {useNavigation} from '@react-navigation/native';
 import React from 'react';
 import {Image, StyleSheet, Text, View} from 'react-native';
-import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
+import {
+  heightPercentageToDP as hp,
+  widthPercentageToDP as wp,
+} from 'react-native-responsive-screen';
 import MCIcon from 'react-native-vector-icons/MaterialCommunityIcons';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 const listIconSize = 16;
@@ -113,6 +116,7 @@ export default function Instructions() {
       <AppButton
         btnText={'Start now'}
         onPress={() => navigation.replace('CarPhotosScreen')}
+        width={'100%'}
       />
     </View>
   );
@@ -124,7 +128,8 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     backgroundColor: COLORS.BG_BASE,
-    padding: '10%',
+    padding: hp(5),
+    paddingHorizontal: MID_SPACING,
   },
   header: {
     gap: 10,
