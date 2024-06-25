@@ -55,18 +55,6 @@ export default function Timer({navigation}) {
     API_ENDPOINTS.GET_WORK_SESSION(taskId),
   );
 
-  // ensure that upon timer start, new session arrives so that upon stop timer, the latest created session can be updated
-
-  console.log('timer getSessionData: ', JSON.stringify(getData?.data, null, 2));
-
-  console.log(
-    'timer postSessionData: ',
-    JSON.stringify(postData?.data, null, 2),
-  );
-  console.log('timer isPostError: ', isPostError);
-  console.log('timer postError: ', JSON.stringify(postError, null, 2));
-  // console.log('timer getSessionError: ', JSON.stringify(getError, null, 2));
-
   useEffect(() => {
     let interval;
     if (isRunning) {
@@ -116,34 +104,14 @@ export default function Timer({navigation}) {
     if (getData) {
       const sessions = getData?.data?.results;
       const latestWorkSession = findLatestSession(sessions);
-      console.log(
-        'yesss, latest workSession: ',
-        JSON.stringify(latestWorkSession, null, 2),
-      );
+
       if (latestWorkSession?.time_spent) {
         const [hours, minutes, seconds] =
           latestWorkSession?.time_spent?.split(':');
-        console.log('yesss, hours: ', hours);
-        console.log('yesss, minutes: ', minutes);
-        console.log('yesss, seconds: ', seconds);
         setTime({hours, minutes, seconds});
       }
     }
   }, [getData]);
-
-  // if (manualTime)
-  //   return (
-  //     <ManualTime
-  //       setManualTime={setManualTime}
-  //       time={time}
-  //       setTime={setTime}
-  //       STORAGE_KEY={`timerData${jobId}`}
-  //       taskId={taskId}
-  //       mutate={mutate}
-  //       isPending={isPending}
-  //       setShowAlert={setShowAlert}
-  //     />
-  //   );
 
   return (
     <SafeAreaView style={styles.container}>

@@ -58,8 +58,6 @@ const ManualTime = ({
     });
   };
 
-  console.log('manual me time: ', time);
-
   return (
     <View style={styles.manualContainer}>
       <TouchableOpacity

@@ -26,8 +26,6 @@ export default function TechPayBulk() {
     return <LoadingSpinner isLoading={true} hasBackground={true} />;
   }
 
-  // console.log('BTP data = ', data);
-
   return (
     <SafeAreaView style={styles.screen}>
       <View style={styles.titleContainer}>

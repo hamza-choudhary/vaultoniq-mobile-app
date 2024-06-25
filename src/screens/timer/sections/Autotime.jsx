@@ -73,13 +73,6 @@ const AutoTime = ({
     },
   );
 
-  // console.log('autoTime me workSessions: ', workSessions);
-  console.log('latest workSession: ', latestWorkSession);
-
-  console.log('autoTime patchIsPending: ', isPatchPending);
-  console.log('autoTime patchIsError: ', isPatchError);
-  console.log('autoTime patchError: ', JSON.stringify(patchError, null, 2));
-
   const handleStartStop = () => {
     if (!isRunning) {
       //timer is not runnning and we start it
