@@ -9,7 +9,7 @@ import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
 export default function JobListItem({item}) {
   const {navigate} = useNavigation();
 
-  const status = item?.tasks[0]?.severity;
+  const status = item?.severity;
   const {Icon, iconBackground} = getStatusIconAndColor(status);
 
   let description =
@@ -20,11 +20,11 @@ export default function JobListItem({item}) {
       ? description.substring(0, 35) + '...'
       : description;
 
-  const typeOfJob = item?.tasks[0]?.step?.department;
+  const typeOfJob = item?.step_department;
 
   function pressHandler() {
     navigate(ROUTES.JOB_TOP_TABS, {
-      jobId: item?.id,
+      jobId: item?.job_id,
     });
   }
 
