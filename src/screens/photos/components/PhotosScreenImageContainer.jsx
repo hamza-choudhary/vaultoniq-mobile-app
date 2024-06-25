@@ -29,8 +29,6 @@ export function PhotosScreenImageContainer({
       {image?.url ? (
         <View style={styles.imgBackground}>
           <FastImage
-            onLoad={() => console.log('loading...')}
-            onLoadEnd={() => console.log('loadend!!!')}
             source={{uri: image?.url}}
             style={styles.imgBackground}
             resizeMode={FastImage.resizeMode.cover}
