@@ -2,7 +2,10 @@ import {COLORS} from '@constants';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import React, {useEffect, useState} from 'react';
 import {StyleSheet, Text, TouchableOpacity, View} from 'react-native';
-import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
+import {
+  heightPercentageToDP as hp,
+  widthPercentageToDP as wp,
+} from 'react-native-responsive-screen';
 import Fa6Icon from 'react-native-vector-icons/FontAwesome6';
 import MCIcon from 'react-native-vector-icons/MaterialCommunityIcons';
 import TimerModal from '../components/TimerModal';
@@ -11,6 +14,7 @@ import {useGetQuery, usePostMutation} from '@services/networkRequestService';
 import {QUERY_KEYS} from '@services/queryKeys';
 import {API_ENDPOINTS} from '@services/apiEndPoints';
 import {usePatchMutation} from '@services';
+import {AppButton} from 'common/components';
 
 const formatTime = value => (value < 10 ? `0${value}` : value);
 
@@ -37,7 +41,10 @@ const AutoTime = ({
   const [modalManualVisible, setModalManualVisible] = useState(false);
   const [latestWorkSession, setLatestWorkSession] = useState(null);
 
-  const formatTime = value => (value < 10 ? `0${value}` : value);
+  const formatTime = value => {
+    if (value?.length === 2) return value;
+    return value < 10 ? `0${value}` : value;
+  };
 
   function findLatestSession(sessions) {
     if (sessions?.length === 0) return null;
@@ -114,7 +121,6 @@ const AutoTime = ({
 
   const handlePressAutoModalNo = () => {
     setModalAutoVisible(!modalAutoVisible);
-    // setIsRunning(!isRunning);
   };
   const handlePressAutoModalYes = () => {
     setModalAutoVisible(!modalAutoVisible);
@@ -193,6 +199,19 @@ const AutoTime = ({
           <MCIcon name="square-edit-outline" size={20} color={COLORS.WHITE} />
           <Text style={styles.buttonText}>Enter time manually</Text>
         </TouchableOpacity>
+
+        {!isRunning &&
+          (time.hours > 0 || time.minutes > 0 || time.seconds > 0) && (
+            <AppButton
+              btnText={'Proceed to Review'}
+              width={wp(90)}
+              onPress={() => {
+                navigation.navigate(ROUTES.REVIEW, {
+                  jobData,
+                });
+              }}
+            />
+          )}
       </View>
     </>
   );
@@ -226,7 +245,7 @@ const styles = StyleSheet.create({
   startBtn: {
     flex: 1,
     padding: '5%',
-    backgroundColor: '#5d854a',
+    backgroundColor: COLORS.BTN_GREEN,
     borderRadius: 10,
     flexDirection: 'row',
     alignItems: 'center',

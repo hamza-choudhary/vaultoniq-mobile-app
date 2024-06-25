@@ -26,6 +26,8 @@ export default function TechPayBulk() {
     return <LoadingSpinner isLoading={true} hasBackground={true} />;
   }
 
+  // console.log('BTP data = ', data);
+
   return (
     <SafeAreaView style={styles.screen}>
       <View style={styles.titleContainer}>
@@ -43,13 +45,13 @@ export default function TechPayBulk() {
       </View>
       <View style={styles.container}>
         <View style={styles.flexItem}>
-          <AnalysisBarChart data={weeklyData} />
+          <AnalysisBarChart data={weeklyData} type={'weekly'} />
         </View>
         <View style={styles.flexItem}>
           <CarWorkDone data={jobsData} />
         </View>
         <View style={styles.flexItem}>
-          <AnalysisBarChart data={monthlyData} />
+          <AnalysisBarChart data={monthlyData} type={'monthly'} />
         </View>
       </View>
     </SafeAreaView>

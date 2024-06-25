@@ -9,6 +9,8 @@ import {useGetQuery, usePostMutation} from '@services/networkRequestService';
 import {QUERY_KEYS} from '@services/queryKeys';
 import {API_ENDPOINTS} from '@services/apiEndPoints';
 import {useQueryClient} from '@tanstack/react-query';
+import {findLatestSession} from '@utils';
+import {AppButton} from 'common/components';
 
 const STORAGE_KEY = 'timerData';
 
@@ -109,37 +111,72 @@ export default function Timer({navigation}) {
       .catch(error => console.error('Error retrieving data:', error));
   }, [jobId]);
 
-  if (manualTime)
-    return (
-      <ManualTime
-        setManualTime={setManualTime}
-        time={time}
-        setTime={setTime}
-        STORAGE_KEY={`timerData${jobId}`}
-        taskId={taskId}
-        mutate={mutate}
-        isPending={isPending}
-        setShowAlert={setShowAlert}
-      />
-    );
+  useEffect(() => {
+    // Sync stored timer data with the time coming from the backend if it exists
+    if (getData) {
+      const sessions = getData?.data?.results;
+      const latestWorkSession = findLatestSession(sessions);
+      console.log(
+        'yesss, latest workSession: ',
+        JSON.stringify(latestWorkSession, null, 2),
+      );
+      if (latestWorkSession?.time_spent) {
+        const [hours, minutes, seconds] =
+          latestWorkSession?.time_spent?.split(':');
+        console.log('yesss, hours: ', hours);
+        console.log('yesss, minutes: ', minutes);
+        console.log('yesss, seconds: ', seconds);
+        setTime({hours, minutes, seconds});
+      }
+    }
+  }, [getData]);
+
+  // if (manualTime)
+  //   return (
+  //     <ManualTime
+  //       setManualTime={setManualTime}
+  //       time={time}
+  //       setTime={setTime}
+  //       STORAGE_KEY={`timerData${jobId}`}
+  //       taskId={taskId}
+  //       mutate={mutate}
+  //       isPending={isPending}
+  //       setShowAlert={setShowAlert}
+  //     />
+  //   );
 
   return (
     <SafeAreaView style={styles.container}>
-      <AutoTime
-        STORAGE_KEY={`timerData${jobId}`}
-        isRunning={isRunning}
-        setIsRunning={setIsRunning}
-        setInitialTime={setInitialTime}
-        setTime={setTime}
-        time={time}
-        setManualTime={setManualTime}
-        jobData={job}
-        navigation={navigation}
-        jobId={jobId}
-        taskId={taskId}
-        mutate={mutate}
-        workSessions={getData?.data?.results}
-      />
+      {manualTime ? (
+        <ManualTime
+          setManualTime={setManualTime}
+          time={time}
+          setTime={setTime}
+          STORAGE_KEY={`timerData${jobId}`}
+          taskId={taskId}
+          mutate={mutate}
+          isPending={isPending}
+          setShowAlert={setShowAlert}
+          navigation={navigation}
+          jobData={job}
+        />
+      ) : (
+        <AutoTime
+          STORAGE_KEY={`timerData${jobId}`}
+          isRunning={isRunning}
+          setIsRunning={setIsRunning}
+          setInitialTime={setInitialTime}
+          setTime={setTime}
+          time={time}
+          setManualTime={setManualTime}
+          jobData={job}
+          navigation={navigation}
+          jobId={jobId}
+          taskId={taskId}
+          mutate={mutate}
+          workSessions={getData?.data?.results}
+        />
+      )}
     </SafeAreaView>
   );
 }

@@ -4,7 +4,7 @@ import {
   ORIGINAL_TECH_PAY,
 } from '@constants';
 import PropTypes from 'prop-types';
-import {Text} from 'react-native';
+import {Text, View} from 'react-native';
 import {BarChart} from 'react-native-gifted-charts';
 import {
   heightPercentageToDP as hp,
@@ -13,15 +13,13 @@ import {
 import AnalysisBarChartInnerInfo from './AnalysisBarChartInnerInfo';
 import {limitToTwoDecimalPlaces} from '@utils/limitToTwoDecimalPlaces';
 
-export default function AnalysisBarChart({data}) {
-  // const {additional, original} = data;
-
+export default function AnalysisBarChart({data, type}) {
   if (!data) {
     return <Text>No data is present</Text>;
   }
   const original_hours = limitToTwoDecimalPlaces(data?.original_hours);
   const additional_hours = limitToTwoDecimalPlaces(data?.additional_hours * -1);
-  const maxValue = original_hours + additional_hours;
+  const maxValue = original_hours + additional_hours || 2;
 
   const original_payout = limitToTwoDecimalPlaces(data?.original_payout);
   const additional_payout = limitToTwoDecimalPlaces(
@@ -35,7 +33,7 @@ export default function AnalysisBarChart({data}) {
           stacks: [
             {
               barWidth: wp(31.4),
-              value: original_hours,
+              value: original_hours || 1,
               innerBarComponent: () =>
                 AnalysisBarChartInnerInfo({
                   hours: original_hours,
@@ -46,7 +44,7 @@ export default function AnalysisBarChart({data}) {
             {
               barWidth: wp(31.4),
               marginBottom: 2,
-              value: additional_hours,
+              value: additional_hours || 1,
               innerBarComponent: () =>
                 AnalysisBarChartInnerInfo({
                   hours: additional_hours,

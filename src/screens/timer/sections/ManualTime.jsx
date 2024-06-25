@@ -1,6 +1,9 @@
-import {COLORS} from '@constants';
+import {COLORS, ROUTES} from '@constants';
 import {Alert, StyleSheet, Text, TouchableOpacity, View} from 'react-native';
-import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
+import {
+  heightPercentageToDP as hp,
+  widthPercentageToDP as wp,
+} from 'react-native-responsive-screen';
 import MCIcon from 'react-native-vector-icons/MaterialCommunityIcons';
 import InputItem from '../components/InputItem';
 import {useRef} from 'react';
@@ -18,6 +21,8 @@ const ManualTime = ({
   mutate,
   isPending,
   setShowAlert,
+  navigation,
+  jobData,
 }) => {
   const inputRefs = [useRef(), useRef(), useRef()];
 
@@ -53,6 +58,8 @@ const ManualTime = ({
     });
   };
 
+  console.log('manual me time: ', time);
+
   return (
     <View style={styles.manualContainer}>
       <TouchableOpacity
@@ -76,8 +83,9 @@ const ManualTime = ({
 
       <AppButton
         btnText={'Save Time'}
+        variant={'secondary'}
         isLoading={isPending}
-        width={'80%'}
+        width={wp(97)}
         onPress={handleSaveTimePress}
       />
 
@@ -87,6 +95,17 @@ const ManualTime = ({
         <MCIcon name="clock-outline" size={20} color={COLORS.WHITE} />
         <Text style={styles.buttonText}>Go to automatic timer</Text>
       </TouchableOpacity>
+      {(time.hours > 0 || time.minutes > 0 || time.seconds > 0) && (
+        <AppButton
+          btnText={'Proceed to Review'}
+          width={wp(97)}
+          onPress={() => {
+            navigation.navigate(ROUTES.REVIEW, {
+              jobData,
+            });
+          }}
+        />
+      )}
     </View>
   );
 };
