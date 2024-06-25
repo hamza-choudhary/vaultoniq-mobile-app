@@ -1,6 +1,7 @@
 import {useMediaPermissions} from '@common/hooks';
 import Navigation from '@navigation/Navigation';
 import {QueryClient, QueryClientProvider} from '@tanstack/react-query';
+import 'core-js/stable/atob';
 import {useEffect} from 'react';
 import 'react-native-gesture-handler';
 

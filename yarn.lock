@@ -2228,7 +2228,7 @@
     "semver" "^7.5.4"
     "ts-api-utils" "^1.0.1"
 
-"@typescript-eslint/utils@^5.10.0", "@typescript-eslint/utils@5.62.0":
+"@typescript-eslint/utils@^5.10.0":
   "integrity" "sha512-n8oxjeb5aIbPFEtmQxQYOLI0i9n5ySBEY/ZEHHZqKQSFnxio1rv6dthascc9dLuwrL0RC5mPCxB7vnAVGAYWAQ=="
   "resolved" "https://registry.npmjs.org/@typescript-eslint/utils/-/utils-5.62.0.tgz"
   "version" "5.62.0"
@@ -2254,6 +2254,20 @@
     "@typescript-eslint/types" "6.21.0"
     "@typescript-eslint/typescript-estree" "6.21.0"
     "semver" "^7.5.4"
+
+"@typescript-eslint/utils@5.62.0":
+  "integrity" "sha512-n8oxjeb5aIbPFEtmQxQYOLI0i9n5ySBEY/ZEHHZqKQSFnxio1rv6dthascc9dLuwrL0RC5mPCxB7vnAVGAYWAQ=="
+  "resolved" "https://registry.npmjs.org/@typescript-eslint/utils/-/utils-5.62.0.tgz"
+  "version" "5.62.0"
+  dependencies:
+    "@eslint-community/eslint-utils" "^4.2.0"
+    "@types/json-schema" "^7.0.9"
+    "@types/semver" "^7.3.12"
+    "@typescript-eslint/scope-manager" "5.62.0"
+    "@typescript-eslint/types" "5.62.0"
+    "@typescript-eslint/typescript-estree" "5.62.0"
+    "eslint-scope" "^5.1.1"
+    "semver" "^7.3.7"
 
 "@typescript-eslint/visitor-keys@5.62.0":
   "integrity" "sha512-07ny+LHRzQXepkGg6w0mFY41fVUNBrL2Roj/++7V1txKugfjm/Ci/qSND03r2RhlJhJYMcTn9AhhSSqQp0Ysyw=="
@@ -3015,6 +3029,11 @@
   "version" "3.36.1"
   dependencies:
     "browserslist" "^4.23.0"
+
+"core-js@^3.37.1":
+  "integrity" "sha512-Xn6qmxrQZyB0FFY8E3bgRXei3lWDJHhvI+u0q9TKIYM49G8pAr0FgnnrFRAmsbptZL1yxRADVXn+x5AGsbBfyw=="
+  "resolved" "https://registry.npmjs.org/core-js/-/core-js-3.37.1.tgz"
+  "version" "3.37.1"
 
 "core-util-is@~1.0.0":
   "integrity" "sha512-ZQBvi1DcpJ4GDqanjucZ2Hj3wEO5pZDS89BWbkcrvdxksJorwUDDZamX9ldFkp9aw2lmBDLgkObEA4DWNJ9FYQ=="
