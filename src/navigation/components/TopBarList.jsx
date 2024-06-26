@@ -1,5 +1,6 @@
 import {COLORS, FONT_SIZE, FONTS} from '@constants';
 import PropTypes from 'prop-types';
+import React, {useEffect, useRef} from 'react';
 import {
   Animated,
   FlatList,
@@ -7,20 +8,33 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
-import {
-  heightPercentageToDP as hp,
-  widthPercentageToDP as wp,
-} from 'react-native-responsive-screen';
+import {widthPercentageToDP as wp} from 'react-native-responsive-screen';
 
 export function TopBarList({state, descriptors, navigation, position}) {
+  const flatListRef = useRef(null);
+
+  useEffect(() => {
+    if (state.index !== 0) {
+      scrollToIndex(state.index);
+    }
+  }, [state.index]);
+
+  const scrollToIndex = index => {
+    flatListRef.current.scrollToIndex({
+      animated: true,
+      index: index,
+      viewPosition: 0.5,
+    });
+  };
+
   return (
     <View style={styles.mainContainer}>
       <FlatList
+        ref={flatListRef}
         showsHorizontalScrollIndicator={false}
         style={styles.container}
         contentContainerStyle={styles.contentContainer}
         horizontal={true}
-        centerContent
         data={state.routes}
         keyExtractor={item => item.key}
         renderItem={({item: route, index}) => {
@@ -70,6 +84,11 @@ export function TopBarList({state, descriptors, navigation, position}) {
             </TouchableOpacity>
           );
         }}
+        getItemLayout={(data, index) => ({
+          length: wp(24),
+          offset: wp(24) * index,
+          index,
+        })}
       />
     </View>
   );
