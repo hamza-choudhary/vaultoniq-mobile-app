@@ -1,3 +1,7 @@
+export const ANALYTICS_TAB_LABEL = {
+  EFFICIENCY: 'EFFICIENCY',
+  PAY: 'PAY',
+};
 export const JOB_TOP_TAB_LABEL = {
   OVERVIEW: 'OVERVIEW',
   PHOTOS: 'PHOTOS',

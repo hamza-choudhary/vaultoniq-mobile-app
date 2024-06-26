@@ -1,8 +1,11 @@
 import {useMediaPermissions} from '@common/hooks';
 import Navigation from '@navigation/Navigation';
 import {QueryClient, QueryClientProvider} from '@tanstack/react-query';
+import {decode} from 'base-64';
 import {useEffect} from 'react';
 import 'react-native-gesture-handler';
+
+global.atob = decode;
 
 const queryClient = new QueryClient();
 

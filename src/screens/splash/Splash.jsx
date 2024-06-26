@@ -1,17 +1,24 @@
-import {COLORS} from '@constants';
+import {COLORS, ROUTES} from '@constants';
 import {useNavigation} from '@react-navigation/native';
-import React, {useEffect} from 'react';
+import {useAuth} from 'common/hooks';
+import {useEffect} from 'react';
 import {Image, StyleSheet, View} from 'react-native';
 import {widthPercentageToDP as wp} from 'react-native-responsive-screen';
 
 export default function Splash() {
-  const navigation = useNavigation();
+  const {isLoggedIn} = useAuth();
+
+  const {navigate} = useNavigation();
+
   useEffect(() => {
-    setTimeout(() => {
-      navigation.replace('LoginScreen');
-      //FIXME: add some time for production
-    }, 0);
-  }, [navigation]);
+    const timeout = setTimeout(() => {
+      if (!isLoggedIn) {
+        navigate(ROUTES.LOGIN);
+      }
+    }, 3000);
+
+    return () => clearTimeout(timeout);
+  }, [isLoggedIn, navigate]);
 
   return (
     <View style={styles.container}>

@@ -1,3 +1,4 @@
+import {ANALYTICS_TAB_LABEL} from '@constants';
 import {ROUTES} from '@constants/routes';
 import {TopBarList} from '@navigation/components/TopBarList';
 import {createMaterialTopTabNavigator} from '@react-navigation/material-top-tabs';
@@ -11,12 +12,12 @@ export function AnalyticsTopTabs() {
         name={ROUTES.EFFICIENCY}
         component={Efficiency}
         //FIXME: create a constant label
-        options={{tabBarLabel: 'EFFICIENCY'}}
+        options={{tabBarLabel: ANALYTICS_TAB_LABEL.EFFICIENCY}}
       />
       <TopTabs.Screen
         name={ROUTES.TECH_PAY_BULK}
         component={TechPayBulk}
-        options={{tabBarLabel: 'TECH_PAY_BULK'}}
+        options={{tabBarLabel: ANALYTICS_TAB_LABEL.PAY}}
       />
     </TopTabs.Navigator>
   );

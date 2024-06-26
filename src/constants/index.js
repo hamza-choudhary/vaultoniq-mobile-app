@@ -19,7 +19,7 @@ export {
   TASK_FINISHED,
   TECH_PAY_EXTRA_TIME_ALLOWED,
 } from './general';
-export {JOB_TOP_TAB_LABEL} from './jobTopTabs';
+export {ANALYTICS_TAB_LABEL, JOB_TOP_TAB_LABEL} from './labels';
 export {MESSAGES} from './messages';
 export {ROUTES} from './routes';
 export {
