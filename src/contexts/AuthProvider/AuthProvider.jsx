@@ -26,7 +26,6 @@ export function AuthProvider({children}) {
         await isAccessTokenValid();
         login();
       } catch (error) {
-        console.log(error);
         logout();
       }
     })();
