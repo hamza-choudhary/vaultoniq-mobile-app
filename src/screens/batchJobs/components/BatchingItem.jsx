@@ -1,5 +1,5 @@
 import {COLORS, DEFAULT_BORDER_RADIUS, FONT_SIZE, FONTS} from '@constants';
-import {findBatchJobTaskId} from '@helpers';
+import {findBatchJobTask, getStatusIconAndColor} from '@helpers';
 import PropTypes from 'prop-types';
 import {useState} from 'react';
 import {StyleSheet, Text, TouchableOpacity, View} from 'react-native';
@@ -17,15 +17,12 @@ export function BatchingItem({
   let title = `RO ${ro_number} ${car?.year} ${car?.brand?.name} ${car?.model}`;
   title = title.length > 32 ? title.substring(0, 32) + '...' : title;
 
-  //!FIXME: cardBorderLeft color should be change on the basis of some status e.g if all parts are done then green else red or yellow...
-  let borderLeftColor = COLORS.YELLOW;
-
-  const taskId = findBatchJobTaskId(item.tasks, screenName);
-  const task = item?.tasks?.find(({task_id}) => task_id === taskId);
+  const task = findBatchJobTask(item.tasks, screenName);
+  const borderLeftColor = getStatusIconAndColor(task.severity).iconBackground;
   const hasActiveSession = task?.has_active_session;
 
   function longPressHandler() {
-    selectTaskHandler(taskId);
+    selectTaskHandler(task.task_id);
   }
 
   return (

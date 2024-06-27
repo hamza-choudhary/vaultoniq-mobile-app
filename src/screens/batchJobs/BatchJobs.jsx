@@ -1,7 +1,7 @@
 import {NoDataFound, PrimaryButton} from '@common/components';
 import {useBatchJobs} from '@common/hooks';
 import {COLORS, FONT_SIZE, FONTS, MESSAGES} from '@constants';
-import {findBatchJobTaskId} from '@helpers';
+import {findBatchJobTask} from '@helpers';
 import PropTypes from 'prop-types';
 import {useState} from 'react';
 import {FlatList, SafeAreaView, StyleSheet} from 'react-native';
@@ -46,7 +46,7 @@ export default function BatchJobs({route}) {
             selectedJobs={taskIds}
             selectTaskHandler={selectTaskHandler}
             isSelected={taskIds.includes(
-              findBatchJobTaskId(item.tasks, screenName),
+              findBatchJobTask(item.tasks, screenName)?.task_id,
             )}
             screenName={screenName}
           />

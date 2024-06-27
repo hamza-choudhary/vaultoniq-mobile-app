@@ -1,5 +1,5 @@
 export {convertValueToLabel} from './convertValueToLabel';
-export {findBatchJobTaskId} from './findBatchJobTaskId';
+export {findBatchJobTask} from './findBatchJobTask';
 export {findPartStatusColor} from './findPartStatusColor';
 export {getStatusIconAndColor} from './getStatusIconAndColor';
 export {handleAddImagesPress} from './handleAddImagePress';

@@ -17,7 +17,9 @@ export function AuthProvider({children}) {
     try {
       await AsyncStorage.removeItem(ACCESS_TOKEN);
       await AsyncStorage.removeItem(REFRESH_TOKEN);
-    } catch (error) {}
+    } catch (error) {
+      return;
+    }
   }
 
   useEffect(() => {
