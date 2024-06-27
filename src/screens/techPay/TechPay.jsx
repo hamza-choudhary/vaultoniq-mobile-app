@@ -15,7 +15,7 @@ export default function TechPay() {
   }
 
   if (isLoading) {
-    return <LoadingSpinner isLoading={true} />;
+    return <LoadingSpinner isLoading={true} hasBackground />;
   }
 
   if (!isTechPayValid(data.tech_pay)) {
