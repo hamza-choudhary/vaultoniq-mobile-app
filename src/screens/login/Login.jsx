@@ -1,14 +1,11 @@
 import {AppButton} from '@common/components';
 import {
-  ACCESS_TOKEN,
   COLORS,
   FONT_SIZE,
   FONTS,
   MESSAGES,
   MID_BORDER_RADIUS,
-  REFRESH_TOKEN,
 } from '@constants';
-import AsyncStorage from '@react-native-async-storage/async-storage';
 import {API_ENDPOINTS, usePostMutation} from '@services';
 import {useAuth} from 'common/hooks';
 import React, {useState} from 'react';
@@ -39,17 +36,10 @@ export default function Login() {
     //FIXME: handle validation errors
     mutate({payload: {username: inputs.username, password: inputs.password}});
   }
-  // function submitHandler() {
-  //   //FIXME: handle validation errors
-  //   navigation.navigate(ROUTES.BOTTOM_NAVIGATOR);
-  // }
 
   async function successHandler(response) {
     const {refresh, access} = response.data;
-    await AsyncStorage.setItem(REFRESH_TOKEN, refresh);
-    await AsyncStorage.setItem(ACCESS_TOKEN, access);
-
-    login();
+    await login({refreshToken: refresh, accessToken: access});
   }
 
   return (

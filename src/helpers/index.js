@@ -6,5 +6,5 @@ export {handleAddImagesPress} from './handleAddImagePress';
 export {saveImage} from './mediaSavers';
 export {createPhotosFormData} from './photos/createPhotosFormData';
 export {getCategoryDetails} from './photos/getCategoryDetails';
-export {isAccessTokenValid} from './tokens';
+export {getUserFromToken} from './tokens';
 export {isTechPayValid} from './validators/techPayValidator';
