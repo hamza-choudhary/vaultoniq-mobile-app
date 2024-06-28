@@ -36,13 +36,7 @@ export default function TechPayBarChartInnerInfo(item, index) {
           <Text style={styles.rate}>/</Text>
           <Text style={styles.hour}>hr</Text>
         </View>
-        <Text
-          style={[
-            styles.timeContent,
-            !index && data.time < 1 && styles.lessMargin,
-          ]}>
-          {timeContent}
-        </Text>
+        <Text style={styles.timeContent}>{timeContent}</Text>
       </View>
     </LinearGradient>
   );
@@ -81,9 +75,6 @@ const styles = StyleSheet.create({
     color: COLORS.WHITE,
     fontFamily: FONTS.BASE,
     padding: hp(1.25),
-  },
-  lessMargin: {
-    paddingVertical: 0,
   },
   linearGradient: {
     flex: 1,

@@ -67,11 +67,6 @@ export default function TimeEstimationChart({data}) {
       maxValue = noOfSections * stepValue;
  */
 
-  // const maxTime = Math.max(techPay.clocked.time, techPay.estimated.time) + 1; //+1 is for 1 extra value in maximum value
-  // const noOfSections = Math.ceil(maxTime);
-  // const stepValue = 1;
-  // const maxValue = noOfSections * stepValue;
-
   return (
     <View style={styles.container}>
       <BarChart
@@ -96,7 +91,6 @@ export default function TimeEstimationChart({data}) {
         yAxisThickness={0}
         yAxisOffset={0}
         disableScroll
-        // initialSpacing={16} //left margin of bars
       />
     </View>
   );
