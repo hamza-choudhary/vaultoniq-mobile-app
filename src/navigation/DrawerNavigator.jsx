@@ -38,30 +38,6 @@ export function DrawerNavigator() {
         name={ROUTES.PROFILE}
         component={Profile}
       />
-      <Drawer.Screen
-        options={{
-          headerShadowVisible: false,
-          drawerLabelStyle: {color: COLORS.LIGHT_GREY},
-        }}
-        name={ROUTES.LOCATION}
-        component={Location}
-      />
-      <Drawer.Screen
-        options={{
-          headerShadowVisible: false,
-          drawerLabelStyle: {color: COLORS.LIGHT_GREY},
-        }}
-        name={ROUTES.INSTRUCTION}
-        component={Instructions}
-      />
-      <Drawer.Screen
-        options={{
-          headerShadowVisible: false,
-          drawerLabelStyle: {color: COLORS.LIGHT_GREY},
-        }}
-        name={ROUTES.RO_SEARCH}
-        component={ROSearch}
-      />
     </Drawer.Navigator>
   );
 }
