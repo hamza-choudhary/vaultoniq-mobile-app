@@ -43,7 +43,6 @@ export default function TimeEstimationChart({data}) {
   const roundedMaxValue = Math.ceil(maxValue / 10) * 10;
   const sectionValue = roundedMaxValue / noOfSections;
   const minValue = sectionValue - sectionValue * 0.04;
-  console.log(sectionValue);
 
   const barData = [
     {
