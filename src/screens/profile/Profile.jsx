@@ -1,10 +1,36 @@
-import {COLORS} from '@constants';
+import {ErrorContainer, LoadingSpinner} from '@common/components';
+import {useAuth} from '@common/hooks';
+import {COLORS, FONT_SIZE, FONTS} from '@constants';
+import {API_ENDPOINTS, QUERY_KEYS, useGetQuery} from '@services';
 import {SafeAreaView, StyleSheet, Text, View} from 'react-native';
+import {InfoLabel} from './components/InfoLabel';
 
 export default function Profile() {
+  const {userId} = useAuth();
+  const {isLoading, isError, data} = useGetQuery(
+    QUERY_KEYS.GET_USER(userId),
+    API_ENDPOINTS.GET_USER(userId),
+  );
+
+  if (isError) {
+    return <ErrorContainer />;
+  }
+
+  const {
+    username = '',
+    first_name = '',
+    last_name = '',
+    email = '',
+  } = data?.data || {};
+
   return (
     <SafeAreaView style={styles.container}>
-      <Text>Hello form profile</Text>
+      <Text style={styles.title}>{`${first_name} ${last_name}`}</Text>
+      <View style={styles.profileContainer}>
+        <InfoLabel label="username" data={username} />
+        <InfoLabel label="email" data={email} />
+      </View>
+      <LoadingSpinner isLoading={isLoading} />
     </SafeAreaView>
   );
 }
@@ -14,5 +40,15 @@ const styles = StyleSheet.create({
     flex: 1,
     paddingHorizontal: 10,
     backgroundColor: COLORS.BG_BASE,
+  },
+  title: {
+    marginTop: 20,
+    color: COLORS.WHITE,
+    textAlign: 'center',
+    fontFamily: FONTS.FONT_600,
+    fontSize: FONT_SIZE.XL,
+  },
+  profileContainer: {
+    marginTop: 20,
   },
 });
