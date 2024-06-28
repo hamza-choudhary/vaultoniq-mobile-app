@@ -1,7 +1,6 @@
 import {COLORS, ROUTES} from '@constants';
 import {createDrawerNavigator} from '@react-navigation/drawer';
-import {Instructions, Location, Profile} from '@screens';
-import ROSearch from '@screens/ROSeach/ROSearch';
+import {Profile} from '@screens';
 import IonIcon from 'react-native-vector-icons/Ionicons';
 import {DrawerContainer} from './components/DrawerContainer';
 import {drawerHamburger} from './components/drawerHamburger';
