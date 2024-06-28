@@ -1,9 +1,10 @@
 import {COLORS, ROUTES} from '@constants';
 import {createDrawerNavigator} from '@react-navigation/drawer';
 import {Instructions, Location} from '@screens';
+import ROSearch from '@screens/ROSeach/ROSearch';
+import {DrawerContainer} from './components/DrawerContainer';
 import {drawerHamburger} from './components/drawerHamburger';
 import {JobStack} from './job/JobStack';
-import ROSearch from '@screens/ROSeach/ROSearch';
 
 const Drawer = createDrawerNavigator();
 
@@ -16,7 +17,8 @@ export function DrawerNavigator() {
         headerShadowVisible: true,
         headerLeft: drawerHamburger(navigation.toggleDrawer),
       })}
-      initialRouteName={ROUTES.JOB_STACK}>
+      initialRouteName={ROUTES.JOB_STACK}
+      drawerContent={DrawerContainer}>
       <Drawer.Screen
         options={{
           headerShadowVisible: false,
@@ -28,6 +30,7 @@ export function DrawerNavigator() {
       <Drawer.Screen
         options={{
           headerShadowVisible: false,
+          drawerLabelStyle: {color: COLORS.LIGHT_GREY},
         }}
         name={ROUTES.LOCATION}
         component={Location}
@@ -35,6 +38,7 @@ export function DrawerNavigator() {
       <Drawer.Screen
         options={{
           headerShadowVisible: false,
+          drawerLabelStyle: {color: COLORS.LIGHT_GREY},
         }}
         name={ROUTES.INSTRUCTION}
         component={Instructions}
@@ -42,6 +46,7 @@ export function DrawerNavigator() {
       <Drawer.Screen
         options={{
           headerShadowVisible: false,
+          drawerLabelStyle: {color: COLORS.LIGHT_GREY},
         }}
         name={ROUTES.RO_SEARCH}
         component={ROSearch}
