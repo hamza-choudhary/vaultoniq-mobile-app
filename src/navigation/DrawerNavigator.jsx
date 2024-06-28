@@ -1,7 +1,8 @@
 import {COLORS, ROUTES} from '@constants';
 import {createDrawerNavigator} from '@react-navigation/drawer';
-import {Instructions, Location} from '@screens';
+import {Instructions, Location, Profile} from '@screens';
 import ROSearch from '@screens/ROSeach/ROSearch';
+import IonIcon from 'react-native-vector-icons/Ionicons';
 import {DrawerContainer} from './components/DrawerContainer';
 import {drawerHamburger} from './components/drawerHamburger';
 import {JobStack} from './job/JobStack';
@@ -31,6 +32,16 @@ export function DrawerNavigator() {
         options={{
           headerShadowVisible: false,
           drawerLabelStyle: {color: COLORS.LIGHT_GREY},
+          drawerLabel: 'Profile',
+          drawerIcon: ProfileIcon,
+        }}
+        name={ROUTES.PROFILE}
+        component={Profile}
+      />
+      <Drawer.Screen
+        options={{
+          headerShadowVisible: false,
+          drawerLabelStyle: {color: COLORS.LIGHT_GREY},
         }}
         name={ROUTES.LOCATION}
         component={Location}
@@ -52,5 +63,11 @@ export function DrawerNavigator() {
         component={ROSearch}
       />
     </Drawer.Navigator>
+  );
+}
+
+function ProfileIcon() {
+  return (
+    <IonIcon name="person-circle-outline" size={24} color={COLORS.LIGHT_GREY} />
   );
 }
