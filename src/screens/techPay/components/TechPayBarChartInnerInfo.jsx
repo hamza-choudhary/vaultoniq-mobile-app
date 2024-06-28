@@ -8,19 +8,15 @@ import StopWatchIcon from 'react-native-vector-icons/Octicons';
 export default function TechPayBarChartInnerInfo(item, index) {
   const {data} = item;
   let gradientColor = data.color ?? COLORS.BAR_BLACK_GRADIENT;
-  let icon = (
-    <StopWatchIcon
-      name="stopwatch"
-      color="#fff"
-      size={data.time < 1 ? 20 : 26}
-    />
-  );
+  let icon = <StopWatchIcon name="stopwatch" color="#fff" size={26} />;
   let timeContent = `${data.time.toFixed(2)} hrs clocked`;
   if (index === 1) {
     icon = (
       <ClipboardIcon name="clipboard-text-outline" color="#fff" size={26} />
     );
-    timeContent = `${data.time.toFixed(2)} hrs estimated $${data.payOut}`;
+    timeContent = `${data.time.toFixed(2)} hrs estimated $${data.payOut.toFixed(
+      2,
+    )}`;
   }
 
   const [rateInt, rateDecimal = '00'] = data.ratePerHour.toFixed(2).split('.');

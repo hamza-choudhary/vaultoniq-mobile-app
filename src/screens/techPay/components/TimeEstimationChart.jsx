@@ -38,13 +38,20 @@ export default function TimeEstimationChart({data}) {
     techPay.clocked.color = COLORS.BAR_YELLOW_GRADIENT;
   }
 
+  const noOfSections = 3;
+  const maxValue = Math.max(techPay.clocked.time, techPay.estimated.time);
+  const roundedMaxValue = Math.ceil(maxValue / 10) * 10;
+  const sectionValue = roundedMaxValue / noOfSections;
+  const minValue = sectionValue - sectionValue * 0.04;
+  console.log(sectionValue);
+
   const barData = [
     {
-      value: techPay.clocked.time < 1 ? 0.95 : techPay.clocked.time, //set minimum value 0.8 if clock time is very low
+      value: Math.max(minValue, techPay.clocked.time),
       data: techPay.clocked,
     },
     {
-      value: techPay.estimated.time,
+      value: Math.max(minValue, techPay.estimated.time),
       data: techPay.estimated,
     },
   ];
@@ -60,19 +67,18 @@ export default function TimeEstimationChart({data}) {
       maxValue = noOfSections * stepValue;
  */
 
-  const maxTime = Math.max(techPay.clocked.time, techPay.estimated.time) + 1; //+1 is for 1 extra value in maximum value
-  const noOfSections = Math.ceil(maxTime);
-  const stepValue = 1;
-  const maxValue = noOfSections * stepValue;
+  // const maxTime = Math.max(techPay.clocked.time, techPay.estimated.time) + 1; //+1 is for 1 extra value in maximum value
+  // const noOfSections = Math.ceil(maxTime);
+  // const stepValue = 1;
+  // const maxValue = noOfSections * stepValue;
 
   return (
     <View style={styles.container}>
       <BarChart
         data={barData}
-        maxValue={maxValue}
         noOfSections={noOfSections}
-        stepValue={stepValue}
-        // backgroundColor='red'
+        maxValue={roundedMaxValue}
+        stepValue={sectionValue}
         height={hp(68)}
         width={wp(79)}
         barWidth={wp(36)}
