@@ -1,4 +1,3 @@
-import {ErrorMessage} from '@common/components';
 import {
   BATCH_ACTION,
   COLORS,
@@ -19,13 +18,15 @@ import {
   View,
 } from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
+import Toast from 'react-native-toast-message';
 import Icon from 'react-native-vector-icons/Ionicons';
 
 export function TimerButtons({taskIds = [], resetTaskIds}) {
   const queryClient = useQueryClient();
-  const {isPending, isError, mutate} = usePostMutation(
+  const {isPending, mutate} = usePostMutation(
     API_ENDPOINTS.POST_BATCH_WORK_SESSION,
     onSuccess,
+    onError,
   );
 
   const [timerAction, setTimerAction] = useState(null);
@@ -45,13 +46,21 @@ export function TimerButtons({taskIds = [], resetTaskIds}) {
   function onSuccess(_data, variables) {
     queryClient.invalidateQueries(QUERY_KEYS.GET_JOB_LIST);
     resetTaskIds(variables.payload.action === BATCH_ACTION.START);
+    Toast.show({
+      type: 'success',
+      text2:
+        variables.payload.action === BATCH_ACTION.START
+          ? MESSAGES.TIMER_STARTED
+          : MESSAGES.TIMER_STOPPED,
+    });
   }
 
-  //FIXME:handle error in toaster
+  function onError() {
+    Toast.show({type: 'error', text2: MESSAGES.ERRORS.API});
+  }
 
   return (
     <>
-      {isError && <ErrorMessage message={MESSAGES.ERRORS.API} />}
       <View style={styles.container}>
         <TouchableOpacity
           onPress={() => submitHandler(BATCH_ACTION.STOP)}
