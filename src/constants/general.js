@@ -113,3 +113,9 @@ export const BATCH_ACTION = {
   START: 'start',
   STOP: 'stop',
 };
+export const TOASTER = {
+  ERROR: 'Error',
+  SUCCESS: 'Success',
+  WARNING: 'Warning',
+  INFO: 'Info',
+};
