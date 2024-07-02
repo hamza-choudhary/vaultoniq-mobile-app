@@ -1,4 +1,3 @@
-import {ErrorMessage} from '@common/components';
 import {useJobData, usePhotos} from '@common/hooks';
 import {
   COLORS,
@@ -18,13 +17,13 @@ import {
   heightPercentageToDP as hp,
   widthPercentageToDP as wp,
 } from 'react-native-responsive-screen';
+import Toast from 'react-native-toast-message';
 import MaterialIcon from 'react-native-vector-icons/MaterialIcons';
 import {ImageUploadOptionsSheet} from './ImageUploadOptionsSheet';
 import {OptionContainer} from './OptionContainer';
 import {PhotosScreenImageContainer} from './PhotosScreenImageContainer';
 
 export function PhotosSection({title, category}) {
-  const [error, setError] = useState(null);
   const [selectedIndices, setSelectedIndices] = useState([]);
   const [isSelectMode, setIsSelectMode] = useState(false);
   const refRBSheet = useRef();
@@ -46,21 +45,22 @@ export function PhotosSection({title, category}) {
       }
     });
 
-    setError(null);
     try {
       await Promise.all(deletePromises);
       onDeleteSuccess();
     } catch (err) {
-      setError(MESSAGES.ERRORS.API);
+      Toast.show({type: 'error', text2: MESSAGES.ERRORS.API});
     }
   }
 
   async function rbSheetPressHandler(sourceType, label) {
     try {
-      setError(null);
       await saveImage(sourceType, label, dispatch, type);
     } catch (err) {
-      setError('Failed to upload image');
+      Toast.show({
+        type: 'error',
+        text2: err?.message || MESSAGES.ERROR_SELECT_IMAGE,
+      });
     } finally {
       refRBSheet.current.close();
     }
@@ -87,7 +87,7 @@ export function PhotosSection({title, category}) {
     queryClient.invalidateQueries(QUERY_KEYS.GET_JOB_DETAIL(job.job_id));
     setIsSelectMode(false);
     setSelectedIndices([]);
-    //FIXME:Handle toastify here
+    Toast.show({type: 'success', text2: MESSAGES.SUCCESS_DELETED_PICTURES});
   }
 
   return (
@@ -104,7 +104,6 @@ export function PhotosSection({title, category}) {
             modeSelectHandler={selectModeHandler}
           />
         </View>
-        <ErrorMessage message={error} />
       </View>
       {/* images container */}
       <View style={styles.photosSectionImagesContainer}>

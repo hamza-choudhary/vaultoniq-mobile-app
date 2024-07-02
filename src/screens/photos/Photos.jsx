@@ -1,6 +1,5 @@
 import {
   ErrorContainer,
-  ErrorMessage,
   LoadingSpinner,
   PrimaryButton,
 } from '@common/components';
@@ -13,6 +12,7 @@ import {useQueryClient} from '@tanstack/react-query';
 import React from 'react';
 import {SafeAreaView, ScrollView, StyleSheet, View} from 'react-native';
 import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
+import Toast from 'react-native-toast-message';
 import {ExteriorSection} from './components/ExteriorSection';
 import {PhotosSection} from './components/PhotosSection';
 
@@ -31,14 +31,10 @@ function Screen() {
   const {photos} = usePhotos();
   const queryClient = useQueryClient();
 
-  const {
-    isError: isUploadError,
-    isPending: isUploadPending,
-    mutate,
-  } = usePostMutation(
+  const {isPending: isUploadPending, mutate} = usePostMutation(
     API_ENDPOINTS.POST_JOB_PHOTOS(job?.task_id),
     successHandler,
-    null,
+    errorHandler,
     {'Content-Type': 'multipart/form-data'},
   );
 
@@ -54,7 +50,11 @@ function Screen() {
 
   function successHandler(data) {
     queryClient.invalidateQueries(QUERY_KEYS.GET_JOB_DETAIL(job.job_id));
-    //FIXME: add toaster
+    Toast.show({type: 'success', text2: MESSAGES.SUCCESS_UPLOAD_PICTURES});
+  }
+
+  function errorHandler() {
+    Toast.show({type: 'error', text2: MESSAGES.ERRORS.API});
   }
 
   if (isError) {
@@ -69,7 +69,6 @@ function Screen() {
           <PhotosSection title={'Interior'} category={PHOTOS_INTERIOR} />
           <PhotosSection title={'Damaged'} category={PHOTOS_DAMAGED} />
           <View style={styles.button}>
-            <ErrorMessage message={isUploadError ? MESSAGES.ERRORS.API : ''} />
             <PrimaryButton
               onPress={submitHandler}
               title="Save photos"
