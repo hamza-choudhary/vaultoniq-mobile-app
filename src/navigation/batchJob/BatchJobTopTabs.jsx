@@ -30,7 +30,7 @@ function TopTabsNavigator() {
     return <NoDataFound message={MESSAGES.NO_JOBS_FOUND} />;
   }
   return (
-    <TopTabs.Navigator tabBar={props => <TopBarList {...props} />}>
+    <TopTabs.Navigator tabBar={TopBarList}>
       {topTabsList.map(({id, display_name, name}) => (
         <TopTabs.Screen
           key={id}
