@@ -35,8 +35,5 @@ export const ROUTES = {
   EFFICIENCY: 'EfficiencyScreen',
   TECH_PAY_BULK: 'TechPayBulkScreen',
 
-  //temporary routes
-  PRIME: 'BatchJobScreen',
-  PAINT: 'PaintScreen',
-  BUFF: 'BuffScreen',
+  PROFILE: 'ProfileScreen',
 };
