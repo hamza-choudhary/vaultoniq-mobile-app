@@ -32,7 +32,7 @@ export function TimerButtons({taskIds = [], resetTaskIds}) {
   const [timerAction, setTimerAction] = useState(null);
 
   function submitHandler(action) {
-    if (taskIds.length === 0) {
+    if (taskIds.length === 0 || isPending) {
       return;
     }
     const payload = {

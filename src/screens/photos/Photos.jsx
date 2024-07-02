@@ -45,7 +45,7 @@ function Screen() {
   function submitHandler() {
     const formData = createPhotosFormData(photos);
 
-    if (!job?.task_id || formData._parts.length === 0) {
+    if (!job?.task_id || formData._parts.length === 0 || isUploadPending) {
       return;
     }
 
