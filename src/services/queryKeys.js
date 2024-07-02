@@ -6,4 +6,5 @@ export const QUERY_KEYS = {
   GET_TECH_PAYMENTS: 'getTechPaymentsKey',
   GET_WORK_SESSION: task_id => `workSessionKey-${task_id}`,
   GET_JOB_INTAKES: job_id => `jobIntakesKey-${job_id}`,
+  GET_USER: userId => `userProfileKey-${userId}`,
 };

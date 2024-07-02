@@ -69,9 +69,7 @@ export default function TimeEstimationChart({data}) {
     <View style={styles.container}>
       <BarChart
         data={barData}
-        maxValue={maxValue}
-        noOfSections={noOfSections}
-        stepValue={stepValue}
+        noOfSections={4}
         // backgroundColor='red'
         height={hp(68)}
         width={wp(79)}
