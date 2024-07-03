@@ -1,6 +1,16 @@
-import {COLORS} from '@constants';
+import {AppButton, ErrorContainer, LoadingSpinner} from '@common/components';
+import {COLORS, MESSAGES} from '@constants';
+import {API_ENDPOINTS} from '@services/apiEndPoints';
+import {
+  useDeleteMutation,
+  useGetQuery,
+  usePostMutation,
+  usePutMutation,
+} from '@services/networkRequestService';
+import {QUERY_KEYS} from '@services/queryKeys';
 import React, {useEffect, useState} from 'react';
 import {Alert, ScrollView, StyleSheet, View} from 'react-native';
+import Toast from 'react-native-toast-message';
 import {
   ConditionSection,
   DriveStatusSection,
@@ -11,15 +21,6 @@ import {
   OdometerSection,
   SelectDamagedArea,
 } from './sections';
-import {
-  useDeleteMutation,
-  useGetQuery,
-  usePostMutation,
-  usePutMutation,
-} from '@services/networkRequestService';
-import {QUERY_KEYS} from '@services/queryKeys';
-import {API_ENDPOINTS} from '@services/apiEndPoints';
-import {AppButton, ErrorContainer, LoadingSpinner} from '@common/components';
 
 export function VehicleConditions({jobId, taskId, isParentLoading, images}) {
   const [damagedAreas, setDamagedAreas] = useState([]);
@@ -69,7 +70,7 @@ export function VehicleConditions({jobId, taskId, isParentLoading, images}) {
     API_ENDPOINTS.UPDATE_JOB_INTAKE(jobId, intakeId),
     ({data}) => {
       //on success
-      Alert.alert('Intake data saved');
+      Toast.show({type: 'success', text2: MESSAGES.SUCCESS_VEHICLE_UPDATED});
     },
     null,
     {'Content-Type': 'multipart/form-data'},
@@ -85,10 +86,10 @@ export function VehicleConditions({jobId, taskId, isParentLoading, images}) {
     API_ENDPOINTS.POST_JOB_PHOTOS(taskId),
     data => {
       //post on success
-      Alert.alert('image uploaded');
+      Toast.show({type: 'success', text2: MESSAGES.SUCCESS_UPLOAD_PICTURES});
     },
     error => {
-      console.log('postMutationError: ', error);
+      Toast.show({type: 'error', text2: MESSAGES.ERRORS.API});
     },
     {
       'Content-Type': 'multipart/form-data',
