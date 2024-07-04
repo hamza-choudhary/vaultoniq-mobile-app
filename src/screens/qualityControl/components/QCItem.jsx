@@ -14,7 +14,11 @@ import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
 
 export default function QCItem({item}) {
   const {id, status, content} = item;
-  const [dropdownValue, setdropdownValue] = useState(status);
+  const [dropdownValue, setDropdownValue] = useState(status);
+  const changeHandler = ({value}) => {
+    setDropdownValue('');
+    //TODO: update in backend
+  };
 
   return (
     <View style={styles.container}>
@@ -25,9 +29,7 @@ export default function QCItem({item}) {
           data={QUALITY_CONTROL_DROPDOWN}
           placeholder="Select"
           value={dropdownValue}
-          changeHandler={item => {
-            console.log(item);
-          }}
+          changeHandler={changeHandler}
         />
       </View>
     </View>
@@ -39,13 +41,15 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 10,
-    paddingVertical: hp(1),
+    paddingVertical: hp(0.4),
   },
   number: {
     fontFamily: FONTS.BASE,
     fontSize: FONT_SIZE.BASE,
+    color: COLORS.WHITE,
   },
   text: {
+    color: COLORS.WHITE,
     fontFamily: FONTS.BASE,
     fontSize: FONT_SIZE.BASE,
     flex: 1,
@@ -54,7 +58,7 @@ const styles = StyleSheet.create({
     color: COLORS.GREY,
   },
   dropdownContainer: {
-    flex: 0.5,
+    flex: 0.7,
   },
 });
 

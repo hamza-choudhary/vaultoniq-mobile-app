@@ -16,6 +16,7 @@ export function Dropdown({
 }) {
   return (
     <NativeDropdown
+      
       style={styles.dropdown}
       placeholderStyle={[
         styles.placeholderStyle,

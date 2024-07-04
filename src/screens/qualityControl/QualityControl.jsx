@@ -12,48 +12,44 @@ import {API_ENDPOINTS, QUERY_KEYS, useGetQuery} from '@services';
 import React, {useState} from 'react';
 import {FlatList, SafeAreaView, StyleSheet, Text, View} from 'react-native';
 import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
-// import QCItem from './components/QCItem';
+import QCItem from './components/QCItem';
 
 export default function QualityControl() {
-  // const {data, isLoading: jobIsLoading, isError: jobHasError} = useJobData();
-  // const taskId = data?.task_id;
+  const {data, isLoading: jobIsLoading, isError: jobHasError} = useJobData();
+  const taskId = data?.task_id;
 
-  // const {
-  //   data: qcRawData,
-  //   isError: qcHasError,
-  //   isLoading: qcIsLoading,
-  // } = useGetQuery(
-  //   QUERY_KEYS.GET_QUALITY_CHECKLIST(taskId),
-  //   API_ENDPOINTS.GET_QUALITY_CHECKLIST(taskId),
-  //   {enabled: !!taskId},
-  // );
+  const {
+    data: qcRawData,
+    isError: qcHasError,
+    isLoading: qcIsLoading,
+  } = useGetQuery(
+    QUERY_KEYS.GET_QUALITY_CHECKLIST(taskId),
+    API_ENDPOINTS.GET_QUALITY_CHECKLIST(taskId),
+    {enabled: !!taskId},
+  );
 
-  // if (jobHasError || qcHasError) {
-  //   return <ErrorContainer />;
-  // }
+  if (jobHasError || qcHasError) {
+    return <ErrorContainer />;
+  }
 
-  // const qcList = qcRawData?.data?.items || [];
+  const qcList = qcRawData?.data?.items || [];
 
-  // if (qcList.length === 0 && !qcIsLoading) {
-  //   return <NoDataFound />;
-  // }
-
-  // if (jobIsLoading ) {
-  //   return <LoadingSpinner isLoading={true} hasBackground />;
-  // }
+  if (qcList.length === 0 && !qcIsLoading) {
+    return <NoDataFound />;
+  }
 
   return (
     <SafeAreaView style={styles.container}>
       <AppTitle title={'QC Chekclist'} />
       <ItemSeparator />
-      {/* <FlatList
-        data={[]}
+      <FlatList
+        data={qcList}
         keyExtractor={item => item.id}
         renderItem={({item}) => <QCItem item={item} />}
         showsVerticalScrollIndicator={false}
         ItemSeparatorComponent={ItemSeparator}
-      /> */}
-      {/* <LoadingSpinner isLoading={jobIsLoading || qcIsLoading} />; */}
+      />
+      <LoadingSpinner isLoading={jobIsLoading || qcIsLoading} />
     </SafeAreaView>
   );
 }
