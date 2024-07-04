@@ -1,23 +1,28 @@
-import {COLORS, FONT_SIZE, FONTS, MID_SPACING, XSM_SPACING} from '@constants';
+import {
+  COLORS,
+  FONT_SIZE,
+  FONTS,
+  MID_SPACING,
+  QUALITY_CONTROL_DROPDOWN,
+  XSM_SPACING,
+} from '@constants';
 import {Dropdown} from 'common/components';
+import PropTypes from 'prop-types';
 import {StyleSheet, Text, View} from 'react-native';
 import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
 
-export default function QCItem() {
+export default function QCItem({item}) {
+  const {id, status, content} = item;
+
   return (
-    <View style={styles.qcItem}>
-      <Text
-        style={[styles.qcNumber, data?.selectedValue && styles.selectedItem]}>
-        {index + 1}
-      </Text>
-      <Text style={[styles.qcText, data?.selectedValue && styles.selectedItem]}>
-        {data?.value}
-      </Text>
+    <View style={styles.container}>
+      <Text style={styles.number}>{id}</Text>
+      <Text style={styles.text}>{content}</Text>
       <View style={styles.dropdownContainer}>
         <Dropdown
-          data={DROPDOWN_DATA}
+          data={QUALITY_CONTROL_DROPDOWN}
           placeholder="Select"
-          changeHandler={handleOptionPress}
+          changeHandler={() => {}}
         />
       </View>
     </View>
@@ -26,22 +31,16 @@ export default function QCItem() {
 
 const styles = StyleSheet.create({
   container: {
-    flex: 1,
-    backgroundColor: COLORS.BG_BASE,
-    paddingHorizontal: XSM_SPACING,
-    paddingVertical: MID_SPACING,
-  },
-  qcItem: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 10,
     paddingVertical: hp(1),
   },
-  qcNumber: {
+  number: {
     fontFamily: FONTS.BASE,
     fontSize: FONT_SIZE.BASE,
   },
-  qcText: {
+  text: {
     fontFamily: FONTS.BASE,
     fontSize: FONT_SIZE.BASE,
     flex: 1,
@@ -53,3 +52,7 @@ const styles = StyleSheet.create({
     flex: 0.5,
   },
 });
+
+QCItem.propTypes = {
+  item: PropTypes.object,
+};
