@@ -1,5 +1,5 @@
 import {ADD_EXTERIOR_IMG, DELETE_EXTERIOR_IMG} from '@actionTypes';
-import {ErrorMessage, ImageUploadSheet} from '@common/components';
+import {ImageUploadSheet} from '@common/components';
 import {useJobData, usePhotos} from '@common/hooks';
 import {
   CAMERA,
@@ -17,6 +17,7 @@ import {useQueryClient} from '@tanstack/react-query';
 import React, {useRef, useState} from 'react';
 import {Image, StyleSheet, Text, View} from 'react-native';
 import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
+import Toast from 'react-native-toast-message';
 import {OptionContainer} from './OptionContainer';
 import {PhotosScreenImageContainer} from './PhotosScreenImageContainer';
 
@@ -24,7 +25,6 @@ export function ExteriorSection() {
   const [selectedLabels, setSelectedLabels] = useState([]);
   const [isSelectMode, setIsSelectMode] = useState(false);
   const [currentLabel, setCurrentLabel] = useState(null);
-  const [error, setError] = useState(null);
   const refRBSheet = useRef();
   const {data: job} = useJobData();
   const {dispatch, photos} = usePhotos();
@@ -64,7 +64,7 @@ export function ExteriorSection() {
     queryClient.invalidateQueries(QUERY_KEYS.GET_JOB_DETAIL(job.job_id));
     setIsSelectMode(false);
     setSelectedLabels([]);
-    //FIXME:Handle toastify here
+    Toast.show({type: 'success', text2: MESSAGES.SUCCESS_DELETED_PICTURES});
   }
 
   async function deleteHandler() {
@@ -77,21 +77,22 @@ export function ExteriorSection() {
       }
     });
 
-    setError(null);
     try {
       await Promise.all(deletePromises);
       onDeleteSuccess();
     } catch (err) {
-      setError(MESSAGES.ERRORS.API);
+      Toast.show({type: 'error', text2: MESSAGES.ERRORS.API});
     }
   }
 
   async function rbSheetPressHandler(sourceType) {
     try {
-      setError(null);
       await saveImage(sourceType, currentLabel, dispatch, ADD_EXTERIOR_IMG);
     } catch (err) {
-      setError('Failed to upload image');
+      Toast.show({
+        type: 'error',
+        text2: err?.message || MESSAGES.ERROR_SELECT_IMAGE,
+      });
     } finally {
       refRBSheet.current.close();
     }
@@ -110,7 +111,6 @@ export function ExteriorSection() {
             modeSelectHandler={selectModeHandler}
           />
         </View>
-        <ErrorMessage message={error} />
       </View>
       <View style={styles.imagesContainer}>
         <View style={styles.col1}>

@@ -21,9 +21,7 @@ export function JobTopTabs({route}) {
 
   return (
     <JobDetailProvider jobId={jobId}>
-      <TopTabs.Navigator
-        initialRouteName={ROUTES.OVERVIEW}
-        tabBar={props => <TopBarList {...props} />}>
+      <TopTabs.Navigator initialRouteName={ROUTES.OVERVIEW} tabBar={TopBarList}>
         <TopTabs.Screen
           name={ROUTES.OVERVIEW}
           component={Overview}

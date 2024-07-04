@@ -7,11 +7,10 @@ const TopTabs = createMaterialTopTabNavigator();
 
 export function AnalyticsTopTabs() {
   return (
-    <TopTabs.Navigator tabBar={props => <TopBarList {...props} />}>
+    <TopTabs.Navigator tabBar={TopBarList}>
       <TopTabs.Screen
         name={ROUTES.EFFICIENCY}
         component={Efficiency}
-        //FIXME: create a constant label
         options={{tabBarLabel: ANALYTICS_TAB_LABEL.EFFICIENCY}}
       />
       <TopTabs.Screen

@@ -1,7 +1,15 @@
 export const MESSAGES = {
   ERRORS: {
     LOGIN: 'Something wrong with API',
-    API: 'Something wrong with API',
+    API: 'something wrong with an API',
   },
+  SUCCESS_LOGIN: 'logged in.',
+  SUCCESS_UPLOAD_PICTURES: 'pictures uploaded.',
+  SUCCESS_DELETED_PICTURES: 'pictures deleted.',
+  SUCCESS_VEHICLE_UPDATED: 'vehicle info updated.',
+  ERROR_SELECT_IMAGE: 'picture cannot be uploaded right now.',
+  USER_NOT_FOUND: 'user info not found.',
   NO_JOBS_FOUND: 'No Jobs Found.',
+  TIMER_STARTED: 'timer started.',
+  TIMER_STOPPED: 'timer stopped',
 };

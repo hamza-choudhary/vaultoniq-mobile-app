@@ -10,6 +10,7 @@ import {API_ENDPOINTS, usePostMutation} from '@services';
 import {useAuth} from 'common/hooks';
 import React, {useState} from 'react';
 import {Image, StyleSheet, Text, View} from 'react-native';
+import Toast from 'react-native-toast-message';
 import InputItem from './components/InputItem';
 
 export default function Login() {
@@ -39,6 +40,7 @@ export default function Login() {
 
   async function successHandler(response) {
     const {refresh, access} = response.data;
+    Toast.show({type: 'success', text2: MESSAGES.SUCCESS_LOGIN});
     await login({refreshToken: refresh, accessToken: access});
   }
 
