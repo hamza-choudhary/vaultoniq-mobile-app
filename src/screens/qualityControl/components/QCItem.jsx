@@ -8,11 +8,13 @@ import {
 } from '@constants';
 import {Dropdown} from 'common/components';
 import PropTypes from 'prop-types';
+import {useState} from 'react';
 import {StyleSheet, Text, View} from 'react-native';
 import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
 
 export default function QCItem({item}) {
   const {id, status, content} = item;
+  const [dropdownValue, setdropdownValue] = useState(status);
 
   return (
     <View style={styles.container}>
@@ -22,7 +24,10 @@ export default function QCItem({item}) {
         <Dropdown
           data={QUALITY_CONTROL_DROPDOWN}
           placeholder="Select"
-          changeHandler={() => {}}
+          value={dropdownValue}
+          changeHandler={item => {
+            console.log(item);
+          }}
         />
       </View>
     </View>
