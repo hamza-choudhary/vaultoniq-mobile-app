@@ -16,7 +16,6 @@ export function Dropdown({
 }) {
   return (
     <NativeDropdown
-      
       style={styles.dropdown}
       placeholderStyle={[
         styles.placeholderStyle,
@@ -52,7 +51,7 @@ export function Dropdown({
 const styles = StyleSheet.create({
   dropdown: {
     flex: 1,
-    paddingVertical: hp('0.25%'),
+    paddingVertical: hp(0.25),
     paddingHorizontal: wp(3),
     borderRadius: DEFAULT_BORDER_RADIUS,
     borderColor: COLORS.DEFAULT_BORDER,
@@ -65,17 +64,15 @@ const styles = StyleSheet.create({
   },
   itemsText: {
     color: COLORS.WHITE,
-    fontSize: hp('1.5%'),
+    fontSize: FONT_SIZE.BASE,
   },
   placeholderStyle: {
     color: COLORS.WHITE,
-    // fontFamily: FONTS.BASE,
     fontSize: FONT_SIZE.BASE,
     fontWeight: 'bold',
   },
   selectedText: {
     color: COLORS.WHITE,
-    // fontFamily: FONTS.BASE,
     fontSize: FONT_SIZE.BASE,
   },
 });

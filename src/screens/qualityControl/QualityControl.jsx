@@ -1,17 +1,14 @@
 import {
   AppTitle,
-  Dropdown,
   ErrorContainer,
   ItemSeparator,
   LoadingSpinner,
   NoDataFound,
 } from '@common/components';
 import {useJobData} from '@common/hooks';
-import {COLORS, FONT_SIZE, FONTS, MID_SPACING, XSM_SPACING} from '@constants';
+import {COLORS, MID_SPACING, XSM_SPACING} from '@constants';
 import {API_ENDPOINTS, QUERY_KEYS, useGetQuery} from '@services';
-import React, {useState} from 'react';
-import {FlatList, SafeAreaView, StyleSheet, Text, View} from 'react-native';
-import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
+import {FlatList, SafeAreaView, StyleSheet} from 'react-native';
 import QCItem from './components/QCItem';
 
 export default function QualityControl() {
@@ -25,6 +22,7 @@ export default function QualityControl() {
   } = useGetQuery(
     QUERY_KEYS.GET_QUALITY_CHECKLIST(taskId),
     API_ENDPOINTS.GET_QUALITY_CHECKLIST(taskId),
+    {},
     {enabled: !!taskId},
   );
 
@@ -32,20 +30,23 @@ export default function QualityControl() {
     return <ErrorContainer />;
   }
 
-  const qcList = qcRawData?.data?.items || [];
+  const qcData = qcRawData?.data || {};
+  const qcList = qcData?.items || [];
 
-  if (qcList.length === 0 && !qcIsLoading) {
+  if (qcList.length === 0 && !qcIsLoading && !jobIsLoading) {
     return <NoDataFound />;
   }
 
   return (
     <SafeAreaView style={styles.container}>
-      <AppTitle title={'QC Chekclist'} />
+      <AppTitle title={'QC Checklist'} />
       <ItemSeparator />
       <FlatList
         data={qcList}
         keyExtractor={item => item.id}
-        renderItem={({item}) => <QCItem item={item} />}
+        renderItem={({item}) => (
+          <QCItem item={item} taskId={taskId} qcId={qcData.id} />
+        )}
         showsVerticalScrollIndicator={false}
         ItemSeparatorComponent={ItemSeparator}
       />
