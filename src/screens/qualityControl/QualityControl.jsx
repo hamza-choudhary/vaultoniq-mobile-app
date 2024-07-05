@@ -1,95 +1,57 @@
-import {AppTitle, Dropdown, ItemSeparator} from '@common/components';
-import {COLORS, FONT_SIZE, FONTS, MID_SPACING, XSM_SPACING} from '@constants';
-import React, {useState} from 'react';
-import {FlatList, StyleSheet, Text, View} from 'react-native';
-import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
-
-const CHECKLIST_DATA = [
-  {
-    id: 1,
-    value: 'Inspect vehicle for external damage',
-    selectedValue: '',
-  },
-  {
-    id: 2,
-    value: 'Check quality of materials used for repair',
-    selectedValue: '',
-  },
-  {
-    id: 3,
-    value: 'Inspect paint job',
-    selectedValue: '',
-  },
-  {
-    id: 4,
-    value: 'Review installation of replacement parts',
-    selectedValue: '',
-  },
-  {
-    id: 5,
-    value: 'Check the alignment of body panels',
-    selectedValue: '',
-  },
-  {
-    id: 6,
-    value: 'Inspect the welding jobs',
-    selectedValue: '',
-  },
-];
-
-const DROPDOWN_DATA = [
-  {label: 'Yes', value: 'yes'},
-  {label: 'No', value: 'no'},
-  {label: "Doesn't apply", value: 'doesnotapply'},
-];
-
-const ChecklistItem = ({data, qcData, index, setQcData}) => {
-  const handleOptionPress = controlValue => {
-    let updatedData = [...qcData];
-    updatedData[index].selectedValue = controlValue.value;
-    setQcData(updatedData);
-  };
-  return (
-    <View style={styles.qcItem}>
-      <Text
-        style={[styles.qcNumber, data?.selectedValue && styles.selectedItem]}>
-        {index + 1}
-      </Text>
-      <Text style={[styles.qcText, data?.selectedValue && styles.selectedItem]}>
-        {data?.value}
-      </Text>
-      <View style={styles.dropdownContainer}>
-        <Dropdown
-          data={DROPDOWN_DATA}
-          placeholder="Select"
-          changeHandler={handleOptionPress}
-        />
-      </View>
-    </View>
-  );
-};
+import {
+  AppTitle,
+  ErrorContainer,
+  ItemSeparator,
+  LoadingSpinner,
+  NoDataFound,
+} from '@common/components';
+import {useJobData} from '@common/hooks';
+import {COLORS, MID_SPACING, XSM_SPACING} from '@constants';
+import {API_ENDPOINTS, QUERY_KEYS, useGetQuery} from '@services';
+import {FlatList, SafeAreaView, StyleSheet} from 'react-native';
+import QCItem from './components/QCItem';
 
 export default function QualityControl() {
-  const [qcData, setQcData] = useState(CHECKLIST_DATA);
-  return (
-    <View style={styles.container}>
-      <AppTitle title={'QC Chekclist'} />
-      <ItemSeparator />
+  const {data, isLoading: jobIsLoading, isError: jobHasError} = useJobData();
+  const taskId = data?.task_id;
 
+  const {
+    data: qcRawData,
+    isError: qcHasError,
+    isLoading: qcIsLoading,
+  } = useGetQuery(
+    QUERY_KEYS.GET_QUALITY_CHECKLIST(taskId),
+    API_ENDPOINTS.GET_QUALITY_CHECKLIST(taskId),
+    {},
+    {enabled: !!taskId},
+  );
+
+  if (jobHasError || qcHasError) {
+    return <ErrorContainer />;
+  }
+
+  const qcData = qcRawData?.data || {};
+  const qcList = qcData?.items || [];
+
+  if (qcList.length === 0 && !qcIsLoading && !jobIsLoading) {
+    return <NoDataFound />;
+  }
+
+  return (
+    <SafeAreaView style={styles.container}>
+      <AppTitle title={'QC Checklist'} />
+      <ItemSeparator />
       <FlatList
-        data={qcData}
+        data={qcList}
         keyExtractor={item => item.id}
-        renderItem={({item, index}) => (
-          <ChecklistItem
-            data={item}
-            index={index}
-            qcData={qcData}
-            setQcData={setQcData}
-          />
+        renderItem={({item}) => (
+          <QCItem item={item} taskId={taskId} qcId={qcData.id} />
         )}
-        ItemSeparatorComponent={() => <ItemSeparator />}
+        showsVerticalScrollIndicator={false}
+        ItemSeparatorComponent={ItemSeparator}
       />
-    </View>
+      <LoadingSpinner isLoading={jobIsLoading || qcIsLoading} />
+    </SafeAreaView>
   );
 }
 
@@ -99,30 +61,5 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.BG_BASE,
     paddingHorizontal: XSM_SPACING,
     paddingVertical: MID_SPACING,
-  },
-
-  qcItem: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 10,
-    paddingVertical: hp(1),
-  },
-
-  qcNumber: {
-    fontFamily: FONTS.BASE,
-    fontSize: FONT_SIZE.BASE,
-  },
-  qcText: {
-    fontFamily: FONTS.BASE,
-    fontSize: FONT_SIZE.BASE,
-    flex: 1,
-  },
-
-  selectedItem: {
-    color: COLORS.GREY,
-  },
-
-  dropdownContainer: {
-    flex: 0.5,
   },
 });

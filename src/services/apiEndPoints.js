@@ -16,4 +16,7 @@ export const API_ENDPOINTS = {
     `/tasks/${task_id}/work-sessions/${id}/`,
   POST_BATCH_WORK_SESSION: '/tasks/batch-work-session/',
   GET_USER: userId => `/technicians/${userId}/`,
+  GET_QUALITY_CHECKLIST: taskId => `/tasks/${taskId}/checklist/qc/`,
+  PUT_QUALITY_CHECKLIST: (taskId, itemId) =>
+    `/tasks/${taskId}/checklist/${itemId}/update_item_status/`,
 };

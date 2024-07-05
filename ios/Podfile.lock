@@ -1176,7 +1176,7 @@ PODS:
     - libwebp (~> 1.0)
     - SDWebImage/Core (~> 5.10)
   - SocketRocket (0.6.1)
-  - TOCropViewController (2.7.2)
+  - TOCropViewController (2.7.4)
   - VisionCamera (4.0.1):
     - VisionCamera/Core (= 4.0.1)
     - VisionCamera/React (= 4.0.1)
@@ -1498,7 +1498,7 @@ SPEC CHECKSUMS:
   SDWebImage: a7f831e1a65eb5e285e3fb046a23fcfbf08e696d
   SDWebImageWebPCoder: 908b83b6adda48effe7667cd2b7f78c897e5111d
   SocketRocket: f32cd54efbe0f095c4d7594881e52619cfe80b17
-  TOCropViewController: bf38459e9da6efe414de22087ebd5c530640f4bd
+  TOCropViewController: 80b8985ad794298fb69d3341de183f33d1853654
   VisionCamera: 5787602f86d8521f17af0e606259b6d367754e74
   Yoga: 805bf71192903b20fc14babe48080582fee65a80
 
