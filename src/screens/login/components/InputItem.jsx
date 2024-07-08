@@ -1,7 +1,7 @@
 import {COLORS, FONTS, MID_BORDER_RADIUS} from '@constants';
 import {isIOS} from '@utils';
 import PropTypes from 'prop-types';
-import {Platform, StyleSheet, Text, TextInput, View} from 'react-native';
+import {StyleSheet, Text, TextInput, View} from 'react-native';
 import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
 
 export default function InputItem({
