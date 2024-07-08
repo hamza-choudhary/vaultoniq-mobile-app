@@ -50,7 +50,10 @@ export default function Login() {
       <View style={styles.card}>
         <View>
           <View style={styles.logo}>
-            <Image source={require('@assets/images/vaultoniq_logo.png')} />
+            <Image
+              style={{width: '100%', resizeMode: 'contain'}}
+              source={require('@assets/images/vaultoniq_logo.png')}
+            />
           </View>
           <View style={styles.gapLarge}>
             <Text style={[styles.title, styles.titleMarginTop]}>
@@ -114,6 +117,7 @@ const styles = StyleSheet.create({
   logo: {
     justifyContent: 'center',
     alignItems: 'center',
+    backgroundColor: 'red',
   },
   gapLarge: {
     gap: hp(3),
