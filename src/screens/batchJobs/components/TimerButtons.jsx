@@ -1,10 +1,10 @@
 import {
-  BATCH_ACTION,
   COLORS,
   DEFAULT_BORDER_RADIUS,
   FONT_SIZE,
   FONTS,
   MESSAGES,
+  TIME_ACTION,
 } from '@constants';
 import {API_ENDPOINTS, QUERY_KEYS, usePostMutation} from '@services';
 import {useQueryClient} from '@tanstack/react-query';
@@ -45,11 +45,11 @@ export function TimerButtons({taskIds = [], resetTaskIds}) {
 
   function onSuccess(_data, variables) {
     queryClient.invalidateQueries(QUERY_KEYS.GET_JOB_LIST);
-    resetTaskIds(variables.payload.action === BATCH_ACTION.START);
+    resetTaskIds(variables.payload.action === TIME_ACTION.START);
     Toast.show({
       type: 'success',
       text2:
-        variables.payload.action === BATCH_ACTION.START
+        variables.payload.action === TIME_ACTION.START
           ? MESSAGES.TIMER_STARTED
           : MESSAGES.TIMER_STOPPED,
     });
@@ -63,7 +63,7 @@ export function TimerButtons({taskIds = [], resetTaskIds}) {
     <>
       <View style={styles.container}>
         <TouchableOpacity
-          onPress={() => submitHandler(BATCH_ACTION.STOP)}
+          onPress={() => submitHandler(TIME_ACTION.STOP)}
           style={styles.button}>
           <LinearGradient
             start={{x: 0, y: 0}}
@@ -73,14 +73,14 @@ export function TimerButtons({taskIds = [], resetTaskIds}) {
             <View style={styles.txtContainer}>
               <Icon name="stop-outline" color={COLORS.WHITE} size={20} />
               <Text style={styles.btnTxt}>Stop</Text>
-              {timerAction === BATCH_ACTION.STOP && isPending && (
+              {timerAction === TIME_ACTION.STOP && isPending && (
                 <ActivityIndicator size="small" color={COLORS.WHITE} />
               )}
             </View>
           </LinearGradient>
         </TouchableOpacity>
         <TouchableOpacity
-          onPress={() => submitHandler(BATCH_ACTION.START)}
+          onPress={() => submitHandler(TIME_ACTION.START)}
           style={styles.button}>
           <LinearGradient
             start={{x: 0, y: 0}}
@@ -90,7 +90,7 @@ export function TimerButtons({taskIds = [], resetTaskIds}) {
             <View style={styles.txtContainer}>
               <Icon name="play-outline" color={COLORS.WHITE} size={20} />
               <Text style={styles.btnTxt}>Start</Text>
-              {timerAction === BATCH_ACTION.START && isPending && (
+              {timerAction === TIME_ACTION.START && isPending && (
                 <ActivityIndicator size="small" color={COLORS.WHITE} />
               )}
             </View>

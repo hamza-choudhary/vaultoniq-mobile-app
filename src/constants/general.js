@@ -33,7 +33,7 @@ export const PART_STATUS = {
   RECEIVED: 'received',
 };
 
-export const BATCH_ACTION = {
+export const TIME_ACTION = {
   START: 'start',
   STOP: 'stop',
 };
