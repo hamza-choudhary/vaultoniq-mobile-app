@@ -81,7 +81,7 @@ export function ManualTimer({setShowManualTimer}) {
           <LinearGradient
             start={{x: 0, y: 0}}
             end={{x: 0, y: 1}}
-            colors={COLORS.BAR_GREEN_GRADIENT}
+            colors={COLORS.BLUE_GRADIENT}
             style={styles.gradient}>
             <View style={styles.txtContainer}>
               <Text style={styles.btnTxt}>save</Text>

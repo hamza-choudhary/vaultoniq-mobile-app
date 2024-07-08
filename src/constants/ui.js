@@ -55,6 +55,7 @@ export const COLORS = {
   BAR_GREEN_GRADIENT: ['#61964f', '#397332'],
   BAR_YELLOW_GRADIENT: ['#dcc663', '#d4ae56', '#cd9349', '#cb8a44'],
   BAR_RED_GRADIENT: ['#b13d37', '#932c28', '#832522'],
+  BLUE_GRADIENT: ['#4480c7', '#4276b8', '#3e6aa4', '#3d659c'],
   TOASTER_RED: '#D84A49',
   TOASTER_YELLOW: '#ECBF58',
   TOASTER_GREEN: '#5BC3A2',
