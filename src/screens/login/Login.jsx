@@ -51,7 +51,7 @@ export default function Login() {
         <View>
           <View style={styles.logo}>
             <Image
-              style={{width: '100%', resizeMode: 'contain'}}
+              style={styles.img}
               source={require('@assets/images/vaultoniq_logo.png')}
             />
           </View>
@@ -117,7 +117,10 @@ const styles = StyleSheet.create({
   logo: {
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: 'red',
+  },
+  img: {
+    width: '100%',
+    resizeMode: 'contain',
   },
   gapLarge: {
     gap: hp(3),
@@ -138,6 +141,6 @@ const styles = StyleSheet.create({
     fontFamily: FONTS.BOLD,
   },
   btn: {
-    paddingVertical: '6%',
+    paddingVertical: '5%',
   },
 });

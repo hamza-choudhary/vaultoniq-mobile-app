@@ -1,6 +1,7 @@
 import {COLORS, FONTS, MID_BORDER_RADIUS} from '@constants';
+import {isIOS} from '@utils';
 import PropTypes from 'prop-types';
-import {StyleSheet, Text, TextInput, View} from 'react-native';
+import {Platform, StyleSheet, Text, TextInput, View} from 'react-native';
 import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
 
 export default function InputItem({
@@ -38,7 +39,7 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.WHITE,
     borderRadius: MID_BORDER_RADIUS,
     paddingHorizontal: '4%',
-    paddingVertical: '6%',
+    paddingVertical: isIOS() ? '6%' : '3%',
     fontFamily: FONTS.BASE,
     color: COLORS.BG_DARK,
   },
