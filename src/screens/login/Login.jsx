@@ -1,15 +1,16 @@
-import {AppButton} from '@common/components';
+import {AppButton, ErrorMessage} from '@common/components';
+import {useAuth} from '@common/hooks';
 import {
   COLORS,
+  DEFAULT_BORDER_RADIUS,
   FONT_SIZE,
   FONTS,
   MESSAGES,
-  MID_BORDER_RADIUS,
 } from '@constants';
 import {API_ENDPOINTS, usePostMutation} from '@services';
-import {useAuth} from 'common/hooks';
 import React, {useState} from 'react';
-import {Image, StyleSheet, Text, View} from 'react-native';
+import {Image, SafeAreaView, StyleSheet, Text, View} from 'react-native';
+import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
 import Toast from 'react-native-toast-message';
 import InputItem from './components/InputItem';
 
@@ -45,65 +46,93 @@ export default function Login() {
   }
 
   return (
-    <View style={styles.container}>
-      <View style={styles.loginBox}>
-        <Image
-          source={require('@assets/images/vaultoniq_logo.png')}
-          style={styles.logoImg}
-        />
-        <View style={styles.loginBoxItems}>
-          <Text style={styles.title}>Sign in to your account</Text>
-          <InputItem
-            label={'Your user name'}
-            value={inputs.username}
-            placeholder={'Your user name'}
-            onChange={text => handleInputChange('username', text)}
-          />
-          <InputItem
-            label={'Password'}
-            value={inputs.password}
-            placeholder={'Password'}
-            onChange={text => handleInputChange('password', text)}
-            secureTextEntry={true}
-          />
-          {isError && (
-            <Text style={styles.error}>
-              <Text style={styles.bold}>Error: </Text>
-              {error.response?.data?.detail ?? MESSAGES.ERRORS.LOGIN}
+    <SafeAreaView style={styles.container}>
+      <View style={styles.card}>
+        <View>
+          <View style={styles.logo}>
+            <Image
+              style={styles.img}
+              source={require('@assets/images/vaultoniq_logo.png')}
+            />
+          </View>
+          <View style={styles.gapLarge}>
+            <Text style={[styles.title, styles.titleMarginTop]}>
+              Sign in to your account
             </Text>
-          )}
-          <AppButton
-            btnText={'Sign in'}
-            onPress={submitHandler}
-            isLoading={isPending}
-          />
+            <View style={styles.gapMedium}>
+              <InputItem
+                label={'Your user name'}
+                value={inputs.username}
+                placeholder={'Your user name'}
+                onChange={text => handleInputChange('username', text)}
+              />
+              <InputItem
+                label={'Password'}
+                value={inputs.password}
+                placeholder={'Password'}
+                onChange={text => handleInputChange('password', text)}
+                secureTextEntry={true}
+              />
+            </View>
+            <View style={styles.gapSmall}>
+              {isError && (
+                <ErrorMessage
+                  message={
+                    error?.response?.data?.detail ?? MESSAGES.ERRORS.LOGIN
+                  }
+                />
+              )}
+              <AppButton
+                btnText={'Sign in'}
+                onPress={submitHandler}
+                isLoading={isPending}
+                btnStyle={styles.btn}
+              />
+            </View>
+          </View>
         </View>
       </View>
-    </View>
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+    backgroundColor: COLORS.BG_BASE,
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: COLORS.BG_BASE,
   },
-  loginBox: {
+  card: {
     width: '90%',
-    backgroundColor: COLORS.BG_LIGHT,
-    padding: '15%',
-    borderRadius: MID_BORDER_RADIUS,
-    elevation: 10,
+    backgroundColor: COLORS.BG_BASE,
+    shadowColor: COLORS.BLACK,
+    shadowOffset: {width: 0, height: 0},
+    shadowOpacity: 0.8,
+    shadowRadius: 11,
+    elevation: 5,
+    padding: '10%',
+    borderRadius: DEFAULT_BORDER_RADIUS,
   },
-  loginBoxItems: {
-    marginTop: '5%',
-    gap: 20,
+  logo: {
+    justifyContent: 'center',
+    alignItems: 'center',
   },
-  logoImg: {
+  img: {
     width: '100%',
-    objectFit: 'contain',
+    resizeMode: 'contain',
+  },
+  gapLarge: {
+    gap: hp(3),
+  },
+  titleMarginTop: {
+    marginTop: hp(4),
+  },
+  gapMedium: {
+    gap: hp(2),
+  },
+  gapSmall: {
+    gap: hp(1),
   },
   title: {
     fontSize: FONT_SIZE.LARGE,
@@ -111,14 +140,7 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     fontFamily: FONTS.BOLD,
   },
-  error: {
-    color: COLORS.RED,
-    fontFamily: FONTS.BASE,
-    fontSize: FONT_SIZE.BASE,
-  },
-  bold: {
-    fontFamily: FONTS.BOLD,
-    fontStyle: 'italic',
-    fontWeight: 'bold',
+  btn: {
+    paddingVertical: '5%',
   },
 });

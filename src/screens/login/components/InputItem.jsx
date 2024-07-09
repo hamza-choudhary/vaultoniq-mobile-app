@@ -1,6 +1,7 @@
 import {COLORS, FONTS, MID_BORDER_RADIUS} from '@constants';
+import {isIOS} from '@utils';
 import PropTypes from 'prop-types';
-import {SafeAreaView, StyleSheet, Text, TextInput} from 'react-native';
+import {StyleSheet, Text, TextInput, View} from 'react-native';
 import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
 
 export default function InputItem({
@@ -11,7 +12,7 @@ export default function InputItem({
   onChange,
 }) {
   return (
-    <SafeAreaView style={styles.inputItem}>
+    <View style={styles.inputItem}>
       <Text style={styles.inputLabel}>{label}</Text>
       <TextInput
         placeholder={placeholder}
@@ -20,14 +21,13 @@ export default function InputItem({
         style={styles.input}
         secureTextEntry={secureTextEntry}
       />
-    </SafeAreaView>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   inputItem: {
     gap: 5,
-    width: '100%',
   },
   inputLabel: {
     fontSize: hp(1.9),
@@ -38,7 +38,8 @@ const styles = StyleSheet.create({
   input: {
     backgroundColor: COLORS.WHITE,
     borderRadius: MID_BORDER_RADIUS,
-    padding: '4%',
+    paddingHorizontal: '4%',
+    paddingVertical: isIOS() ? '6%' : '3%',
     fontFamily: FONTS.BASE,
     color: COLORS.BG_DARK,
   },
