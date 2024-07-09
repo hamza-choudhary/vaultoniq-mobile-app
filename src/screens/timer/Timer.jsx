@@ -17,7 +17,7 @@ import {TimerDisplay} from './components/TimerDisplay';
 
 export default function Timer() {
   const {data: job, isLoading, isError} = useJobData();
-  const [showManualTimer, setShowManualTimer] = useState(true);
+  const [showManualTimer, setShowManualTimer] = useState(false);
 
   if (isError) {
     return <ErrorContainer />;
