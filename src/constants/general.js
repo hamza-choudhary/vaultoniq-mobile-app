@@ -43,3 +43,5 @@ export const TOASTER = {
   WARNING: 'Warning',
   INFO: 'Info',
 };
+
+export const MICROSECOND = 1000000;

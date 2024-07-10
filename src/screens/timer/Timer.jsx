@@ -1,7 +1,7 @@
 import {ErrorContainer, LoadingSpinner} from '@common/components';
 import {useJobData} from '@common/hooks';
 import {COLORS, FONT_SIZE, FONTS} from '@constants';
-import {useState} from 'react';
+import {useEffect, useState} from 'react';
 import {
   SafeAreaView,
   StyleSheet,
@@ -18,6 +18,19 @@ import {TimerDisplay} from './components/TimerDisplay';
 export default function Timer() {
   const {data: job, isLoading, isError} = useJobData();
   const [showManualTimer, setShowManualTimer] = useState(false);
+  const [time, setTime] = useState({hasActiveSession: false, timeSpent: 0});
+
+  const jobHasActiveSession = job?.has_active_session;
+  const jobTimeSpent = job?.time_spent;
+
+  useEffect(() => {
+    if (!isLoading) {
+      setTime({
+        hasActiveSession: jobHasActiveSession || false,
+        timeSpent: +jobTimeSpent || 0,
+      });
+    }
+  }, [isLoading, jobHasActiveSession, jobTimeSpent]);
 
   if (isError) {
     return <ErrorContainer />;
@@ -25,22 +38,27 @@ export default function Timer() {
 
   return (
     <SafeAreaView style={styles.container}>
-      {showManualTimer ? (
+      <View
+        style={[
+          styles.timerContainer,
+          styles.gap3,
+          showManualTimer && styles.displayNone,
+        ]}>
+        <TimerDisplay time={time} />
+        <TimerActions setTime={setTime} />
+        <TouchableOpacity
+          style={styles.btn}
+          onPress={() => setShowManualTimer(true)}>
+          <View style={styles.txtContainer}>
+            <Feather name="edit" color={COLORS.WHITE} size={20} />
+            <Text style={styles.btnTxt}>Enter Time Manually</Text>
+          </View>
+        </TouchableOpacity>
+      </View>
+      {/* Manual Timer */}
+      <View style={[!showManualTimer && styles.displayNone]}>
         <ManualTimer setShowManualTimer={setShowManualTimer} />
-      ) : (
-        <>
-          <TimerDisplay />
-          <TimerActions />
-          <TouchableOpacity
-            style={styles.btn}
-            onPress={() => setShowManualTimer(true)}>
-            <View style={styles.txtContainer}>
-              <Feather name="edit" color={COLORS.WHITE} size={20} />
-              <Text style={styles.btnTxt}>Enter Time Manually</Text>
-            </View>
-          </TouchableOpacity>
-        </>
-      )}
+      </View>
       <LoadingSpinner isLoading={isLoading} />
     </SafeAreaView>
   );
@@ -53,6 +71,11 @@ const styles = StyleSheet.create({
     paddingHorizontal: 10,
     backgroundColor: COLORS.BG_BASE,
     justifyContent: 'center',
+    alignItems: 'center',
+    gap: hp(3),
+  },
+  timerContainer: {
+    width: '100%',
     alignItems: 'center',
     gap: hp(3),
   },
@@ -71,5 +94,8 @@ const styles = StyleSheet.create({
   },
   btn: {
     width: '80%',
+  },
+  displayNone: {
+    display: 'none',
   },
 });

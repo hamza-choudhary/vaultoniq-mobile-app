@@ -6,7 +6,7 @@ import {
   widthPercentageToDP as wp,
 } from 'react-native-responsive-screen';
 
-export function TimeInput({setTime, time}) {
+export function TimeInput({setTime, time, isInputEmpty}) {
   function handleInputChange(name, value) {
     if (isNaN(+value)) {
       return;
@@ -24,7 +24,7 @@ export function TimeInput({setTime, time}) {
   }
 
   return (
-    <View style={styles.inputContainer}>
+    <View style={[styles.inputContainer, isInputEmpty && styles.borderRed]}>
       <TextInput
         style={[styles.input, styles.largeFont]}
         keyboardType="numeric"
@@ -81,9 +81,14 @@ const styles = StyleSheet.create({
     fontSize: hp(7),
     color: COLORS.WHITE,
   },
+  borderRed: {
+    borderColor: COLORS.RED,
+    borderWidth: 1,
+  },
 });
 
 TimeInput.propTypes = {
   time: PropTypes.object,
   setTime: PropTypes.func,
+  isInputEmpty: PropTypes.bool,
 };
