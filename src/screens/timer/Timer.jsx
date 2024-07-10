@@ -1,6 +1,6 @@
 import {ErrorContainer, LoadingSpinner} from '@common/components';
 import {useJobData} from '@common/hooks';
-import {COLORS, FONT_SIZE, FONTS} from '@constants';
+import {COLORS, FONT_SIZE, FONTS, MICROSECOND} from '@constants';
 import {useEffect, useState} from 'react';
 import {
   SafeAreaView,
@@ -12,25 +12,35 @@ import {
 import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
 import Feather from 'react-native-vector-icons/Feather';
 import {ManualTimer} from './components/ManualTimer';
-import TimerActions from './components/TimerActions';
+import {TimerActions} from './components/TimerActions';
 import {TimerDisplay} from './components/TimerDisplay';
 
 export default function Timer() {
   const {data: job, isLoading, isError} = useJobData();
   const [showManualTimer, setShowManualTimer] = useState(false);
-  const [time, setTime] = useState({hasActiveSession: false, timeSpent: 0});
+  const [localTime, setLocalTime] = useState(0);
+  const [localHasActiveSession, setLocalHasActiveSession] = useState(false);
 
-  const jobHasActiveSession = job?.has_active_session;
-  const jobTimeSpent = job?.time_spent;
+  //FIXME: add condition in new timer endpoint to refetch query after every 5 sec
+  const jobHasActiveSession = job?.has_active_session || false;
+  const jobTimeSpent = job?.time_spent || 0;
 
   useEffect(() => {
-    if (!isLoading) {
-      setTime({
-        hasActiveSession: jobHasActiveSession || false,
-        timeSpent: +jobTimeSpent || 0,
-      });
+    let intervalId;
+    //? whenever localActiveSession changes increment localTime
+    if (localHasActiveSession) {
+      intervalId = setInterval(() => {
+        setLocalTime(prev => +prev + MICROSECOND);
+      }, 1000);
     }
-  }, [isLoading, jobHasActiveSession, jobTimeSpent]);
+    return () => clearInterval(intervalId);
+  }, [localHasActiveSession]);
+
+  useEffect(() => {
+    //? whenever data is changed from api update local timer
+    setLocalHasActiveSession(jobHasActiveSession);
+    setLocalTime(+jobTimeSpent);
+  }, [jobHasActiveSession, jobTimeSpent]);
 
   if (isError) {
     return <ErrorContainer />;
@@ -39,13 +49,14 @@ export default function Timer() {
   return (
     <SafeAreaView style={styles.container}>
       <View
-        style={[
-          styles.timerContainer,
-          styles.gap3,
-          showManualTimer && styles.displayNone,
-        ]}>
-        <TimerDisplay time={time} />
-        <TimerActions setTime={setTime} />
+        style={[styles.timerContainer, showManualTimer && styles.displayNone]}>
+        <TimerDisplay localTime={localTime} />
+        <TimerActions
+          localTime={localTime}
+          localHasActiveSession={localHasActiveSession}
+          setLocalHasActiveSession={setLocalHasActiveSession}
+          setLocalTime={setLocalTime}
+        />
         <TouchableOpacity
           style={styles.btn}
           onPress={() => setShowManualTimer(true)}>
@@ -57,7 +68,11 @@ export default function Timer() {
       </View>
       {/* Manual Timer */}
       <View style={[!showManualTimer && styles.displayNone]}>
-        <ManualTimer setShowManualTimer={setShowManualTimer} />
+        <ManualTimer
+          setLocalTime={setLocalTime}
+          setShowManualTimer={setShowManualTimer}
+          setLocalHasActiveSession={setLocalHasActiveSession}
+        />
       </View>
       <LoadingSpinner isLoading={isLoading} />
     </SafeAreaView>

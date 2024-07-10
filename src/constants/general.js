@@ -44,4 +44,4 @@ export const TOASTER = {
   INFO: 'Info',
 };
 
-export const MICROSECOND = 1000000;
+export const MICROSECOND = 1e6;

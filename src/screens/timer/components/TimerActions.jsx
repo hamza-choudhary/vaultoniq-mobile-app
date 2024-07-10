@@ -6,9 +6,10 @@ import {
   MESSAGES,
   TIME_ACTION,
 } from '@constants';
-import {API_ENDPOINTS, usePostMutation} from '@services';
+import {API_ENDPOINTS, QUERY_KEYS, usePostMutation} from '@services';
+import {useQueryClient} from '@tanstack/react-query';
 import {useJobData} from 'common/hooks';
-import {useState} from 'react';
+import PropTypes from 'prop-types';
 import {
   ActivityIndicator,
   StyleSheet,
@@ -22,8 +23,12 @@ import Toast from 'react-native-toast-message';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
 import Icon from 'react-native-vector-icons/Ionicons';
 
-export default function TimerActions() {
-  const [action, setAction] = useState(TIME_ACTION.START);
+export function TimerActions({
+  localTime,
+  localHasActiveSession,
+  setLocalHasActiveSession,
+  setLocalTime,
+}) {
   const {isLoading, data: job} = useJobData();
   const {isPending: startAndStopArePending, mutate: startAndStopMutate} =
     usePostMutation(
@@ -36,11 +41,15 @@ export default function TimerActions() {
     resetSuccessHandler,
     errorHandler,
   );
+  const queryClient = useQueryClient();
 
   function startAndStopPressHandler() {
     if (startAndStopArePending || isLoading || resetIsPending) {
       return;
     }
+
+    const action = localHasActiveSession ? TIME_ACTION.STOP : TIME_ACTION.START;
+
     const payload = {task_ids: [job?.task_id], action};
     startAndStopMutate({payload});
   }
@@ -53,21 +62,19 @@ export default function TimerActions() {
   }
 
   function startAndStopSuccessHandler(_data, variables) {
-    setAction(prev =>
-      prev === TIME_ACTION.START ? TIME_ACTION.STOP : TIME_ACTION.START,
-    );
-    //FIXME: update time state and invalidate
+    const isStart = variables.payload.action === TIME_ACTION.START;
+    setLocalHasActiveSession(isStart);
+    queryClient.invalidateQueries(QUERY_KEYS.GET_JOB_DETAIL(job.job_id));
     Toast.show({
       type: 'success',
-      text2:
-        variables.payload.action === TIME_ACTION.START
-          ? MESSAGES.TIMER_STARTED
-          : MESSAGES.TIMER_STOPPED,
+      text2: isStart ? MESSAGES.TIMER_STARTED : MESSAGES.TIMER_STOPPED,
     });
   }
 
   function resetSuccessHandler() {
-    //FIXME: update time state or invalidate
+    queryClient.invalidateQueries(QUERY_KEYS.GET_JOB_DETAIL(job.job_id));
+    setLocalTime(0);
+    setLocalHasActiveSession(false);
     Toast.show({type: 'success', text2: MESSAGES.TIMER_RESET});
   }
 
@@ -75,18 +82,20 @@ export default function TimerActions() {
     Toast.show({type: 'error', text2: MESSAGES.ERRORS.API});
   }
 
+  let btnText = TIME_ACTION.START;
   let actionIcon = 'play';
   let gradientColor = COLORS.BAR_GREEN_GRADIENT;
-  if (action === TIME_ACTION.STOP) {
+
+  if (localHasActiveSession) {
     actionIcon = 'square';
     gradientColor = COLORS.BAR_RED_GRADIENT;
+    btnText = TIME_ACTION.STOP;
   }
 
   return (
     <View style={styles.container}>
       <View style={styles.btnContainer}>
-        {/* FIXME: this condtion should come from parent state */}
-        {job?.time_spent > 1 && (
+        {localTime > 1 && (
           <TouchableOpacity style={styles.resetBtn} onPress={resetPressHandler}>
             <View style={styles.txtContainer}>
               <FontAwesome name="rotate-left" color={COLORS.WHITE} size={20} />
@@ -107,7 +116,7 @@ export default function TimerActions() {
             style={styles.gradient}>
             <View style={styles.txtContainer}>
               <Icon name={actionIcon} color={COLORS.WHITE} size={20} />
-              <Text style={styles.btnTxt}>{action}</Text>
+              <Text style={styles.btnTxt}>{btnText}</Text>
               {startAndStopArePending && (
                 <ActivityIndicator size="small" color={COLORS.WHITE} />
               )}
@@ -151,3 +160,10 @@ const styles = StyleSheet.create({
     gap: 8,
   },
 });
+
+TimerActions.propTypes = {
+  localTime: PropTypes.number,
+  setLocalHasActiveSession: PropTypes.func,
+  setLocalTime: PropTypes.func,
+  localHasActiveSession: PropTypes.bool,
+};

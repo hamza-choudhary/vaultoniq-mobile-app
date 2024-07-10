@@ -5,12 +5,9 @@ import {
   FONTS,
   MESSAGES,
 } from '@constants';
-import {API_ENDPOINTS, usePostMutation} from '@services';
-import {
-  convertTimeFromMicroseconds,
-  convertTimeToMicroseconds,
-  genericErrorHandler,
-} from '@utils';
+import {API_ENDPOINTS, QUERY_KEYS, usePostMutation} from '@services';
+import {useQueryClient} from '@tanstack/react-query';
+import {convertTimeToMicroseconds, genericErrorHandler} from '@utils';
 import {ErrorMessage} from 'common/components';
 import {useJobData} from 'common/hooks';
 import PropTypes from 'prop-types';
@@ -28,34 +25,42 @@ import Toast from 'react-native-toast-message';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import {TimeInput} from './TimeInput';
 
-export function ManualTimer({setShowManualTimer}) {
+export function ManualTimer({
+  setShowManualTimer,
+  setLocalTime,
+  setLocalHasActiveSession,
+}) {
   const [time, setTime] = useState({hours: '', minutes: '', seconds: ''});
   const [isInputEmpty, setIsInputEmpty] = useState(false);
-  const {data: job} = useJobData();
+  const {data: job, isLoading} = useJobData();
   const {isPending, mutate} = usePostMutation(
     API_ENDPOINTS.POST_MANUAL_TIMER(job?.task_id),
     successHandler,
     genericErrorHandler,
   );
 
+  const queryClient = useQueryClient();
+
   function submitHandler() {
-    const timeInMilliseconds = convertTimeToMicroseconds(time);
-    if (timeInMilliseconds < 1) {
+    const timeInMicroseconds = convertTimeToMicroseconds(time);
+    if (isLoading || isPending) {
+      return;
+    }
+    if (timeInMicroseconds < 1) {
       setIsInputEmpty(true);
       return;
     }
-    console.log(
-      timeInMilliseconds,
-      'after conversion',
-      convertTimeFromMicroseconds(timeInMilliseconds),
-    );
-    const payload = {manual_timer: timeInMilliseconds};
+
+    const payload = {manual_timer: timeInMicroseconds};
     mutate({payload});
     setIsInputEmpty(false);
   }
 
   function successHandler() {
-    //FIXME: update timer and make timer run
+    const timeInMicroseconds = convertTimeToMicroseconds(time);
+    setLocalTime(timeInMicroseconds);
+    setLocalHasActiveSession(false);
+    queryClient.invalidateQueries(QUERY_KEYS.GET_JOB_DETAIL(job.job_id));
     Toast.show({type: 'success', text2: MESSAGES.TIMER_ADDED_MANUALLY});
     setShowManualTimer(false);
   }
@@ -137,4 +142,6 @@ const styles = StyleSheet.create({
 
 ManualTimer.propTypes = {
   setShowManualTimer: PropTypes.func,
+  setLocalHasActiveSession: PropTypes.func,
+  setLocalTime: PropTypes.func,
 };

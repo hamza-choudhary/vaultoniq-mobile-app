@@ -1,24 +1,23 @@
-import {COLORS, FONTS, MICROSECOND} from '@constants';
+import {COLORS, FONTS} from '@constants';
 import {convertTimeFromMicroseconds} from '@utils';
 import PropTypes from 'prop-types';
-import {useEffect, useState} from 'react';
 import {StyleSheet, Text} from 'react-native';
 import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
 
-export function TimerDisplay({time}) {
-  const [localTime, setLocalTime] = useState(time.timeSpent);
+export function TimerDisplay({localTime}) {
+  // const [clockTime, setClockTime] = useState(localTime.timeSpent);
 
-  useEffect(() => {
-    //? update localTime whenever time changes
-    setLocalTime(time.timeSpent);
+  // useEffect(() => {
+  //   //? update clockTime whenever localTime changes
+  //   setClockTime(localTime.timeSpent);
 
-    if (time.hasActiveSession) {
-      const intervalId = setInterval(() => {
-        setLocalTime(prev => +prev + MICROSECOND);
-      }, 1000);
-      return () => clearInterval(intervalId);
-    }
-  }, [time]);
+  //   if (localTime.hasActiveSession) {
+  //     const intervalId = setInterval(() => {
+  //       setClockTime(prev => +prev + MICROSECOND);
+  //     }, 1000);
+  //     return () => clearInterval(intervalId);
+  //   }
+  // }, [localTime]);
 
   const timeObj = convertTimeFromMicroseconds(localTime);
 
@@ -39,5 +38,5 @@ const styles = StyleSheet.create({
 });
 
 TimerDisplay.propTypes = {
-  time: PropTypes.object,
+  localTime: PropTypes.number,
 };
