@@ -3,6 +3,7 @@ import {
   DEFAULT_BORDER_RADIUS,
   ORIGINAL_TECH_PAY,
 } from '@constants';
+import {limitToTwoDecimalPlaces} from '@utils/limitToTwoDecimalPlaces';
 import PropTypes from 'prop-types';
 import {Text, View} from 'react-native';
 import {BarChart} from 'react-native-gifted-charts';
@@ -11,9 +12,8 @@ import {
   widthPercentageToDP as wp,
 } from 'react-native-responsive-screen';
 import AnalysisBarChartInnerInfo from './AnalysisBarChartInnerInfo';
-import {limitToTwoDecimalPlaces} from '@utils/limitToTwoDecimalPlaces';
 
-export default function AnalysisBarChart({data, type}) {
+export default function AnalysisBarChart({data}) {
   if (!data) {
     return <Text>No data is present</Text>;
   }
@@ -57,7 +57,7 @@ export default function AnalysisBarChart({data, type}) {
       ]}
       maxValue={maxValue}
       yAxisExtraHeight={0}
-      height={hp(72)}
+      height={hp(65)}
       barBorderRadius={DEFAULT_BORDER_RADIUS}
       hideRules={true}
       hideYAxisText={true}
