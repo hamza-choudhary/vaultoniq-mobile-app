@@ -3,20 +3,24 @@ import {
   DEFAULT_BORDER_RADIUS,
   ORIGINAL_TECH_PAY,
 } from '@constants';
-import {limitToTwoDecimalPlaces} from '@utils/limitToTwoDecimalPlaces';
+import {limitToTwoDecimalPlaces} from '@utils';
 import PropTypes from 'prop-types';
-import {Text, View} from 'react-native';
+import {Text} from 'react-native';
 import {BarChart} from 'react-native-gifted-charts';
 import {
   heightPercentageToDP as hp,
   widthPercentageToDP as wp,
 } from 'react-native-responsive-screen';
+import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import AnalysisBarChartInnerInfo from './AnalysisBarChartInnerInfo';
 
 export default function AnalysisBarChart({data}) {
+  const insets = useSafeAreaInsets();
+
   if (!data) {
     return <Text>No data is present</Text>;
   }
+
   const original_hours = limitToTwoDecimalPlaces(data?.original_hours);
   const additional_hours = limitToTwoDecimalPlaces(data?.additional_hours * -1);
   const maxValue = original_hours + additional_hours || 2;
@@ -57,7 +61,7 @@ export default function AnalysisBarChart({data}) {
       ]}
       maxValue={maxValue}
       yAxisExtraHeight={0}
-      height={hp(65)}
+      height={hp(69) - insets.bottom}
       barBorderRadius={DEFAULT_BORDER_RADIUS}
       hideRules={true}
       hideYAxisText={true}
