@@ -7,9 +7,15 @@ import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
 export function TimerDisplay({localTime}) {
   const timeObj = convertTimeFromMicroseconds(localTime);
 
+  const convertToTwoDigit = value => (value < 10 ? `0${value}` : `${value}`);
+
+  const hours = convertToTwoDigit(timeObj.hours);
+  const minutes = convertToTwoDigit(timeObj.minutes);
+  const seconds = convertToTwoDigit(timeObj.seconds);
+
   return (
     <Text style={styles.text}>
-      {timeObj.hours}:{timeObj.minutes}:{timeObj.seconds}
+      {hours}:{minutes}:{seconds}
     </Text>
   );
 }
