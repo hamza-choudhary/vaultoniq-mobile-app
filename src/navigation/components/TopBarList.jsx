@@ -9,9 +9,10 @@ import {
   View,
 } from 'react-native';
 import {widthPercentageToDP as wp} from 'react-native-responsive-screen';
-
+import {useSafeAreaInsets} from 'react-native-safe-area-context';
 export function TopBarList({state, descriptors, navigation, position}) {
   const flatListRef = useRef(null);
+  const insets = useSafeAreaInsets();
 
   useEffect(() => {
     if (state.index !== 0) {
@@ -28,7 +29,15 @@ export function TopBarList({state, descriptors, navigation, position}) {
   };
 
   return (
-    <View style={styles.mainContainer}>
+    <View
+      style={[
+        styles.mainContainer,
+        {
+          paddingTop: insets.top,
+          paddingLeft: insets.left,
+          paddingRight: insets.right,
+        },
+      ]}>
       <FlatList
         ref={flatListRef}
         showsHorizontalScrollIndicator={false}
