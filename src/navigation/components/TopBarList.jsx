@@ -1,4 +1,4 @@
-import {COLORS, FONT_SIZE, FONTS} from '@constants';
+import {COLORS, FONT_SIZE, FONTS, ROUTES} from '@constants';
 import PropTypes from 'prop-types';
 import React, {useEffect, useRef} from 'react';
 import {
@@ -14,8 +14,12 @@ export function TopBarList({state, descriptors, navigation, position}) {
   const flatListRef = useRef(null);
   const insets = useSafeAreaInsets();
 
-  console.log(JSON.stringify(state, null, 2));
-  
+  const isJobList = state.routeNames.includes(ROUTES.OVERVIEW);
+  const padding = {
+    paddingTop: isJobList ? 'auto' : insets.top,
+    paddingLeft: insets.left,
+    paddingRight: insets.right,
+  };
 
   useEffect(() => {
     if (state.index !== 0) {
@@ -32,15 +36,7 @@ export function TopBarList({state, descriptors, navigation, position}) {
   };
 
   return (
-    <View
-      style={[
-        styles.mainContainer,
-        {
-          paddingTop: insets.top,
-          paddingLeft: insets.left,
-          paddingRight: insets.right,
-        },
-      ]}>
+    <View style={[styles.mainContainer, padding]}>
       <FlatList
         ref={flatListRef}
         showsHorizontalScrollIndicator={false}

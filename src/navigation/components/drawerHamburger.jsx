@@ -1,7 +1,6 @@
-import {COLORS, MID_SPACING} from '@constants';
+import {COLORS} from '@constants';
 import {StyleSheet, TouchableOpacity} from 'react-native';
 import {widthPercentageToDP as wp} from 'react-native-responsive-screen';
-import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import FontAwesome6 from 'react-native-vector-icons/FontAwesome6';
 
 export function drawerHamburger(navigator) {
