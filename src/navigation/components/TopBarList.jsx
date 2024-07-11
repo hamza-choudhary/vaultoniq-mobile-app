@@ -14,6 +14,9 @@ export function TopBarList({state, descriptors, navigation, position}) {
   const flatListRef = useRef(null);
   const insets = useSafeAreaInsets();
 
+  console.log(JSON.stringify(state, null, 2));
+  
+
   useEffect(() => {
     if (state.index !== 0) {
       scrollToIndex(state.index);

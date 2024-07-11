@@ -109,22 +109,11 @@ const styles = StyleSheet.create({
     borderTopWidth: 0,
     elevation: 0,
   },
-  btnContainer: {
-    flex: 1,
-  },
-  btn: {
-    alignItems: 'center',
-  },
-  label: {
-    fontSize: hp(1.5),
-    fontFamily: FONTS.BASE,
-  },
-  active: {
-    color: COLORS.PRIMARY,
-  },
-  inactive: {
-    color: COLORS.GREY,
-  },
+  btnContainer: {flex: 1},
+  btn: {alignItems: 'center', justifyContent: 'center', gap: hp(0.7)},
+  label: {fontSize: hp(1.5), fontFamily: FONTS.BASE},
+  active: {color: COLORS.PRIMARY},
+  inactive: {color: COLORS.GREY},
 });
 
 BottomTabsList.propTypes = {
