@@ -42,6 +42,7 @@
 		A53872322BD288A60075A554 /* Octicons.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A538721E2BD288A60075A554 /* Octicons.ttf */; };
 		A53872332BD288A60075A554 /* SimpleLineIcons.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A538721F2BD288A60075A554 /* SimpleLineIcons.ttf */; };
 		A53872342BD288A60075A554 /* Zocial.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A53872202BD288A60075A554 /* Zocial.ttf */; };
+		A5C9000C2C3FD4BD008E3F90 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A5C9000B2C3FD4BD008E3F90 /* Assets.xcassets */; };
 		CF19D3A4673B4EDF96CE366F /* Montserrat-400.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 61A56E01BDB040F3B5360D13 /* Montserrat-400.ttf */; };
 		D519197EBFAF409682F3155B /* Poppins-Light.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 68DB54F43BB143F9B3C95FCD /* Poppins-Light.ttf */; };
 		E5A1DD674072429B9554AC3E /* Montserrat-200.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 8403D2C5B0E04BEC8D6D592D /* Montserrat-200.ttf */; };
@@ -103,6 +104,7 @@
 		A538721E2BD288A60075A554 /* Octicons.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = Octicons.ttf; sourceTree = "<group>"; };
 		A538721F2BD288A60075A554 /* SimpleLineIcons.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = SimpleLineIcons.ttf; sourceTree = "<group>"; };
 		A53872202BD288A60075A554 /* Zocial.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = Zocial.ttf; sourceTree = "<group>"; };
+		A5C9000B2C3FD4BD008E3F90 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		A91AFAC28778441DA5081C4F /* Montserrat-500.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Montserrat-500.ttf"; path = "../assets/fonts/Montserrat-500.ttf"; sourceTree = "<group>"; };
 		B2C9758985404CEA8200F753 /* Montserrat-600.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Montserrat-600.ttf"; path = "../assets/fonts/Montserrat-600.ttf"; sourceTree = "<group>"; };
 		C96BEF695DF12FD26083E1EB /* Pods-Vaultoniq.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Vaultoniq.release.xcconfig"; path = "Target Support Files/Pods-Vaultoniq/Pods-Vaultoniq.release.xcconfig"; sourceTree = "<group>"; };
@@ -182,6 +184,7 @@
 		83CBB9F61A601CBA00E9B192 = {
 			isa = PBXGroup;
 			children = (
+				A5C9000B2C3FD4BD008E3F90 /* Assets.xcassets */,
 				A53872212BD288A60075A554 /* Fonts */,
 				13B07FAE1A68108700A75B9A /* Vaultoniq */,
 				832341AE1AAA6A7D00B99B32 /* Libraries */,
@@ -251,7 +254,6 @@
 				4439B5873D3B4A6BA236398A /* Montserrat-900.ttf */,
 			);
 			name = Resources;
-			path = "";
 			sourceTree = "<group>";
 		};
 		BBD78D7AC51CEA395F1C20DB /* Pods */ = {
@@ -392,6 +394,7 @@
 				934D0982128A431C9F279F33 /* Montserrat-600.ttf in Resources */,
 				9FCF8FA557C1497AA25C25C4 /* Montserrat-700.ttf in Resources */,
 				9C7768D667B643989CC9C0BB /* Montserrat-800.ttf in Resources */,
+				A5C9000C2C3FD4BD008E3F90 /* Assets.xcassets in Resources */,
 				554765AC385E43E9A8D968EB /* Montserrat-900.ttf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -614,11 +617,14 @@
 			baseConfigurationReference = EFE6E5B6CFDE767423229BE8 /* Pods-Vaultoniq.debug.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = NO;
 				CLANG_ENABLE_MODULES = YES;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 38YHS9MPPJ;
 				ENABLE_BITCODE = NO;
 				INFOPLIST_FILE = Vaultoniq/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Vaultoniq;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.5;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -629,10 +635,15 @@
 					"-ObjC",
 					"-lc++",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = "org.reactjs.native.example.$(PRODUCT_NAME:rfc1034identifier)";
+				PRODUCT_BUNDLE_IDENTIFIER = org.vlq.ios.techapp.1.0;
 				PRODUCT_NAME = Vaultoniq;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
 				VERSIONING_SYSTEM = "apple-generic";
 			};
 			name = Debug;
@@ -642,10 +653,13 @@
 			baseConfigurationReference = C96BEF695DF12FD26083E1EB /* Pods-Vaultoniq.release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = NO;
 				CLANG_ENABLE_MODULES = YES;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 38YHS9MPPJ;
 				INFOPLIST_FILE = Vaultoniq/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Vaultoniq;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.5;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -656,9 +670,14 @@
 					"-ObjC",
 					"-lc++",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = "org.reactjs.native.example.$(PRODUCT_NAME:rfc1034identifier)";
+				PRODUCT_BUNDLE_IDENTIFIER = org.vlq.ios.techapp.1.0;
 				PRODUCT_NAME = Vaultoniq;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
 				VERSIONING_SYSTEM = "apple-generic";
 			};
 			name = Release;
@@ -732,10 +751,7 @@
 					"-DFOLLY_USE_LIBCPP=1",
 					"-DFOLLY_CFG_NO_COROUTINES=1",
 				);
-				OTHER_LDFLAGS = (
-					"$(inherited)",
-					" ",
-				);
+				OTHER_LDFLAGS = "$(inherited)  ";
 				REACT_NATIVE_PATH = "${PODS_ROOT}/../../node_modules/react-native";
 				SDKROOT = iphoneos;
 				USE_HERMES = true;
@@ -803,10 +819,7 @@
 					"-DFOLLY_USE_LIBCPP=1",
 					"-DFOLLY_CFG_NO_COROUTINES=1",
 				);
-				OTHER_LDFLAGS = (
-					"$(inherited)",
-					" ",
-				);
+				OTHER_LDFLAGS = "$(inherited)  ";
 				REACT_NATIVE_PATH = "${PODS_ROOT}/../../node_modules/react-native";
 				SDKROOT = iphoneos;
 				USE_HERMES = true;
