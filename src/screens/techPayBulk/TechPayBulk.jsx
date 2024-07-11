@@ -1,12 +1,12 @@
+import {ErrorContainer, LoadingSpinner} from '@common/components';
 import {COLORS, FONT_SIZE, FONTS} from '@constants';
+import {API_ENDPOINTS} from '@services/apiEndPoints';
+import {useGetQuery} from '@services/networkRequestService';
+import {QUERY_KEYS} from '@services/queryKeys';
 import {SafeAreaView, StyleSheet, Text, View} from 'react-native';
 import MCIcon from 'react-native-vector-icons/MaterialCommunityIcons';
 import AnalysisBarChart from './components/AnalysisBarChart';
 import CarWorkDone from './components/CarWorkDone';
-import {useGetQuery} from '@services/networkRequestService';
-import {API_ENDPOINTS} from '@services/apiEndPoints';
-import {QUERY_KEYS} from '@services/queryKeys';
-import {ErrorContainer, LoadingSpinner} from '@common/components';
 
 export default function TechPayBulk() {
   const {data, isLoading, isError} = useGetQuery(
@@ -43,13 +43,13 @@ export default function TechPayBulk() {
       </View>
       <View style={styles.container}>
         <View style={styles.flexItem}>
-          <AnalysisBarChart data={weeklyData} type={'weekly'} />
+          <AnalysisBarChart data={weeklyData} />
         </View>
         <View style={styles.flexItem}>
           <CarWorkDone data={jobsData} />
         </View>
         <View style={styles.flexItem}>
-          <AnalysisBarChart data={monthlyData} type={'monthly'} />
+          <AnalysisBarChart data={monthlyData} />
         </View>
       </View>
     </SafeAreaView>

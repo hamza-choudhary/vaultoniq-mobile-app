@@ -8,7 +8,7 @@ import {useGetQuery} from '@services/networkRequestService';
 import {QUERY_KEYS} from '@services/queryKeys';
 import {API_ENDPOINTS} from '@services/apiEndPoints';
 
-export default function ROSeach() {
+export default function ROSearch() {
   const [value, setValue] = useState('');
   const {isLoading, isError, data} = useGetQuery(
     QUERY_KEYS.GET_JOB_LIST,
