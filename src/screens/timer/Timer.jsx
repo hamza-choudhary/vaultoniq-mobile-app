@@ -32,7 +32,6 @@ export default function Timer() {
     {},
     {
       enabled: !!job?.job_id,
-      refetchInterval: 6000,
       refetchIntervalInBackground: false,
     },
   );
