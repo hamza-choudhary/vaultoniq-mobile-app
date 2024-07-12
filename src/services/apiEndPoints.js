@@ -21,4 +21,5 @@ export const API_ENDPOINTS = {
     `/tasks/${taskId}/checklist/${itemId}/update_item_status/`,
   POST_RESET_TIMER: taskId => `/tasks/clock/reset-timer/${taskId}/`,
   POST_MANUAL_TIMER: taskId => `/tasks/clock/manual-timer/${taskId}/`,
+  GET_JOB_TIME: jobId => `/tasks/jobs/${jobId}/status/`,
 };

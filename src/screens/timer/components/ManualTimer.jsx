@@ -60,7 +60,10 @@ export function ManualTimer({
     const timeInMicroseconds = convertTimeToMicroseconds(time);
     setLocalTime(timeInMicroseconds);
     setLocalHasActiveSession(false);
-    queryClient.invalidateQueries(QUERY_KEYS.GET_JOB_DETAIL(job.job_id));
+    queryClient.invalidateQueries({
+      queryKey: QUERY_KEYS.GET_JOB_TIME(job?.job_id),
+      exact: true,
+    });
     Toast.show({type: 'success', text2: MESSAGES.TIMER_ADDED_MANUALLY});
     setShowManualTimer(false);
   }

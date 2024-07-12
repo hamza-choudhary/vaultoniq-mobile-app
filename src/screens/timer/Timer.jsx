@@ -1,6 +1,7 @@
 import {ErrorContainer, LoadingSpinner} from '@common/components';
 import {useJobData} from '@common/hooks';
 import {COLORS, FONT_SIZE, FONTS, MICROSECOND} from '@constants';
+import {API_ENDPOINTS, QUERY_KEYS, useGetQuery} from '@services';
 import {useEffect, useState} from 'react';
 import {
   SafeAreaView,
@@ -16,14 +17,28 @@ import {TimerActions} from './components/TimerActions';
 import {TimerDisplay} from './components/TimerDisplay';
 
 export default function Timer() {
-  const {data: job, isLoading, isError} = useJobData();
+  const {
+    data: job,
+    isLoading: jobIsLoading,
+    isError: jobHasError,
+  } = useJobData();
+  const {
+    data: timeRaw,
+    isLoading: timeIsLoading,
+    isError: timeHasError,
+  } = useGetQuery(
+    QUERY_KEYS.GET_JOB_TIME(job?.job_id),
+    API_ENDPOINTS.GET_JOB_TIME(job?.job_id),
+    {},
+    {enabled: !!job?.job_id, refetchInterval: 6000},
+  );
   const [showManualTimer, setShowManualTimer] = useState(false);
   const [localTime, setLocalTime] = useState(0);
   const [localHasActiveSession, setLocalHasActiveSession] = useState(false);
 
-  //FIXME: add condition in new timer endpoint to refetch query after every 5 sec
-  const jobHasActiveSession = job?.has_active_session || false;
-  const jobTimeSpent = job?.time_spent || 0;
+  const time = timeRaw?.data;
+  const jobHasActiveSession = time?.has_active_session || false;
+  const jobTimeSpent = time?.time_spent || 0;
 
   useEffect(() => {
     let intervalId;
@@ -42,7 +57,7 @@ export default function Timer() {
     setLocalTime(+jobTimeSpent);
   }, [jobHasActiveSession, jobTimeSpent]);
 
-  if (isError) {
+  if (jobHasError || timeHasError) {
     return <ErrorContainer />;
   }
 
@@ -74,7 +89,7 @@ export default function Timer() {
           setLocalHasActiveSession={setLocalHasActiveSession}
         />
       </View>
-      <LoadingSpinner isLoading={isLoading} />
+      <LoadingSpinner isLoading={jobIsLoading || timeIsLoading} />
     </SafeAreaView>
   );
 }

@@ -64,7 +64,10 @@ export function TimerActions({
   function startAndStopSuccessHandler(_data, variables) {
     const isStart = variables.payload.action === TIME_ACTION.START;
     setLocalHasActiveSession(isStart);
-    queryClient.invalidateQueries(QUERY_KEYS.GET_JOB_DETAIL(job.job_id));
+    queryClient.invalidateQueries({
+      queryKey: QUERY_KEYS.GET_JOB_TIME(job?.job_id),
+      exact: true,
+    });
     Toast.show({
       type: 'success',
       text2: isStart ? MESSAGES.TIMER_STARTED : MESSAGES.TIMER_STOPPED,
@@ -72,7 +75,10 @@ export function TimerActions({
   }
 
   function resetSuccessHandler() {
-    queryClient.invalidateQueries(QUERY_KEYS.GET_JOB_DETAIL(job.job_id));
+    queryClient.invalidateQueries({
+      queryKey: QUERY_KEYS.GET_JOB_TIME(job?.job_id),
+      exact: true,
+    });
     setLocalTime(0);
     setLocalHasActiveSession(false);
     Toast.show({type: 'success', text2: MESSAGES.TIMER_RESET});

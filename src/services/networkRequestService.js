@@ -8,9 +8,8 @@ import {
 } from './apiClient';
 
 export function useGetQuery(key, url, params = {}, options = {}) {
-  //? in useQueryClient make sure to add key in []
   return useQuery({
-    queryKey: [key],
+    queryKey: key,
     queryFn: () => performGetRequest({url, params}),
     ...options,
   });
