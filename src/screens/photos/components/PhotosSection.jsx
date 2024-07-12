@@ -173,7 +173,7 @@ const styles = StyleSheet.create({
     fontSize: FONT_SIZE.LARGE,
   },
   photosSectionContainer: {
-    paddingVertical: 20,
+    paddingTop: 20,
     flex: 1,
     minHeight: hp('20%'),
     paddingHorizontal: hp(1.3),
