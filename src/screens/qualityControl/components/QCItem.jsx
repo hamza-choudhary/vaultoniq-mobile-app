@@ -5,7 +5,8 @@ import {
   MESSAGES,
   QUALITY_CONTROL_DROPDOWN,
 } from '@constants';
-import {API_ENDPOINTS, usePutMutation} from '@services';
+import {API_ENDPOINTS, QUERY_KEYS, usePutMutation} from '@services';
+import {useQueryClient} from '@tanstack/react-query';
 import {Dropdown, LoadingSpinner} from 'common/components';
 import PropTypes from 'prop-types';
 import {useState} from 'react';
@@ -26,6 +27,8 @@ export default function QCItem({item, taskId, qcId}) {
     errorHandler,
   );
 
+  const queryClient = useQueryClient();
+
   function changeHandler({value}) {
     if (!isPending && value !== status) {
       mutate({payload: {status: value, item_id: id}, successValues: {value}});
@@ -34,6 +37,10 @@ export default function QCItem({item, taskId, qcId}) {
 
   function successHandler(_data, variables) {
     const {successValues} = variables;
+    queryClient.invalidateQueries({
+      queryKey: QUERY_KEYS.GET_QUALITY_CHECKLIST(taskId),
+      exact: true,
+    });
     setDropdownValue(successValues.value);
     Toast.show({type: 'success', text2: MESSAGES.SUCCESS_QC_UPDATED});
   }

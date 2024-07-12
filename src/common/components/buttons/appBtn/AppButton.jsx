@@ -24,7 +24,7 @@ export function AppButton({
       disabled={isLoading}
       style={[
         styles.appBtn,
-        {width: width ? width : ''},
+        {width: width ? width : 'auto'},
         variant === 'secondary' && {backgroundColor: COLORS.BTN_GREEN},
         btnStyle,
       ]}>

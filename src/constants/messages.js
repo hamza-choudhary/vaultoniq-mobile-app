@@ -13,4 +13,7 @@ export const MESSAGES = {
   NO_JOBS_FOUND: 'No Jobs Found.',
   TIMER_STARTED: 'timer started.',
   TIMER_STOPPED: 'timer stopped',
+  TIMER_RESET: 'timer reset',
+  INPUT_REQUIRED: value => `Please enter ${value}`,
+  TIMER_ADDED_MANUALLY: 'timer added manually',
 };
