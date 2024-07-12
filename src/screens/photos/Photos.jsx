@@ -11,7 +11,6 @@ import {API_ENDPOINTS, QUERY_KEYS, usePostMutation} from '@services';
 import {useQueryClient} from '@tanstack/react-query';
 import React from 'react';
 import {SafeAreaView, ScrollView, StyleSheet, View} from 'react-native';
-import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
 import Toast from 'react-native-toast-message';
 import {ExteriorSection} from './components/ExteriorSection';
 import {PhotosSection} from './components/PhotosSection';
@@ -86,7 +85,8 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: COLORS.BG_BASE,
-    padding: hp('2.25%'),
+    paddingHorizontal: 10,
+    paddingVertical: 10,
   },
   subContainer: {
     flex: 1,

@@ -119,14 +119,13 @@ export function PhotosSection({title, category}) {
                   label={img.label}
                   image={img}
                   key={index}
-                  width={wp('25%')}
-                  height={wp('25%')}
+                  width={wp(27)}
+                  height={wp(27)}
                 />
               );
             })}
           </>
         )}
-
         <TouchableOpacity
           onPress={() => refRBSheet.current.open()}
           style={styles.photosSectionAddImageBtn}>
@@ -136,6 +135,7 @@ export function PhotosSection({title, category}) {
             color={COLORS.WHITE}
           />
         </TouchableOpacity>
+        {renderSpace(pictures?.length)}
       </View>
 
       {/* image options modal */}
@@ -149,6 +149,23 @@ export function PhotosSection({title, category}) {
   );
 }
 
+function renderSpace(length) {
+  let noOfSpaceBoxes = 0;
+  if (length % 3 === 0) {
+    noOfSpaceBoxes = 2;
+  } else if (length % 3 === 1) {
+    noOfSpaceBoxes = 1;
+  }
+
+  return (
+    <>
+      {[...Array(noOfSpaceBoxes)].map((_, index) => (
+        <View key={index} style={styles.box} />
+      ))}
+    </>
+  );
+}
+
 const styles = StyleSheet.create({
   sectionTitle: {
     color: COLORS.WHITE,
@@ -156,14 +173,15 @@ const styles = StyleSheet.create({
     fontSize: FONT_SIZE.LARGE,
   },
   photosSectionContainer: {
+    paddingTop: 20,
     flex: 1,
     minHeight: hp('20%'),
-    padding: hp('2.25%'),
+    paddingHorizontal: hp(1.3),
     borderWidth: 1,
     borderColor: COLORS.DEFAULT_BORDER,
     borderRadius: DEFAULT_BORDER_RADIUS,
     backgroundColor: COLORS.BG_DARK,
-    gap: 10,
+    gap: 20,
   },
   headingSection: {
     alignItems: 'center',
@@ -173,17 +191,20 @@ const styles = StyleSheet.create({
   photosSectionImagesContainer: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    alignContent: 'center',
-    gap: 10,
+    justifyContent: 'space-around',
+    rowGap: hp(1.3),
   },
   photosSectionAddImageBtn: {
-    width: wp('25%'),
-    height: wp('25%'),
+    width: wp(27),
+    height: wp(27),
     borderWidth: 1,
     borderColor: COLORS.DEFAULT_BORDER,
     borderRadius: MID_BORDER_RADIUS,
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  box: {
+    width: wp(27),
   },
 });
 
