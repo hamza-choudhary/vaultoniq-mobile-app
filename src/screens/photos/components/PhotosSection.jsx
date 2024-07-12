@@ -135,6 +135,7 @@ export function PhotosSection({title, category}) {
             color={COLORS.WHITE}
           />
         </TouchableOpacity>
+        {renderSpace(pictures?.length)}
       </View>
 
       {/* image options modal */}
@@ -148,6 +149,23 @@ export function PhotosSection({title, category}) {
   );
 }
 
+function renderSpace(length) {
+  let noOfSpaceBoxes = 0;
+  if (length % 3 === 0) {
+    noOfSpaceBoxes = 2;
+  } else if (length % 3 === 1) {
+    noOfSpaceBoxes = 1;
+  }
+
+  return (
+    <>
+      {[...Array(noOfSpaceBoxes)].map((_, index) => (
+        <View key={index} style={styles.box} />
+      ))}
+    </>
+  );
+}
+
 const styles = StyleSheet.create({
   sectionTitle: {
     color: COLORS.WHITE,
@@ -158,7 +176,7 @@ const styles = StyleSheet.create({
     paddingVertical: 20,
     flex: 1,
     minHeight: hp('20%'),
-    paddingHorizontal: 15,
+    paddingHorizontal: hp(1.3),
     borderWidth: 1,
     borderColor: COLORS.DEFAULT_BORDER,
     borderRadius: DEFAULT_BORDER_RADIUS,
@@ -173,8 +191,8 @@ const styles = StyleSheet.create({
   photosSectionImagesContainer: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    justifyContent: 'flex-start',
-    gap: hp(1.3),
+    justifyContent: 'space-around',
+    rowGap: hp(1.3),
   },
   photosSectionAddImageBtn: {
     width: wp(27),
@@ -184,6 +202,9 @@ const styles = StyleSheet.create({
     borderRadius: MID_BORDER_RADIUS,
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  box: {
+    width: wp(27),
   },
 });
 
