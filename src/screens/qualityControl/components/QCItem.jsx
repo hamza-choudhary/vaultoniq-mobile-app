@@ -37,7 +37,10 @@ export default function QCItem({item, taskId, qcId}) {
 
   function successHandler(_data, variables) {
     const {successValues} = variables;
-    queryClient.invalidateQueries(QUERY_KEYS.GET_QUALITY_CHECKLIST(taskId));
+    queryClient.invalidateQueries({
+      queryKey: QUERY_KEYS.GET_QUALITY_CHECKLIST(taskId),
+      exact: true,
+    });
     setDropdownValue(successValues.value);
     Toast.show({type: 'success', text2: MESSAGES.SUCCESS_QC_UPDATED});
   }

@@ -30,7 +30,11 @@ export default function Timer() {
     QUERY_KEYS.GET_JOB_TIME(job?.job_id),
     API_ENDPOINTS.GET_JOB_TIME(job?.job_id),
     {},
-    {enabled: !!job?.job_id, refetchInterval: 6000},
+    {
+      enabled: !!job?.job_id,
+      refetchInterval: 6000,
+      refetchIntervalInBackground: false,
+    },
   );
   const [showManualTimer, setShowManualTimer] = useState(false);
   const [localTime, setLocalTime] = useState(0);
