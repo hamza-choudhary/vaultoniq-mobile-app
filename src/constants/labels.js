@@ -12,3 +12,10 @@ export const JOB_TOP_TAB_LABEL = {
   QUALITY_CONTROL: 'QC',
   TECH_PAY: 'TECH PAY',
 };
+export const BOTTOM_TABS_LABELS = {
+  HOME: 'Job list',
+  BATCH_JOBS: 'Batch jobs',
+  SEARCH: 'Search',
+  LOCATION: 'Location',
+  ANALYTICS: 'Analytics',
+};

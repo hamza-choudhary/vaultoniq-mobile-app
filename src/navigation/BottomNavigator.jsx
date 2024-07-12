@@ -1,13 +1,11 @@
-import {ROUTES} from '@constants';
-import {bottomNavConfig} from '@navigation/components/bottomNavConfig';
+import {BOTTOM_TABS_LABELS, ROUTES} from '@constants';
 import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
 import {useNavigation} from '@react-navigation/native';
-import {QR} from '@screens';
-import {DrawerNavigator} from './DrawerNavigator';
+import {Location, ROSearch} from '@screens';
 import {AnalyticsStack} from './analytics/AnalyticsStack';
 import {BatchJobStack} from './batchJob/BatchJobStack';
-import {Location} from '@screens/index';
-import ROSeach from '@screens/ROSeach/ROSearch';
+import {BottomTabsList} from './components/BottomTabsList';
+import {DrawerNavigator} from './DrawerNavigator';
 
 const BottomTab = createBottomTabNavigator();
 
@@ -16,8 +14,9 @@ export function BottomNavigator() {
 
   return (
     <BottomTab.Navigator
-      screenOptions={({route}) => bottomNavConfig(route)}
-      initialRouteName={ROUTES.JOB_STACK}>
+      screenOptions={{headerShown: false}}
+      initialRouteName={ROUTES.JOB_STACK}
+      tabBar={props => <BottomTabsList {...props} />}>
       <BottomTab.Screen
         name={ROUTES.DRAWER_NAVIGATOR}
         component={DrawerNavigator}
@@ -28,16 +27,27 @@ export function BottomNavigator() {
             navigation.navigate(ROUTES.JOB_STACK, {screen: ROUTES.JOB_LIST});
           },
         }}
+        options={{tabBarLabel: BOTTOM_TABS_LABELS.HOME}}
       />
       <BottomTab.Screen
         name={ROUTES.BATCH_JOB_STACK}
         component={BatchJobStack}
+        options={{tabBarLabel: BOTTOM_TABS_LABELS.BATCH_JOBS}}
       />
-      <BottomTab.Screen name={ROUTES.RO_SEARCH} component={ROSeach} />
-      <BottomTab.Screen name={ROUTES.LOCATION} component={Location} />
+      <BottomTab.Screen
+        name={ROUTES.RO_SEARCH}
+        component={ROSearch}
+        options={{tabBarLabel: BOTTOM_TABS_LABELS.SEARCH}}
+      />
+      <BottomTab.Screen
+        name={ROUTES.LOCATION}
+        component={Location}
+        options={{tabBarLabel: BOTTOM_TABS_LABELS.LOCATION}}
+      />
       <BottomTab.Screen
         name={ROUTES.ANALYTICS_STACK}
         component={AnalyticsStack}
+        options={{tabBarLabel: BOTTOM_TABS_LABELS.ANALYTICS}}
       />
     </BottomTab.Navigator>
   );

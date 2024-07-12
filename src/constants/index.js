@@ -24,7 +24,11 @@ export {
   TIME_ACTION,
   TOASTER,
 } from './general';
-export {ANALYTICS_TAB_LABEL, JOB_TOP_TAB_LABEL} from './labels';
+export {
+  ANALYTICS_TAB_LABEL,
+  BOTTOM_TABS_LABELS,
+  JOB_TOP_TAB_LABEL,
+} from './labels';
 export {MESSAGES} from './messages';
 export {ROUTES} from './routes';
 export {

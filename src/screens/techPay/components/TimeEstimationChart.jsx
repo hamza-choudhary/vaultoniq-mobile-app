@@ -12,9 +12,12 @@ import {
   heightPercentageToDP as hp,
   widthPercentageToDP as wp,
 } from 'react-native-responsive-screen';
+import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import TechPayBarChartInnerInfo from './TechPayBarChartInnerInfo';
 
 export default function TimeEstimationChart({data}) {
+  const insets = useSafeAreaInsets();
+
   const techPay = {
     clocked: {
       ratePerHour: +data?.current_pay,
@@ -73,7 +76,7 @@ export default function TimeEstimationChart({data}) {
         noOfSections={noOfSections}
         maxValue={roundedMaxValue}
         stepValue={sectionValue}
-        height={hp(68)}
+        height={hp(68) - insets.bottom - 3}
         width={wp(79)}
         barWidth={wp(36)}
         spacing={10}

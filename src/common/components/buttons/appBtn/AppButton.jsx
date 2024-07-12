@@ -16,6 +16,7 @@ export function AppButton({
   isLoading = false,
   width,
   variant = 'primary',
+  btnStyle,
 }) {
   return (
     <TouchableOpacity
@@ -25,6 +26,7 @@ export function AppButton({
         styles.appBtn,
         {width: width ? width : 'auto'},
         variant === 'secondary' && {backgroundColor: COLORS.BTN_GREEN},
+        btnStyle,
       ]}>
       <View style={styles.btnContainer}>
         <Text style={styles.appBtnText}>{btnText}</Text>
