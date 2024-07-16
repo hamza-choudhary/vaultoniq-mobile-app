@@ -1,7 +1,7 @@
 import {BOTTOM_TABS_LABELS, ROUTES} from '@constants';
 import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
 import {useNavigation} from '@react-navigation/native';
-import {Location, ROSearch} from '@screens';
+import {Location, ROSearch, Search} from '@screens';
 import {AnalyticsStack} from './analytics/AnalyticsStack';
 import {BatchJobStack} from './batchJob/BatchJobStack';
 import {BottomTabsList} from './components/BottomTabsList';
@@ -35,8 +35,8 @@ export function BottomNavigator() {
         options={{tabBarLabel: BOTTOM_TABS_LABELS.BATCH_JOBS}}
       />
       <BottomTab.Screen
-        name={ROUTES.RO_SEARCH}
-        component={ROSearch}
+        name={ROUTES.SEARCH}
+        component={Search}
         options={{tabBarLabel: BOTTOM_TABS_LABELS.SEARCH}}
       />
       <BottomTab.Screen
