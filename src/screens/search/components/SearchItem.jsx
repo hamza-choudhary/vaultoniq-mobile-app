@@ -5,7 +5,7 @@ import FastImage from 'react-native-fast-image';
 import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
 import IonIcons from 'react-native-vector-icons/Ionicons';
 
-export default function SearchItem({item}) {
+export function SearchItem({item}) {
   return (
     <View style={styles.container}>
       <View style={styles.imageContainer}>

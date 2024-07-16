@@ -3,7 +3,7 @@ import {FlatList, SafeAreaView, StyleSheet, Text, View} from 'react-native';
 import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
 import {ResultCount} from './components/ResultCount';
 import {SearchBar} from './components/SearchBar';
-import SearchItem from './components/SearchItem';
+import {SearchItem} from './components/SearchItem';
 
 const CAR_DATA = [
   {
