@@ -22,7 +22,7 @@ export default function MainStack() {
         <>
           <Stack.Screen name={ROUTES.SPLASH} component={Splash} />
           <Stack.Screen name={ROUTES.INSTRUCTION} component={Instructions} />
-          <Stack.Screen name={ROUTES.LOGIN} component={Overview} />
+          <Stack.Screen name={ROUTES.LOGIN} component={Login} />
         </>
       )}
     </Stack.Navigator>
