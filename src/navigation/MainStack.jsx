@@ -1,6 +1,6 @@
 import {ROUTES} from '@constants';
 import {createNativeStackNavigator} from '@react-navigation/native-stack';
-import {Instructions, Login, Splash} from '@screens';
+import {Instructions, Login, Overview, Splash} from '@screens';
 import {useAuth} from 'common/hooks';
 import {BottomNavigator} from './BottomNavigator';
 
@@ -22,7 +22,7 @@ export default function MainStack() {
         <>
           <Stack.Screen name={ROUTES.SPLASH} component={Splash} />
           <Stack.Screen name={ROUTES.INSTRUCTION} component={Instructions} />
-          <Stack.Screen name={ROUTES.LOGIN} component={Login} />
+          <Stack.Screen name={ROUTES.LOGIN} component={Overview} />
         </>
       )}
     </Stack.Navigator>
