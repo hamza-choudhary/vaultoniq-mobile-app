@@ -24,7 +24,7 @@ export default function Location() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: COLORS.BLACK,
+    backgroundColor: COLORS.BG_BASE,
   },
   searchResultsContainer: {
     paddingHorizontal: MID_SPACING,
