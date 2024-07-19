@@ -8,39 +8,42 @@ import Fontisto from 'react-native-vector-icons/Fontisto';
 import Octicons from 'react-native-vector-icons/Octicons';
 import {Card} from './Card';
 
-const DEFAULT_URL =
-  'https://images.vexels.com/media/users/3/132589/isolated/preview/007c9c6b91746530576149e4af286729-vintage-car-front-icon.png?w=360';
 export function Information() {
   const {data: job} = useJobData();
-  const carName = `${job?.car?.year} ${job?.car?.brand?.name} ${job?.car?.model}`;
-  const imageUrl = job?.cover_photo || DEFAULT_URL;
+  const carName = `${job?.car?.year || ''} ${job?.car?.brand?.name || ''} ${
+    job?.car?.model || ''
+  }`;
+  const isImage = !!job?.cover_photo;
   const isInsured = !!job?.owner?.adjuster_data;
 
   return (
     <>
       <Card>
         <View style={styles.container}>
-          <FastImage
-            source={{uri: imageUrl}}
-            style={styles.image}
-            resizeMode={FastImage.resizeMode.cover}
-          />
-          <Text style={styles.id}>RO {job?.ro_number}</Text>
+          {isImage ? (
+            <FastImage
+              source={{uri: job?.cover_photo}}
+              style={styles.image}
+              resizeMode={FastImage.resizeMode.cover}
+            />
+          ) : (
+            <Fontisto size={hp(16)} color={COLORS.GREY} name="car" />
+          )}
+          <Text style={styles.id}>RO {job?.ro_number || ''}</Text>
           <Text style={styles.name}>{carName}</Text>
-          <Text style={styles.vin}>VIN: {job?.car?.vin}</Text>
+          <Text style={styles.vin}>VIN: {job?.car?.vin || ''}</Text>
         </View>
       </Card>
       <View style={styles.userContainer}>
         <View style={styles.info}>
           <Fontisto name="person" color={COLORS.WHITE} size={30} />
           <View style={styles.content}>
-            <Text style={styles.h1}>{job?.owner?.full_name}</Text>
+            <Text style={styles.h1}>{job?.owner?.full_name || ''}</Text>
             <Text style={styles.h2}>
               Owner - {isInsured ? 'Insured' : 'not Insured'}
             </Text>
-            <Text style={styles.text}>{job?.owner?.phone}</Text>
-            <Text style={styles.text}>{job?.owner?.email}</Text>
-            <Text style={styles.text}>claim: {job?.owner?.claim}</Text>
+            <Text style={styles.text}>{job?.owner?.phone || ''}</Text>
+            <Text style={styles.text}>{job?.owner?.email || ''}</Text>
           </View>
         </View>
         {isInsured && (
@@ -50,13 +53,14 @@ export function Information() {
               <Octicons name="shield-check" color={COLORS.WHITE} size={30} />
               <View style={styles.content}>
                 <Text style={styles.h1}>
-                  {job?.owner?.adjuster_data?.insurance_company}
+                  {job?.owner?.adjuster_data?.insurance_company || ''}
+                </Text>
+                <Text style={styles.h2}>CLAIM: {job?.owner?.claim || ''}</Text>
+                <Text style={styles.text}>
+                  {job?.owner?.adjuster_data?.full_name || ''}
                 </Text>
                 <Text style={styles.text}>
-                  {job?.owner?.adjuster_data?.full_name}
-                </Text>
-                <Text style={styles.text}>
-                  {job?.owner?.adjuster_data?.email}
+                  {job?.owner?.adjuster_data?.email || ''}
                 </Text>
               </View>
             </View>
@@ -107,7 +111,7 @@ const styles = StyleSheet.create({
     fontSize: FONT_SIZE.MEDIUM,
     marginVertical: 5,
   },
-  text: {fontFamily: FONT_SIZE.BASE, color: COLORS.LIGHT_GREY},
+  text: {fontFamily: FONTS.BASE, color: COLORS.LIGHT_GREY},
   hr: {marginVertical: 20, borderTopColor: COLORS.GREY, borderTopWidth: 1},
 });
 

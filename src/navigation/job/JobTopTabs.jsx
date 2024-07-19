@@ -13,7 +13,6 @@ import {
   Timer,
 } from '@screens';
 import PropTypes from 'prop-types';
-import Overview2 from 'screens/overview2/Overview';
 
 const TopTabs = createMaterialTopTabNavigator();
 
@@ -30,7 +29,7 @@ export function JobTopTabs({route}) {
         />
         <TopTabs.Screen
           name={ROUTES.PHOTOS}
-          component={Overview2}
+          component={Photos}
           options={{tabBarLabel: JOB_TOP_TAB_LABEL.PHOTOS}}
         />
         <TopTabs.Screen
