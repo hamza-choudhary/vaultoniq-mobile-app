@@ -1,3 +1,4 @@
+import {INTAKE} from '@actionTypes';
 import {Button} from '@common/components';
 import {COLORS} from '@constants';
 import PropTypes from 'prop-types';
@@ -5,8 +6,13 @@ import {StyleSheet, View} from 'react-native';
 import Icon from 'react-native-vector-icons/FontAwesome';
 import {Card} from './Card';
 
-export function Condition({condition = 3}) {
+export function Condition({intake, dispatch}) {
   const maxCondition = Array.from({length: 5});
+  const condition = intake.condition;
+
+  function pressHandler(value) {
+    dispatch({type: INTAKE.CONDITION, payload: +value});
+  }
 
   return (
     <Card heading="condition">
@@ -14,6 +20,7 @@ export function Condition({condition = 3}) {
         {maxCondition.map((item, idx) => (
           <Button
             key={`condition-${idx}`}
+            onPress={() => pressHandler(idx + 1)}
             style={styles.btn}
             gradientColor={
               condition < idx + 1
@@ -34,5 +41,6 @@ const styles = StyleSheet.create({
 });
 
 Condition.propTypes = {
-  condition: PropTypes.number,
+  intake: PropTypes.object,
+  dispatch: PropTypes.func,
 };
