@@ -46,7 +46,10 @@ function intakeReducer(state, action) {
     case INTAKE.DRIVE_STATUS:
       return {...state, drive_status: action.payload};
     case INTAKE.EXTERIOR_IMAGE:
-      return {...state, exterior_image: action.payload};
+      return {
+        ...state,
+        exterior_image: {...state.exterior_image, url: action.payload},
+      };
     case INTAKE.EXTERIOR_COLOR:
       return {...state, exterior_color: action.payload};
     case INTAKE.EXTERIOR_PAINT_CODE:
@@ -56,13 +59,19 @@ function intakeReducer(state, action) {
     case INTAKE.FUEL_RESERVE:
       return {...state, fuel_reserve: action.payload};
     case INTAKE.INTERIOR_IMAGE:
-      return {...state, interior_image: action.payload};
+      return {
+        ...state,
+        interior_image: {...state.interior_image, url: action.payload},
+      };
     case INTAKE.INTERIOR_COLOR:
       return {...state, interior_color: action.payload};
     case INTAKE.INTERIOR_PROD_DATE:
       return {...state, interior_prod_date: action.payload};
     case INTAKE.LICENSE_IMAGE:
-      return {...state, license_image: action.payload};
+      return {
+        ...state,
+        license_image: {...state.license_image, url: action.payload},
+      };
     case INTAKE.LICENSE_EXPIRY:
       return {...state, license_expiry: action.payload};
     case INTAKE.LICENSE_PLATE:
@@ -70,11 +79,56 @@ function intakeReducer(state, action) {
     case INTAKE.LICENSE_STATE:
       return {...state, license_state: action.payload};
     case INTAKE.ODOMETER_IMAGE:
-      return {...state, odometer_image: action.payload};
+      return {
+        ...state,
+        odometer_image: {...state.odometer_image, url: action.payload},
+      };
     case INTAKE.ODOMETER_MILEAGE:
       return {...state, odometer_mileage: action.payload};
+    case INTAKE.ADD_DAMAGED_AREA:
+      return {
+        ...state,
+        damaged_areas: [...state.damaged_areas, action.payload],
+      };
+
+    case INTAKE.UPDATE_DAMAGED_AREA:
+      return {
+        ...state,
+        damaged_areas: state.damaged_areas.map(area =>
+          area.id === action.payload.id ? {...area, ...action.payload} : area,
+        ),
+      };
+
+    case INTAKE.DELETE_DAMAGED_AREA:
+      return {
+        ...state,
+        damaged_areas: state.damaged_areas.filter(
+          area => area.id !== action.payload,
+        ),
+      };
     case INTAKE.UPDATE_ALL:
-      return {...state, ...action.payload};
+      const updatedDamagedAreas = [
+        {
+          id: 1,
+          name:
+            action.payload.damaged_areas?.find(area => area.id === 1)?.name ||
+            '',
+          area_no:
+            action.payload.damaged_areas?.find(area => area.id === 1)
+              ?.area_no || '',
+        },
+        {
+          id: 2,
+          name:
+            action.payload.damaged_areas?.find(area => area.id === 2)?.name ||
+            '',
+          area_no:
+            action.payload.damaged_areas?.find(area => area.id === 2)
+              ?.area_no || '',
+        },
+        ...state.damaged_areas.filter(item => item.id !== 1 && item.id !== 2),
+      ];
+      return {...state, ...action.payload, damaged_areas: updatedDamagedAreas};
   }
 }
 
@@ -119,7 +173,7 @@ export default function Overview() {
         if (validLabels.has(img.label)) {
           dispatch({
             type: img.label,
-            payload: img.url,
+            payload: img,
           });
         }
       });
@@ -129,6 +183,8 @@ export default function Overview() {
   if (jobHasError || intakeHasError) {
     return <ErrorContainer />;
   }
+
+  console.log(intake.damaged_areas);
 
   return (
     <SafeAreaView style={styles.safeArea}>
@@ -144,7 +200,7 @@ export default function Overview() {
           <Interior intake={intake} dispatch={dispatch} />
           <Odometer intake={intake} dispatch={dispatch} />
           <Fuel intake={intake} dispatch={dispatch} />
-          <SaveData intake={intake} dispatch={dispatch} />
+          <SaveData intake={intake} />
         </View>
       </ScrollView>
     </SafeAreaView>

@@ -15,6 +15,8 @@ export const INTAKE = {
   LICENSE_STATE: 'license_state',
   ODOMETER_IMAGE: 'odometer_image',
   ODOMETER_MILEAGE: 'odometer_mileage',
-  DAMAGED_AREAS: 'damaged_areas',
+  ADD_DAMAGED_AREA: 'add_damaged_area',
+  UPDATE_DAMAGED_AREA: 'update_damaged_area',
+  DELETE_DAMAGED_AREA: 'delete_damaged_area',
   UPDATE_ALL: 'updateAll',
 };

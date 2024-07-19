@@ -1,7 +1,7 @@
+import {INTAKE} from '@actionTypes';
 import {CAR_AREAS_DROPDOWN, COLORS, FONT_SIZE, FONTS} from '@constants';
 import {Dropdown} from 'common/components';
 import PropTypes from 'prop-types';
-import {useState} from 'react';
 import {StyleSheet, Text, TouchableOpacity, View} from 'react-native';
 import {widthPercentageToDP as wp} from 'react-native-responsive-screen';
 import Icon from 'react-native-vector-icons/Ionicons';
@@ -9,17 +9,12 @@ import Octicons from 'react-native-vector-icons/Octicons';
 import {CarChart} from './CarChart';
 import {Card} from './Card';
 
-export function DamagedAreas() {
-  const [selections, setSelections] = useState([
-    {id: 'primary', value: ''},
-    {id: 'secondary', value: ''},
-  ]);
-
+export function DamagedAreas({intake, dispatch}) {
   function getAvailableOptions(id) {
     //? values which are already in selections
-    const selectedValues = selections
-      .filter(item => item.id !== id && item.value !== '')
-      .map(item => item.value);
+    const selectedValues = intake.damaged_areas
+      .filter(item => item.id !== id && item.area_no !== '')
+      .map(item => item.area_no);
 
     //? return only values from car_areas which are not yet selected
     return CAR_AREAS_DROPDOWN.filter(
@@ -28,39 +23,46 @@ export function DamagedAreas() {
   }
 
   function addNewDropdown() {
-    if (selections.length === CAR_AREAS_DROPDOWN.length - 1) {
-      return;
-    }
-    setSelections(prev => [
-      ...prev,
-      {id: `addional-${prev.length}`, value: ''},
-    ]);
-  }
+    const nextId = Math.max(...intake.damaged_areas.map(item => item.id)) + 1;
 
-  function handleChange(id, value) {
-    setSelections(prev =>
-      prev.map(item => (item.id === id ? {...item, value: value} : item)),
-    );
-  }
-
-  function deleteDropdown(id) {
-    setSelections(prev => {
-      if (id === 'primary' || id === 'secondary') {
-        return prev.map(item => (item.id === id ? {...item, value: ''} : item));
-      }
-      return prev.filter(item => item.id !== id);
+    dispatch({
+      type: INTAKE.ADD_DAMAGED_AREA,
+      payload: {id: nextId, area_no: '', name: ''},
     });
   }
 
+  function handleChange(id, value) {
+    dispatch({
+      type: INTAKE.UPDATE_DAMAGED_AREA,
+      payload: {id, area_no: value, name: value},
+    });
+  }
+
+  function deleteDropdown(id) {
+    if (id === 1 || id === 2) {
+      dispatch({
+        type: INTAKE.UPDATE_DAMAGED_AREA,
+        payload: {id, area_no: '', name: ''},
+      });
+    } else {
+      dispatch({
+        type: INTAKE.DELETE_DAMAGED_AREA,
+        payload: id,
+      });
+    }
+  }
+
   function getActiveIndexes() {
-    return selections
-      .filter(item => item.value !== '')
-      .map(item => +item.value);
+    return intake.damaged_areas
+      .filter(item => item.area_no !== '')
+      .map(item => +item.area_no);
   }
 
   function getLabel(id) {
-    if (id === 'primary' || id === 'secondary') {
-      return id;
+    if (id === 1) {
+      return 'primary';
+    } else if (id === 2) {
+      return 'secondary';
     }
     return 'Additional';
   }
@@ -71,12 +73,12 @@ export function DamagedAreas() {
         <Text style={styles.heading}>Select Damaged Areas</Text>
         <CarChart activeIndexes={getActiveIndexes()} />
         <View style={styles.dropdownContainer}>
-          {selections.map(item => (
+          {intake?.damaged_areas?.map(item => (
             <View style={styles.item} key={item.id}>
               <Text style={styles.label}>{getLabel(item.id)}</Text>
               <Dropdown
                 data={getAvailableOptions(item.id)}
-                value={item.value}
+                value={item.area_no}
                 changeHandler={dropdownValue =>
                   handleChange(item.id, dropdownValue.value)
                 }
@@ -89,7 +91,7 @@ export function DamagedAreas() {
             </View>
           ))}
         </View>
-        {selections.length <= CAR_AREAS_DROPDOWN.length - 2 && (
+        {intake.damaged_areas.length < CAR_AREAS_DROPDOWN.length - 1 && (
           <TouchableOpacity style={styles.addBtn} onPress={addNewDropdown}>
             <Octicons name="plus" size={20} color={COLORS.BLUE} />
             <Text style={styles.addNew}>Add new</Text>
@@ -143,5 +145,6 @@ const styles = StyleSheet.create({
 });
 
 DamagedAreas.propTypes = {
-  condition: PropTypes.number,
+  intake: PropTypes.object,
+  dispatch: PropTypes.func,
 };

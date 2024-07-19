@@ -13,7 +13,7 @@ export function Odometer({intake, dispatch}) {
     <Card heading="odometer">
       <View style={styles.container}>
         <ImagePicker
-          url={intake.odometer_image}
+          url={intake?.odometer_image.url}
           changeHandler={value => onPress(INTAKE.ODOMETER_IMAGE, value)}
         />
         <View style={styles.content}>

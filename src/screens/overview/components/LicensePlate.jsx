@@ -16,7 +16,7 @@ export function LicensePlate({intake, dispatch}) {
     <Card heading="license plate">
       <View style={styles.container}>
         <ImagePicker
-          url={intake.license_image}
+          url={intake?.license_image?.url}
           changeHandler={value => onPress(INTAKE.LICENSE_IMAGE, value)}
         />
         <View style={styles.content}>
