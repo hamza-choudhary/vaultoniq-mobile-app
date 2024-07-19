@@ -22,15 +22,19 @@ import {
 const initialState = {
   condition: 0,
   drive_status: null,
+  exterior_image: '',
   exterior_color: '',
   exterior_paint_code: '',
   exterior_trim_code: '',
   fuel_reserve: 0,
+  interior_image: '',
   interior_color: '',
   interior_prod_date: null,
+  license_image: '',
   license_expiry: null,
   license_plate: '',
   license_state: '',
+  odometer_image: '',
   odometer_mileage: '',
   damaged_areas: [],
 };
@@ -41,6 +45,8 @@ function intakeReducer(state, action) {
       return {...state, condition: action.payload};
     case INTAKE.DRIVE_STATUS:
       return {...state, drive_status: action.payload};
+    case INTAKE.EXTERIOR_IMAGE:
+      return {...state, exterior_image: action.payload};
     case INTAKE.EXTERIOR_COLOR:
       return {...state, exterior_color: action.payload};
     case INTAKE.EXTERIOR_PAINT_CODE:
@@ -49,16 +55,22 @@ function intakeReducer(state, action) {
       return {...state, exterior_trim_code: action.payload};
     case INTAKE.FUEL_RESERVE:
       return {...state, fuel_reserve: action.payload};
+    case INTAKE.INTERIOR_IMAGE:
+      return {...state, interior_image: action.payload};
     case INTAKE.INTERIOR_COLOR:
       return {...state, interior_color: action.payload};
     case INTAKE.INTERIOR_PROD_DATE:
       return {...state, interior_prod_date: action.payload};
+    case INTAKE.LICENSE_IMAGE:
+      return {...state, license_image: action.payload};
     case INTAKE.LICENSE_EXPIRY:
       return {...state, license_expiry: action.payload};
     case INTAKE.LICENSE_PLATE:
       return {...state, license_plate: action.payload};
     case INTAKE.LICENSE_STATE:
       return {...state, license_state: action.payload};
+    case INTAKE.ODOMETER_IMAGE:
+      return {...state, odometer_image: action.payload};
     case INTAKE.ODOMETER_MILEAGE:
       return {...state, odometer_mileage: action.payload};
     case INTAKE.UPDATE_ALL:
@@ -82,16 +94,37 @@ export default function Overview() {
     null,
     {enabled: !!job?.job_id},
   );
+  const [intake, dispatch] = useReducer(intakeReducer, initialState);
 
   const intakeData = rawIntake?.data?.results[0];
-
-  const [intake, dispatch] = useReducer(intakeReducer, initialState);
+  const images = job?.images;
 
   useEffect(() => {
     if (!intakeIsLoading && !!intakeData) {
       dispatch({type: INTAKE.UPDATE_ALL, payload: intakeData});
     }
-  }, [intakeIsLoading, intakeData]);
+    if (!jobIsLoading && images?.length > 0) {
+      const validLabels = new Set([
+        INTAKE.LICENSE_IMAGE,
+        INTAKE.EXTERIOR_IMAGE,
+        INTAKE.INTERIOR_IMAGE,
+        INTAKE.ODOMETER_IMAGE,
+      ]);
+
+      const filteredImages = images.filter(
+        img => validLabels.has(img?.label) && validLabels.has(img?.part_label),
+      );
+
+      filteredImages.forEach(img => {
+        if (validLabels.has(img.label)) {
+          dispatch({
+            type: img.label,
+            payload: img.url,
+          });
+        }
+      });
+    }
+  }, [intakeIsLoading, intakeData, jobIsLoading, images]);
 
   if (jobHasError || intakeHasError) {
     return <ErrorContainer />;

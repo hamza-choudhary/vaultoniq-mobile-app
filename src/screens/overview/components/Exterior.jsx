@@ -13,21 +13,24 @@ export function Exterior({intake, dispatch}) {
   return (
     <Card heading="exterior">
       <View style={styles.container}>
-        <ImagePicker />
+        <ImagePicker
+          url={intake.exterior_image}
+          changeHandler={value => onPress(INTAKE.EXTERIOR_IMAGE, value)}
+        />
         <View style={styles.content}>
           <InputField
             label="Color"
-            value={intake.exterior_color}
+            value={intake?.exterior_color}
             onChangeText={value => onPress(INTAKE.EXTERIOR_COLOR, value)}
           />
           <InputField
             label="Paint Code"
-            value={intake.exterior_paint_code}
+            value={intake?.exterior_paint_code}
             onChangeText={value => onPress(INTAKE.EXTERIOR_PAINT_CODE, value)}
           />
           <InputField
             label="Trim Code"
-            value={intake.exterior_trim_code}
+            value={intake?.exterior_trim_code}
             onChangeText={value => onPress(INTAKE.EXTERIOR_TRIM_CODE, value)}
           />
         </View>

@@ -31,7 +31,7 @@ export function Fuel({intake, dispatch}) {
             onPress={() => pressHandler(idx + 1)}
             style={styles.btn}
             gradientColor={
-              intake.fuel_reserve < idx + 1
+              intake?.fuel_reserve < idx + 1
                 ? COLORS.BAR_BLACK_GRADIENT
                 : COLORS.BAR_GREEN_GRADIENT
             }>

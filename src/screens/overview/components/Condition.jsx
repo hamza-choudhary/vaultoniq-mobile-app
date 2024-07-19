@@ -8,7 +8,7 @@ import {Card} from './Card';
 
 export function Condition({intake, dispatch}) {
   const maxCondition = Array.from({length: 5});
-  const condition = intake.condition;
+  const condition = intake?.condition;
 
   function pressHandler(value) {
     dispatch({type: INTAKE.CONDITION, payload: +value});

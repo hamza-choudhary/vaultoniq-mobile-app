@@ -6,8 +6,8 @@ import {StyleSheet, Text, View} from 'react-native';
 import {Card} from './Card';
 
 export function DriveStatus({intake, dispatch}) {
-  let status = intake.drive_status;
-  if (intake.drive_status !== 'True' && intake.drive_status !== 'False') {
+  let status = intake?.drive_status;
+  if (intake?.drive_status !== 'True' && intake?.drive_status !== 'False') {
     status = null;
   }
 

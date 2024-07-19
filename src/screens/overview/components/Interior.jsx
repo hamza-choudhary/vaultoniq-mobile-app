@@ -14,16 +14,19 @@ export function Interior({intake, dispatch}) {
   return (
     <Card heading="interior">
       <View style={styles.container}>
-        <ImagePicker />
+        <ImagePicker
+          url={intake.interior_image}
+          changeHandler={value => onPress(INTAKE.INTERIOR_IMAGE, value)}
+        />
         <View style={styles.content}>
           <InputField
             label="Color"
-            value={intake.interior_color}
+            value={intake?.interior_color}
             onChangeText={value => onPress(INTAKE.INTERIOR_COLOR, value)}
           />
           <DateInputField
             label="Production Date"
-            value={intake.interior_prod_date}
+            value={intake?.interior_prod_date}
             onChange={value =>
               onPress(INTAKE.INTERIOR_PROD_DATE, dateToString(value))
             }

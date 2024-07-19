@@ -15,9 +15,7 @@ import {widthPercentageToDP as wp} from 'react-native-responsive-screen';
 import Toast from 'react-native-toast-message';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 
-export function ImagePicker({
-  url, //= 'https://i.insider.com/5ef4fe145af6cc651e2e1977?width=700',
-}) {
+export function ImagePicker({url, changeHandler}) {
   const refRBSheet = useRef();
 
   function pressHandler() {
@@ -28,9 +26,9 @@ export function ImagePicker({
     try {
       await saveImage(
         sourceType,
-        'licence',
-        ({payload}) => console.log(payload),
-        'ADD_EXTERIOR_IMG',
+        null,
+        ({payload}) => changeHandler(payload.url),
+        null,
       );
     } catch (err) {
       Toast.show({
@@ -86,4 +84,5 @@ const styles = StyleSheet.create({
 
 ImagePicker.propTypes = {
   url: PropTypes.string,
+  changeHandler: PropTypes.func,
 };

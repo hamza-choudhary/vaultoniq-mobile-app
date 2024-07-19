@@ -12,11 +12,14 @@ export function Odometer({intake, dispatch}) {
   return (
     <Card heading="odometer">
       <View style={styles.container}>
-        <ImagePicker />
+        <ImagePicker
+          url={intake.odometer_image}
+          changeHandler={value => onPress(INTAKE.ODOMETER_IMAGE, value)}
+        />
         <View style={styles.content}>
           <InputField
             label="Mileage In"
-            value={intake.odometer_mileage}
+            value={intake?.odometer_mileage}
             onChangeText={value => onPress(INTAKE.ODOMETER_MILEAGE, value)}
           />
         </View>

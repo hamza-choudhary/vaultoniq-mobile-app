@@ -8,8 +8,6 @@ import {ImagePicker} from './ImagePicker';
 import {InputField} from './InputField';
 
 export function LicensePlate({intake, dispatch}) {
-  //TODO: handle image picking
-
   function onPress(type, value) {
     dispatch({type, payload: value});
   }
@@ -17,20 +15,23 @@ export function LicensePlate({intake, dispatch}) {
   return (
     <Card heading="license plate">
       <View style={styles.container}>
-        <ImagePicker />
+        <ImagePicker
+          url={intake.license_image}
+          changeHandler={value => onPress(INTAKE.LICENSE_IMAGE, value)}
+        />
         <View style={styles.content}>
           <InputField
             label="License Number"
-            value={intake.license_plate}
+            value={intake?.license_plate}
             onChangeText={value => onPress(INTAKE.LICENSE_PLATE, value)}
           />
           <InputField
             label="State"
-            value={intake.license_state}
+            value={intake?.license_state}
             onChangeText={value => onPress(INTAKE.LICENSE_STATE, value)}
           />
           <DateInputField
-            value={intake.license_expiry}
+            value={intake?.license_expiry}
             onChange={value =>
               onPress(INTAKE.LICENSE_EXPIRY, dateToString(value))
             }
