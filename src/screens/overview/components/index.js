@@ -3,6 +3,7 @@ export {DamagedAreas} from './DamagedAreas';
 export {DriveStatus} from './DriveStatus';
 export {Exterior} from './Exterior';
 export {Fuel} from './Fuel';
+export {Information} from './Information';
 export {Interior} from './Interior';
 export {LicensePlate} from './LicensePlate';
 export {Odometer} from './Odometer';

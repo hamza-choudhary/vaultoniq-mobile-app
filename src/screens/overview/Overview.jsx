@@ -7,6 +7,7 @@ import {
   DriveStatus,
   Exterior,
   Fuel,
+  Information,
   Interior,
   LicensePlate,
   Odometer,
@@ -18,6 +19,7 @@ export default function Overview() {
     <SafeAreaView style={styles.safeArea}>
       <ScrollView style={styles.scrollView}>
         <View style={styles.container}>
+          <Information />
           <DamagedAreas />
           <DriveStatus />
           <Condition />

@@ -16,8 +16,8 @@ import InputItem from './components/InputItem';
 
 export default function Login() {
   const [inputs, setInputs] = useState({
-    username: 'junaidM3',
-    password: 'tech1234',
+    username: 'opar2024',
+    password: '12345678!!',
   });
 
   const {login} = useAuth();

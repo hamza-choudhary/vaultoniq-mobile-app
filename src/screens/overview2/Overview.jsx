@@ -16,7 +16,7 @@ import {VehicleOverview} from './components/VehicleOverview';
 import {useEffect, useState} from 'react';
 
 //FIXME: figure out why is it mounting 4 times
-export default function Overview({route}) {
+export default function Overview2({route}) {
   const {isError, isLoading, data: jobDetails} = useJobData();
 
   const [vehicleConditionsImages, setVehicleConditionsImages] = useState([]);
@@ -123,6 +123,6 @@ const styles = StyleSheet.create({
   },
 });
 
-Overview.propTypes = {
+Overview2.propTypes = {
   route: PropTypes.object,
 };
