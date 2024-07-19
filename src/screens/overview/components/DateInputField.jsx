@@ -1,4 +1,5 @@
 import {COLORS, DEFAULT_BORDER_RADIUS, FONT_SIZE, FONTS} from '@constants';
+import {stringToDate} from '@helpers';
 import PropTypes from 'prop-types';
 import {useState} from 'react';
 import {StyleSheet, Text, TouchableOpacity, View} from 'react-native';
@@ -6,21 +7,20 @@ import DatePicker from 'react-native-date-picker';
 import Icon from 'react-native-vector-icons/Ionicons';
 
 export function DateInputField({label, value, onChange, ...props}) {
-  const [date, setDate] = useState(new Date());
   const [open, setOpen] = useState(false);
 
-  function onConfirm(date) {
+  function onConfirm(dateValue) {
     setOpen(false);
-    setDate(date);
-    // onChange(date);
+    onChange(dateValue);
   }
+
+  const date = stringToDate(value) || new Date();
 
   return (
     <View style={styles.container}>
       <Text style={styles.label}>{label}</Text>
       <TouchableOpacity style={styles.input} onPress={() => setOpen(true)}>
-        {/* FIXME: display only if date comes from reducer */}
-        {date && <Text style={styles.date}>{date.getDate()}</Text>}
+        {date && <Text style={styles.date}>{value}</Text>}
         <Icon name="calendar-outline" size={20} color={COLORS.WHITE} />
       </TouchableOpacity>
       <DatePicker

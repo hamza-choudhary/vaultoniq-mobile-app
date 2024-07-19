@@ -1,3 +1,5 @@
+import {INTAKE} from '@actionTypes';
+import {dateToString} from '@helpers';
 import PropTypes from 'prop-types';
 import {StyleSheet, View} from 'react-native';
 import {Card} from './Card';
@@ -5,15 +7,35 @@ import {DateInputField} from './DateInputField';
 import {ImagePicker} from './ImagePicker';
 import {InputField} from './InputField';
 
-export function LicensePlate() {
+export function LicensePlate({intake, dispatch}) {
+  //TODO: handle image picking
+
+  function onPress(type, value) {
+    dispatch({type, payload: value});
+  }
+
   return (
     <Card heading="license plate">
       <View style={styles.container}>
         <ImagePicker />
         <View style={styles.content}>
-          <InputField label="License Number" />
-          <InputField label="State" />
-          <DateInputField label="Expiry" />
+          <InputField
+            label="License Number"
+            value={intake.license_plate}
+            onChangeText={value => onPress(INTAKE.LICENSE_PLATE, value)}
+          />
+          <InputField
+            label="State"
+            value={intake.license_state}
+            onChangeText={value => onPress(INTAKE.LICENSE_STATE, value)}
+          />
+          <DateInputField
+            value={intake.license_expiry}
+            onChange={value =>
+              onPress(INTAKE.LICENSE_EXPIRY, dateToString(value))
+            }
+            label="Expiry"
+          />
         </View>
       </View>
     </Card>
@@ -26,5 +48,6 @@ const styles = StyleSheet.create({
 });
 
 LicensePlate.propTypes = {
-  condition: PropTypes.number,
+  intake: PropTypes.object,
+  dispatch: PropTypes.func,
 };

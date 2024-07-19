@@ -6,7 +6,12 @@ export function InputField({label, value, ...props}) {
   return (
     <View style={styles.container}>
       <Text style={styles.label}>{label}</Text>
-      <TextInput style={styles.input} value={value} {...props} />
+      <TextInput
+        style={styles.input}
+        value={value}
+        autoCapitalize="none"
+        {...props}
+      />
     </View>
   );
 }

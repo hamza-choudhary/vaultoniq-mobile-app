@@ -1,16 +1,24 @@
+import {INTAKE} from '@actionTypes';
 import PropTypes from 'prop-types';
 import {StyleSheet, View} from 'react-native';
 import {Card} from './Card';
 import {ImagePicker} from './ImagePicker';
 import {InputField} from './InputField';
 
-export function Odometer() {
+export function Odometer({intake, dispatch}) {
+  function onPress(type, value) {
+    dispatch({type, payload: value});
+  }
   return (
     <Card heading="odometer">
       <View style={styles.container}>
         <ImagePicker />
         <View style={styles.content}>
-          <InputField label="Mileage In" />
+          <InputField
+            label="Mileage In"
+            value={intake.odometer_mileage}
+            onChangeText={value => onPress(INTAKE.ODOMETER_MILEAGE, value)}
+          />
         </View>
       </View>
     </Card>
@@ -23,5 +31,6 @@ const styles = StyleSheet.create({
 });
 
 Odometer.propTypes = {
-  condition: PropTypes.number,
+  intake: PropTypes.object,
+  dispatch: PropTypes.func,
 };
