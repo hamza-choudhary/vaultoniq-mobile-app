@@ -126,7 +126,17 @@ function intakeReducer(state, action) {
             action.payload.damaged_areas?.find(area => area.id === 2)
               ?.area_no || '',
         },
-        ...state.damaged_areas.filter(item => item.id !== 1 && item.id !== 2),
+        //? we only want 1st 12 ids in sorted order
+        ...state.damaged_areas
+          .sort((a, b) => a.id - b.id)
+          .filter(
+            item =>
+              item.id !== 1 &&
+              item.id !== 2 &&
+              item.area_no !== '' &&
+              item.name !== '',
+          )
+          .slice(0, 12),
       ];
       return {...state, ...action.payload, damaged_areas: updatedDamagedAreas};
   }
@@ -184,7 +194,7 @@ export default function Overview() {
     return <ErrorContainer />;
   }
 
-  console.log(intake.damaged_areas);
+  // console.log(intake.damaged_areas);
 
   return (
     <SafeAreaView style={styles.safeArea}>
@@ -200,7 +210,12 @@ export default function Overview() {
           <Interior intake={intake} dispatch={dispatch} />
           <Odometer intake={intake} dispatch={dispatch} />
           <Fuel intake={intake} dispatch={dispatch} />
-          <SaveData intake={intake} />
+          <SaveData
+            dispatch={dispatch}
+            intake={intake}
+            jobId={job?.job_id}
+            intakeData={intakeData}
+          />
         </View>
       </ScrollView>
     </SafeAreaView>
