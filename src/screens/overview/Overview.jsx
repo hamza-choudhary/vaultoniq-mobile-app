@@ -1,8 +1,8 @@
 import {INTAKE} from '@actionTypes';
+import {ErrorContainer, LoadingSpinner} from '@common/components';
+import {useJobData} from '@common/hooks';
 import {COLORS} from '@constants';
 import {API_ENDPOINTS, QUERY_KEYS, useGetQuery} from '@services';
-import {ErrorContainer, LoadingSpinner} from 'common/components';
-import {useJobData} from 'common/hooks';
 import {useEffect, useReducer} from 'react';
 import {SafeAreaView, ScrollView, StyleSheet, View} from 'react-native';
 import {heightPercentageToDP as hp} from 'react-native-responsive-screen';

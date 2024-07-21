@@ -79,51 +79,9 @@ export function SaveData({intake, job, intakeData, dispatch}) {
       if (!validLabels.has(key)) {
         intakeFormData.append(key, value || '');
       } else if (value?.url && !value.url.startsWith('http')) {
-        if (value?.id) {
-          deletedIds.push(value.id);
-        }
-        const uri =
-          Platform.OS === 'android'
-            ? value.url
-            : value.url.replace('file://', '');
-
-        imagesFormData.append('photos', {
-          uri,
-          type: 'image/jpeg',
-          name: `${key}.jpg`,
-        });
-        imagesFormData.append('labels', key);
-        imagesFormData.append('part_labels', key);
-      }
-      if (key === 'damaged_areas') {
-        let validValues = 1;
-        value.forEach(item => {
-          if (item.name !== '' && item.area_no !== '') {
-            if (validValues <= maxDamagedAreaId) {
-              intakeFormData.append(
-                `damaged_areas[${validValues}][id]`,
-                validValues,
-              );
-            }
-            intakeFormData.append(
-              `damaged_areas[${validValues}][name]`,
-              item.name,
-            );
-            intakeFormData.append(
-              `damaged_areas[${validValues}][area_no]`,
-              item.area_no,
-            );
-            validValues++;
-          }
-        });
-
-        for (let i = validValues; i <= 12; i++) {
-          if (i <= maxDamagedAreaId) {
-            intakeFormData.append(`damaged_areas[${i}][id]`, i);
-          }
-          intakeFormData.append(`damaged_areas[${i}][name]`, '');
-          intakeFormData.append(`damaged_areas[${i}][area_no]`, '');
-        }
+        handleImages({key, value, imagesFormData, deletedIds});
+      } else if (key === 'damaged_areas') {
+        handleDamagedAreas({value, intakeFormData, maxDamagedAreaId});
       }
     });
 
@@ -166,3 +124,44 @@ SaveData.propTypes = {
   intakeData: PropTypes.object,
   dispatch: PropTypes.func,
 };
+
+function handleImages({key, value, imagesFormData, deletedIds}) {
+  if (value?.id) {
+    deletedIds.push(value.id);
+  }
+  const uri =
+    Platform.OS === 'android' ? value.url : value.url.replace('file://', '');
+
+  imagesFormData.append('photos', {
+    uri,
+    type: 'image/jpeg',
+    name: `${key}.jpg`,
+  });
+  imagesFormData.append('labels', key);
+  imagesFormData.append('part_labels', key);
+}
+
+function handleDamagedAreas({value, intakeFormData, maxDamagedAreaId}) {
+  let validValues = 1;
+  value.forEach(item => {
+    if (item.name !== '' && item.area_no !== '') {
+      if (validValues <= maxDamagedAreaId) {
+        intakeFormData.append(`damaged_areas[${validValues}][id]`, validValues);
+      }
+      intakeFormData.append(`damaged_areas[${validValues}][name]`, item.name);
+      intakeFormData.append(
+        `damaged_areas[${validValues}][area_no]`,
+        item.area_no,
+      );
+      validValues++;
+    }
+  });
+
+  for (let i = validValues; i <= 12; i++) {
+    if (i <= maxDamagedAreaId) {
+      intakeFormData.append(`damaged_areas[${i}][id]`, i);
+    }
+    intakeFormData.append(`damaged_areas[${i}][name]`, '');
+    intakeFormData.append(`damaged_areas[${i}][area_no]`, '');
+  }
+}

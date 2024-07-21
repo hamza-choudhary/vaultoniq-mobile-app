@@ -137,15 +137,20 @@ export function intakeReducer(state, action) {
               ?.area_no || '',
         },
         //? we only want 1st 12 ids in sorted order
-        ...state.damaged_areas
+        ...action.payload.damaged_areas
           .sort((a, b) => a.id - b.id)
-          .filter(
-            item =>
+          .filter(item => {
+            const areaNo = Number(item.area_no);
+            const name = Number(item.name);
+            return (
               item.id !== 1 &&
               item.id !== 2 &&
+              !isNaN(areaNo) &&
+              !isNaN(name) &&
               item.area_no !== '' &&
-              item.name !== '',
-          )
+              item.name !== ''
+            );
+          })
           .slice(0, 12),
       ];
       return {...state, ...action.payload, damaged_areas: updatedDamagedAreas};

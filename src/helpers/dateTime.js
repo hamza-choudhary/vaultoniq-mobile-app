@@ -8,5 +8,5 @@ export function stringToDate(dateString) {
     return null;
   }
   const [year, month, day] = dateString.split('-');
-  return new Date(year, month - 1, day);
+  return new Date(Date.UTC(year, month - 1, day));
 }
