@@ -3,15 +3,15 @@ import PropTypes from 'prop-types';
 import {StyleSheet, Text, View} from 'react-native';
 import {Section} from './Section';
 
-export function Vehicle({vehicle}) {
+export function Vehicle({vehicle, roNumber}) {
+  const carName = `${vehicle.year} ${vehicle?.brand?.name} ${vehicle?.model}`;
+
   return (
     <Section heading="vehicle">
-      <Text style={styles.carName}>
-        2023 Nissan Path Finder dkfjdlk fdlkfj dl fjdl fjdlfj dlkjf dl fdkf j
-      </Text>
+      <Text style={styles.carName}>{carName}</Text>
       <View style={styles.textContainer}>
-        <Text style={styles.text}>Silver</Text>
-        <Text style={styles.text}>RO # SF-3282740</Text>
+        <Text style={styles.text}>Silver{'(hardcoded)'}</Text>
+        <Text style={styles.text}>RO # {roNumber}</Text>
       </View>
     </Section>
   );
@@ -38,4 +38,5 @@ const styles = StyleSheet.create({
 
 Vehicle.propTypes = {
   vehicle: PropTypes.object,
+  roNumber: PropTypes.string,
 };

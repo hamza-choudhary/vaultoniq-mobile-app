@@ -1,5 +1,5 @@
 import {COLORS, FONTS} from '@constants';
-import {convertTimeFromMicroseconds} from '@utils';
+import {convertTimeFromMicroseconds, convertTimeToTwoDigit} from '@utils';
 import PropTypes from 'prop-types';
 import {StyleSheet, Text} from 'react-native';
 import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
@@ -7,11 +7,9 @@ import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
 export function TimerDisplay({localTime}) {
   const timeObj = convertTimeFromMicroseconds(localTime);
 
-  const convertToTwoDigit = value => (value < 10 ? `0${value}` : `${value}`);
-
-  const hours = convertToTwoDigit(timeObj.hours);
-  const minutes = convertToTwoDigit(timeObj.minutes);
-  const seconds = convertToTwoDigit(timeObj.seconds);
+  const hours = convertTimeToTwoDigit(timeObj.hours);
+  const minutes = convertTimeToTwoDigit(timeObj.minutes);
+  const seconds = convertTimeToTwoDigit(timeObj.seconds);
 
   return (
     <Text style={styles.text}>

@@ -1,6 +1,7 @@
-import {ErrorContainer, LoadingSpinner} from '@common/components';
+import {Button, ErrorContainer, LoadingSpinner} from '@common/components';
 import {useJobData} from '@common/hooks';
-import {COLORS, FONT_SIZE, FONTS, MICROSECOND} from '@constants';
+import {COLORS, FONT_SIZE, FONTS, MICROSECOND, ROUTES} from '@constants';
+import {useNavigation} from '@react-navigation/native';
 import {API_ENDPOINTS, QUERY_KEYS, useGetQuery} from '@services';
 import {useEffect, useState} from 'react';
 import {
@@ -32,6 +33,7 @@ export default function Timer() {
     {},
     {enabled: !!job?.job_id},
   );
+  const {navigate} = useNavigation();
   const [showManualTimer, setShowManualTimer] = useState(false);
   const [localTime, setLocalTime] = useState(0);
   const [localHasActiveSession, setLocalHasActiveSession] = useState(false);
@@ -61,6 +63,10 @@ export default function Timer() {
     return <ErrorContainer />;
   }
 
+  function navigateHandler() {
+    navigate(ROUTES.REVIEW, {job: job, time: localTime});
+  }
+
   return (
     <SafeAreaView style={styles.container}>
       <View
@@ -71,6 +77,7 @@ export default function Timer() {
           localHasActiveSession={localHasActiveSession}
           setLocalHasActiveSession={setLocalHasActiveSession}
           setLocalTime={setLocalTime}
+          navigateHandler={navigateHandler}
         />
         <TouchableOpacity
           style={styles.btn}
@@ -89,6 +96,16 @@ export default function Timer() {
           setLocalHasActiveSession={setLocalHasActiveSession}
         />
       </View>
+      {!localHasActiveSession && (
+        <Button
+          style={styles.submitBtn}
+          gradientColor={COLORS.BLUE_GRADIENT}
+          onPress={navigateHandler}>
+          <Text style={[styles.btnTxt, styles.submitBtnTxt]}>
+            Submit a Report
+          </Text>
+        </Button>
+      )}
       <LoadingSpinner isLoading={jobIsLoading || timeIsLoading} />
     </SafeAreaView>
   );
@@ -108,6 +125,8 @@ const styles = StyleSheet.create({
     width: '100%',
     alignItems: 'center',
     gap: hp(3),
+    flex: 1,
+    justifyContent: 'center',
   },
   txtContainer: {
     paddingVertical: hp(2),
@@ -122,10 +141,8 @@ const styles = StyleSheet.create({
     fontFamily: FONTS.BASE,
     textTransform: 'capitalize',
   },
-  btn: {
-    width: '80%',
-  },
-  displayNone: {
-    display: 'none',
-  },
+  btn: {width: '80%'},
+  displayNone: {display: 'none'},
+  submitBtn: {justifyContent: 'flex-end'},
+  submitBtnTxt: {paddingHorizontal: 40},
 });
