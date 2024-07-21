@@ -20,6 +20,7 @@ export default function InputItem({
         onChangeText={onChange}
         style={styles.input}
         secureTextEntry={secureTextEntry}
+        autoCapitalize="none"
       />
     </View>
   );

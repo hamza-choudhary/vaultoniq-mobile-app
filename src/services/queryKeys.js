@@ -5,7 +5,7 @@ export const QUERY_KEYS = {
   GET_BATCH_TOP_TABS: ['batch', 'topTabs'],
   GET_TECH_PAYMENTS: ['techPayments'],
   GET_WORK_SESSION: taskId => ['workSession', taskId],
-  GET_JOB_INTAKES: jobId => ['jobs', 'intakes', jobId],
+  GET_JOB_INTAKE: jobId => ['jobs', 'intake', jobId],
   GET_USER: userId => ['user', userId],
   GET_QUALITY_CHECKLIST: taskId => ['qualityChecklist', taskId],
   GET_JOB_TIME: jobId => ['jobs', 'time', jobId],

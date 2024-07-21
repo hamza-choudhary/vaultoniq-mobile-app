@@ -1,3 +1,4 @@
+export {INTAKE} from './intakeActions';
 export {
   ADD_DAMAGED_IMG,
   ADD_EXTERIOR_IMG,

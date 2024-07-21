@@ -2,6 +2,7 @@ export {AppDescription} from './appDescription/AppDescription';
 export {AppTitle} from './appTitle/AppTitle';
 export {AppButton} from './buttons/appBtn/AppButton';
 export {BackButton} from './buttons/back/BackButton';
+export {Button} from './buttons/button/Button';
 export {NavigationButtons} from './buttons/navigation/NavigationButtons';
 export {PrimaryButton} from './buttons/primary/PrimaryButton';
 export {Dropdown} from './dropdown/Dropdown';
