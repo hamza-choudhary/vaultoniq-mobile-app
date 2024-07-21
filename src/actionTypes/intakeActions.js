@@ -18,5 +18,6 @@ export const INTAKE = {
   ADD_DAMAGED_AREA: 'add_damaged_area',
   UPDATE_DAMAGED_AREA: 'update_damaged_area',
   DELETE_DAMAGED_AREA: 'delete_damaged_area',
-  UPDATE_ALL: 'updateAll',
+  DELETE_PREV_PICTURES: 'delete_previous_pictures',
+  UPDATE_ALL: 'update_all',
 };

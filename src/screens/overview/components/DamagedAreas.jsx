@@ -1,6 +1,6 @@
 import {INTAKE} from '@actionTypes';
+import {Dropdown} from '@common/components';
 import {CAR_AREAS_DROPDOWN, COLORS, FONT_SIZE, FONTS} from '@constants';
-import {Dropdown} from 'common/components';
 import PropTypes from 'prop-types';
 import {StyleSheet, Text, TouchableOpacity, View} from 'react-native';
 import {widthPercentageToDP as wp} from 'react-native-responsive-screen';

@@ -1,3 +1,4 @@
+import {ImageUploadSheet} from '@common/components';
 import {
   CAMERA,
   COLORS,
@@ -6,10 +7,9 @@ import {
   MESSAGES,
 } from '@constants';
 import {saveImage} from '@helpers';
-import {ImageUploadSheet} from 'common/components';
 import PropTypes from 'prop-types';
 import {useRef} from 'react';
-import {StyleSheet, TouchableOpacity, View} from 'react-native';
+import {Alert, StyleSheet, TouchableOpacity, View} from 'react-native';
 import FastImage from 'react-native-fast-image';
 import {widthPercentageToDP as wp} from 'react-native-responsive-screen';
 import Toast from 'react-native-toast-message';
@@ -19,7 +19,23 @@ export function ImagePicker({url, changeHandler}) {
   const refRBSheet = useRef();
 
   function pressHandler() {
-    refRBSheet.current.open();
+    if (!url?.startsWith('http')) {
+      refRBSheet.current.open();
+      return;
+    }
+
+    Alert.alert(MESSAGES.ARE_YOU_SURE, MESSAGES.DELETE_PREVIOUS_PICTURE, [
+      {
+        text: 'Cancel',
+        style: 'cancel',
+      },
+      {
+        text: 'OK',
+        onPress: () => {
+          refRBSheet.current.open();
+        },
+      },
+    ]);
   }
 
   async function selectImageHandler(sourceType) {

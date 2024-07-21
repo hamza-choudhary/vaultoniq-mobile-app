@@ -3,19 +3,19 @@ import {INTAKE} from '@actionTypes';
 export const initialState = {
   condition: 0,
   drive_status: null,
-  exterior_image: '',
+  exterior_image: {id: '', url: ''},
   exterior_color: '',
   exterior_paint_code: '',
   exterior_trim_code: '',
   fuel_reserve: 0,
-  interior_image: '',
+  interior_image: {},
   interior_color: '',
   interior_prod_date: null,
-  license_image: '',
+  license_image: {id: '', url: ''},
   license_expiry: null,
   license_plate: '',
   license_state: '',
-  odometer_image: '',
+  odometer_image: {id: '', url: ''},
   odometer_mileage: '',
   damaged_areas: [],
 };
@@ -27,6 +27,9 @@ export function intakeReducer(state, action) {
     case INTAKE.DRIVE_STATUS:
       return {...state, drive_status: action.payload};
     case INTAKE.EXTERIOR_IMAGE:
+      if (action.payload?.id) {
+        return {...state, exterior_image: action.payload};
+      }
       return {
         ...state,
         exterior_image: {...state.exterior_image, url: action.payload},
@@ -40,6 +43,9 @@ export function intakeReducer(state, action) {
     case INTAKE.FUEL_RESERVE:
       return {...state, fuel_reserve: action.payload};
     case INTAKE.INTERIOR_IMAGE:
+      if (action.payload?.id) {
+        return {...state, interior_image: action.payload};
+      }
       return {
         ...state,
         interior_image: {...state.interior_image, url: action.payload},
@@ -49,6 +55,9 @@ export function intakeReducer(state, action) {
     case INTAKE.INTERIOR_PROD_DATE:
       return {...state, interior_prod_date: action.payload};
     case INTAKE.LICENSE_IMAGE:
+      if (action.payload?.id) {
+        return {...state, license_image: action.payload};
+      }
       return {
         ...state,
         license_image: {...state.license_image, url: action.payload},
@@ -60,6 +69,9 @@ export function intakeReducer(state, action) {
     case INTAKE.LICENSE_STATE:
       return {...state, license_state: action.payload};
     case INTAKE.ODOMETER_IMAGE:
+      if (action.payload?.id) {
+        return {...state, odometer_image: action.payload};
+      }
       return {
         ...state,
         odometer_image: {...state.odometer_image, url: action.payload},
@@ -86,6 +98,23 @@ export function intakeReducer(state, action) {
         damaged_areas: state.damaged_areas.filter(
           area => area.id !== action.payload,
         ),
+      };
+    case INTAKE.DELETE_PREV_PICTURES:
+      const deletedIds = [...action.payload];
+      return {
+        ...state,
+        exterior_image: deletedIds.includes(state.exterior_image.id)
+          ? {...state.exterior_image, id: ''}
+          : state.exterior_image,
+        license_image: deletedIds.includes(state.license_image.id)
+          ? {...state.license_image, id: ''}
+          : state.license_image,
+        odometer_image: deletedIds.includes(state.odometer_image.id)
+          ? {...state.odometer_image, id: ''}
+          : state.odometer_image,
+        interior_image: deletedIds.includes(state.interior_image.id)
+          ? {...state.interior_image, id: ''}
+          : state.interior_image,
       };
     case INTAKE.UPDATE_ALL:
       const updatedDamagedAreas = [

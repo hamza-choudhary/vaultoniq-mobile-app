@@ -89,7 +89,7 @@ export default function Overview() {
           <SaveData
             dispatch={dispatch}
             intake={intake}
-            jobId={job?.job_id}
+            job={job}
             intakeData={intakeData}
           />
         </View>

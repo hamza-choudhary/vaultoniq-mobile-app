@@ -1,5 +1,5 @@
+import {useJobData} from '@common/hooks';
 import {COLORS, DEFAULT_BORDER_RADIUS, FONT_SIZE, FONTS} from '@constants';
-import {useJobData} from 'common/hooks';
 import PropTypes from 'prop-types';
 import {StyleSheet, Text, View} from 'react-native';
 import FastImage from 'react-native-fast-image';
