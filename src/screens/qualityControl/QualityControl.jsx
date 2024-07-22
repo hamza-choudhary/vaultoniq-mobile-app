@@ -26,14 +26,14 @@ export default function QualityControl() {
     {enabled: !!taskId},
   );
 
-  if (jobHasError || qcHasError) {
+  if (jobHasError) {
     return <ErrorContainer />;
   }
 
   const qcData = qcRawData?.data || {};
   const qcList = qcData?.items || [];
 
-  if (qcList.length === 0 && !qcIsLoading && !jobIsLoading) {
+  if ((qcList.length === 0 && !qcIsLoading && !jobIsLoading) || qcHasError) {
     return <NoDataFound />;
   }
 

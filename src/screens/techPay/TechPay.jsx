@@ -23,13 +23,14 @@ export default function TechPay() {
   }
 
   let carName = `${data?.car?.year} ${data?.car?.brand?.name} ${data?.car?.model}`;
-  carName = carName.length > 26 ? carName.substring(0, 26) + '...' : carName;
 
   return (
     <SafeAreaView style={styles.container}>
       <View style={styles.heading}>
         <CarIcon name="car" color={COLORS.WHITE} size={FONT_SIZE.LARGE} />
-        <Text style={styles.h1}>{carName}</Text>
+        <Text style={styles.h1} numberOfLines={1} ellipsizeMode="tail">
+          {carName}
+        </Text>
       </View>
       <TimeEstimationChart data={data?.tech_pay} />
     </SafeAreaView>
@@ -52,6 +53,7 @@ const styles = StyleSheet.create({
     fontSize: FONT_SIZE.LARGE,
     fontFamily: FONTS.BOLD,
     color: COLORS.WHITE,
+    paddingRight: 25,
   },
   btn: {
     width: '30%',
