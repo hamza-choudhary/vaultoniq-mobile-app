@@ -1,8 +1,8 @@
-import {AppTitle, ItemSeparator} from '@common/components';
-import {COLORS, MID_SPACING} from '@constants/ui';
-import {FlatList, StyleSheet, Text, View} from 'react-native';
-import TimelineItem from './components/TimelineItem';
-const data = [
+import {COLORS, FONT_SIZE, FONTS} from '@constants';
+import {FlatList, SafeAreaView, StyleSheet, Text, View} from 'react-native';
+import {PhaseItem} from './components/PhaseItem';
+
+const DATA = [
   {
     id: '1',
     title: 'Arrived',
@@ -87,37 +87,41 @@ const data = [
 
 export default function Phases() {
   return (
-    <View style={styles.container}>
-      <View style={styles.header}>
-        <AppTitle title={'Vehicle Out'} />
-        <AppTitle title={'Tue, Jan 16'} />
+    <SafeAreaView style={styles.safeArea}>
+      <View style={styles.container}>
+        <View style={styles.header}>
+          <Text style={styles.h1}>Vehicle Out</Text>
+          <Text style={styles.h1}>Tue, Jan 16</Text>
+        </View>
+        <FlatList
+          data={DATA}
+          keyExtractor={item => item.id}
+          renderItem={({item, index}) => (
+            <PhaseItem item={item} isLastItem={DATA.length - 1 === index} />
+          )}
+          showsVerticalScrollIndicator={false}
+        />
       </View>
-      <ItemSeparator />
-
-      <View style={styles.itemDivider} />
-
-      <FlatList
-        data={data}
-        renderItem={({item, index}) => (
-          <TimelineItem item={item} isLast={index === data.length - 1} />
-        )}
-        keyExtractor={item => item.id}
-        ItemSeparatorComponent={() => <View style={{width: 1, height: 10}} />}
-      />
-    </View>
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    backgroundColor: COLORS.BG_BASE,
-    padding: MID_SPACING,
-    flex: 1,
-  },
-
+  safeArea: {flex: 1, backgroundColor: COLORS.BG_BASE},
+  container: {flex: 1, padding: 10, paddingTop: 20},
   header: {
-    flexDirection: 'row',
-    alignItems: 'center',
     justifyContent: 'space-between',
+    alignItems: 'center',
+    flexDirection: 'row',
+    borderBottomWidth: 1,
+    borderBottomColor: COLORS.GREY,
+    paddingBottom: 10,
+    marginBottom: 25,
+  },
+  h1: {
+    fontFamily: FONTS.FONT_700,
+    fontWeight: '700',
+    fontSize: FONT_SIZE.LARGE,
+    color: COLORS.WHITE,
   },
 });
