@@ -1,6 +1,6 @@
 import {ROUTES} from '@constants';
 import {createNativeStackNavigator} from '@react-navigation/native-stack';
-import {Instructions, Login, Splash} from '@screens';
+import {Instructions, Login, Overview, Splash} from '@screens';
 import {useAuth} from 'common/hooks';
 import {BottomNavigator} from './BottomNavigator';
 

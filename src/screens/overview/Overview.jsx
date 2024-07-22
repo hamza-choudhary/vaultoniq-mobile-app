@@ -1,128 +1,105 @@
-import {ErrorMessage, LoadingSpinner} from '@common/components';
+import {INTAKE} from '@actionTypes';
+import {ErrorContainer, LoadingSpinner} from '@common/components';
 import {useJobData} from '@common/hooks';
-import {COLORS, FONT_SIZE, FONTS, MESSAGES, XSM_SPACING} from '@constants';
-import PropTypes from 'prop-types';
+import {COLORS} from '@constants';
+import {API_ENDPOINTS, QUERY_KEYS, useGetQuery} from '@services';
+import {useEffect, useReducer} from 'react';
 import {SafeAreaView, ScrollView, StyleSheet, View} from 'react-native';
+import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
 import {
-  heightPercentageToDP as hp,
-  widthPercentageToDP as wp,
-} from 'react-native-responsive-screen';
-import Entypo from 'react-native-vector-icons/Entypo';
-import Fontisto from 'react-native-vector-icons/Fontisto';
-import Octicons from 'react-native-vector-icons/Octicons';
-import {UserInfoCard} from './components/UserInfoCard';
-import {VehicleConditions} from './components/VehicleConditions';
-import {VehicleOverview} from './components/VehicleOverview';
-import {useEffect, useState} from 'react';
+  Condition,
+  DamagedAreas,
+  DriveStatus,
+  Exterior,
+  Fuel,
+  Information,
+  Interior,
+  LicensePlate,
+  Odometer,
+  SaveData,
+} from './components';
+import {initialState, intakeReducer} from './reducer/overviewReducer';
 
-//FIXME: figure out why is it mounting 4 times
-export default function Overview({route}) {
-  const {isError, isLoading, data: jobDetails} = useJobData();
-
-  const [vehicleConditionsImages, setVehicleConditionsImages] = useState([]);
-
-  const defaultUri =
-    'https://images.unsplash.com/photo-1441148345475-03a2e82f9719?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D';
-
-  const Icon1 = <Fontisto name="person" color={COLORS.WHITE} size={30} />;
-  const Icon2 = <Octicons name="shield-check" color={COLORS.WHITE} size={30} />;
-  const Icon3 = (
-    <Entypo name="circle-with-plus" color={COLORS.WHITE} size={30} />
+export default function Overview() {
+  const {
+    data: job,
+    isLoading: jobIsLoading,
+    isError: jobHasError,
+  } = useJobData();
+  const {
+    isLoading: intakeIsLoading,
+    isError: intakeHasError,
+    data: rawIntake,
+  } = useGetQuery(
+    QUERY_KEYS.GET_JOB_INTAKE(job?.job_id),
+    API_ENDPOINTS.GET_JOB_INTAKE(job?.job_id),
+    null,
+    {enabled: !!job?.job_id},
   );
+  const [intake, dispatch] = useReducer(intakeReducer, initialState);
+
+  const intakeData = rawIntake?.data?.results[0];
+  const images = job?.images;
 
   useEffect(() => {
-    const desiredLabels = [
-      'intake-license-plate',
-      'intake-exterior',
-      'intake-interior',
-      'intake-odometer',
-    ];
-    const filteredImages = jobDetails?.images?.filter(img =>
-      desiredLabels.includes(img?.label),
-    );
-    setVehicleConditionsImages(filteredImages);
-  }, [jobDetails]);
+    if (!intakeIsLoading && !!intakeData) {
+      dispatch({type: INTAKE.UPDATE_ALL, payload: intakeData});
+    }
+    if (!jobIsLoading && images?.length > 0) {
+      const validLabels = new Set([
+        INTAKE.LICENSE_IMAGE,
+        INTAKE.EXTERIOR_IMAGE,
+        INTAKE.INTERIOR_IMAGE,
+        INTAKE.ODOMETER_IMAGE,
+      ]);
 
-  if (isError) {
-    return (
-      <SafeAreaView style={styles.container}>
-        <View style={styles.jobs}>
-          <ErrorMessage message={MESSAGES.ERRORS.API} />
-        </View>
-      </SafeAreaView>
-    );
+      const filteredImages = images.filter(
+        img => validLabels.has(img?.label) && validLabels.has(img?.part_label),
+      );
+
+      filteredImages.forEach(img => {
+        if (validLabels.has(img.label)) {
+          dispatch({
+            type: img.label,
+            payload: img,
+          });
+        }
+      });
+    }
+  }, [intakeIsLoading, intakeData, jobIsLoading, images]);
+
+  if (jobHasError || intakeHasError) {
+    return <ErrorContainer />;
   }
 
   return (
-    <SafeAreaView style={styles.container}>
-      <ScrollView>
-        <View style={styles.contentWrapper}>
-          <VehicleOverview
-            roNumber={jobDetails?.ro_number}
-            name={`${jobDetails?.car?.year} ${jobDetails?.car?.brand?.name} ${jobDetails?.car?.model}`}
-            imgURI={
-              jobDetails?.cover_photo ? jobDetails?.cover_photo : defaultUri
-            }
-            vin={jobDetails?.car?.vin}
+    <SafeAreaView style={styles.safeArea}>
+      <LoadingSpinner isLoading={jobIsLoading || intakeIsLoading} />
+      <ScrollView style={styles.scrollView}>
+        <View style={styles.container}>
+          <Information />
+          <DamagedAreas intake={intake} dispatch={dispatch} />
+          <DriveStatus intake={intake} dispatch={dispatch} />
+          <Condition intake={intake} dispatch={dispatch} />
+          <LicensePlate intake={intake} dispatch={dispatch} />
+          <Exterior intake={intake} dispatch={dispatch} />
+          <Interior intake={intake} dispatch={dispatch} />
+          <Odometer intake={intake} dispatch={dispatch} />
+          <Fuel intake={intake} dispatch={dispatch} />
+          <SaveData
+            dispatch={dispatch}
+            intake={intake}
+            job={job}
+            intakeData={intakeData}
           />
-          <View style={styles.userInfoCard}>
-            <UserInfoCard
-              title={jobDetails?.owner?.full_name}
-              insured={jobDetails?.owner?.adjuster_data ? true : false}
-              contact={jobDetails?.owner?.phone}
-              email={jobDetails?.owner?.email}
-              borderBottom={true}
-              icon={Icon1}
-            />
-            <UserInfoCard
-              title={jobDetails?.owner?.adjuster_data?.insurance_company}
-              subTitle={jobDetails?.owner?.adjuster_data?.phone_number}
-              claim={jobDetails?.owner?.claim}
-              contact={jobDetails?.owner?.adjuster_data?.full_name}
-              email={jobDetails?.owner?.adjuster_data?.email}
-              icon={Icon2}
-            />
-          </View>
         </View>
-        <VehicleConditions
-          jobId={jobDetails?.job_id}
-          taskId={jobDetails?.task_id}
-          isParentLoading={isLoading}
-          images={vehicleConditionsImages}
-        />
       </ScrollView>
-      {/* <LoadingSpinner isLoading={isLoading} /> */}
     </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
-  h1: {
-    color: COLORS.WHITE,
-    fontFamily: FONTS.BOLD,
-    fontSize: FONT_SIZE.LARGE,
-  },
-  container: {
-    paddingHorizontal: XSM_SPACING,
-    backgroundColor: COLORS.BG_BASE,
-    display: 'flex',
-    flex: 1,
-    paddingVertical: 10,
-  },
-  contentWrapper: {
-    flex: 1,
-    marginBottom: 30,
-  },
-  userInfoCard: {
-    display: 'flex',
-    gap: 15,
-  },
-  photoBtn: {
-    marginVertical: hp(5),
-    paddingHorizontal: wp(20),
-  },
+  safeArea: {flex: 1, backgroundColor: COLORS.BG_BASE},
+  scrollView: {padding: 10, flex: 1},
+  container: {gap: 18, paddingBottom: hp(6)},
 });
-
-Overview.propTypes = {
-  route: PropTypes.object,
-};

@@ -81,3 +81,19 @@ export const QUALITY_CONTROL_DROPDOWN = [
   {label: 'Pending', value: 'pending'},
   {label: 'Completed', value: 'completed'},
 ];
+
+export const CAR_AREAS_DROPDOWN = [
+  {label: 'Select item', value: ''},
+  {label: '1 - Right Front', value: '1'},
+  {label: '2 - Right Fender', value: '2'},
+  {label: '3 - Right', value: '3'},
+  {label: '4 - Right Rear', value: '4'},
+  {label: '5 - Right QP', value: '5'},
+  {label: '6 - Rear', value: '6'},
+  {label: '7 - Left QP', value: '7'},
+  {label: '8 - Left Rear', value: '8'},
+  {label: '9 - Left', value: '9'},
+  {label: '10 - Left Fender', value: '10'},
+  {label: '11 - Left Front', value: '11'},
+  {label: '12 - Front', value: '12'},
+];

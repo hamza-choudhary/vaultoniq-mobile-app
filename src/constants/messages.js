@@ -16,4 +16,6 @@ export const MESSAGES = {
   TIMER_RESET: 'timer reset',
   INPUT_REQUIRED: value => `Please enter ${value}`,
   TIMER_ADDED_MANUALLY: 'timer added manually',
+  ARE_YOU_SURE: 'Are you sure ?',
+  DELETE_PREVIOUS_PICTURE: 'this action will delete previous picture!',
 };
