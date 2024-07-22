@@ -20,7 +20,7 @@ export default function JobListItem({item}) {
       ? description.substring(0, 35) + '...'
       : description;
 
-  const typeOfJob = item?.step_department;
+  const typeOfJob = `${item?.step_department} (${item?.step_name})`;
 
   function pressHandler() {
     navigate(ROUTES.JOB_TOP_TABS, {
