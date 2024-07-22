@@ -96,7 +96,7 @@ export default function Timer() {
           setLocalHasActiveSession={setLocalHasActiveSession}
         />
       </View>
-      {!localHasActiveSession && (
+      {!localHasActiveSession && !showManualTimer && localTime > 1 && (
         <Button
           style={styles.submitBtn}
           gradientColor={COLORS.BLUE_GRADIENT}
