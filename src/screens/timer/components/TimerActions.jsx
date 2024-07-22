@@ -8,17 +8,17 @@ import {
 } from '@constants';
 import {API_ENDPOINTS, QUERY_KEYS, usePostMutation} from '@services';
 import {useQueryClient} from '@tanstack/react-query';
+import {Button} from 'common/components';
 import {useJobData} from 'common/hooks';
 import PropTypes from 'prop-types';
 import {
   ActivityIndicator,
+  Alert,
   StyleSheet,
   Text,
   TouchableOpacity,
   View,
 } from 'react-native';
-import LinearGradient from 'react-native-linear-gradient';
-import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
 import Toast from 'react-native-toast-message';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
 import Icon from 'react-native-vector-icons/Ionicons';
@@ -28,6 +28,7 @@ export function TimerActions({
   localHasActiveSession,
   setLocalHasActiveSession,
   setLocalTime,
+  navigateHandler,
 }) {
   const {isLoading, data: job} = useJobData();
   const {isPending: startAndStopArePending, mutate: startAndStopMutate} =
@@ -50,8 +51,27 @@ export function TimerActions({
 
     const action = localHasActiveSession ? TIME_ACTION.STOP : TIME_ACTION.START;
 
+    if (action === TIME_ACTION.STOP) {
+      confirmStopAction();
+    } else {
+      performAction(action);
+    }
+  }
+
+  function confirmStopAction() {
+    Alert.alert(MESSAGES.ARE_YOU_SURE, MESSAGES.NAVIGATE_REVIEW, [
+      {
+        text: 'No',
+        style: 'cancel',
+        onPress: () => performAction(TIME_ACTION.STOP),
+      },
+      {text: 'yes', onPress: () => performAction(TIME_ACTION.STOP, true)},
+    ]);
+  }
+
+  function performAction(action, doNavigate = false) {
     const payload = {task_ids: [job?.task_id], action};
-    startAndStopMutate({payload});
+    startAndStopMutate({payload, successValues: doNavigate});
   }
 
   function resetPressHandler() {
@@ -72,6 +92,12 @@ export function TimerActions({
       type: 'success',
       text2: isStart ? MESSAGES.TIMER_STARTED : MESSAGES.TIMER_STOPPED,
     });
+
+    const {successValues: doNavigate} = variables;
+
+    if (doNavigate) {
+      navigateHandler();
+    }
   }
 
   function resetSuccessHandler() {
@@ -112,46 +138,27 @@ export function TimerActions({
             </View>
           </TouchableOpacity>
         )}
-        <TouchableOpacity
+        <Button
           style={styles.actionBtn}
-          onPress={startAndStopPressHandler}>
-          <LinearGradient
-            start={{x: 0, y: 0}}
-            end={{x: 0, y: 1}}
-            colors={gradientColor}
-            style={styles.gradient}>
-            <View style={styles.txtContainer}>
-              <Icon name={actionIcon} color={COLORS.WHITE} size={20} />
-              <Text style={styles.btnTxt}>{btnText}</Text>
-              {startAndStopArePending && (
-                <ActivityIndicator size="small" color={COLORS.WHITE} />
-              )}
-            </View>
-          </LinearGradient>
-        </TouchableOpacity>
+          onPress={startAndStopPressHandler}
+          gradientColor={gradientColor}
+          isLoading={startAndStopArePending}>
+          <View style={styles.txtContainer}>
+            <Icon name={actionIcon} color={COLORS.WHITE} size={20} />
+            <Text style={styles.btnTxt}>{btnText}</Text>
+          </View>
+        </Button>
       </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    width: '100%',
-  },
-  btnContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 6,
-  },
-  actionBtn: {
-    flex: 1,
-  },
-  resetBtn: {
-    flex: 0.6,
-  },
-  gradient: {
-    borderRadius: DEFAULT_BORDER_RADIUS,
-  },
+  container: {width: '100%'},
+  btnContainer: {flexDirection: 'row', alignItems: 'center', gap: 6},
+  actionBtn: {flex: 1},
+  resetBtn: {flex: 0.6},
+  gradient: {borderRadius: DEFAULT_BORDER_RADIUS},
   btnTxt: {
     color: COLORS.WHITE,
     fontSize: FONT_SIZE.MEDIUM,
@@ -159,7 +166,6 @@ const styles = StyleSheet.create({
     textTransform: 'capitalize',
   },
   txtContainer: {
-    paddingVertical: hp(2),
     justifyContent: 'center',
     alignItems: 'center',
     flexDirection: 'row',
@@ -172,4 +178,5 @@ TimerActions.propTypes = {
   setLocalHasActiveSession: PropTypes.func,
   setLocalTime: PropTypes.func,
   localHasActiveSession: PropTypes.bool,
+  navigateHandler: PropTypes.func,
 };

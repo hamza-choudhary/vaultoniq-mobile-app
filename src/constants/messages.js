@@ -18,4 +18,5 @@ export const MESSAGES = {
   TIMER_ADDED_MANUALLY: 'timer added manually',
   ARE_YOU_SURE: 'Are you sure ?',
   DELETE_PREVIOUS_PICTURE: 'this action will delete previous picture!',
+  NAVIGATE_REVIEW: 'Do you want to complete a job?',
 };

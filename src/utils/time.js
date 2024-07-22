@@ -24,3 +24,7 @@ export function convertTimeFromMicroseconds(microseconds) {
     seconds: seconds.toString() || '0',
   };
 }
+
+export function convertTimeToTwoDigit(value) {
+  return value < 10 ? `0${value}` : `${value}`;
+}
