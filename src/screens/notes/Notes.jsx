@@ -1,128 +1,75 @@
-import {AppButton} from '@common/components';
+import {Button, ErrorContainer, LoadingSpinner} from '@common/components';
 import {useJobData} from '@common/hooks';
-import {COLORS, FONT_SIZE, FONTS} from '@constants';
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import {useFocusEffect} from '@react-navigation/native';
-import {API_ENDPOINTS} from '@services/apiEndPoints';
-import {useGetQuery, usePatchMutation} from '@services/networkRequestService';
-import {QUERY_KEYS} from '@services/queryKeys';
-import React, {useCallback, useEffect, useState} from 'react';
-import {Alert, StyleSheet, TextInput, View} from 'react-native';
+import {
+  COLORS,
+  DEFAULT_BORDER_RADIUS,
+  FONT_SIZE,
+  FONTS,
+  MESSAGES,
+} from '@constants';
+import {API_ENDPOINTS, usePutMutation} from '@services';
+import {genericErrorHandler} from '@utils';
+import {useEffect, useState} from 'react';
+import {SafeAreaView, StyleSheet, Text, TextInput} from 'react-native';
+import Toast from 'react-native-toast-message';
 
 export default function Notes() {
-  const {data: job} = useJobData();
-  const taskId = job?.task_id;
-  const jobId = job?.job_id;
-  const {
-    data: getData,
-    isError: isGetError,
-    isLoading,
-    refetch,
-  } = useGetQuery(
-    QUERY_KEYS.GET_WORK_SESSION(taskId),
-    API_ENDPOINTS.GET_WORK_SESSION(taskId),
+  const {data: job, isLoading, isError} = useJobData();
+  const [notes, setNotes] = useState('');
+  const {isPending, mutate} = usePutMutation(
+    API_ENDPOINTS.PUT_JOB(job?.job_id),
+    handleSuccess,
+    genericErrorHandler,
   );
+  const notesData = job?.notes;
 
-  //get the first created session and store the notes in that
-  // storing the notes in the firdt session created to avoid ambiguities
-  const findEarliest = results => {
-    if (!results || results.length === 0) {
-      return null;
+  function handleChange(inputValue) {
+    setNotes(inputValue);
+  }
+
+  function handleSubmit() {
+    if (isLoading || isPending || !job?.job_id) {
+      return;
     }
+    mutate({payload: {is_task_finished: false, notes: notes}});
+  }
 
-    return results.reduce((earliest, current) => {
-      return new Date(current.started_at) < new Date(earliest.started_at)
-        ? current
-        : earliest;
-    });
-  };
-
-  const earliestWorkSession = findEarliest(getData?.data?.results);
-  const [value, setValue] = useState('');
-  const [workSessionId, setWorkSessionId] = useState(earliestWorkSession?.id);
-
-  useFocusEffect(
-    useCallback(() => {
-      refetch();
-      const earliestWorkSession = findEarliest(getData?.data?.results);
-      setWorkSessionId(earliestWorkSession?.id);
-    }, [refetch, earliestWorkSession]),
-  );
-
-  const {
-    mutate,
-    data: putData,
-    isError: putError,
-    isPending,
-  } = usePatchMutation(
-    API_ENDPOINTS.UPDATE_WORK_SESSION(taskId, workSessionId),
-    ({data}) => {
-      // on success
-      Alert.alert('notes saved');
-    },
-  );
-
-  const STORAGE_KEY = `notesData${jobId}`;
+  function handleSuccess() {
+    Toast.show({type: 'success', text2: MESSAGES.SUCCESS_NOTES_UPDATED});
+  }
 
   useEffect(() => {
-    if (getData?.data?.results[0]?.notes) {
-      const earliestWorkSession = findEarliest(getData?.data?.results);
-      const notesFromServer = earliestWorkSession?.notes;
-      setValue(notesFromServer);
-    } else {
-      // Retrieve stored notes data when component mounts
-      AsyncStorage.getItem(STORAGE_KEY)
-        .then(data => {
-          if (data) {
-            const storedNotes = JSON.parse(data);
-            setValue(storedNotes);
-          }
-        })
-        .catch(error => console.error('Error retrieving data:', error));
+    if (!isLoading) {
+      setNotes(notesData);
     }
-  }, [jobId, getData]);
+  }, [notesData, isLoading]);
 
-  const handleChange = text => {
-    setValue(text);
-    // Save notes to AsyncStorage
-    AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(text));
-  };
-
-  const handleSaveNotes = () => {
-    const sessionExists = getData?.data?.results?.length > 0;
-    if (!sessionExists)
-      return Alert.alert(
-        'Session does not exist. Please start the timer or save time manually.',
-      );
-    else {
-      //save the notes to work session
-      mutate({
-        payload: {
-          notes: value,
-        },
-      });
-    }
-  };
-
-  // console.log('session data on notes: ', getData?.data);
+  if (isError) {
+    return <ErrorContainer />;
+  }
 
   return (
-    <View style={styles.container}>
+    <SafeAreaView style={styles.container}>
       <TextInput
         multiline
         style={styles.input}
         placeholder="Add notes"
-        placeholderTextColor={COLORS.DEFAULT_BORDER}
+        placeholderTextColor={COLORS.GREY}
         textAlignVertical="top"
-        value={value}
+        value={notes}
         onChangeText={text => handleChange(text)}
+        autoFocus
+        autoCapitalize="none"
+        autoCorrect={false}
       />
-      <AppButton
-        btnText={'Save notes'}
-        onPress={handleSaveNotes}
-        isLoading={isPending}
-      />
-    </View>
+      <Button
+        gradientColor={COLORS.BLUE_GRADIENT}
+        onPress={handleSubmit}
+        isLoading={isPending}>
+        <Text style={styles.btn}>Update Notes</Text>
+      </Button>
+      <LoadingSpinner isLoading={isLoading} />
+    </SafeAreaView>
   );
 }
 
@@ -130,18 +77,19 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: COLORS.BG_BASE,
-    padding: '5%',
+    paddingHorizontal: 10,
+    paddingVertical: 10,
     gap: 20,
   },
   input: {
     flex: 1,
-    borderColor: COLORS.DEFAULT_BORDER,
+    borderColor: COLORS.GREY,
     borderWidth: 1,
-    borderRadius: 7,
+    borderRadius: DEFAULT_BORDER_RADIUS,
     color: COLORS.WHITE,
     fontSize: FONT_SIZE.MEDIUM,
     fontFamily: FONTS.BASE,
-    // fontSize: 18,
-    padding: 20,
+    padding: 10,
   },
+  btn: {fontFamily: FONTS.BASE, fontWeight: '600', color: COLORS.WHITE},
 });

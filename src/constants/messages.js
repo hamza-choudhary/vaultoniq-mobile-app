@@ -20,4 +20,5 @@ export const MESSAGES = {
   DELETE_PREVIOUS_PICTURE: 'this action will delete previous picture!',
   NAVIGATE_REVIEW: 'Do you want to complete a job?',
   SUCCESS_JOB_COMPLETED: 'Job has been completed.',
+  SUCCESS_NOTES_UPDATED: 'notes updated.',
 };
