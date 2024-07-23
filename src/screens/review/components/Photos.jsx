@@ -24,6 +24,9 @@ export function Photos({photos}) {
   return (
     <View style={styles.container}>
       <Text style={styles.h1}>Photos</Text>
+      {photos.length < 1 && (
+        <Text style={styles.textSecondary}>No images found.</Text>
+      )}
       <FlatList
         data={photosData}
         renderItem={({item, index}) => (
@@ -108,6 +111,11 @@ const styles = StyleSheet.create({
     color: COLORS.BLUE,
     fontFamily: FONTS.BASE,
     fontSize: FONT_SIZE.MEDIUM,
+    fontWeight: '600',
+  },
+  textSecondary: {
+    fontFamily: FONTS.BASE,
+    color: COLORS.GREY,
     fontWeight: '600',
   },
 });

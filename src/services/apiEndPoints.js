@@ -9,7 +9,6 @@ export const API_ENDPOINTS = {
   GET_JOB_INTAKE: jobId => `/tasks/jobs/${jobId}/lead_intake/`,
   PUT_JOB_INTAKE: (jobId, intakeId) =>
     `/tasks/jobs/${jobId}/lead_intake/${intakeId}/`,
-  CREATE_COMMENT: task_id => `/tasks/${task_id}/comments/`,
   POST_JOB_PHOTOS: task_id => `/tasks/${task_id}/labeled-media/`,
   DELETE_PHOTO: ({taskId, imgId}) => `/tasks/${taskId}/media/${imgId}/`,
   CREATE_WORK_SESSION: task_id => `/tasks/${task_id}/work-sessions/`,
@@ -23,4 +22,5 @@ export const API_ENDPOINTS = {
   POST_RESET_TIMER: taskId => `/tasks/clock/reset-timer/${taskId}/`,
   POST_MANUAL_TIMER: taskId => `/tasks/clock/manual-timer/${taskId}/`,
   GET_JOB_TIME: jobId => `/tasks/jobs/${jobId}/status/`,
+  PUT_JOB: jobId => `/tasks/jobs/${jobId}/`,
 };

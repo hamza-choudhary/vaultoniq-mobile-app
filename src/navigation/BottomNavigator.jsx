@@ -1,7 +1,7 @@
 import {BOTTOM_TABS_LABELS, ROUTES} from '@constants';
 import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
 import {useNavigation} from '@react-navigation/native';
-import {Location, ROSearch, Search} from '@screens';
+import {Location, Search} from '@screens';
 import {AnalyticsStack} from './analytics/AnalyticsStack';
 import {BatchJobStack} from './batchJob/BatchJobStack';
 import {BottomTabsList} from './components/BottomTabsList';
