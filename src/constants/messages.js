@@ -19,4 +19,5 @@ export const MESSAGES = {
   ARE_YOU_SURE: 'Are you sure ?',
   DELETE_PREVIOUS_PICTURE: 'this action will delete previous picture!',
   NAVIGATE_REVIEW: 'Do you want to complete a job?',
+  SUCCESS_JOB_COMPLETED: 'Job has been completed.',
 };

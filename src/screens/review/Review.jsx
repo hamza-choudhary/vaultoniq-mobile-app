@@ -1,9 +1,20 @@
-import {COLORS, DEFAULT_BORDER_RADIUS, FONT_SIZE, FONTS} from '@constants';
+import {Button} from '@common/components';
+import {
+  COLORS,
+  DEFAULT_BORDER_RADIUS,
+  FONT_SIZE,
+  FONTS,
+  MESSAGES,
+  ROUTES,
+} from '@constants';
 import {useNavigation} from '@react-navigation/native';
-import {Button} from 'common/components';
+import {API_ENDPOINTS, QUERY_KEYS, usePutMutation} from '@services';
+import {useQueryClient} from '@tanstack/react-query';
+import {genericErrorHandler} from '@utils';
 import PropTypes from 'prop-types';
 import {SafeAreaView, ScrollView, StyleSheet, Text, View} from 'react-native';
 import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
+import Toast from 'react-native-toast-message';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import {Notes} from './components/Notes';
 import {Photos} from './components/Photos';
@@ -12,7 +23,30 @@ import {Vehicle} from './components/Vehicle';
 
 export default function Review({route}) {
   const navigation = useNavigation();
+  const queryClient = useQueryClient();
   const {job, time} = route.params;
+
+  const {isPending, mutate} = usePutMutation(
+    API_ENDPOINTS.PUT_JOB(job.job_id),
+    successHandler,
+    genericErrorHandler,
+  );
+
+  function successHandler() {
+    queryClient.invalidateQueries({
+      queryKey: QUERY_KEYS.GET_CLOCKED_JOB_LIST,
+      exact: true,
+    });
+    navigation.navigate(ROUTES.JOB_STACK, {screen: ROUTES.JOB_LIST});
+    Toast.show({type: 'success', text2: MESSAGES.SUCCESS_JOB_COMPLETED});
+  }
+
+  function handleSubmit() {
+    if (!job.job_id || isPending) {
+      return;
+    }
+    mutate({payload: {is_task_finished: true, notes: ''}});
+  }
 
   return (
     <SafeAreaView style={styles.safeArea}>
@@ -20,7 +54,7 @@ export default function Review({route}) {
         <Vehicle vehicle={job.car} roNumber={job.ro_number} />
         <Time time={time} />
         <Photos photos={job.images} />
-        <Notes notes="hello world" />
+        <Notes notes={job.notes} />
         <View style={styles.btnContainer}>
           <Button
             style={styles.resetBtn}
@@ -31,7 +65,11 @@ export default function Review({route}) {
               <Text style={styles.btnTxt}>Back</Text>
             </View>
           </Button>
-          <Button style={styles.actionBtn} gradientColor={COLORS.BLUE_GRADIENT}>
+          <Button
+            isLoading={isPending}
+            onPress={handleSubmit}
+            style={styles.actionBtn}
+            gradientColor={COLORS.BLUE_GRADIENT}>
             <Text style={styles.btnTxt}>submit report</Text>
           </Button>
         </View>

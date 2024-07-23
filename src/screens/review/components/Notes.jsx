@@ -6,7 +6,9 @@ import {Section} from './Section';
 export function Notes({notes}) {
   return (
     <Section heading="notes">
-      <Text style={styles.notes}>{notes}</Text>
+      <Text style={[styles.notes, !notes && styles.textGrey]}>
+        {notes || 'no notes found'}
+      </Text>
     </Section>
   );
 }
@@ -18,6 +20,7 @@ const styles = StyleSheet.create({
     fontWeight: '500',
     color: COLORS.WHITE,
   },
+  textGrey: {color: COLORS.GREY},
 });
 
 Notes.propTypes = {
