@@ -15,11 +15,13 @@ export function SearchBar({value, onChangeText}) {
           onChangeText={onChangeText}
           style={styles.input}
           autoCorrect={false}
+          autoCapitalize="none"
         />
-
-        <TouchableOpacity>
-          <AntIcons name="close" size={28} color={COLORS.WHITE} />
-        </TouchableOpacity>
+        {value.length > 1 && (
+          <TouchableOpacity onPress={() => onChangeText('')}>
+            <AntIcons name="close" size={28} color={COLORS.WHITE} />
+          </TouchableOpacity>
+        )}
       </View>
     </View>
   );
