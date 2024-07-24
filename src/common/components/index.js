@@ -12,6 +12,7 @@ export {ItemSeparator} from './itemSeparator/ItemSeparator';
 export {LoadingSpinner} from './loadingSpinner/LoadingSpinner';
 export {ErrorMessage} from './messages/ErrorMessage';
 export {NoDataFound} from './messages/NoDataFound';
+export {SearchWrapper} from './search/SearchWrapper';
 export {
   ErrorToaster,
   InfoToaster,
