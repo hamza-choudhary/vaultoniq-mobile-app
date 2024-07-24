@@ -1,11 +1,15 @@
-import {SearchWrapper} from 'common/components';
-import {FlatList} from 'react-native';
-import {SearchItem} from './components/SearchItem';
+import {COLORS} from '@constants';
+import {API_ENDPOINTS, QUERY_KEYS, useGetQuery} from '@services';
+import {ErrorContainer, SearchWrapper} from 'common/components';
+import debounce from 'lodash.debounce';
+import {useState} from 'react';
+import {ActivityIndicator, FlatList} from 'react-native';
+import {LocationItem} from './components/LocationItem';
 
 const CAR_DATA = [
   {
     id: 1,
-    ro_number: 18398,
+    ro_number: 88888,
     model: 2023,
     name: 'BMW 5 Series Blue Variant M Converted',
     imageUrl:
@@ -75,14 +79,50 @@ const CAR_DATA = [
   },
 ];
 
-export default function Search() {
+const LOCATION_SOURCE = 1;
+
+export default function Location() {
+  const [searchQuery, setSearchQuery] = useState('');
+  const {data, isLoading, error, refetch, isError} = useGetQuery(
+    QUERY_KEYS.GET_SEARCH({query: searchQuery, source: LOCATION_SOURCE}),
+    API_ENDPOINTS.GET_SEARCH,
+    {source: LOCATION_SOURCE, q: searchQuery},
+  );
+
+  function handleSearch(text) {
+    setSearchQuery(text);
+    debouncedSearch();
+  }
+
+  function debouncedSearch() {
+    debounce(() => {
+      refetch();
+    }, 300);
+  }
+
+  if (isError) {
+    return <ErrorContainer />;
+  }
+
+  const searchData = data?.data?.results || [];
+  const resultCount = data?.data?.count || 0;
+
+  console.log(JSON.stringify(data, null, 2));
+  console.log(JSON.stringify(error, null, 2), 'hello');
+
   return (
-    <SearchWrapper>
+    <SearchWrapper
+      onChangeText={handleSearch}
+      value={searchQuery}
+      resultCount={resultCount}>
       <FlatList
         showsVerticalScrollIndicator={false}
-        data={CAR_DATA}
-        keyExtractor={item => item.id}
-        renderItem={({item}) => <SearchItem item={item} />}
+        data={searchData}
+        keyExtractor={item => item.job_id}
+        renderItem={({item}) => <LocationItem item={item} />}
+        ListFooterComponent={
+          isLoading && <ActivityIndicator size="large" color={COLORS.WHITE} />
+        }
       />
     </SearchWrapper>
   );

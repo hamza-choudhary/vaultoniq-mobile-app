@@ -44,6 +44,6 @@ const styles = StyleSheet.create({
 });
 
 SearchBar.propTypes = {
-  value: PropTypes.array,
+  value: PropTypes.string,
   onChangeText: PropTypes.func,
 };

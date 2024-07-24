@@ -9,4 +9,5 @@ export const QUERY_KEYS = {
   GET_USER: userId => ['user', userId],
   GET_QUALITY_CHECKLIST: taskId => ['qualityChecklist', taskId],
   GET_JOB_TIME: jobId => ['jobs', 'time', jobId],
+  GET_SEARCH: ({query, source = 0}) => ['jobSearch', source, query],
 };

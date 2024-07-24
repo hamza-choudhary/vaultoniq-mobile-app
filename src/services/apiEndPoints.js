@@ -23,4 +23,5 @@ export const API_ENDPOINTS = {
   POST_MANUAL_TIMER: taskId => `/tasks/clock/manual-timer/${taskId}/`,
   GET_JOB_TIME: jobId => `/tasks/jobs/${jobId}/status/`,
   PUT_JOB: jobId => `/tasks/jobs/${jobId}/`,
+  GET_SEARCH: '/tasks/job-search/',
 };

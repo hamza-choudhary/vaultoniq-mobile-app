@@ -5,7 +5,10 @@ import FastImage from 'react-native-fast-image';
 import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
 import IonIcons from 'react-native-vector-icons/Ionicons';
 
-export function SearchItem({item}) {
+export function LocationItem({item}) {
+  const carName =
+    item?.car?.year + ' ' + item?.car?.brand?.name + ' ' + item?.car?.model;
+
   return (
     <View style={styles.container}>
       <View style={styles.imageContainer}>
@@ -24,13 +27,12 @@ export function SearchItem({item}) {
               size={FONT_SIZE.LARGE}
               color={COLORS.WHITE}
             />
-            <Text style={styles.text}>{`Lot ${item?.lot}`}</Text>
+            <Text style={styles.text}>{`${item?.lot || 'N/A'}`}</Text>
           </View>
         </View>
-        <Text
-          numberOfLines={1}
-          ellipsizeMode="tail"
-          style={styles.text}>{`${item?.model} ${item?.name}`}</Text>
+        <Text numberOfLines={1} ellipsizeMode="tail" style={styles.text}>
+          {carName}
+        </Text>
       </View>
     </View>
   );
@@ -68,6 +70,6 @@ const styles = StyleSheet.create({
   text: {fontFamily: FONTS.BASE, color: COLORS.LIGHT_GREY},
 });
 
-SearchItem.propTypes = {
+LocationItem.propTypes = {
   item: PropTypes.object,
 };
