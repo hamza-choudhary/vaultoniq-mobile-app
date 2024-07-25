@@ -1,3 +1,4 @@
+import {LoadingSpinner} from '@common/components';
 import {
   COLORS,
   DEFAULT_BORDER_RADIUS,
@@ -9,7 +10,6 @@ import {
 import {API_ENDPOINTS, QUERY_KEYS, usePatchMutation} from '@services';
 import {useQueryClient} from '@tanstack/react-query';
 import {genericErrorHandler} from '@utils';
-import {LoadingSpinner} from 'common/components';
 import PropTypes from 'prop-types';
 import {useState} from 'react';
 import {StyleSheet, Text, TouchableOpacity, View} from 'react-native';
