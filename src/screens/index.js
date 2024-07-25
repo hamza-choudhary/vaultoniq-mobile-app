@@ -1,8 +1,8 @@
 export {default as BatchJobs} from './batchJobs/BatchJobs';
 export {default as Efficiency} from './efficiency/Efficiency';
+export {default as History} from './history/History';
 export {default as Instructions} from './instructions/Instructions';
 export {default as JobList} from './jobList/JobList';
-export {default as JobTracker} from './jobTracker/JobTracker';
 export {default as Location} from './location/Location';
 export {default as Login} from './login/Login';
 export {default as Notes} from './notes/Notes';

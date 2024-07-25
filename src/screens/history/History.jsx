@@ -4,9 +4,9 @@ import {ErrorContainer, SearchWrapper} from 'common/components';
 import debounce from 'lodash.debounce';
 import {useState} from 'react';
 import {ActivityIndicator, FlatList} from 'react-native';
-import {JobTrackerItem} from './components/JobTrackerItem';
+import {HistoryItem} from './components/HistoryItem';
 
-export default function JobTracker() {
+export default function History() {
   const [searchQuery, setSearchQuery] = useState('');
   const {data, isLoading, refetch, isError} = useGetQuery(
     QUERY_KEYS.GET_SEARCH({query: searchQuery.toLowerCase()}),
@@ -41,9 +41,7 @@ export default function JobTracker() {
         showsVerticalScrollIndicator={false}
         data={searchData}
         keyExtractor={item => item.job_id}
-        renderItem={({item}) => (
-          <JobTrackerItem item={item} query={searchQuery} />
-        )}
+        renderItem={({item}) => <HistoryItem item={item} query={searchQuery} />}
         ListFooterComponent={
           isLoading && <ActivityIndicator size="large" color={COLORS.WHITE} />
         }

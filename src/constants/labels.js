@@ -21,6 +21,6 @@ export const BOTTOM_TABS_LABELS = {
 };
 export const DRAWER_LABELS = {
   PROFILE: 'Profile',
-  JOB_TRACING: 'Job Tracking',
+  HISTORY: 'History',
   JOB_LIST: 'Job List',
 };
