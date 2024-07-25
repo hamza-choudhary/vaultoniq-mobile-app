@@ -21,4 +21,5 @@ export const MESSAGES = {
   NAVIGATE_REVIEW: 'Do you want to complete a job?',
   SUCCESS_JOB_COMPLETED: 'Job has been completed.',
   SUCCESS_NOTES_UPDATED: 'notes updated.',
+  SUCCESS_LOCATION_UPDATED: 'lot location updated',
 };

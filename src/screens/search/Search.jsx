@@ -1,8 +1,5 @@
-import {COLORS, FONT_SIZE, FONTS} from '@constants';
-import {FlatList, SafeAreaView, StyleSheet, Text, View} from 'react-native';
-import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
-import {ResultCount} from './components/ResultCount';
-import {SearchBar} from './components/SearchBar';
+import {SearchWrapper} from 'common/components';
+import {FlatList} from 'react-native';
 import {SearchItem} from './components/SearchItem';
 
 const CAR_DATA = [
@@ -80,34 +77,13 @@ const CAR_DATA = [
 
 export default function Search() {
   return (
-    <SafeAreaView style={[styles.safeArea, styles.flex1]}>
-      <SearchBar />
-      <View style={[styles.container, styles.flex1]}>
-        <ResultCount results={652} />
-        <View style={styles.results}>
-          <Text style={styles.h1}>Results</Text>
-          <FlatList
-            showsVerticalScrollIndicator={false}
-            data={CAR_DATA}
-            keyExtractor={item => item.id}
-            renderItem={({item}) => <SearchItem item={item} />}
-          />
-        </View>
-      </View>
-    </SafeAreaView>
+    <SearchWrapper>
+      <FlatList
+        showsVerticalScrollIndicator={false}
+        data={CAR_DATA}
+        keyExtractor={item => item.id}
+        renderItem={({item}) => <SearchItem item={item} />}
+      />
+    </SearchWrapper>
   );
 }
-
-const styles = StyleSheet.create({
-  flex1: {flex: 1},
-  safeArea: {backgroundColor: COLORS.BLACK},
-  container: {
-    backgroundColor: COLORS.BG_BASE,
-    paddingHorizontal: 10,
-    paddingTop: 20,
-    paddingBottom: hp(15),
-    gap: 20,
-  },
-  results: {gap: 10},
-  h1: {color: COLORS.WHITE, fontFamily: FONTS.BOLD, fontSize: FONT_SIZE.LARGE},
-});

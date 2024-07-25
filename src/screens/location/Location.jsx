@@ -1,35 +1,56 @@
-import {AppTitle, ItemSeparator} from '@common/components';
-import {COLORS, MID_SPACING} from '@constants';
+import {COLORS, LOCATION_SOURCE} from '@constants';
+import {API_ENDPOINTS, QUERY_KEYS, useGetQuery} from '@services';
+import {ErrorContainer, SearchWrapper} from 'common/components';
+import debounce from 'lodash.debounce';
 import {useState} from 'react';
-import {SafeAreaView, StatusBar, StyleSheet, Text, View} from 'react-native';
-import LocationResultsContent from './components/LocationResultsContent';
-import LocationSearchHeader from './components/LocationSearchHeader';
-import LocationSearchResults from './components/LocationSearchResults';
+import {ActivityIndicator, FlatList} from 'react-native';
+import {LocationItem} from './components/LocationItem';
 
 export default function Location() {
-  const [value, setValue] = useState('');
+  const [searchQuery, setSearchQuery] = useState('');
+  const {data, isLoading, refetch, isError} = useGetQuery(
+    QUERY_KEYS.GET_SEARCH({
+      query: searchQuery.toLowerCase(),
+      source: LOCATION_SOURCE,
+    }),
+    API_ENDPOINTS.GET_SEARCH,
+    {source: LOCATION_SOURCE, q: searchQuery.toLowerCase()},
+  );
+
+  function handleSearch(text) {
+    setSearchQuery(text);
+    debouncedSearch();
+  }
+
+  function debouncedSearch() {
+    debounce(() => {
+      refetch();
+    }, 300);
+  }
+
+  if (isError) {
+    return <ErrorContainer />;
+  }
+
+  const searchData = data?.data?.results || [];
+  const resultCount = data?.data?.count || 0;
+
   return (
-    <SafeAreaView style={styles.container}>
-      {/* <View style={{flex: 1, backgroundColor: COLORS.BG_BASE}}>
-        <Text>hello world</Text>
-      </View> */}
-      <LocationSearchHeader value={value} setValue={setValue} />
-      <LocationResultsContent resultsCount={652} />
-      <View style={styles.searchResultsContainer}>
-        <AppTitle title={'Results'} />
-        <ItemSeparator />
-      </View>
-      <LocationSearchResults />
-    </SafeAreaView>
+    <SearchWrapper
+      onChangeText={handleSearch}
+      value={searchQuery}
+      resultCount={resultCount}>
+      <FlatList
+        showsVerticalScrollIndicator={false}
+        data={searchData}
+        keyExtractor={item => item.job_id}
+        renderItem={({item}) => (
+          <LocationItem item={item} query={searchQuery} />
+        )}
+        ListFooterComponent={
+          isLoading && <ActivityIndicator size="large" color={COLORS.WHITE} />
+        }
+      />
+    </SearchWrapper>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: COLORS.BLACK,
-  },
-  searchResultsContainer: {
-    paddingHorizontal: MID_SPACING,
-  },
-});

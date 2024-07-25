@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import {StyleSheet, TextInput, TouchableOpacity, View} from 'react-native';
 import AntIcons from 'react-native-vector-icons/AntDesign';
 
-export function SearchBar({value}) {
+export function SearchBar({value, onChangeText}) {
   return (
     <View style={styles.container}>
       <View style={styles.inputContainer}>
@@ -11,14 +11,17 @@ export function SearchBar({value}) {
         <TextInput
           placeholder="Search for vehicles"
           placeholderTextColor={COLORS.GREY}
-          // value={value}
-          // onChangeText={text => setValue(text)}
+          value={value}
+          onChangeText={onChangeText}
           style={styles.input}
+          autoCorrect={false}
+          autoCapitalize="none"
         />
-
-        <TouchableOpacity>
-          <AntIcons name="close" size={28} color={COLORS.WHITE} />
-        </TouchableOpacity>
+        {value.length > 1 && (
+          <TouchableOpacity onPress={() => onChangeText('')}>
+            <AntIcons name="close" size={28} color={COLORS.WHITE} />
+          </TouchableOpacity>
+        )}
       </View>
     </View>
   );
@@ -43,5 +46,6 @@ const styles = StyleSheet.create({
 });
 
 SearchBar.propTypes = {
-  value: PropTypes.array,
+  value: PropTypes.string,
+  onChangeText: PropTypes.func,
 };

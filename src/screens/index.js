@@ -13,7 +13,6 @@ export {default as Profile} from './profile/Profile';
 export {default as QR} from './qr/QR';
 export {default as QualityControl} from './qualityControl/QualityControl';
 export {default as Review} from './review/Review';
-export {default as ROSearch} from './roSearch/ROSearch';
 export {default as Search} from './search/Search';
 export {default as Splash} from './splash/Splash';
 export {default as TechPay} from './techPay/TechPay';

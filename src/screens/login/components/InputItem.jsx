@@ -22,7 +22,6 @@ export default function InputItem({
         secureTextEntry={secureTextEntry}
         autoCapitalize="none"
         autoCorrect={false}
-        autoComplete={false}
       />
     </View>
   );
