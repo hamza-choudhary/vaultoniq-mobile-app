@@ -78,9 +78,6 @@ function renderIcon(label, isFocused) {
   if (label === BOTTOM_TABS_LABELS.HOME) {
     name = isFocused ? 'checkbox' : 'checkbox-outline';
     Icon = <IonIcon name={name} size={size} color={color} />;
-  } else if (label === BOTTOM_TABS_LABELS.SEARCH) {
-    name = isFocused ? 'search' : 'search-outline';
-    Icon = <IonIcon name={name} size={size} color={color} />;
   } else if (label === BOTTOM_TABS_LABELS.LOCATION) {
     name = isFocused ? 'location' : 'location-outline';
     Icon = <IonIcon name={name} size={size} color={color} />;

@@ -1,6 +1,6 @@
-import {COLORS, ROUTES} from '@constants';
+import {COLORS, DRAWER_LABELS, ROUTES} from '@constants';
 import {createDrawerNavigator} from '@react-navigation/drawer';
-import {Profile} from '@screens';
+import {JobTracker, Profile} from '@screens';
 import IonIcon from 'react-native-vector-icons/Ionicons';
 import {DrawerContainer} from './components/DrawerContainer';
 import {drawerHamburger} from './components/drawerHamburger';
@@ -31,11 +31,21 @@ export function DrawerNavigator() {
         options={{
           headerShadowVisible: false,
           drawerLabelStyle: {color: COLORS.LIGHT_GREY},
-          drawerLabel: 'Profile',
+          drawerLabel: DRAWER_LABELS.PROFILE,
           drawerIcon: ProfileIcon,
         }}
         name={ROUTES.PROFILE}
         component={Profile}
+      />
+      <Drawer.Screen
+        options={{
+          headerShadowVisible: false,
+          drawerLabelStyle: {color: COLORS.LIGHT_GREY},
+          drawerLabel: DRAWER_LABELS.JOB_TRACING,
+          drawerIcon: JobTrackingIcon,
+        }}
+        name={ROUTES.JOB_TRACKING}
+        component={JobTracker}
       />
     </Drawer.Navigator>
   );
@@ -45,4 +55,7 @@ function ProfileIcon() {
   return (
     <IonIcon name="person-circle-outline" size={24} color={COLORS.LIGHT_GREY} />
   );
+}
+function JobTrackingIcon() {
+  return <IonIcon name="briefcase" size={24} color={COLORS.LIGHT_GREY} />;
 }
