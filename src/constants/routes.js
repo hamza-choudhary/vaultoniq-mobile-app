@@ -25,7 +25,7 @@ export const ROUTES = {
   QR: 'QRScreen',
   LOCATION: 'LocationScreen',
   RO_SEARCH: 'ROSearchScreen',
-  JOB_TRACKING: 'JobTrackingScreen',
+  HISTORY: 'HistoryScreen',
 
   BATCH_JOB: 'BatchJobScreen',
   BATCH_JOB_STACK: 'BatchJobStack',
