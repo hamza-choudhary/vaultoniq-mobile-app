@@ -24,4 +24,6 @@ export const API_ENDPOINTS = {
   GET_JOB_TIME: jobId => `/tasks/jobs/${jobId}/status/`,
   PUT_JOB: jobId => `/tasks/jobs/${jobId}/`,
   GET_SEARCH: '/tasks/job-search/',
+  PATCH_LOCATION: jobId => `/tasks/jobs/${jobId}/lot/`,
+  GET_LOCATION: jobId => `/tasks/jobs/${jobId}/lot/`,
 };

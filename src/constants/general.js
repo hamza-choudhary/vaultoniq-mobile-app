@@ -45,3 +45,4 @@ export const TOASTER = {
 };
 
 export const MICROSECOND = 1e6;
+export const LOCATION_SOURCE = 1;

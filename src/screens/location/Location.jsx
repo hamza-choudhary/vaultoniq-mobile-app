@@ -1,12 +1,10 @@
-import {COLORS} from '@constants';
+import {COLORS, LOCATION_SOURCE} from '@constants';
 import {API_ENDPOINTS, QUERY_KEYS, useGetQuery} from '@services';
 import {ErrorContainer, SearchWrapper} from 'common/components';
 import debounce from 'lodash.debounce';
 import {useState} from 'react';
 import {ActivityIndicator, FlatList} from 'react-native';
 import {LocationItem} from './components/LocationItem';
-
-const LOCATION_SOURCE = 1;
 
 export default function Location() {
   const [searchQuery, setSearchQuery] = useState('');
@@ -46,7 +44,9 @@ export default function Location() {
         showsVerticalScrollIndicator={false}
         data={searchData}
         keyExtractor={item => item.job_id}
-        renderItem={({item}) => <LocationItem item={item} />}
+        renderItem={({item}) => (
+          <LocationItem item={item} query={searchQuery} />
+        )}
         ListFooterComponent={
           isLoading && <ActivityIndicator size="large" color={COLORS.WHITE} />
         }
