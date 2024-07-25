@@ -19,3 +19,7 @@ export const BOTTOM_TABS_LABELS = {
   LOCATION: 'Location',
   ANALYTICS: 'Analytics',
 };
+export const DRAWER_LABELS = {
+  PROFILE: 'Profile',
+  JOB_TRACING: 'Job Tracking',
+};

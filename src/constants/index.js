@@ -29,6 +29,7 @@ export {
 export {
   ANALYTICS_TAB_LABEL,
   BOTTOM_TABS_LABELS,
+  DRAWER_LABELS,
   JOB_TOP_TAB_LABEL,
 } from './labels';
 export {MESSAGES} from './messages';

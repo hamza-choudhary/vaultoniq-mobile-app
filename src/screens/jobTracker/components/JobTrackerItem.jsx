@@ -6,7 +6,7 @@ import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
 import Fontisto from 'react-native-vector-icons/Fontisto';
 import IonIcons from 'react-native-vector-icons/Ionicons';
 
-export function SearchItem({item}) {
+export function JobTrackerItem({item}) {
   const carName =
     item?.car?.year + ' ' + item?.car?.brand?.name + ' ' + item?.car?.model;
 
@@ -77,6 +77,6 @@ const styles = StyleSheet.create({
   text: {fontFamily: FONTS.BASE, color: COLORS.LIGHT_GREY},
 });
 
-SearchItem.propTypes = {
+JobTrackerItem.propTypes = {
   item: PropTypes.object,
 };
