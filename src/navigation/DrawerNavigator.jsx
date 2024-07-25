@@ -16,6 +16,7 @@ export function DrawerNavigator() {
         headerTitleStyle: {color: COLORS.WHITE},
         headerShadowVisible: true,
         headerLeft: drawerHamburger(navigation.toggleDrawer),
+        headerTitle: DRAWER_LABELS.JOB_LIST,
       })}
       initialRouteName={ROUTES.JOB_STACK}
       drawerContent={DrawerContainer}>
@@ -33,6 +34,7 @@ export function DrawerNavigator() {
           drawerLabelStyle: {color: COLORS.LIGHT_GREY},
           drawerLabel: DRAWER_LABELS.PROFILE,
           drawerIcon: ProfileIcon,
+          headerTitle: DRAWER_LABELS.PROFILE,
         }}
         name={ROUTES.PROFILE}
         component={Profile}
@@ -43,6 +45,7 @@ export function DrawerNavigator() {
           drawerLabelStyle: {color: COLORS.LIGHT_GREY},
           drawerLabel: DRAWER_LABELS.JOB_TRACING,
           drawerIcon: JobTrackingIcon,
+          headerTitle: DRAWER_LABELS.JOB_TRACING,
         }}
         name={ROUTES.JOB_TRACKING}
         component={JobTracker}
