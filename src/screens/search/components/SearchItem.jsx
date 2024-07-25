@@ -3,17 +3,27 @@ import PropTypes from 'prop-types';
 import {StyleSheet, Text, View} from 'react-native';
 import FastImage from 'react-native-fast-image';
 import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
+import Fontisto from 'react-native-vector-icons/Fontisto';
 import IonIcons from 'react-native-vector-icons/Ionicons';
 
 export function SearchItem({item}) {
+  const carName =
+    item?.car?.year + ' ' + item?.car?.brand?.name + ' ' + item?.car?.model;
+
   return (
     <View style={styles.container}>
       <View style={styles.imageContainer}>
-        <FastImage
-          source={{uri: item?.imageUrl}}
-          style={styles.img}
-          resizeMode={FastImage.resizeMode.cover}
-        />
+        {item?.cover_photo ? (
+          <FastImage
+            source={{uri: item?.cover_photo}}
+            style={styles.img}
+            resizeMode={FastImage.resizeMode.cover}
+          />
+        ) : (
+          <View style={styles.itemsCenter}>
+            <Fontisto size={60} color={COLORS.GREY} name="car" />
+          </View>
+        )}
       </View>
       <View style={styles.contentContainer}>
         <View style={styles.contentHeader}>
@@ -24,13 +34,12 @@ export function SearchItem({item}) {
               size={FONT_SIZE.LARGE}
               color={COLORS.WHITE}
             />
-            <Text style={styles.text}>{`Lot ${item?.lot}`}</Text>
+            <Text style={styles.text}>{`${item?.lot || 'N/A'}`}</Text>
           </View>
         </View>
-        <Text
-          numberOfLines={1}
-          ellipsizeMode="tail"
-          style={styles.text}>{`${item?.model} ${item?.name}`}</Text>
+        <Text numberOfLines={1} ellipsizeMode="tail" style={styles.text}>
+          {carName}
+        </Text>
       </View>
     </View>
   );
