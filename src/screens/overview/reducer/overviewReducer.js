@@ -117,42 +117,23 @@ export function intakeReducer(state, action) {
           : state.interior_image,
       };
     case INTAKE.UPDATE_ALL:
-      const updatedDamagedAreas = [
-        {
-          id: 1,
-          name:
-            action.payload.damaged_areas?.find(area => area.id === 1)?.name ||
-            '',
-          area_no:
-            action.payload.damaged_areas?.find(area => area.id === 1)
-              ?.area_no || '',
-        },
-        {
-          id: 2,
-          name:
-            action.payload.damaged_areas?.find(area => area.id === 2)?.name ||
-            '',
-          area_no:
-            action.payload.damaged_areas?.find(area => area.id === 2)
-              ?.area_no || '',
-        },
-        //? we only want 1st 12 ids in sorted order
-        ...action.payload.damaged_areas
-          .sort((a, b) => a.id - b.id)
-          .filter(item => {
-            const areaNo = Number(item.area_no);
-            const name = Number(item.name);
-            return (
-              item.id !== 1 &&
-              item.id !== 2 &&
-              !isNaN(areaNo) &&
-              !isNaN(name) &&
-              item.area_no !== '' &&
-              item.name !== ''
-            );
-          })
-          .slice(0, 12),
-      ];
+      const sortedAreas = action.payload.damaged_areas
+        .sort((a, b) => a.id - b.id)
+        .filter(item => item.name && item.area_no)
+        .slice(0, 12);
+
+      const updatedDamagedAreas =
+        sortedAreas.length < 2
+          ? [
+              ...sortedAreas,
+              ...Array(2 - sortedAreas.length).fill({
+                id: `custom${sortedAreas.length + 1}`,
+                name: '',
+                area_no: '',
+              }),
+            ]
+          : sortedAreas;
+
       return {...state, ...action.payload, damaged_areas: updatedDamagedAreas};
   }
 }

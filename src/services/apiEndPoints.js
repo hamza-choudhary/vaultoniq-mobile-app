@@ -26,4 +26,5 @@ export const API_ENDPOINTS = {
   GET_SEARCH: '/tasks/job-search/',
   PATCH_LOCATION: jobId => `/tasks/jobs/${jobId}/lot/`,
   GET_LOCATION: jobId => `/tasks/jobs/${jobId}/lot/`,
+  DELETE_DAMAGED_AREA: ({jobId, id}) => `/tasks/jobs/${jobId}/da/${id}/`,
 };
