@@ -78,7 +78,11 @@ export default function Overview() {
       <ScrollView style={styles.scrollView}>
         <View style={styles.container}>
           <Information />
-          <DamagedAreas intake={intake} dispatch={dispatch} />
+          <DamagedAreas
+            intake={intake}
+            dispatch={dispatch}
+            jobId={job?.job_id}
+          />
           <DriveStatus intake={intake} dispatch={dispatch} />
           <Condition intake={intake} dispatch={dispatch} />
           <LicensePlate intake={intake} dispatch={dispatch} />

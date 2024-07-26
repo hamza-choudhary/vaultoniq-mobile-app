@@ -1,4 +1,5 @@
 import {INTAKE} from '@actionTypes';
+import {generateUniqueId} from '@utils';
 
 export const initialState = {
   condition: 0,
@@ -93,12 +94,25 @@ export function intakeReducer(state, action) {
       };
 
     case INTAKE.DELETE_DAMAGED_AREA:
-      return {
-        ...state,
-        damaged_areas: state.damaged_areas.filter(
-          area => area.id !== action.payload,
-        ),
-      };
+      const filteredAreas = state.damaged_areas.filter(
+        area => area.id !== action.payload,
+      );
+
+      const updatedAreas =
+        filteredAreas.length < 2
+          ? [
+              ...filteredAreas,
+              ...Array(2 - filteredAreas.length)
+                .fill()
+                .map(() => ({
+                  id: generateUniqueId('update'),
+                  name: '',
+                  area_no: '',
+                })),
+            ]
+          : filteredAreas;
+
+      return {...state, damaged_areas: updatedAreas};
     case INTAKE.DELETE_PREV_PICTURES:
       const deletedIds = [...action.payload];
       return {
@@ -126,11 +140,13 @@ export function intakeReducer(state, action) {
         sortedAreas.length < 2
           ? [
               ...sortedAreas,
-              ...Array(2 - sortedAreas.length).fill({
-                id: `custom${sortedAreas.length + 1}`,
-                name: '',
-                area_no: '',
-              }),
+              ...Array(2 - sortedAreas.length)
+                .fill()
+                .map(() => ({
+                  id: generateUniqueId('initial'),
+                  name: '',
+                  area_no: '',
+                })),
             ]
           : sortedAreas;
 
