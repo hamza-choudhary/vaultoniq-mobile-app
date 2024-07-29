@@ -1,6 +1,7 @@
 import {COLORS, FONT_SIZE, FONTS} from '@constants';
 import PropTypes from 'prop-types';
 import {StyleSheet, Text, View} from 'react-native';
+import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
 
 export function NoDataFound({message}) {
   return (
@@ -15,6 +16,7 @@ const styles = StyleSheet.create({
     flex: 1,
     padding: 10,
     backgroundColor: COLORS.BG_BASE,
+    height: hp(60),
   },
   text: {
     color: COLORS.LIGHT_GREY,
