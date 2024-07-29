@@ -1,6 +1,10 @@
-import {NoDataFound, PrimaryButton} from '@common/components';
+import {
+  NoDataFound,
+  PrimaryButton,
+  RefreshController,
+} from '@common/components';
 import {useBatchJobs} from '@common/hooks';
-import {COLORS, FONT_SIZE, FONTS, MESSAGES} from '@constants';
+import {COLORS, FONT_SIZE, FONTS} from '@constants';
 import {findBatchJobTask} from '@helpers';
 import PropTypes from 'prop-types';
 import {useState} from 'react';
@@ -13,12 +17,13 @@ export default function BatchJobs({route}) {
   const [isBatch, setIsBatch] = useState(false);
   const {screenName} = route.params;
 
-  const {jobs: jobData, activeSessionUpdateHandler} = useBatchJobs();
-  const jobs = jobData[screenName];
-
-  if (jobs?.length === 0) {
-    return <NoDataFound message={MESSAGES.NO_JOBS_FOUND} />;
-  }
+  const {
+    jobs: jobData,
+    activeSessionUpdateHandler,
+    refetch,
+    isRefetching,
+  } = useBatchJobs();
+  const jobs = jobData[screenName] || [];
 
   function selectTaskHandler(taskId) {
     setTaskIds(prev => {
@@ -33,6 +38,10 @@ export default function BatchJobs({route}) {
     setTaskIds([]);
     setIsBatch(false);
     activeSessionUpdateHandler(screenName, taskIds, status);
+  }
+
+  function onRefresh() {
+    refetch();
   }
 
   return (
@@ -53,6 +62,10 @@ export default function BatchJobs({route}) {
         )}
         style={styles.list}
         showsVerticalScrollIndicator={false}
+        refreshControl={
+          <RefreshController refreshing={isRefetching} onRefresh={onRefresh} />
+        }
+        ListEmptyComponent={<NoDataFound />}
       />
       {!isBatch && (
         <PrimaryButton
