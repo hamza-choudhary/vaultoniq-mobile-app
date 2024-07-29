@@ -19,7 +19,7 @@ export function ImagePicker({url, changeHandler}) {
   const refRBSheet = useRef();
 
   function pressHandler() {
-    if (!url?.startsWith('http')) {
+    if (!url || url?.startsWith('file')) {
       refRBSheet.current.open();
       return;
     }

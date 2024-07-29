@@ -65,7 +65,8 @@ export function DamagedAreas({intake, dispatch, jobId}) {
         dispatch({type: INTAKE.DELETE_DAMAGED_AREA, payload: id});
       } else {
         mutate({
-          deleteUrl: API_ENDPOINTS.DELETE_DAMAGED_AREA({jobId, id}),
+          deleteUrl: API_ENDPOINTS.DELETE_DAMAGED_AREA(jobId),
+          payload: {ids: [id]},
           successValues: id,
         });
       }
