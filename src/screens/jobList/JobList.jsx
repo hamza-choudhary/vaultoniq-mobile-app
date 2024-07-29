@@ -1,11 +1,16 @@
-import {ErrorContainer, LoadingSpinner, NoDataFound} from '@common/components';
+import {
+  ErrorContainer,
+  LoadingSpinner,
+  NoDataFound,
+  RefreshController,
+} from '@common/components';
 import {COLORS, FONT_SIZE, FONTS} from '@constants';
 import {API_ENDPOINTS, QUERY_KEYS, useGetQuery} from '@services';
 import {FlatList, SafeAreaView, StyleSheet, Text, View} from 'react-native';
 import JobListItem from './components/JobListItem';
 
 export default function JobList() {
-  const {isLoading, isError, data} = useGetQuery(
+  const {isLoading, isError, data, isRefetching, refetch} = useGetQuery(
     QUERY_KEYS.GET_CLOCKED_JOB_LIST,
     API_ENDPOINTS.GET_CLOCKED_JOB_LIST,
   );
@@ -20,6 +25,10 @@ export default function JobList() {
     return <NoDataFound />;
   }
 
+  function onRefresh() {
+    refetch();
+  }
+
   return (
     <SafeAreaView style={styles.container}>
       <View style={styles.jobs}>
@@ -29,6 +38,12 @@ export default function JobList() {
           data={jobList}
           keyExtractor={item => item.job_id}
           renderItem={({item}) => <JobListItem item={item} />}
+          refreshControl={
+            <RefreshController
+              refreshing={isRefetching}
+              onRefresh={onRefresh}
+            />
+          }
         />
       </View>
       <LoadingSpinner style={styles.spinnerContainer} isLoading={isLoading} />
