@@ -9,6 +9,7 @@ import {PhotosScreenContext} from '@contexts';
 import {createPhotosFormData} from '@helpers';
 import {API_ENDPOINTS, QUERY_KEYS, usePostMutation} from '@services';
 import {useQueryClient} from '@tanstack/react-query';
+import {RefreshController} from 'common/components';
 import React from 'react';
 import {SafeAreaView, ScrollView, StyleSheet, View} from 'react-native';
 import Toast from 'react-native-toast-message';
@@ -26,7 +27,7 @@ export default function Photos() {
 }
 
 function Screen() {
-  const {isError, data: job, isLoading} = useJobData();
+  const {isError, data: job, isLoading, refetch, isRefetching} = useJobData();
   const {photos} = usePhotos();
   const queryClient = useQueryClient();
 
@@ -60,9 +61,17 @@ function Screen() {
     <ErrorContainer />;
   }
 
+  function onRefresh() {
+    refetch();
+  }
+
   return (
     <>
-      <ScrollView showsVerticalScrollIndicator={false}>
+      <ScrollView
+        showsVerticalScrollIndicator={false}
+        refreshControl={
+          <RefreshController refreshing={isRefetching} onRefresh={onRefresh} />
+        }>
         <View style={styles.subContainer}>
           <ExteriorSection />
           <PhotosSection title={'Interior'} category={PHOTOS_INTERIOR} />
