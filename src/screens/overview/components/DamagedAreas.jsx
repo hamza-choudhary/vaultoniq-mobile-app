@@ -117,7 +117,8 @@ export function DamagedAreas({intake, dispatch, jobId}) {
               />
               <TouchableOpacity
                 style={styles.btn}
-                onPress={() => deleteDropdown(item.id)}>
+                disabled={isPending}
+                onPress={!isPending ? () => deleteDropdown(item.id) : null}>
                 <Icon name="trash" size={25} color={COLORS.WHITE} />
               </TouchableOpacity>
             </View>
