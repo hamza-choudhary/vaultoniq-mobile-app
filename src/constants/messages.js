@@ -17,9 +17,11 @@ export const MESSAGES = {
   INPUT_REQUIRED: value => `Please enter ${value}`,
   TIMER_ADDED_MANUALLY: 'timer added manually',
   ARE_YOU_SURE: 'Are you sure ?',
+  DELETE_ITEM: 'this action will delete this item!',
   DELETE_PREVIOUS_PICTURE: 'this action will delete previous picture!',
   NAVIGATE_REVIEW: 'Do you want to complete a job?',
   SUCCESS_JOB_COMPLETED: 'Job has been completed.',
   SUCCESS_NOTES_UPDATED: 'notes updated.',
   SUCCESS_LOCATION_UPDATED: 'lot location updated',
+  SUCCESS_DAMAGED_AREA_DELETED: 'damaged area has been deleted.',
 };
