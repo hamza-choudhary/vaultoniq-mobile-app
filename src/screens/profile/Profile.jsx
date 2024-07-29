@@ -1,16 +1,24 @@
-import {ErrorContainer, LoadingSpinner} from '@common/components';
+import {
+  ErrorContainer,
+  LoadingSpinner,
+  RefreshController,
+} from '@common/components';
 import {useAuth} from '@common/hooks';
 import {COLORS, FONT_SIZE, FONTS} from '@constants';
 import {API_ENDPOINTS, QUERY_KEYS, useGetQuery} from '@services';
-import {SafeAreaView, StyleSheet, Text, View} from 'react-native';
+import {SafeAreaView, ScrollView, StyleSheet, Text, View} from 'react-native';
 import {InfoLabel} from './components/InfoLabel';
 
 export default function Profile() {
   const {userId} = useAuth();
-  const {isLoading, isError, data} = useGetQuery(
+  const {isLoading, isError, data, isRefetching, refetch} = useGetQuery(
     QUERY_KEYS.GET_USER(userId),
     API_ENDPOINTS.GET_USER(userId),
   );
+
+  function onRefresh() {
+    refetch();
+  }
 
   if (isError) {
     return <ErrorContainer />;
@@ -25,12 +33,17 @@ export default function Profile() {
 
   return (
     <SafeAreaView style={styles.container}>
-      <Text style={styles.title}>{`${first_name} ${last_name}`}</Text>
-      <View style={styles.profileContainer}>
-        <InfoLabel label="username" data={username} />
-        <InfoLabel label="email" data={email} />
-      </View>
-      <LoadingSpinner isLoading={isLoading} />
+      <ScrollView
+        refreshControl={
+          <RefreshController refreshing={isRefetching} onRefresh={onRefresh} />
+        }>
+        <Text style={styles.title}>{`${first_name} ${last_name}`}</Text>
+        <View style={styles.profileContainer}>
+          <InfoLabel label="username" data={username} />
+          <InfoLabel label="email" data={email} />
+        </View>
+        <LoadingSpinner isLoading={isLoading} />
+      </ScrollView>
     </SafeAreaView>
   );
 }
