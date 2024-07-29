@@ -30,6 +30,7 @@ export function SearchBar({value, onChangeText}) {
 const styles = StyleSheet.create({
   container: {padding: 10},
   inputContainer: {
+    alignItems: 'center',
     flexDirection: 'row',
     borderColor: COLORS.GREY,
     borderWidth: 1,
