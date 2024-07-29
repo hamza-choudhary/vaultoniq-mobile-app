@@ -2,6 +2,7 @@ import {
   ErrorContainer,
   LoadingSpinner,
   PrimaryButton,
+  RefreshController,
 } from '@common/components';
 import {useJobData, usePhotos} from '@common/hooks';
 import {COLORS, MESSAGES, PHOTOS_DAMAGED, PHOTOS_INTERIOR} from '@constants';
@@ -9,7 +10,6 @@ import {PhotosScreenContext} from '@contexts';
 import {createPhotosFormData} from '@helpers';
 import {API_ENDPOINTS, QUERY_KEYS, usePostMutation} from '@services';
 import {useQueryClient} from '@tanstack/react-query';
-import {RefreshController} from 'common/components';
 import React from 'react';
 import {SafeAreaView, ScrollView, StyleSheet, View} from 'react-native';
 import Toast from 'react-native-toast-message';
