@@ -1,14 +1,19 @@
-import {ErrorContainer, LoadingSpinner, NoDataFound} from '@common/components';
+import {
+  ErrorContainer,
+  LoadingSpinner,
+  NoDataFound,
+  RefreshController,
+} from '@common/components';
 import {useJobData} from '@common/hooks';
 import {COLORS, FONT_SIZE, FONTS} from '@constants';
 import {isTechPayValid} from '@helpers';
-import {SafeAreaView, StyleSheet, Text, View} from 'react-native';
+import {SafeAreaView, ScrollView, StyleSheet, Text, View} from 'react-native';
 import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
 import CarIcon from 'react-native-vector-icons/FontAwesome5';
 import TimeEstimationChart from './components/TimeEstimationChart';
 
 export default function TechPay() {
-  const {data, isLoading, isError} = useJobData();
+  const {data, isLoading, isError, isRefetching, refetch} = useJobData();
 
   if (isError) {
     return <ErrorContainer />;
@@ -22,17 +27,27 @@ export default function TechPay() {
     return <NoDataFound />;
   }
 
+  function onRefresh() {
+    refetch();
+  }
+
   let carName = `${data?.car?.year} ${data?.car?.brand?.name} ${data?.car?.model}`;
 
   return (
     <SafeAreaView style={styles.container}>
-      <View style={styles.heading}>
-        <CarIcon name="car" color={COLORS.WHITE} size={FONT_SIZE.LARGE} />
-        <Text style={styles.h1} numberOfLines={1} ellipsizeMode="tail">
-          {carName}
-        </Text>
-      </View>
-      <TimeEstimationChart data={data?.tech_pay} />
+      <ScrollView
+        showsVerticalScrollIndicator={false}
+        refreshControl={
+          <RefreshController refreshing={isRefetching} onRefresh={onRefresh} />
+        }>
+        <View style={styles.heading}>
+          <CarIcon name="car" color={COLORS.WHITE} size={FONT_SIZE.LARGE} />
+          <Text style={styles.h1} numberOfLines={1} ellipsizeMode="tail">
+            {carName}
+          </Text>
+        </View>
+        <TimeEstimationChart data={data?.tech_pay} />
+      </ScrollView>
     </SafeAreaView>
   );
 }
