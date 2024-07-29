@@ -21,10 +21,6 @@ export default function JobList() {
     return <ErrorContainer />;
   }
 
-  if (jobList.length === 0 && !isLoading) {
-    return <NoDataFound />;
-  }
-
   function onRefresh() {
     refetch();
   }
@@ -44,6 +40,7 @@ export default function JobList() {
               onRefresh={onRefresh}
             />
           }
+          ListEmptyComponent={<NoDataFound />}
         />
       </View>
       <LoadingSpinner style={styles.spinnerContainer} isLoading={isLoading} />
