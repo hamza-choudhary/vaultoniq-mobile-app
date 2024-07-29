@@ -1,6 +1,11 @@
+import {
+  ErrorContainer,
+  NoDataFound,
+  RefreshController,
+  SearchWrapper,
+} from '@common/components';
 import {COLORS} from '@constants';
 import {API_ENDPOINTS, QUERY_KEYS, useGetQuery} from '@services';
-import {ErrorContainer, SearchWrapper} from 'common/components';
 import debounce from 'lodash.debounce';
 import {useState} from 'react';
 import {ActivityIndicator, FlatList} from 'react-native';
@@ -8,7 +13,7 @@ import {HistoryItem} from './components/HistoryItem';
 
 export default function History() {
   const [searchQuery, setSearchQuery] = useState('');
-  const {data, isLoading, refetch, isError} = useGetQuery(
+  const {data, isLoading, refetch, isError, isRefetching} = useGetQuery(
     QUERY_KEYS.GET_SEARCH({query: searchQuery.toLowerCase()}),
     API_ENDPOINTS.GET_SEARCH,
     {q: searchQuery.toLowerCase()},
@@ -32,6 +37,10 @@ export default function History() {
   const searchData = data?.data?.results || [];
   const resultCount = data?.data?.count || 0;
 
+  function onRefresh() {
+    refetch();
+  }
+
   return (
     <SearchWrapper
       onChangeText={handleSearch}
@@ -45,6 +54,10 @@ export default function History() {
         ListFooterComponent={
           isLoading && <ActivityIndicator size="large" color={COLORS.WHITE} />
         }
+        refreshControl={
+          <RefreshController refreshing={isRefetching} onRefresh={onRefresh} />
+        }
+        ListEmptyComponent={<NoDataFound />}
       />
     </SearchWrapper>
   );
