@@ -1,5 +1,9 @@
 import {INTAKE} from '@actionTypes';
-import {ErrorContainer, LoadingSpinner} from '@common/components';
+import {
+  ErrorContainer,
+  LoadingSpinner,
+  RefreshController,
+} from '@common/components';
 import {useJobData} from '@common/hooks';
 import {COLORS} from '@constants';
 import {API_ENDPOINTS, QUERY_KEYS, useGetQuery} from '@services';
@@ -25,11 +29,15 @@ export default function Overview() {
     data: job,
     isLoading: jobIsLoading,
     isError: jobHasError,
+    isRefetching: jobIsRefetching,
+    refetch: jobRefetch,
   } = useJobData();
   const {
     isLoading: intakeIsLoading,
     isError: intakeHasError,
     data: rawIntake,
+    isRefetching: intakeIsRefetching,
+    refetch: intakeRefetch,
   } = useGetQuery(
     QUERY_KEYS.GET_JOB_INTAKE(job?.job_id),
     API_ENDPOINTS.GET_JOB_INTAKE(job?.job_id),
@@ -68,6 +76,11 @@ export default function Overview() {
     }
   }, [intakeIsLoading, intakeData, jobIsLoading, images]);
 
+  function onRefresh() {
+    jobRefetch();
+    intakeRefetch();
+  }
+
   if (jobHasError || intakeHasError) {
     return <ErrorContainer />;
   }
@@ -75,7 +88,14 @@ export default function Overview() {
   return (
     <SafeAreaView style={styles.safeArea}>
       <LoadingSpinner isLoading={jobIsLoading || intakeIsLoading} />
-      <ScrollView style={styles.scrollView}>
+      <ScrollView
+        style={styles.scrollView}
+        refreshControl={
+          <RefreshController
+            refreshing={jobIsRefetching || intakeIsRefetching}
+            onRefresh={onRefresh}
+          />
+        }>
         <View style={styles.container}>
           <Information />
           <DamagedAreas

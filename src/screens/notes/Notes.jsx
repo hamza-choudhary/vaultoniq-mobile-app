@@ -1,4 +1,9 @@
-import {Button, ErrorContainer, LoadingSpinner} from '@common/components';
+import {
+  Button,
+  ErrorContainer,
+  LoadingSpinner,
+  RefreshController,
+} from '@common/components';
 import {useJobData} from '@common/hooks';
 import {
   COLORS,
@@ -10,11 +15,17 @@ import {
 import {API_ENDPOINTS, usePutMutation} from '@services';
 import {genericErrorHandler} from '@utils';
 import {useEffect, useState} from 'react';
-import {SafeAreaView, StyleSheet, Text, TextInput} from 'react-native';
+import {
+  SafeAreaView,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TextInput,
+} from 'react-native';
 import Toast from 'react-native-toast-message';
 
 export default function Notes() {
-  const {data: job, isLoading, isError} = useJobData();
+  const {data: job, isLoading, isError, refetch, isRefetching} = useJobData();
   const [notes, setNotes] = useState('');
   const {isPending, mutate} = usePutMutation(
     API_ENDPOINTS.PUT_JOB(job?.job_id),
@@ -48,27 +59,38 @@ export default function Notes() {
     return <ErrorContainer />;
   }
 
+  function onRefresh() {
+    refetch();
+  }
+
   return (
     <SafeAreaView style={styles.container}>
-      <TextInput
-        multiline
-        style={styles.input}
-        placeholder="Add notes"
-        placeholderTextColor={COLORS.GREY}
-        textAlignVertical="top"
-        value={notes}
-        onChangeText={text => handleChange(text)}
-        autoFocus
-        autoCapitalize="none"
-        autoCorrect={false}
-      />
-      <Button
-        gradientColor={COLORS.BLUE_GRADIENT}
-        onPress={handleSubmit}
-        isLoading={isPending}>
-        <Text style={styles.btn}>Update Notes</Text>
-      </Button>
-      <LoadingSpinner isLoading={isLoading} />
+      <ScrollView
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={styles.scrollView}
+        refreshControl={
+          <RefreshController refreshing={isRefetching} onRefresh={onRefresh} />
+        }>
+        <TextInput
+          multiline
+          style={styles.input}
+          placeholder="Add notes"
+          placeholderTextColor={COLORS.GREY}
+          textAlignVertical="top"
+          value={notes}
+          onChangeText={text => handleChange(text)}
+          autoFocus
+          autoCapitalize="none"
+          autoCorrect={false}
+        />
+        <Button
+          gradientColor={COLORS.BLUE_GRADIENT}
+          onPress={handleSubmit}
+          isLoading={isPending}>
+          <Text style={styles.btn}>Update Notes</Text>
+        </Button>
+        <LoadingSpinner isLoading={isLoading} />
+      </ScrollView>
     </SafeAreaView>
   );
 }
@@ -79,6 +101,11 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.BG_BASE,
     paddingHorizontal: 10,
     paddingVertical: 10,
+  },
+  scrollView: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
     gap: 20,
   },
   input: {
@@ -90,6 +117,13 @@ const styles = StyleSheet.create({
     fontSize: FONT_SIZE.MEDIUM,
     fontFamily: FONTS.BASE,
     padding: 10,
+    width: '100%',
   },
-  btn: {fontFamily: FONTS.BASE, fontWeight: '600', color: COLORS.WHITE},
+  btn: {
+    fontFamily: FONTS.BASE,
+    fontWeight: '600',
+    color: COLORS.WHITE,
+    width: '100%',
+    textAlign: 'center',
+  },
 });

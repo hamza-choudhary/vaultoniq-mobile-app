@@ -4,6 +4,7 @@ import {
   ItemSeparator,
   LoadingSpinner,
   NoDataFound,
+  RefreshController,
 } from '@common/components';
 import {useJobData} from '@common/hooks';
 import {COLORS, MID_SPACING, XSM_SPACING} from '@constants';
@@ -17,8 +18,9 @@ export default function QualityControl() {
 
   const {
     data: qcRawData,
-    isError: qcHasError,
     isLoading: qcIsLoading,
+    isRefetching,
+    refetch,
   } = useGetQuery(
     QUERY_KEYS.GET_QUALITY_CHECKLIST(taskId),
     API_ENDPOINTS.GET_QUALITY_CHECKLIST(taskId),
@@ -33,8 +35,8 @@ export default function QualityControl() {
   const qcData = qcRawData?.data || {};
   const qcList = qcData?.items || [];
 
-  if ((qcList.length === 0 && !qcIsLoading && !jobIsLoading) || qcHasError) {
-    return <NoDataFound />;
+  function onRefresh() {
+    refetch();
   }
 
   return (
@@ -49,6 +51,10 @@ export default function QualityControl() {
         )}
         showsVerticalScrollIndicator={false}
         ItemSeparatorComponent={ItemSeparator}
+        refreshControl={
+          <RefreshController refreshing={isRefetching} onRefresh={onRefresh} />
+        }
+        ListEmptyComponent={<NoDataFound />}
       />
       <LoadingSpinner isLoading={jobIsLoading || qcIsLoading} />
     </SafeAreaView>

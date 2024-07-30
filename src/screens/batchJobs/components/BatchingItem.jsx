@@ -15,7 +15,6 @@ export function BatchingItem({
   const {ro_number, car, parts} = item;
 
   let title = `RO ${ro_number} ${car?.year} ${car?.brand?.name} ${car?.model}`;
-  title = title.length > 32 ? title.substring(0, 32) + '...' : title;
 
   const task = findBatchJobTask(item.tasks, screenName);
   const borderLeftColor = getStatusIconAndColor(task.severity).iconBackground;
@@ -39,7 +38,9 @@ export function BatchingItem({
         onLongPress={longPressHandler}
         onPress={() => setIsShowDropdown(prev => !prev)}>
         <View style={styles.body}>
-          <Text style={styles.h1}>{title}</Text>
+          <Text numberOfLines={1} ellipsizeMode="tail" style={styles.h1}>
+            {title}
+          </Text>
           <Text
             style={[
               styles.text,

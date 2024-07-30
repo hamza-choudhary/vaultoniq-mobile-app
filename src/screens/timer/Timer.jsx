@@ -1,4 +1,9 @@
-import {Button, ErrorContainer, LoadingSpinner} from '@common/components';
+import {
+  Button,
+  ErrorContainer,
+  LoadingSpinner,
+  RefreshController,
+} from '@common/components';
 import {useJobData} from '@common/hooks';
 import {COLORS, FONT_SIZE, FONTS, MICROSECOND, ROUTES} from '@constants';
 import {useNavigation} from '@react-navigation/native';
@@ -6,6 +11,7 @@ import {API_ENDPOINTS, QUERY_KEYS, useGetQuery} from '@services';
 import {useEffect, useState} from 'react';
 import {
   SafeAreaView,
+  ScrollView,
   StyleSheet,
   Text,
   TouchableOpacity,
@@ -27,6 +33,8 @@ export default function Timer() {
     data: timeRaw,
     isLoading: timeIsLoading,
     isError: timeHasError,
+    isRefetching,
+    refetch,
   } = useGetQuery(
     QUERY_KEYS.GET_JOB_TIME(job?.job_id),
     API_ENDPOINTS.GET_JOB_TIME(job?.job_id),
@@ -63,64 +71,76 @@ export default function Timer() {
     return <ErrorContainer />;
   }
 
+  function onRefresh() {
+    refetch();
+  }
+
   function navigateHandler() {
     navigate(ROUTES.REVIEW, {job: job, time: localTime});
   }
 
   return (
-    <SafeAreaView style={styles.container}>
-      <View
-        style={[styles.timerContainer, showManualTimer && styles.displayNone]}>
-        <TimerDisplay localTime={localTime} />
-        <TimerActions
-          localTime={localTime}
-          localHasActiveSession={localHasActiveSession}
-          setLocalHasActiveSession={setLocalHasActiveSession}
-          setLocalTime={setLocalTime}
-          navigateHandler={navigateHandler}
-        />
-        <TouchableOpacity
-          style={styles.btn}
-          onPress={() => setShowManualTimer(true)}>
-          <View style={styles.txtContainer}>
-            <Feather name="edit" color={COLORS.WHITE} size={20} />
-            <Text style={styles.btnTxt}>Enter Time Manually</Text>
-          </View>
-        </TouchableOpacity>
-      </View>
-      {/* Manual Timer */}
-      <View style={[!showManualTimer && styles.displayNone]}>
-        <ManualTimer
-          setLocalTime={setLocalTime}
-          setShowManualTimer={setShowManualTimer}
-          setLocalHasActiveSession={setLocalHasActiveSession}
-        />
-      </View>
-      {!localHasActiveSession && !showManualTimer && localTime > 1 && (
-        <Button
-          style={styles.submitBtn}
-          gradientColor={COLORS.BLUE_GRADIENT}
-          onPress={navigateHandler}>
-          <Text style={[styles.btnTxt, styles.submitBtnTxt]}>
-            Submit a Report
-          </Text>
-        </Button>
-      )}
-      <LoadingSpinner isLoading={jobIsLoading || timeIsLoading} />
+    <SafeAreaView style={styles.safeArea}>
+      <ScrollView
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={styles.scrollView}
+        refreshControl={
+          <RefreshController refreshing={isRefetching} onRefresh={onRefresh} />
+        }>
+        <View
+          style={[
+            styles.timerContainer,
+            showManualTimer && styles.displayNone,
+          ]}>
+          <TimerDisplay localTime={localTime} />
+          <TimerActions
+            localTime={localTime}
+            localHasActiveSession={localHasActiveSession}
+            setLocalHasActiveSession={setLocalHasActiveSession}
+            setLocalTime={setLocalTime}
+            navigateHandler={navigateHandler}
+          />
+          <TouchableOpacity
+            style={styles.btn}
+            onPress={() => setShowManualTimer(true)}>
+            <View style={styles.txtContainer}>
+              <Feather name="edit" color={COLORS.WHITE} size={20} />
+              <Text style={styles.btnTxt}>Enter Time Manually</Text>
+            </View>
+          </TouchableOpacity>
+        </View>
+        {/* Manual Timer */}
+        <View style={[!showManualTimer && styles.displayNone]}>
+          <ManualTimer
+            setLocalTime={setLocalTime}
+            setShowManualTimer={setShowManualTimer}
+            setLocalHasActiveSession={setLocalHasActiveSession}
+          />
+        </View>
+        {!localHasActiveSession && !showManualTimer && localTime > 1 && (
+          <Button
+            style={styles.submitBtn}
+            gradientColor={COLORS.BLUE_GRADIENT}
+            onPress={navigateHandler}>
+            <Text style={[styles.btnTxt, styles.submitBtnTxt]}>
+              Submit a Report
+            </Text>
+          </Button>
+        )}
+        <LoadingSpinner isLoading={jobIsLoading || timeIsLoading} />
+      </ScrollView>
     </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
+  safeArea: {
     flex: 1,
     paddingVertical: 10,
     paddingHorizontal: 10,
     backgroundColor: COLORS.BG_BASE,
-    justifyContent: 'center',
-    alignItems: 'center',
-    gap: hp(3),
   },
+  scrollView: {flex: 1, justifyContent: 'center', alignItems: 'center'},
   timerContainer: {
     width: '100%',
     alignItems: 'center',

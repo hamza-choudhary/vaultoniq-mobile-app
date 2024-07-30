@@ -15,11 +15,6 @@ export default function JobListItem({item}) {
   let description =
     item?.car?.year + ' ' + item?.car?.brand?.name + ' ' + item?.car?.model;
 
-  description =
-    description.length > 35
-      ? description.substring(0, 35) + '...'
-      : description;
-
   const typeOfJob = `${item?.step_department} (${item?.step_name})`;
 
   function pressHandler() {
@@ -36,7 +31,9 @@ export default function JobListItem({item}) {
             <Text style={styles.h1}>RO {item?.ro_number}</Text>
             <Text style={styles.text}>{typeOfJob}</Text>
           </View>
-          <Text style={styles.text}>{description}</Text>
+          <Text numberOfLines={1} ellipsizeMode="tail" style={styles.text}>
+            {description}
+          </Text>
         </View>
         {/* icon */}
         <View style={[styles.iconContainer, {backgroundColor: iconBackground}]}>

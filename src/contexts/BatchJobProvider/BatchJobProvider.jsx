@@ -11,6 +11,8 @@ export function BatchJobProvider({children}) {
     isError: isTopTabListError,
     isLoading: isTopTabListLoading,
     data: topTabsData,
+    refetch: topTabsRefetch,
+    isRefetching: isTopTabsRefetching,
   } = useGetQuery(
     QUERY_KEYS.GET_BATCH_TOP_TABS,
     API_ENDPOINTS.GET_BATCH_TOP_TABS,
@@ -20,6 +22,8 @@ export function BatchJobProvider({children}) {
     isLoading: isJobListLoading,
     isError: isJobListError,
     data: jobListData,
+    refetch: jobListRefetch,
+    isRefetching: isJobListRefetching,
   } = useGetQuery(QUERY_KEYS.GET_JOB_LIST, API_ENDPOINTS.GET_JOB_LIST);
 
   const topTabsList = topTabsData?.data;
@@ -73,6 +77,11 @@ export function BatchJobProvider({children}) {
     });
   }
 
+  function refetch() {
+    topTabsRefetch();
+    jobListRefetch();
+  }
+
   return (
     <BatchJobContext.Provider
       value={{
@@ -81,6 +90,8 @@ export function BatchJobProvider({children}) {
         jobs: batchJobs,
         topTabsList: topTabsListFiltered || [],
         activeSessionUpdateHandler,
+        refetch,
+        isRefetching: isJobListRefetching || isTopTabsRefetching,
       }}>
       {children}
     </BatchJobContext.Provider>

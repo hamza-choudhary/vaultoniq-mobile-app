@@ -1,4 +1,9 @@
-import {ErrorContainer, LoadingSpinner, NoDataFound} from '@common/components';
+import {
+  ErrorContainer,
+  LoadingSpinner,
+  NoDataFound,
+  RefreshController,
+} from '@common/components';
 import {useJobData} from '@common/hooks';
 import {COLORS, FONT_SIZE, FONTS} from '@constants';
 import PropTypes from 'prop-types';
@@ -7,7 +12,7 @@ import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
 import {PartItem} from './components/PartItem';
 
 export default function Parts({route}) {
-  const {isError, isLoading, data} = useJobData();
+  const {isError, isLoading, data, refetch, isRefetching} = useJobData();
 
   if (isError) {
     return <ErrorContainer />;
@@ -17,8 +22,10 @@ export default function Parts({route}) {
     <LoadingSpinner isLoading={true} />;
   }
 
-  if (data?.parts?.length === 0) {
-    return <NoDataFound />;
+  const partsData = data?.parts || [];
+
+  function onRefresh() {
+    refetch();
   }
 
   return (
@@ -26,10 +33,17 @@ export default function Parts({route}) {
       <View style={styles.innerContainer}>
         <Text style={styles.h1}>Parts</Text>
         <FlatList
-          data={data?.parts}
+          data={partsData}
           keyExtractor={item => item.id}
           renderItem={({item}) => <PartItem item={item} />}
           showsVerticalScrollIndicator={false}
+          refreshControl={
+            <RefreshController
+              refreshing={isRefetching}
+              onRefresh={onRefresh}
+            />
+          }
+          ListEmptyComponent={<NoDataFound />}
         />
       </View>
     </SafeAreaView>

@@ -2,6 +2,7 @@ import {
   ErrorContainer,
   LoadingSpinner,
   PrimaryButton,
+  RefreshController,
 } from '@common/components';
 import {useJobData, usePhotos} from '@common/hooks';
 import {COLORS, MESSAGES, PHOTOS_DAMAGED, PHOTOS_INTERIOR} from '@constants';
@@ -26,7 +27,7 @@ export default function Photos() {
 }
 
 function Screen() {
-  const {isError, data: job, isLoading} = useJobData();
+  const {isError, data: job, isLoading, refetch, isRefetching} = useJobData();
   const {photos} = usePhotos();
   const queryClient = useQueryClient();
 
@@ -60,9 +61,17 @@ function Screen() {
     <ErrorContainer />;
   }
 
+  function onRefresh() {
+    refetch();
+  }
+
   return (
     <>
-      <ScrollView showsVerticalScrollIndicator={false}>
+      <ScrollView
+        showsVerticalScrollIndicator={false}
+        refreshControl={
+          <RefreshController refreshing={isRefetching} onRefresh={onRefresh} />
+        }>
         <View style={styles.subContainer}>
           <ExteriorSection />
           <PhotosSection title={'Interior'} category={PHOTOS_INTERIOR} />

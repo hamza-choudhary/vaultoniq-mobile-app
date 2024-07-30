@@ -1,8 +1,6 @@
 import {ErrorContainer, LoadingSpinner} from '@common/components';
 import {COLORS, FONT_SIZE, FONTS} from '@constants';
-import {API_ENDPOINTS} from '@services/apiEndPoints';
-import {useGetQuery} from '@services/networkRequestService';
-import {QUERY_KEYS} from '@services/queryKeys';
+import {API_ENDPOINTS, QUERY_KEYS, useGetQuery} from '@services';
 import {SafeAreaView, StyleSheet, Text, View} from 'react-native';
 import MCIcon from 'react-native-vector-icons/MaterialCommunityIcons';
 import AnalysisBarChart from './components/AnalysisBarChart';
