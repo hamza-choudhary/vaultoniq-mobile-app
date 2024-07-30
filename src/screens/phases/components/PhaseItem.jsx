@@ -1,25 +1,58 @@
-import {COLORS, FONT_SIZE, FONTS} from '@constants';
+import {COLORS, FONT_SIZE, FONTS, PHASES_STATE} from '@constants';
+import {phasesDateTime} from '@helpers';
 import PropTypes from 'prop-types';
 import {StyleSheet, Text, View} from 'react-native';
 
 export function PhaseItem({item, isLastItem}) {
+  const {
+    step_name: stepName,
+    step_department: stepDepartment,
+    started_at: startedAt,
+    finished_at: finishedAt,
+    worked_by: workedBy,
+    progress_status: progressStatus,
+  } = item;
+
+  let dotColor = COLORS.BLACK;
+  if (progressStatus === PHASES_STATE.FINISHED) {
+    dotColor = COLORS.GREEN;
+  } else if (progressStatus === PHASES_STATE.IN_PROGRESS) {
+    dotColor = COLORS.BLUE;
+  } else if (progressStatus === PHASES_STATE.PENDING) {
+    dotColor = COLORS.ORANGE;
+  } else if (progressStatus === PHASES_STATE.WAITING_FOR_START) {
+    dotColor = COLORS.YELLOW;
+  }
+
   return (
     <View style={styles.container}>
       <View style={styles.dotContainer}>
-        <View style={styles.dot} />
+        <View style={[styles.dot, {backgroundColor: dotColor}]} />
         {!isLastItem && <View style={styles.lineBorder} />}
       </View>
       <View style={styles.contentContainer}>
-        <Text style={styles.h2}>hello</Text>
+        <Text style={styles.h2}>{`${stepName} (${stepDepartment})`}</Text>
+        {progressStatus !== PHASES_STATE.PENDING && (
+          <Text style={styles.h3}>Worked by: {workedBy}</Text>
+        )}
+        <Text style={[styles.text, styles.textLight]}>
+          status: {progressStatus}
+        </Text>
         <View style={styles.gap2}>
-          <View style={styles.textContainer}>
-            <Text style={styles.text}>Fri, 2343</Text>
-            <Text style={styles.text}>original</Text>
-          </View>
-          <View style={styles.textContainer}>
-            <Text style={[styles.text, styles.textLight]}>Fri, 2343</Text>
-            <Text style={[styles.text, styles.textLight]}>Actual</Text>
-          </View>
+          {startedAt && (
+            <View style={styles.textContainer}>
+              <Text style={styles.text}>{phasesDateTime(startedAt)}</Text>
+              <Text style={styles.text}>started at</Text>
+            </View>
+          )}
+          {finishedAt && (
+            <View style={styles.textContainer}>
+              <Text style={[styles.text, styles.textLight]}>
+                {phasesDateTime(finishedAt)}
+              </Text>
+              <Text style={[styles.text, styles.textLight]}>finished at</Text>
+            </View>
+          )}
         </View>
         <View style={styles.separator} />
       </View>
@@ -37,7 +70,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: COLORS.GREY,
     borderStyle: 'dashed',
-    borderRadius: 0.01,
+    borderRadius: 2,
   },
   contentContainer: {gap: 8, flex: 1},
   h2: {
@@ -45,6 +78,11 @@ const styles = StyleSheet.create({
     fontWeight: '600',
     color: COLORS.WHITE,
     fontSize: FONT_SIZE.MEDIUM,
+  },
+  h3: {
+    fontFamily: FONTS.BASE,
+    fontWeight: '500',
+    color: COLORS.LIGHT_GREY,
   },
   textContainer: {
     justifyContent: 'space-between',

@@ -27,4 +27,5 @@ export const API_ENDPOINTS = {
   PATCH_LOCATION: jobId => `/tasks/jobs/${jobId}/lot/`,
   GET_LOCATION: jobId => `/tasks/jobs/${jobId}/lot/`,
   DELETE_DAMAGED_AREA: jobId => `/tasks/jobs/${jobId}/da/bulk_delete/`,
+  GET_PHASES: jobId => `/tasks/jobs/${jobId}/phases/`,
 };

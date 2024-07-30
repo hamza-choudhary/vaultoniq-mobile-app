@@ -18,10 +18,6 @@ export default function Parts({route}) {
     return <ErrorContainer />;
   }
 
-  if (isLoading) {
-    <LoadingSpinner isLoading={true} />;
-  }
-
   const partsData = data?.parts || [];
 
   function onRefresh() {
@@ -30,6 +26,7 @@ export default function Parts({route}) {
 
   return (
     <SafeAreaView style={styles.container}>
+      <LoadingSpinner isLoading={isLoading} />
       <View style={styles.innerContainer}>
         <Text style={styles.h1}>Parts</Text>
         <FlatList

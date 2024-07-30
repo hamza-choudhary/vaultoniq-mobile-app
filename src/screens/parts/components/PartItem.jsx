@@ -21,8 +21,6 @@ export function PartItem({item}) {
 
   const boxBackground = findPartStatusColor(state);
 
-  //FIXME: add limit to name + (status | arrival data)
-
   return (
     <>
       <TouchableOpacity
@@ -30,7 +28,10 @@ export function PartItem({item}) {
         onPress={() => setIsShowDropdown(prev => !prev)}>
         <View style={styles.container}>
           <View style={styles.header}>
-            <Text style={[styles.text, isShowDropdown && styles.h2]}>
+            <Text
+              style={[styles.text, isShowDropdown && styles.h2]}
+              numberOfLines={isShowDropdown ? undefined : 1}
+              ellipsizeMode={isShowDropdown ? undefined : 'tail'}>
               {name}
             </Text>
             <View style={styles.status}>

@@ -37,6 +37,7 @@ export const COLORS = {
   RED: '#BF3030',
   GREY: '#707070',
   BLUE: '#2985D1',
+  ORANGE: '#f79b00',
   NAVY_BLUE: '#405780',
   PRIMARY: '#447ec3',
   SELECTED_BLUE: '#405880',
