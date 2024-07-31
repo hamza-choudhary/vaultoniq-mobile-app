@@ -1,105 +1,70 @@
+import {
+  ErrorContainer,
+  LoadingSpinner,
+  NoDataFound,
+  RefreshController,
+} from '@common/components';
+import {useJobData} from '@common/hooks';
 import {COLORS, FONT_SIZE, FONTS} from '@constants';
+import {API_ENDPOINTS, QUERY_KEYS, useGetQuery} from '@services';
 import {FlatList, SafeAreaView, StyleSheet, Text, View} from 'react-native';
 import {PhaseItem} from './components/PhaseItem';
 
-const DATA = [
-  {
-    id: '1',
-    title: 'Arrived',
-    originalDate: 'Fri, Dec 08 at 8:00 am',
-    actualDate: 'Fri, Dec 08 at 9:15 am',
-    color: 'green',
-  },
-  {
-    id: '2',
-    title: 'Started',
-    originalDate: 'Fri, Dec 08 at 8:00 am',
-    actualDate: 'Fri, Dec 08 at 10:30 am',
-    color: 'green',
-  },
-  {
-    id: '3',
-    title: 'Start the process',
-    actualDate: 'Thu, Dec 28 at 8:00 am',
-    color: 'green',
-  },
-  {
-    id: '4',
-    title: 'Repair plan',
-    actualDate: 'Thu, Dec 28 at 10:30 am',
-    color: 'green',
-  },
-  {
-    id: '5',
-    title: 'Waiting parts',
-    actualDate: 'Thu, Jan 04 at 9:15 am',
-    color: 'green',
-  },
-  {
-    id: '6',
-    title: 'Supplement hold',
-    actualDate: 'Fri, Jan 05 at 1:00 pm',
-    color: 'red',
-  },
-  // {
-  //   id: '7',
-  //   title: 'Waiting parts',
-  //   originalDate: 'Thu, Jan 04 at 9:15 am',
-  //   actualDate: 'Actual',
-  //   color: 'green',
-  // },
-  // {
-  //   id: '8',
-  //   title: 'Supplement hold',
-  //   originalDate: 'Fri, Jan 05 at 1:00 pm',
-  //   actualDate: 'Actual',
-  //   color: 'red',
-  // },
-  // {
-  //   id: '523',
-  //   title: 'Waiting parts',
-  //   originalDate: 'Thu, Jan 04 at 9:15 am',
-  //   actualDate: 'Actual',
-  //   color: 'green',
-  // },
-  // {
-  //   id: '63',
-  //   title: 'Supplement hold',
-  //   originalDate: 'Fri, Jan 05 at 1:00 pm',
-  //   actualDate: 'Actual',
-  //   color: 'red',
-  // },
-  // {
-  //   id: '732',
-  //   title: 'Waiting parts',
-  //   originalDate: 'Thu, Jan 04 at 9:15 am',
-  //   actualDate: 'Actual',
-  //   color: 'green',
-  // },
-  // {
-  //   id: '8qsda',
-  //   title: 'Supplement hold',
-  //   originalDate: 'Fri, Jan 05 at 1:00 pm',
-  //   actualDate: 'Actual',
-  //   color: 'red',
-  // },
-];
-
 export default function Phases() {
+  const {
+    isLoading: jobIsLoading,
+    data: job,
+    isError: jobHasError,
+  } = useJobData();
+
+  const {
+    data,
+    isError: phasesHasError,
+    isLoading: phasesIsLoading,
+    isRefetching,
+    refetch,
+  } = useGetQuery(
+    QUERY_KEYS.GET_PHASES(job?.job_id),
+    API_ENDPOINTS.GET_PHASES(job?.job_id),
+    null,
+    {enabled: !!job?.job_id},
+  );
+
+  if (jobHasError || phasesHasError) {
+    return <ErrorContainer />;
+  }
+
+  function onRefresh() {
+    refetch();
+  }
+
+  const phasesData = data?.data?.results || [];
+
   return (
     <SafeAreaView style={styles.safeArea}>
+      <LoadingSpinner isLoading={jobIsLoading || phasesIsLoading} />
       <View style={styles.container}>
         <View style={styles.header}>
           <Text style={styles.h1}>Vehicle Out</Text>
           <Text style={styles.h1}>Tue, Jan 16</Text>
         </View>
         <FlatList
-          data={DATA}
-          keyExtractor={item => item.id}
+          data={phasesData}
+          keyExtractor={item => item.task_id}
           renderItem={({item, index}) => (
-            <PhaseItem item={item} isLastItem={DATA.length - 1 === index} />
+            <PhaseItem
+              item={item}
+              isLastItem={phasesData.length - 1 === index}
+            />
           )}
           showsVerticalScrollIndicator={false}
+          refreshControl={
+            <RefreshController
+              refreshing={isRefetching}
+              onRefresh={onRefresh}
+            />
+          }
+          ListEmptyComponent={<NoDataFound />}
         />
       </View>
     </SafeAreaView>

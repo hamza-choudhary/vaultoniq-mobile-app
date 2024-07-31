@@ -10,3 +10,20 @@ export function stringToDate(dateString) {
   const [year, month, day] = dateString.split('-');
   return new Date(Date.UTC(year, month - 1, day));
 }
+
+export function phasesDateTime(dateTime) {
+  const date = new Date(dateTime);
+
+  const options = {
+    weekday: 'short',
+    month: 'short',
+    year: 'numeric',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: true,
+    timeZone: 'UTC',
+  };
+
+  return date.toLocaleString('en-US', options);
+}

@@ -33,6 +33,13 @@ export const PART_STATUS = {
   RECEIVED: 'received',
 };
 
+export const PHASES_STATE = {
+  PENDING: 'Pending',
+  WAITING_FOR_START: 'Waiting For Start',
+  IN_PROGRESS: 'In Progress',
+  FINISHED: 'Finished',
+};
+
 export const TIME_ACTION = {
   START: 'start',
   STOP: 'stop',
