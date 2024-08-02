@@ -14,6 +14,8 @@ export function TopBarList({state, descriptors, navigation, position}) {
   const flatListRef = useRef(null);
   const insets = useSafeAreaInsets();
 
+  position.addListener(() => {});
+
   const isJobList = state.routeNames.includes(ROUTES.OVERVIEW);
   const padding = {
     paddingTop: isJobList ? 'auto' : insets.top,
@@ -75,6 +77,12 @@ export function TopBarList({state, descriptors, navigation, position}) {
             });
           };
 
+          const inputRange = state.routes.map((_, i) => i);
+          const opacity = position.interpolate({
+            inputRange,
+            outputRange: inputRange.map(i => (i === index ? 1 : 0.5)),
+          });
+
           return (
             <TouchableOpacity
               key={label}
@@ -85,8 +93,7 @@ export function TopBarList({state, descriptors, navigation, position}) {
               onPress={onPress}
               onLongPress={onLongPress}
               style={[styles.button, isFocused && styles.active]}>
-              <Animated.Text
-                style={[styles.text, isFocused && styles.activeTxt]}>
+              <Animated.Text style={[styles.text, {opacity}]}>
                 {label}
               </Animated.Text>
             </TouchableOpacity>
@@ -130,9 +137,10 @@ const styles = StyleSheet.create({
     borderBlockEndColor: COLORS.BLUE,
   },
   text: {
-    color: COLORS.GREY,
+    color: COLORS.WHITE,
     fontFamily: FONTS.BASE,
     fontSize: FONT_SIZE.BASE,
+    fontWeight: '500',
   },
   activeTxt: {
     color: COLORS.WHITE,
