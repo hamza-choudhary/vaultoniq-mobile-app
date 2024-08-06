@@ -26,3 +26,8 @@ export const DRAWER_LABELS = {
   ATTENDANCE: 'Attendance',
   TECHNICIAN_TIMER: 'Technician Timer',
 };
+
+export const ATTENDANCE_TAB_LABELS = {
+  ATTENDANCE: 'Attendance',
+  TECHNICIAN_TIMER: 'Timer',
+};

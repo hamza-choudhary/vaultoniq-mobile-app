@@ -30,6 +30,7 @@ export {
 } from './general';
 export {
   ANALYTICS_TAB_LABEL,
+  ATTENDANCE_TAB_LABELS,
   BOTTOM_TABS_LABELS,
   DRAWER_LABELS,
   JOB_TOP_TAB_LABEL,
