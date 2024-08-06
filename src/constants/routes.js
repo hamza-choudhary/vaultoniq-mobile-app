@@ -36,6 +36,9 @@ export const ROUTES = {
   TECH_PAY_BULK: 'TechPayBulkScreen',
 
   PROFILE: 'ProfileScreen',
+
+  ATTENDANCE_STACK: 'AttendanceStack',
+  ATTENDANCE_TOP_TABS: 'AttendanceTopTabs',
   TECHNICIAN_TIMER: 'TechnicianTimerScreen',
   ATTENDANCE: 'AttendanceScreen',
 };
