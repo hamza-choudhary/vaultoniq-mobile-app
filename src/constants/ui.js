@@ -39,6 +39,7 @@ export const COLORS = {
   BLUE: '#2985D1',
   ORANGE: '#f79b00',
   NAVY_BLUE: '#405780',
+  LIGHT_BLUE: '#54b7ed',
   PRIMARY: '#447ec3',
   SELECTED_BLUE: '#405880',
   TAB_ACTIVE_COLOR: '#2780C9',

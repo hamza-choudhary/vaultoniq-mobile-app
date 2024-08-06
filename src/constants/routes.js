@@ -24,7 +24,6 @@ export const ROUTES = {
 
   QR: 'QRScreen',
   LOCATION: 'LocationScreen',
-  RO_SEARCH: 'ROSearchScreen',
   HISTORY: 'HistoryScreen',
 
   BATCH_JOB: 'BatchJobScreen',
@@ -37,4 +36,6 @@ export const ROUTES = {
   TECH_PAY_BULK: 'TechPayBulkScreen',
 
   PROFILE: 'ProfileScreen',
+  TECHNICIAN_TIMER: 'TechnicianScreen',
+  ATTENDANCE: 'AttendanceScreen',
 };

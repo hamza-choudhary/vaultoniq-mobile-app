@@ -1,6 +1,6 @@
 import {COLORS, DRAWER_LABELS, ROUTES} from '@constants';
 import {createDrawerNavigator} from '@react-navigation/drawer';
-import {History, Profile} from '@screens';
+import {Attendance, History, Profile} from '@screens';
 import IonIcon from 'react-native-vector-icons/Ionicons';
 import {DrawerContainer} from './components/DrawerContainer';
 import {drawerHamburger} from './components/drawerHamburger';
@@ -50,6 +50,17 @@ export function DrawerNavigator() {
         name={ROUTES.HISTORY}
         component={History}
       />
+      <Drawer.Screen
+        options={{
+          headerShadowVisible: false,
+          drawerLabelStyle: {color: COLORS.LIGHT_GREY},
+          drawerLabel: DRAWER_LABELS.ATTENDANCE,
+          drawerIcon: AttendanceIcon,
+          headerTitle: DRAWER_LABELS.ATTENDANCE,
+        }}
+        name={ROUTES.ATTENDANCE}
+        component={Attendance}
+      />
     </Drawer.Navigator>
   );
 }
@@ -61,4 +72,9 @@ function ProfileIcon() {
 }
 function HistoryIcon() {
   return <IonIcon name="briefcase" size={24} color={COLORS.LIGHT_GREY} />;
+}
+function AttendanceIcon() {
+  return (
+    <IonIcon name="calendar-outline" size={24} color={COLORS.LIGHT_GREY} />
+  );
 }

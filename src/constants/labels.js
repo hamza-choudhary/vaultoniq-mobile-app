@@ -23,4 +23,5 @@ export const DRAWER_LABELS = {
   PROFILE: 'Profile',
   HISTORY: 'History',
   JOB_LIST: 'Job List',
+  ATTENDANCE: 'Attendance',
 };
