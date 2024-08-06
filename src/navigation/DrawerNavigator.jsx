@@ -1,7 +1,8 @@
 import {COLORS, DRAWER_LABELS, ROUTES} from '@constants';
 import {createDrawerNavigator} from '@react-navigation/drawer';
-import {Attendance, History, Profile, TechnicianTimer} from '@screens';
+import {History, Profile} from '@screens';
 import IonIcon from 'react-native-vector-icons/Ionicons';
+import {AttendanceStack} from './attendance/AttendanceStack';
 import {DrawerContainer} from './components/DrawerContainer';
 import {drawerHamburger} from './components/drawerHamburger';
 import {JobStack} from './job/JobStack';
@@ -58,19 +59,8 @@ export function DrawerNavigator() {
           drawerIcon: AttendanceIcon,
           headerTitle: DRAWER_LABELS.ATTENDANCE,
         }}
-        name={ROUTES.ATTENDANCE}
-        component={Attendance}
-      />
-      <Drawer.Screen
-        options={{
-          headerShadowVisible: false,
-          drawerLabelStyle: {color: COLORS.LIGHT_GREY},
-          drawerLabel: DRAWER_LABELS.TECHNICIAN_TIMER,
-          drawerIcon: AttendanceIcon,
-          headerTitle: DRAWER_LABELS.TECHNICIAN_TIMER,
-        }}
-        name={ROUTES.TECHNICIAN_TIMER}
-        component={TechnicianTimer}
+        name={ROUTES.ATTENDANCE_STACK}
+        component={AttendanceStack}
       />
     </Drawer.Navigator>
   );
