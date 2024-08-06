@@ -44,6 +44,10 @@ export const TIME_ACTION = {
   START: 'start',
   STOP: 'stop',
 };
+export const TECHNICIAN_TIMER_ACTION = {
+  START: 'start',
+  END: 'end',
+};
 export const TOASTER = {
   ERROR: 'Error',
   SUCCESS: 'Success',

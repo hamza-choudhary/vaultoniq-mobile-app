@@ -24,4 +24,5 @@ export const DRAWER_LABELS = {
   HISTORY: 'History',
   JOB_LIST: 'Job List',
   ATTENDANCE: 'Attendance',
+  TECHNICIAN_TIMER: 'Technician Timer',
 };
