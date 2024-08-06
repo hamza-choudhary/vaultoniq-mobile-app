@@ -28,6 +28,7 @@ export default function Attendance() {
 
   const data = rawData?.data[0];
   const timeSessions = data?.clock_entries || [];
+  const totalTimeSpent = data?.total_time_spent;
 
   if (isError) {
     return <ErrorContainer />;
@@ -54,6 +55,7 @@ export default function Attendance() {
           selectedDate={selectedDay}
           data={timeSessions}
           isLoading={isLoading}
+          totalTimeSpent={totalTimeSpent}
         />
       </ScrollView>
     </SafeAreaView>

@@ -10,14 +10,26 @@ import {
   View,
 } from 'react-native';
 
-export function TimeDetail({data = [], selectedDate, isLoading}) {
+export function TimeDetail({
+  data = [],
+  selectedDate,
+  isLoading,
+  totalTimeSpent,
+}) {
   if (isLoading) {
     return <ActivityIndicator color={COLORS.WHITE} size="small" />;
   }
 
   return (
     <View>
-      <Text style={styles.h1}>{attendanceDate(selectedDate)}</Text>
+      <View style={styles.header}>
+        <Text style={styles.h1}>{attendanceDate(selectedDate)}</Text>
+        {totalTimeSpent && (
+          <Text style={styles.h2}>
+            Total Time: {attendanceDuration(totalTimeSpent)}
+          </Text>
+        )}
+      </View>
       <FlatList
         data={data}
         keyExtractor={item => item.id}
@@ -108,12 +120,14 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   width30: {width: '26%'},
+  header: {marginBottom: 8},
 });
 
 TimeDetail.propTypes = {
   selectedDate: PropTypes.string,
   data: PropTypes.array,
   isLoading: PropTypes.bool,
+  totalTimeSpent: PropTypes.string,
 };
 TimeDetailItem.propTypes = {
   item: PropTypes.object,
