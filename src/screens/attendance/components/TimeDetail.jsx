@@ -10,15 +10,13 @@ import {
   View,
 } from 'react-native';
 
-export function TimeDetail({
-  data = [],
-  selectedDate,
-  isLoading,
-  totalTimeSpent,
-}) {
+export function TimeDetail({data, selectedDate, isLoading}) {
   if (isLoading) {
     return <ActivityIndicator color={COLORS.WHITE} size="small" />;
   }
+
+  const timeSessions = data?.clock_entries || [];
+  const totalTimeSpent = data?.total_time_spent;
 
   return (
     <View>
@@ -31,7 +29,7 @@ export function TimeDetail({
         )}
       </View>
       <FlatList
-        data={data}
+        data={timeSessions}
         keyExtractor={item => item.id}
         renderItem={({item}) => <TimeDetailItem item={item} />}
         showsVerticalScrollIndicator={false}
@@ -114,20 +112,14 @@ const styles = StyleSheet.create({
     color: COLORS.WHITE,
     marginBottom: 8,
   },
-  activeSession: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-  },
   width30: {width: '26%'},
   header: {marginBottom: 8},
 });
 
 TimeDetail.propTypes = {
   selectedDate: PropTypes.string,
-  data: PropTypes.array,
+  data: PropTypes.object,
   isLoading: PropTypes.bool,
-  totalTimeSpent: PropTypes.string,
 };
 TimeDetailItem.propTypes = {
   item: PropTypes.object,
