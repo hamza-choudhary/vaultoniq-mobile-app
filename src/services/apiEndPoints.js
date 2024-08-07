@@ -29,4 +29,5 @@ export const API_ENDPOINTS = {
   DELETE_DAMAGED_AREA: jobId => `/tasks/jobs/${jobId}/da/bulk_delete/`,
   GET_PHASES: jobId => `/tasks/jobs/${jobId}/phases/`,
   GET_ATTENDANCE: '/technicians/working-hours/',
+  POST_ATTENDANCE: '/technicians/working-hours/',
 };

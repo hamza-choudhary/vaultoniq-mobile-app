@@ -28,3 +28,19 @@ export function convertTimeFromMicroseconds(microseconds) {
 export function convertTimeToTwoDigit(value) {
   return value < 10 ? `0${value}` : `${value}`;
 }
+
+export function convertTimeToObject(timeString) {
+  if (!timeString) {
+    return {hours: 0, minutes: 0, seconds: 0};
+  }
+
+  const [hours = 0, minutes = 0, seconds = 0] = timeString
+    .split(':')
+    .map(Number);
+
+  return {
+    hours,
+    minutes,
+    seconds: Math.floor(seconds),
+  };
+}

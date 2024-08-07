@@ -6,6 +6,7 @@ export {isIOS} from './platformChecker';
 export {
   convertTimeFromMicroseconds,
   convertTimeToMicroseconds,
+  convertTimeToObject,
   convertTimeToTwoDigit,
 } from './time';
 export {toastConfig} from './toasterConfig';

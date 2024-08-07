@@ -16,6 +16,7 @@ export {default as QR} from './qr/QR';
 export {default as QualityControl} from './qualityControl/QualityControl';
 export {default as Review} from './review/Review';
 export {default as Splash} from './splash/Splash';
+export {default as TechnicianTimer} from './technicianTimer/TechnicianTimer';
 export {default as TechPay} from './techPay/TechPay';
 export {default as TechPayBulk} from './techPayBulk/TechPayBulk';
 export {default as Timer} from './timer/Timer';

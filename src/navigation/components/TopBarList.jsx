@@ -16,7 +16,9 @@ export function TopBarList({state, descriptors, navigation, position}) {
 
   position.addListener(() => {});
 
-  const isJobList = state.routeNames.includes(ROUTES.OVERVIEW);
+  const isJobList = state.routeNames.some(
+    route => route === ROUTES.OVERVIEW || route === ROUTES.ATTENDANCE,
+  );
   const padding = {
     paddingTop: isJobList ? 'auto' : insets.top,
     paddingLeft: insets.left,
