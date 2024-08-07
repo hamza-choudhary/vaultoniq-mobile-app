@@ -1,10 +1,19 @@
 import {COLORS, FONT_SIZE, FONTS, PHASES_STATE} from '@constants';
-import {phasesDateTime} from '@helpers';
+import {formatFullDateTime} from '@helpers';
 import PropTypes from 'prop-types';
-import {StyleSheet, Text, View} from 'react-native';
+import {useState} from 'react';
+import {StyleSheet, Text, TouchableOpacity, View} from 'react-native';
+import {PhaseDetail} from './PhaseDetail';
 
 export function PhaseItem({item, isLastItem}) {
+  const [showDetail, setShowDetail] = useState(false);
+
+  function handlePress() {
+    setShowDetail(prev => !prev);
+  }
+
   const {
+    task_id: taskId,
     step_name: stepName,
     step_department: stepDepartment,
     started_at: startedAt,
@@ -25,7 +34,7 @@ export function PhaseItem({item, isLastItem}) {
   }
 
   return (
-    <View style={styles.container}>
+    <TouchableOpacity style={styles.container} onPress={handlePress}>
       <View style={styles.dotContainer}>
         <View style={[styles.dot, {backgroundColor: dotColor}]} />
         {!isLastItem && <View style={styles.lineBorder} />}
@@ -41,22 +50,23 @@ export function PhaseItem({item, isLastItem}) {
         <View style={styles.gap2}>
           {startedAt && (
             <View style={styles.textContainer}>
-              <Text style={styles.text}>{phasesDateTime(startedAt)}</Text>
+              <Text style={styles.text}>{formatFullDateTime(startedAt)}</Text>
               <Text style={styles.text}>started at</Text>
             </View>
           )}
           {finishedAt && (
             <View style={styles.textContainer}>
               <Text style={[styles.text, styles.textLight]}>
-                {phasesDateTime(finishedAt)}
+                {formatFullDateTime(finishedAt)}
               </Text>
               <Text style={[styles.text, styles.textLight]}>finished at</Text>
             </View>
           )}
         </View>
+        <PhaseDetail showDetail={showDetail} taskId={taskId} />
         <View style={styles.separator} />
       </View>
-    </View>
+    </TouchableOpacity>
   );
 }
 
@@ -66,11 +76,11 @@ const styles = StyleSheet.create({
   dot: {width: 16, height: 16, backgroundColor: COLORS.GREEN, borderRadius: 40},
   lineBorder: {
     flex: 1,
-    height: 2,
+    height: 1,
     borderWidth: 1,
     borderColor: COLORS.GREY,
     borderStyle: 'dashed',
-    borderRadius: 2,
+    borderRadius: 0.0001,
   },
   contentContainer: {gap: 8, flex: 1},
   h2: {

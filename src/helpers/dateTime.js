@@ -11,7 +11,7 @@ export function stringToDate(dateString) {
   return new Date(Date.UTC(year, month - 1, day));
 }
 
-export function phasesDateTime(dateTime) {
+export function formatFullDateTime(dateTime) {
   const date = new Date(dateTime);
 
   const options = {
@@ -27,7 +27,7 @@ export function phasesDateTime(dateTime) {
   return date.toLocaleString('en-US', options);
 }
 
-export function attendanceDate(dateTime) {
+export function formatDateOnly(dateTime) {
   const date = new Date(dateTime);
   const options = {
     weekday: 'short',
@@ -39,7 +39,7 @@ export function attendanceDate(dateTime) {
   return date.toLocaleString('en-US', options);
 }
 
-export function attendanceTime(dateTime) {
+export function formatLocalTime(dateTime) {
   if (!dateTime) {
     return 'N/A';
   }
@@ -53,7 +53,7 @@ export function attendanceTime(dateTime) {
   return date.toLocaleString('en-US', options);
 }
 
-export function attendanceDuration(time) {
+export function formatDurationFromTimeString(time) {
   const [hours, minutes, seconds] = time.split(':');
   const [intSeconds] = seconds.split('.');
 

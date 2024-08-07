@@ -1,10 +1,10 @@
 export {convertValueToLabel} from './convertValueToLabel';
 export {
-  attendanceDate,
-  attendanceDuration,
-  attendanceTime,
   dateToString,
-  phasesDateTime,
+  formatDateOnly,
+  formatDurationFromTimeString,
+  formatFullDateTime,
+  formatLocalTime,
   stringToDate,
 } from './dateTime';
 export {findBatchJobTask} from './findBatchJobTask';

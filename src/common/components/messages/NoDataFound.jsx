@@ -3,9 +3,9 @@ import PropTypes from 'prop-types';
 import {StyleSheet, Text, View} from 'react-native';
 import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
 
-export function NoDataFound({message}) {
+export function NoDataFound({message, containerStyle = {}}) {
   return (
-    <View style={styles.container}>
+    <View style={[styles.container, containerStyle]}>
       <Text style={styles.text}>{message ?? 'No data found.'}</Text>
     </View>
   );
@@ -28,4 +28,5 @@ const styles = StyleSheet.create({
 
 NoDataFound.propTypes = {
   message: PropTypes.string,
+  containerStyle: PropTypes.object,
 };
