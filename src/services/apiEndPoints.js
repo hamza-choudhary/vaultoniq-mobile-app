@@ -28,4 +28,5 @@ export const API_ENDPOINTS = {
   GET_LOCATION: jobId => `/tasks/jobs/${jobId}/lot/`,
   DELETE_DAMAGED_AREA: jobId => `/tasks/jobs/${jobId}/da/bulk_delete/`,
   GET_PHASES: jobId => `/tasks/jobs/${jobId}/phases/`,
+  GET_ATTENDANCE: '/technicians/working-hours/',
 };

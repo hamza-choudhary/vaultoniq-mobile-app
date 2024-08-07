@@ -22,8 +22,44 @@ export function phasesDateTime(dateTime) {
     hour: '2-digit',
     minute: '2-digit',
     hour12: true,
-    timeZone: 'UTC',
   };
 
   return date.toLocaleString('en-US', options);
+}
+
+export function attendanceDate(dateTime) {
+  const date = new Date(dateTime);
+  const options = {
+    weekday: 'short',
+    month: 'short',
+    year: 'numeric',
+    day: '2-digit',
+  };
+
+  return date.toLocaleString('en-US', options);
+}
+
+export function attendanceTime(dateTime) {
+  if (!dateTime) {
+    return 'N/A';
+  }
+  const date = convertUTCDateToLocalDate(dateTime);
+  const options = {
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: true,
+  };
+
+  return date.toLocaleString('en-US', options);
+}
+
+export function attendanceDuration(time) {
+  const [hours, minutes, seconds] = time.split(':');
+  const [intSeconds] = seconds.split('.');
+
+  return `${Number(hours)}:${Number(minutes)}:${Number(intSeconds)}`;
+}
+
+function convertUTCDateToLocalDate(dateString) {
+  return new Date(dateString.endsWith('Z') ? dateString : dateString + 'Z');
 }
