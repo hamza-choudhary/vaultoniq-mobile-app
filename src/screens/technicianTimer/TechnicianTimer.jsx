@@ -22,7 +22,7 @@ export default function TechnicianTimer() {
 
   const time = data?.data[0];
   const hasActiveSession = time?.has_active_session || false;
-  const timeSpent = time?.total_time_spent || 0;
+  const timeSpent = time?.current_session_time || 0;
 
   useEffect(() => {
     let intervalId;
