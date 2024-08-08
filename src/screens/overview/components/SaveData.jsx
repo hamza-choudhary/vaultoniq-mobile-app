@@ -85,7 +85,7 @@ export function SaveData({intake, job, intakeData, dispatch}) {
 
     Object.entries(intake).forEach(([key, value]) => {
       if (!validLabels.has(key)) {
-        intakeFormData.append(key, value || '');
+        intakeFormData.append(key, value ?? '');
       } else if (value?.url?.startsWith('file')) {
         handleImages({
           key,
