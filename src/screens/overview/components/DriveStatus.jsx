@@ -7,16 +7,12 @@ import {Card} from './Card';
 
 export function DriveStatus({intake, dispatch}) {
   let status = intake?.drive_status;
-  if (intake?.drive_status !== 'True' && intake?.drive_status !== 'False') {
+  if (intake?.drive_status !== true && intake?.drive_status !== false) {
     status = null;
   }
 
   function pressHandler(driveStatus) {
-    if (driveStatus) {
-      dispatch({type: INTAKE.DRIVE_STATUS, payload: 'True'});
-      return;
-    }
-    dispatch({type: INTAKE.DRIVE_STATUS, payload: 'False'});
+    dispatch({type: INTAKE.DRIVE_STATUS, payload: driveStatus});
   }
 
   return (
@@ -26,7 +22,7 @@ export function DriveStatus({intake, dispatch}) {
           onPress={() => pressHandler(true)}
           style={styles.btn}
           gradientColor={
-            status !== 'True'
+            status !== true
               ? COLORS.BAR_BLACK_GRADIENT
               : COLORS.BAR_GREEN_GRADIENT
           }>
@@ -36,7 +32,7 @@ export function DriveStatus({intake, dispatch}) {
           onPress={() => pressHandler(false)}
           style={styles.btn}
           gradientColor={
-            status !== 'False'
+            status !== false
               ? COLORS.BAR_BLACK_GRADIENT
               : COLORS.BAR_GREEN_GRADIENT
           }>
