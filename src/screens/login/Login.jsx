@@ -18,7 +18,9 @@ export default function Login() {
   const [inputs, setInputs] = useState({
     // username: 'opar2024',
     // password: '12345678!!',
-    username: 'junaidm5',
+    // username: 'junaidm5',
+    // password: 'tech1234',
+    username: 'matheus123',
     password: 'tech1234',
   });
 
