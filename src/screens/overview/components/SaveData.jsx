@@ -14,7 +14,7 @@ import PropTypes from 'prop-types';
 import {Platform, StyleSheet, Text} from 'react-native';
 import Toast from 'react-native-toast-message';
 
-export function SaveData({intake, job, intakeData, dispatch}) {
+export function SaveData({intake, job, dispatch}) {
   const jobId = job?.job_id;
   const taskId = job?.task_id;
   const {isPending: putIntakeIsPending, mutate: putIntakeMutate} =
@@ -196,6 +196,5 @@ const styles = StyleSheet.create({
 SaveData.propTypes = {
   intake: PropTypes.object,
   job: PropTypes.object,
-  intakeData: PropTypes.object,
   dispatch: PropTypes.func,
 };
