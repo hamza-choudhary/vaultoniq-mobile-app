@@ -17,12 +17,20 @@ import Toast from 'react-native-toast-message';
 export function SaveData({intake, job, intakeData, dispatch}) {
   const jobId = job?.job_id;
   const taskId = job?.task_id;
-  const {isPending: intakeIsPending, mutate: intakeMutate} = usePutMutation(
-    API_ENDPOINTS.PUT_JOB_INTAKE(jobId, intake.id),
-    successHandler,
-    genericErrorHandler,
-    {'Content-Type': 'multipart/form-data'},
-  );
+  const {isPending: putIntakeIsPending, mutate: putIntakeMutate} =
+    usePutMutation(
+      API_ENDPOINTS.PUT_JOB_INTAKE(jobId, intake.id),
+      successHandler,
+      genericErrorHandler,
+      {'Content-Type': 'multipart/form-data'},
+    );
+  const {isPending: postIntakeIsPending, mutate: postIntakeMutate} =
+    usePostMutation(
+      API_ENDPOINTS.POST_JOB_INTAKE(jobId),
+      successHandler,
+      genericErrorHandler,
+      {'Content-Type': 'multipart/form-data'},
+    );
   const {isPending: photosArePending, mutate: photosMutate} = usePostMutation(
     API_ENDPOINTS.POST_JOB_PHOTOS(taskId),
     photosSuccessHandler,
@@ -102,7 +110,11 @@ export function SaveData({intake, job, intakeData, dispatch}) {
       }
     });
 
-    intakeMutate({payload: intakeFormData});
+    if (intake.id) {
+      putIntakeMutate({payload: intakeFormData});
+    } else {
+      postIntakeMutate({payload: intakeFormData});
+    }
 
     if (damagedAreaDeleteIds.length > 0) {
       areaDeleteMutate({
@@ -117,7 +129,8 @@ export function SaveData({intake, job, intakeData, dispatch}) {
   }
 
   const isAnyMutationPending =
-    intakeIsPending ||
+    postIntakeIsPending ||
+    putIntakeIsPending ||
     photosArePending ||
     photoDeleteIsPending ||
     areaDeleteIsPending;
