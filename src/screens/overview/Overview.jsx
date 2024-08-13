@@ -110,12 +110,7 @@ export default function Overview() {
           <Interior intake={intake} dispatch={dispatch} />
           <Odometer intake={intake} dispatch={dispatch} />
           <Fuel intake={intake} dispatch={dispatch} />
-          <SaveData
-            dispatch={dispatch}
-            intake={intake}
-            job={job}
-            intakeData={intakeData}
-          />
+          <SaveData dispatch={dispatch} intake={intake} job={job} />
         </View>
       </ScrollView>
     </SafeAreaView>

@@ -7,6 +7,7 @@ export const API_ENDPOINTS = {
   GET_TECH_PAYMENTS: '/tasks/tech-payments/',
   GET_WORK_SESSION: task_id => `/tasks/${task_id}/work-sessions/`,
   GET_JOB_INTAKE: jobId => `/tasks/jobs/${jobId}/lead_intake/`,
+  POST_JOB_INTAKE: jobId => `/tasks/jobs/${jobId}/lead_intake/`,
   PUT_JOB_INTAKE: (jobId, intakeId) =>
     `/tasks/jobs/${jobId}/lead_intake/${intakeId}/`,
   POST_JOB_PHOTOS: task_id => `/tasks/${task_id}/labeled-media/`,
