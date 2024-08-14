@@ -33,6 +33,7 @@ export {
   ATTENDANCE_TAB_LABELS,
   BOTTOM_TABS_LABELS,
   DRAWER_LABELS,
+  JOB_LIST_TABS_LABELS,
   JOB_TOP_TAB_LABEL,
 } from './labels';
 export {MESSAGES} from './messages';

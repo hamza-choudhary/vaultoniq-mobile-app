@@ -1,7 +1,6 @@
 import {ROUTES} from '@constants';
 import {createNativeStackNavigator} from '@react-navigation/native-stack';
-import {JobList} from '@screens';
-import {Review} from '@screens/index';
+import {JobList, Review} from '@screens';
 import {JobTopTabs} from './JobTopTabs';
 
 const Stack = createNativeStackNavigator();

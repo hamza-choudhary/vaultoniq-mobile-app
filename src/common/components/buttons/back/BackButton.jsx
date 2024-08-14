@@ -1,8 +1,8 @@
-import {COLORS} from '@constants';
+import {COLORS, FONT_SIZE, FONTS} from '@constants';
 import {StyleSheet, Text, TouchableOpacity, View} from 'react-native';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 
-export function BackButton(...props) {
+export function BackButton({...props}) {
   return (
     <TouchableOpacity {...props}>
       <View style={styles.backBtnContainer}>
@@ -18,11 +18,12 @@ const styles = StyleSheet.create({
     display: 'flex',
     flexDirection: 'row',
     alignItems: 'center',
+    justifyContent: 'center',
     gap: 5,
   },
   backBtnText: {
-    fontWeight: 'bold',
     color: COLORS.WHITE,
-    fontSize: 20,
+    fontFamily: FONTS.BASE,
+    fontSize: FONT_SIZE.MEDIUM,
   },
 });
