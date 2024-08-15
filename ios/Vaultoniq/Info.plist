@@ -38,7 +38,7 @@
 	<key>NSCameraUsageDescription</key>
 	<string>Allow access to camera to take photos</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string></string>
+	<string>This app requires access to your location to enhance your user experience.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>Allow access to photo library to select photos</string>
 	<key>UIAppFonts</key>
