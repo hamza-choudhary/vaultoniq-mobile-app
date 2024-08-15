@@ -1,12 +1,12 @@
 import {COLORS, DEFAULT_BORDER_RADIUS, FONT_SIZE, FONTS} from '@constants';
-import {stringToDate} from '@helpers';
+import {formatFullDateTime} from '@helpers';
 import PropTypes from 'prop-types';
 import {useState} from 'react';
 import {StyleSheet, Text, TouchableOpacity, View} from 'react-native';
 import DatePicker from 'react-native-date-picker';
 import Icon from 'react-native-vector-icons/Feather';
 
-export function TimeInputField({label, value, onChange, ...props}) {
+export function DateTimeInput({label, value, onChange, isError, ...props}) {
   const [open, setOpen] = useState(false);
 
   function onConfirm(dateValue) {
@@ -14,24 +14,27 @@ export function TimeInputField({label, value, onChange, ...props}) {
     onChange(dateValue);
   }
 
-  //FIXME: add function for string to time
-  const date = stringToDate(value) || new Date();
+  const date = value || new Date();
+  const hasError = isError && !value;
 
   return (
     <View style={styles.container}>
-      <Text style={styles.label}>{label}</Text>
-      <TouchableOpacity style={styles.input} onPress={() => setOpen(true)}>
-        {date && <Text style={styles.date}>{value}</Text>}
+      <Text style={[styles.label, hasError && styles.colorRed]}>{label}</Text>
+      <TouchableOpacity
+        style={[styles.input, hasError && styles.borderRed]}
+        onPress={() => setOpen(true)}>
+        <Text style={styles.date}>{value && formatFullDateTime(date)}</Text>
         <Icon name="clock" size={20} color={COLORS.WHITE} />
       </TouchableOpacity>
       <DatePicker
         modal
-        mode="time"
+        mode="datetime"
         open={open}
         date={date}
         onConfirm={onConfirm}
         onCancel={() => setOpen(false)}
       />
+      {hasError && <Text style={styles.error}>{label} is required</Text>}
     </View>
   );
 }
@@ -59,10 +62,14 @@ const styles = StyleSheet.create({
     color: COLORS.WHITE,
     fontSize: FONT_SIZE.MEDIUM,
   },
+  error: {fontFamily: FONTS.BASE, color: COLORS.RED, fontWeight: '500'},
+  borderRed: {borderColor: COLORS.RED},
+  colorRed: {color: COLORS.RED},
 });
 
-TimeInputField.propTypes = {
+DateTimeInput.propTypes = {
   label: PropTypes.string,
   value: PropTypes.any,
   onChange: PropTypes.func,
+  isError: PropTypes.bool,
 };
