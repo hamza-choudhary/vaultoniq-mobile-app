@@ -1,5 +1,5 @@
 import {COLORS, DEFAULT_BORDER_RADIUS, FONTS} from '@constants';
-import {formatDurationFromTimeString, formatFullDateTime} from '@helpers';
+import {formatDuration, formatFullDateTime} from '@helpers';
 import PropTypes from 'prop-types';
 import {StyleSheet, Text, TouchableOpacity, View} from 'react-native';
 import Icon from 'react-native-vector-icons/FontAwesome';
@@ -15,9 +15,7 @@ export function TimeLine({item, isLastItem}) {
       </View>
       <View style={styles.contentContainer}>
         <View style={styles.header}>
-          <Text style={styles.h3}>
-            Time spent: {formatDurationFromTimeString(duration)}
-          </Text>
+          <Text style={styles.h3}>Time spent: {formatDuration(duration)}</Text>
           <TouchableOpacity style={styles.button}>
             <Icon name="edit" size={25} color={COLORS.ORANGE} />
           </TouchableOpacity>

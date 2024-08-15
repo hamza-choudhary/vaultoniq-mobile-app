@@ -10,6 +10,7 @@ export function InputField({label, value, ...props}) {
         style={styles.input}
         value={value}
         autoCapitalize="none"
+        autoCorrect={false}
         {...props}
       />
     </View>

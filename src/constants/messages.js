@@ -24,4 +24,6 @@ export const MESSAGES = {
   SUCCESS_NOTES_UPDATED: 'notes updated.',
   SUCCESS_LOCATION_UPDATED: 'lot location updated',
   SUCCESS_DAMAGED_AREA_DELETED: 'damaged area has been deleted.',
+  SUCCESS_MISCELLANEOUS_ADDED: 'additional task has been added.',
+  ERROR_MISCELLANEOUS_START_TIME: 'start time cannot be greater than end time.',
 };

@@ -13,6 +13,7 @@ export function InputField({label, value, isError, ...props}) {
         style={[styles.input, hasError && styles.borderRed]}
         value={value}
         autoCapitalize="none"
+        autoCorrect={false}
         {...props}
       />
       {hasError && <Text style={styles.error}>{label} is required</Text>}

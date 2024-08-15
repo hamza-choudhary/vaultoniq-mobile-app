@@ -1,6 +1,6 @@
 import {Button, NoDataFound} from '@common/components';
 import {COLORS, DEFAULT_BORDER_RADIUS, FONT_SIZE, FONTS} from '@constants';
-import {formatDurationFromTimeString} from '@helpers';
+import {formatDuration} from '@helpers';
 import PropTypes from 'prop-types';
 import {useState} from 'react';
 import {FlatList, StyleSheet, Text, TouchableOpacity, View} from 'react-native';
@@ -8,8 +8,6 @@ import {TimeLine} from './TimeLine';
 
 export function TaskItem({item}) {
   const [showDetail, setShowDetail] = useState(false);
-
-  //FIXME: fetch data here
 
   const {description, total_time_spent: timeSpent, entries} = item;
   const workEntries = entries ?? [];
@@ -25,7 +23,7 @@ export function TaskItem({item}) {
         {description}
       </Text>
       <Text style={styles.h2}>
-        Total time spent: {formatDurationFromTimeString(timeSpent)}
+        Total time spent: {formatDuration(timeSpent)}
       </Text>
       {showDetail && (
         <>

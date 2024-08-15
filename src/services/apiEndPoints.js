@@ -33,4 +33,5 @@ export const API_ENDPOINTS = {
   GET_ATTENDANCE: '/technicians/working-hours/',
   POST_ATTENDANCE: '/technicians/working-hours/',
   GET_MISCELLANEOUS: '/technicians/miscellaneous-work/',
+  POST_MISCELLANEOUS: '/technicians/miscellaneous-work/',
 };

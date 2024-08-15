@@ -1,7 +1,7 @@
 import {ErrorMessage, NoDataFound} from '@common/components';
 import {useJobData} from '@common/hooks';
 import {COLORS, FONT_SIZE, FONTS, MESSAGES} from '@constants';
-import {formatDurationFromTimeString, formatFullDateTime} from '@helpers';
+import {formatDuration, formatFullDateTime} from '@helpers';
 import {API_ENDPOINTS, QUERY_KEYS, useGetQuery} from '@services';
 import PropTypes from 'prop-types';
 import {
@@ -70,9 +70,7 @@ function DetailItem({item, isLastItem}) {
         {!isLastItem && <View style={styles.lineBorder} />}
       </View>
       <View style={styles.contentContainer}>
-        <Text style={styles.h3}>
-          Time spent: {formatDurationFromTimeString(timeSpent)}
-        </Text>
+        <Text style={styles.h3}>Time spent: {formatDuration(timeSpent)}</Text>
         <View style={styles.gap2}>
           {startedAt && (
             <View style={styles.textContainer}>
