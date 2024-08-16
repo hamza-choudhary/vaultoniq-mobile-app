@@ -33,32 +33,8 @@ export function AddTask({showList = true, setShowList}) {
     setValidationError(prev => ({...prev, [name]: false}));
   }
 
-  function validateForm(inputData) {
-    const formErrors = {
-      startTime: !inputData.startTime,
-      endTime: !inputData.endTime,
-      description: !inputData.description,
-    };
-
-    if (inputData.startTime && inputData.endTime) {
-      const startTime = new Date(inputData.startTime);
-      const endTime = new Date(inputData.endTime);
-      if (startTime > endTime) {
-        formErrors.startTime = true;
-        formErrors.endTime = true;
-        Toast.show({
-          type: 'error',
-          text2: MESSAGES.ERROR_MISCELLANEOUS_START_TIME,
-        });
-      }
-    }
-
-    setValidationError(formErrors);
-    return !Object.values(formErrors).some(Boolean);
-  }
-
   function handleSubmit() {
-    if (!validateForm(formData) || isPending) {
+    if (!validateForm(formData, setValidationError) || isPending) {
       return;
     }
     const payload = {
@@ -86,19 +62,19 @@ export function AddTask({showList = true, setShowList}) {
     <View style={[styles.container, showList && styles.displayNone]}>
       <DateTimeInput
         label="Start time"
-        value={formData.startTime}
+        value={formData?.startTime}
         onChange={value => handleChange('startTime', value)}
         isError={validationError.startTime}
       />
       <DateTimeInput
         label="End time"
-        value={formData.endTime}
+        value={formData?.endTime}
         onChange={value => handleChange('endTime', value)}
         isError={validationError.endTime}
       />
       <InputField
         label="Description"
-        value={formData.description}
+        value={formData?.description}
         onChangeText={value => handleChange('description', value)}
         isError={validationError.description}
       />
@@ -119,6 +95,30 @@ export function AddTask({showList = true, setShowList}) {
   );
 }
 
+export function validateForm(inputData, setValidationError) {
+  const formErrors = {
+    startTime: !inputData.startTime,
+    endTime: !inputData.endTime,
+    description: !inputData.description,
+  };
+
+  if (inputData.startTime && inputData.endTime) {
+    const startTime = new Date(inputData.startTime);
+    const endTime = new Date(inputData.endTime);
+    if (startTime > endTime) {
+      formErrors.startTime = true;
+      formErrors.endTime = true;
+      Toast.show({
+        type: 'error',
+        text2: MESSAGES.ERROR_MISCELLANEOUS_START_TIME,
+      });
+    }
+  }
+
+  setValidationError(formErrors);
+  return !Object.values(formErrors).some(Boolean);
+}
+
 const styles = StyleSheet.create({
   container: {gap: 20, flex: 1},
   buttonContainer: {flexDirection: 'row', gap: 1, alignItems: 'center'},
@@ -131,4 +131,9 @@ const styles = StyleSheet.create({
 AddTask.propTypes = {
   showList: PropTypes.bool,
   setShowList: PropTypes.func,
+  formData: PropTypes.object,
+  handleChange: PropTypes.func,
+  validationError: PropTypes.object,
+  handleSubmit: PropTypes.func,
+  isPending: PropTypes.bool,
 };
