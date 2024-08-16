@@ -17,6 +17,7 @@ import Toast from 'react-native-toast-message';
 import {EditDescModal} from './EditDescModal';
 import {TimeLine} from './TimeLine';
 import {WorkSessionModal} from './WorkSessionModal';
+import {validateTimeInput} from './helper';
 
 export function TaskItem({item}) {
   const [showDetail, setShowDetail] = useState(false);
@@ -28,7 +29,7 @@ export function TaskItem({item}) {
     endTime: false,
   });
   const {isPending, mutate} = usePutMutation(
-    API_ENDPOINTS.PUT_MISCELLANEOUS_ENTRY(item?.id),
+    API_ENDPOINTS.PUT_ADD_MISCELLANEOUS_ENTRY(item?.id),
     handleSuccess,
     genericErrorHandler,
   );
@@ -55,7 +56,7 @@ export function TaskItem({item}) {
   }
 
   function handleSubmit() {
-    if (!validateForm(formData, setFormErrors) || isPending) {
+    if (!validateTimeInput(formData, setFormErrors) || isPending) {
       return;
     }
     const payload = {
@@ -66,7 +67,7 @@ export function TaskItem({item}) {
     mutate({payload});
   }
 
-  const {description, total_time_spent: timeSpent, entries} = item;
+  const {description, total_time_spent: timeSpent, entries, id: workId} = item;
   const workEntries = entries ?? [];
 
   return (
@@ -90,6 +91,7 @@ export function TaskItem({item}) {
               keyExtractor={workItem => workItem.id}
               renderItem={({item: workItem, index}) => (
                 <TimeLine
+                  workId={workId}
                   item={workItem}
                   isLastItem={workEntries.length - 1 === index}
                 />
@@ -131,29 +133,6 @@ export function TaskItem({item}) {
       />
     </>
   );
-}
-
-export function validateForm(inputData, setValidationError) {
-  const formErrors = {
-    startTime: !inputData.startTime,
-    endTime: !inputData.endTime,
-  };
-
-  if (inputData.startTime && inputData.endTime) {
-    const startTime = new Date(inputData.startTime);
-    const endTime = new Date(inputData.endTime);
-    if (startTime > endTime) {
-      formErrors.startTime = true;
-      formErrors.endTime = true;
-      Toast.show({
-        type: 'error',
-        text2: MESSAGES.ERROR_MISCELLANEOUS_START_TIME,
-      });
-    }
-  }
-
-  setValidationError(formErrors);
-  return !formErrors.startTime || !formErrors.endTime;
 }
 
 const styles = StyleSheet.create({

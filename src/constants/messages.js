@@ -27,4 +27,5 @@ export const MESSAGES = {
   SUCCESS_MISCELLANEOUS_ADDED: 'additional task has been added.',
   ERROR_MISCELLANEOUS_START_TIME: 'start time cannot be greater than end time.',
   SUCCESS_MISCELLANEOUS_ENTRY_ADDED: 'entry has been added.',
+  SUCCESS_MISCELLANEOUS_ENTRY_UPDATED: 'entry has been updated.',
 };

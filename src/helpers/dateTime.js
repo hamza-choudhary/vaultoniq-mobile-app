@@ -12,7 +12,7 @@ export function stringToDate(dateString) {
 }
 
 export function formatFullDateTime(dateTime) {
-  const date = new Date(dateTime);
+  const date = convertUTCDateToLocalDate(dateTime);
 
   const options = {
     weekday: 'short',

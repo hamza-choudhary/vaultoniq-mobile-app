@@ -34,6 +34,8 @@ export const API_ENDPOINTS = {
   POST_ATTENDANCE: '/technicians/working-hours/',
   GET_MISCELLANEOUS: '/technicians/miscellaneous-work/',
   POST_MISCELLANEOUS: '/technicians/miscellaneous-work/',
-  PUT_MISCELLANEOUS_ENTRY: workId =>
+  PUT_ADD_MISCELLANEOUS_ENTRY: workId =>
     `/technicians/miscellaneous-work/${workId}/add-entry/`,
+  PUT_EDIT_MISCELLANEOUS_ENTRY: ({workId, sessionId}) =>
+    `/technicians/miscellaneous-work/${workId}/entry/${sessionId}/`,
 };

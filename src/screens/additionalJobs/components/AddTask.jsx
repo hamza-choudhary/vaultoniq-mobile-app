@@ -95,7 +95,7 @@ export function AddTask({showList = true, setShowList}) {
   );
 }
 
-export function validateForm(inputData, setValidationError) {
+function validateForm(inputData, setValidationError) {
   const formErrors = {
     startTime: !inputData.startTime,
     endTime: !inputData.endTime,
