@@ -13,6 +13,7 @@ export {ItemSeparator} from './itemSeparator/ItemSeparator';
 export {LoadingSpinner} from './loadingSpinner/LoadingSpinner';
 export {ErrorMessage} from './messages/ErrorMessage';
 export {NoDataFound} from './messages/NoDataFound';
+export {AppModal} from './modal/AppModal';
 export {RefreshController} from './refreshController/RefreshController';
 export {SearchWrapper} from './search/SearchWrapper';
 export {
