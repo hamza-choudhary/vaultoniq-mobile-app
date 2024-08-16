@@ -11,10 +11,9 @@ export function DateTimeInput({label, value, onChange, isError, ...props}) {
 
   function onConfirm(dateValue) {
     setOpen(false);
-    onChange(dateValue);
+    onChange(dateValue.toISOString());
   }
-
-  const date = value || new Date();
+  const date = value ? new Date(value) : new Date();
   const hasError = isError && !value;
 
   return (
@@ -23,7 +22,7 @@ export function DateTimeInput({label, value, onChange, isError, ...props}) {
       <TouchableOpacity
         style={[styles.input, hasError && styles.borderRed]}
         onPress={() => setOpen(true)}>
-        <Text style={styles.date}>{value && formatFullDateTime(date)}</Text>
+        <Text style={styles.date}>{value && formatFullDateTime(value)}</Text>
         <Icon name="clock" size={20} color={COLORS.WHITE} />
       </TouchableOpacity>
       <DatePicker

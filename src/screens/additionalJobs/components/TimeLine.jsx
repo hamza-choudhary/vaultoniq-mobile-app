@@ -16,8 +16,8 @@ export function TimeLine({item, isLastItem, workId}) {
 
   const [showModal, setShowModal] = useState(false);
   const [formData, setFormData] = useState({
-    startTime: startTime ? new Date(startTime) : '',
-    endTime: endTime ? new Date(endTime) : '',
+    startTime: startTime || '',
+    endTime: endTime || '',
   });
   const [formErrors, setFormErrors] = useState({
     startTime: false,
@@ -64,8 +64,8 @@ export function TimeLine({item, isLastItem, workId}) {
 
   useEffect(() => {
     setFormData({
-      startTime: startTime ? new Date(startTime) : '',
-      endTime: endTime ? new Date(endTime) : '',
+      startTime: startTime || '',
+      endTime: endTime || '',
     });
   }, [startTime, endTime]);
 
