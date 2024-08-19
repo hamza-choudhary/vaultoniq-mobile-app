@@ -20,8 +20,8 @@ export default function Login() {
     // password: '12345678!!',
     // username: 'junaidm5',
     // password: 'tech1234',
-    username: 'matheus123',
-    password: 'tech1234',
+    // username: 'matheus123',
+    // password: 'tech1234',
   });
 
   const {login} = useAuth();
