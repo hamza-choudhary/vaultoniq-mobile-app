@@ -38,4 +38,5 @@ export const API_ENDPOINTS = {
     `/technicians/miscellaneous-work/${workId}/add-entry/`,
   PUT_EDIT_MISCELLANEOUS_ENTRY: ({workId, sessionId}) =>
     `/technicians/miscellaneous-work/${workId}/entry/${sessionId}/`,
+  GET_TECHNICIANS: '/technicians/technician-search/',
 };

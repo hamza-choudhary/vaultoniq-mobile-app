@@ -15,6 +15,7 @@ export {ErrorMessage} from './messages/ErrorMessage';
 export {NoDataFound} from './messages/NoDataFound';
 export {AppModal} from './modal/AppModal';
 export {RefreshController} from './refreshController/RefreshController';
+export {SearchBar} from './search/components/SearchBar';
 export {SearchWrapper} from './search/SearchWrapper';
 export {
   ErrorToaster,
