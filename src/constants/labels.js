@@ -31,3 +31,8 @@ export const ATTENDANCE_TAB_LABELS = {
   ATTENDANCE: 'Attendance',
   TECHNICIAN_TIMER: 'Timer',
 };
+export const JOB_LIST_TABS_LABELS = {
+  JOB_LIST: 'Assigned',
+  ADDITIONAL_JOBS: 'Additional',
+  ASSISTED_JOBS: 'Assisted',
+};

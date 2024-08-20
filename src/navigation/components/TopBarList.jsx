@@ -10,14 +10,23 @@ import {
 } from 'react-native';
 import {widthPercentageToDP as wp} from 'react-native-responsive-screen';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
-export function TopBarList({state, descriptors, navigation, position}) {
+export function TopBarList({
+  state,
+  descriptors,
+  navigation,
+  position,
+  showBar = true,
+}) {
   const flatListRef = useRef(null);
   const insets = useSafeAreaInsets();
 
   position.addListener(() => {});
 
   const isJobList = state.routeNames.some(
-    route => route === ROUTES.OVERVIEW || route === ROUTES.ATTENDANCE,
+    route =>
+      route === ROUTES.OVERVIEW ||
+      route === ROUTES.ATTENDANCE ||
+      route === ROUTES.ASSISTED_JOBS,
   );
   const padding = {
     paddingTop: isJobList ? 'auto' : insets.top,
@@ -40,7 +49,8 @@ export function TopBarList({state, descriptors, navigation, position}) {
   };
 
   return (
-    <View style={[styles.mainContainer, padding]}>
+    <View
+      style={[styles.mainContainer, padding, !showBar && styles.displayNone]}>
       <FlatList
         ref={flatListRef}
         showsHorizontalScrollIndicator={false}
@@ -117,14 +127,8 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
   },
-  container: {
-    marginHorizontal: wp(4),
-    paddingTop: 10,
-    paddingBottom: 6,
-  },
-  contentContainer: {
-    justifyContent: 'center',
-  },
+  container: {marginHorizontal: wp(4), paddingTop: 10, paddingBottom: 6},
+  contentContainer: {justifyContent: 'center'},
   button: {
     marginHorizontal: wp(0.4),
     paddingBottom: 4,
@@ -135,18 +139,15 @@ const styles = StyleSheet.create({
     borderBlockEndColor: COLORS.TAB_DISABLE_COLOR,
     width: wp(24),
   },
-  active: {
-    borderBlockEndColor: COLORS.BLUE,
-  },
+  active: {borderBlockEndColor: COLORS.BLUE},
   text: {
     color: COLORS.WHITE,
     fontFamily: FONTS.BASE,
     fontSize: FONT_SIZE.BASE,
     fontWeight: '500',
   },
-  activeTxt: {
-    color: COLORS.WHITE,
-  },
+  activeTxt: {color: COLORS.WHITE},
+  displayNone: {display: 'none'},
 });
 
 TopBarList.propTypes = {
@@ -154,4 +155,5 @@ TopBarList.propTypes = {
   descriptors: PropTypes.object,
   navigation: PropTypes.object,
   position: PropTypes.object,
+  showBar: PropTypes.bool,
 };

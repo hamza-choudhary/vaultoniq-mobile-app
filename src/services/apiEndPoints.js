@@ -33,4 +33,10 @@ export const API_ENDPOINTS = {
     `/tasks/jobs/${jobId}/phases/${taskId}/`,
   GET_ATTENDANCE: '/technicians/working-hours/',
   POST_ATTENDANCE: '/technicians/working-hours/',
+  GET_MISCELLANEOUS: '/technicians/miscellaneous-work/',
+  POST_MISCELLANEOUS: '/technicians/miscellaneous-work/',
+  PUT_ADD_MISCELLANEOUS_ENTRY: workId =>
+    `/technicians/miscellaneous-work/${workId}/add-entry/`,
+  PUT_EDIT_MISCELLANEOUS_ENTRY: ({workId, sessionId}) =>
+    `/technicians/miscellaneous-work/${workId}/entry/${sessionId}/`,
 };

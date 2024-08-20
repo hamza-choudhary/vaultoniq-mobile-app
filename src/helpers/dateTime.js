@@ -12,7 +12,7 @@ export function stringToDate(dateString) {
 }
 
 export function formatFullDateTime(dateTime) {
-  const date = new Date(dateTime);
+  const date = convertUTCDateToLocalDate(dateTime);
 
   const options = {
     weekday: 'short',
@@ -52,12 +52,24 @@ export function formatLocalTime(dateTime) {
 
   return date.toLocaleString('en-US', options);
 }
+export function formatDuration(time) {
+  const [timeString] = time.split('.');
+  const timeArr = timeString.split(/[ :]/);
+  const [days = 0, hours = 0, minutes = 0, sec = 0] =
+    timeArr.length === 3 ? [0, ...timeArr] : timeArr;
 
-export function formatDurationFromTimeString(time) {
-  const [hours, minutes, seconds] = time.split(':');
-  const [intSeconds] = seconds.split('.');
+  const duration = [
+    {value: parseInt(days, 10 || 0), unit: 'd'},
+    {value: parseInt(hours, 10) || 0, unit: 'hr'},
+    {value: parseInt(minutes, 10) || 0, unit: 'min'},
+  ];
 
-  return `${Number(hours)}:${Number(minutes)}:${Number(intSeconds)}`;
+  return (
+    duration
+      .filter(({value, unit}) => value > 0)
+      .map(({value, unit}) => `${value} ${unit}`)
+      .join(' ') || `${parseInt(sec, 10 || 0)} sec`
+  );
 }
 
 function convertUTCDateToLocalDate(dateString) {

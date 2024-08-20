@@ -1,10 +1,6 @@
 import {NoDataFound} from '@common/components';
 import {COLORS, DEFAULT_BORDER_RADIUS, FONT_SIZE, FONTS} from '@constants';
-import {
-  formatDateOnly,
-  formatDurationFromTimeString,
-  formatLocalTime,
-} from '@helpers';
+import {formatDateOnly, formatDuration, formatLocalTime} from '@helpers';
 import PropTypes from 'prop-types';
 import {
   ActivityIndicator,
@@ -28,7 +24,7 @@ export function TimeDetail({data, selectedDate, isLoading}) {
         <Text style={styles.h1}>{formatDateOnly(selectedDate)}</Text>
         {totalTimeSpent && (
           <Text style={styles.h2}>
-            Total Time: {formatDurationFromTimeString(totalTimeSpent)}
+            Total Time: {formatDuration(totalTimeSpent)}
           </Text>
         )}
       </View>
@@ -74,9 +70,7 @@ function TimeDetailItem({item}) {
           </View>
         </View>
       </View>
-      <Text style={styles.h2}>
-        Time spent: {formatDurationFromTimeString(duration)}
-      </Text>
+      <Text style={styles.h2}>Time spent: {formatDuration(duration)}</Text>
     </View>
   );
 }

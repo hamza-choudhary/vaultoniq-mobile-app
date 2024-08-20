@@ -2,7 +2,7 @@ export {convertValueToLabel} from './convertValueToLabel';
 export {
   dateToString,
   formatDateOnly,
-  formatDurationFromTimeString,
+  formatDuration,
   formatFullDateTime,
   formatLocalTime,
   stringToDate,

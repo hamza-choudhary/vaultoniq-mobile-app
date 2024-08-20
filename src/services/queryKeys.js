@@ -14,4 +14,5 @@ export const QUERY_KEYS = {
   GET_PHASES: jobId => ['phases', jobId],
   GET_PHASE_DETAIL: ({jobId, taskId}) => ['phases', 'detail', jobId, taskId],
   GET_ATTENDANCE: ({start, end}) => ['technician', 'attendance', start, end],
+  GET_MISCELLANEOUS: ['miscellaneous', 'work'],
 };

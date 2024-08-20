@@ -31,6 +31,7 @@ export default function JobList() {
         <Text style={styles.h1}>Vehicle</Text>
         <FlatList
           showsVerticalScrollIndicator={false}
+          style
           data={jobList}
           keyExtractor={item => item.job_id}
           renderItem={({item}) => <JobListItem item={item} />}
@@ -49,11 +50,7 @@ export default function JobList() {
 }
 
 const styles = StyleSheet.create({
-  h1: {
-    color: COLORS.WHITE,
-    fontFamily: FONTS.BOLD,
-    fontSize: FONT_SIZE.LARGE,
-  },
+  h1: {color: COLORS.WHITE, fontFamily: FONTS.BOLD, fontSize: FONT_SIZE.LARGE},
   container: {
     paddingHorizontal: 10,
     backgroundColor: COLORS.BG_BASE,
@@ -61,14 +58,7 @@ const styles = StyleSheet.create({
     flex: 1,
     paddingVertical: 10,
   },
-  jobs: {
-    marginBottom: 30,
-  },
-  button: {
-    paddingHorizontal: 70,
-    marginTop: 5,
-  },
-  spinnerContainer: {
-    marginTop: 10,
-  },
+  jobs: {marginBottom: 30, flex: 1},
+  button: {paddingHorizontal: 70, marginTop: 5},
+  spinnerContainer: {marginTop: 10},
 });

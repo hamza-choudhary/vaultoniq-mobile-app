@@ -3,6 +3,7 @@ export {AppTitle} from './appTitle/AppTitle';
 export {AppButton} from './buttons/appBtn/AppButton';
 export {BackButton} from './buttons/back/BackButton';
 export {Button} from './buttons/button/Button';
+export {FloatingAddButton} from './buttons/floatingAddButton/FloatingAddButton';
 export {NavigationButtons} from './buttons/navigation/NavigationButtons';
 export {PrimaryButton} from './buttons/primary/PrimaryButton';
 export {Dropdown} from './dropdown/Dropdown';
@@ -12,6 +13,7 @@ export {ItemSeparator} from './itemSeparator/ItemSeparator';
 export {LoadingSpinner} from './loadingSpinner/LoadingSpinner';
 export {ErrorMessage} from './messages/ErrorMessage';
 export {NoDataFound} from './messages/NoDataFound';
+export {AppModal} from './modal/AppModal';
 export {RefreshController} from './refreshController/RefreshController';
 export {SearchWrapper} from './search/SearchWrapper';
 export {

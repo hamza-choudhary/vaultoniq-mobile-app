@@ -5,7 +5,7 @@ import IonIcon from 'react-native-vector-icons/Ionicons';
 import {AttendanceStack} from './attendance/AttendanceStack';
 import {DrawerContainer} from './components/DrawerContainer';
 import {drawerHamburger} from './components/drawerHamburger';
-import {JobStack} from './job/JobStack';
+import {JobListTopTabs} from './jobList/JobListTopTabs';
 
 const Drawer = createDrawerNavigator();
 
@@ -19,15 +19,15 @@ export function DrawerNavigator() {
         headerLeft: drawerHamburger(navigation.toggleDrawer),
         headerTitle: DRAWER_LABELS.JOB_LIST,
       })}
-      initialRouteName={ROUTES.JOB_STACK}
+      initialRouteName={ROUTES.JOB_LIST_STACK}
       drawerContent={DrawerContainer}>
       <Drawer.Screen
         options={{
           headerShadowVisible: false,
           drawerItemStyle: {display: 'none'},
         }}
-        name={ROUTES.JOB_STACK}
-        component={JobStack}
+        name={ROUTES.JOB_LIST_TOP_TABS}
+        component={JobListTopTabs}
       />
       <Drawer.Screen
         options={{

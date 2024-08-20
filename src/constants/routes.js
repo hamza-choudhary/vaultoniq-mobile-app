@@ -41,4 +41,8 @@ export const ROUTES = {
   ATTENDANCE_TOP_TABS: 'AttendanceTopTabs',
   TECHNICIAN_TIMER: 'TechnicianTimerScreen',
   ATTENDANCE: 'AttendanceScreen',
+
+  JOB_LIST_TOP_TABS: 'JobListTopTabs',
+  ADDITIONAL_JOBS: 'AdditionalJobsScreen',
+  ASSISTED_JOBS: 'AssistedJobsScreen',
 };

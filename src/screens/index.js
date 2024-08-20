@@ -1,3 +1,5 @@
+export {default as AdditionalJobs} from './additionalJobs/AdditionalJobs';
+export {default as AssistedJobs} from './assistedJobs/AssistedJobs';
 export {default as Attendance} from './attendance/Attendance';
 export {default as BatchJobs} from './batchJobs/BatchJobs';
 export {default as Efficiency} from './efficiency/Efficiency';

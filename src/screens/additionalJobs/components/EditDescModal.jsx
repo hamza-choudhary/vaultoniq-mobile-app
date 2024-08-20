@@ -1,43 +1,79 @@
+import {AppModal, Button} from '@common/components';
+import {COLORS, DEFAULT_BORDER_RADIUS, FONTS} from '@constants';
 import PropTypes from 'prop-types';
+import {useState} from 'react';
+import {StyleSheet, Text, TouchableOpacity, View} from 'react-native';
+import {InputField} from './InputField';
+import { usePatchMutation } from '@services';
 
-import {Modal, StyleSheet} from 'react-native';
-import {
-  heightPercentageToDP as hp,
-  widthPercentageToDP as wp,
-} from 'react-native-responsive-screen';
+export function EditDescModal({
+  showDescModal,
+  setShowDescModal,
+  description = '',
+}) {
+  const [formInput, setFormInput] = useState(description);
+  const [formError, setFormError] = useState(false);
+  usePatchMutation()
 
-export function EditDescModal() {
-  <Modal>
-    <View styles={styles.container}></View>
-  </Modal>;
+  function closeModal() {
+    setShowDescModal(false);
+  }
+
+  function handleSubmit() {
+    if (description === formInput || isPending) {
+      return;
+    }
+    if (formInput.trim() === '') {
+      setFormError(true);
+      return;
+    }
+  }
+
+  return (
+    <AppModal showModal={showDescModal} closeModal={closeModal}>
+      <InputField
+        label="Description"
+        value={formInput}
+        onChangeText={value => setFormInput(value)}
+        isError={formError}
+      />
+      <View style={styles.btnContainer}>
+        <TouchableOpacity
+          onPress={closeModal}
+          style={[styles.buttonContent, styles.cancelBtn]}>
+          <Text style={styles.buttonText}>Cancel</Text>
+        </TouchableOpacity>
+        <Button
+          gradientColor={COLORS.BLUE_GRADIENT}
+          contentContainerStyle={styles.buttonContent}>
+          <Text style={styles.buttonText}>Update</Text>
+        </Button>
+      </View>
+    </AppModal>
+  );
 }
 
 const styles = StyleSheet.create({
-  container: {height: hp(70), width: wp(70), flex: 1},
-  // label: {
-  //   fontFamily: FONTS.BASE,
-  //   fontWeight: '500',
-  //   color: COLORS.LIGHT_GREY,
-  //   fontSize: FONT_SIZE.MEDIUM,
-  // },
-  // input: {
-  //   borderRadius: DEFAULT_BORDER_RADIUS,
-  //   borderColor: COLORS.GREY,
-  //   borderWidth: 1,
-  //   padding: 10,
-  //   fontFamily: FONTS.BASE,
-  //   fontWeight: '500',
-  //   color: COLORS.WHITE,
-  //   fontSize: FONT_SIZE.MEDIUM,
-  //   flex: 1,
-  // },
-  // error: {fontFamily: FONTS.BASE, color: COLORS.RED, fontWeight: '500'},
-  // borderRed: {borderColor: COLORS.RED},
-  // colorRed: {color: COLORS.RED},
+  btnContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+    justifyContent: 'flex-end',
+    marginTop: 15,
+  },
+  buttonContent: {paddingVertical: 10, paddingHorizontal: 10, width: 120},
+  buttonText: {fontFamily: FONTS.BASE, fontWeight: '400', color: COLORS.WHITE},
+  cancelBtn: {
+    justifyContent: 'center',
+    alignItems: 'center',
+    borderWidth: 1,
+    borderRadius: DEFAULT_BORDER_RADIUS,
+    borderColor: COLORS.GREY,
+  },
 });
 
 EditDescModal.propTypes = {
-  label: PropTypes.string,
-  value: PropTypes.string,
-  isError: PropTypes.bool,
+  showDescModal: PropTypes.bool,
+  setShowDescModal: PropTypes.func,
+  description: PropTypes.string,
 };
