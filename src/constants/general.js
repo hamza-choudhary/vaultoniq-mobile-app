@@ -55,5 +55,11 @@ export const TOASTER = {
   INFO: 'Info',
 };
 
+export const ASSIST_STATUS = {
+  ACCEPTED: 'accepted',
+  REJECTED: 'rejected',
+  PENDING: 'pending',
+};
+
 export const MICROSECOND = 1e6;
 export const LOCATION_SOURCE = 1;

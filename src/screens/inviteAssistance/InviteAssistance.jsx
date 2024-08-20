@@ -3,6 +3,7 @@ import {API_ENDPOINTS, QUERY_KEYS, useGetQuery} from '@services';
 import debounce from 'lodash.debounce';
 import {useState} from 'react';
 import {SafeAreaView, StyleSheet} from 'react-native';
+import {AssistersList} from './components/AssistersList';
 import {SearchList} from './components/SearchList';
 
 const debouncedSearch = debounce((value, refetch) => {
@@ -42,12 +43,18 @@ export default function InviteAssistance() {
         isLoading={isLoading || isRefetching}
         isError={isError}
       />
+      {searchQuery.length === 0 && <AssistersList />}
     </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {flex: 1, backgroundColor: COLORS.BG_BASE, paddingHorizontal: 10},
+  container: {
+    flex: 1,
+    backgroundColor: COLORS.BG_BASE,
+    paddingHorizontal: 10,
+    gap: 10,
+  },
   h1: {
     color: COLORS.WHITE,
     fontFamily: FONTS.BOLD,

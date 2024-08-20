@@ -23,7 +23,7 @@ export function SearchList({
   }
 
   return (
-    <View style={styles.container}>
+    <View style={[styles.container, value.length > 0 && styles.flex1]}>
       <SearchBar
         value={value}
         onChangeText={handleChange}
@@ -62,7 +62,7 @@ function NoDataFound() {
 }
 
 const styles = StyleSheet.create({
-  container: {gap: 10, marginTop: 10, flex: 1},
+  container: {gap: 10, marginTop: 10},
   searchBar: {padding: 0},
   text: {
     color: COLORS.WHITE,
@@ -87,6 +87,7 @@ const styles = StyleSheet.create({
     color: COLORS.WHITE,
     fontWeight: '600',
   },
+  flex1: {flex: 1},
 });
 
 SearchList.propTypes = {

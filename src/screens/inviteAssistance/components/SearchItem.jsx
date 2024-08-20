@@ -1,11 +1,48 @@
 import {Button} from '@common/components';
-import {COLORS, FONT_SIZE, FONTS} from '@constants';
+import {useJobData} from '@common/hooks';
+import {ASSIST_STATUS, COLORS, FONT_SIZE, FONTS, MESSAGES} from '@constants';
+import {API_ENDPOINTS, usePostMutation} from '@services';
+import {genericErrorHandler} from '@utils';
 import PropTypes from 'prop-types';
 import {StyleSheet, Text, View} from 'react-native';
+import Toast from 'react-native-toast-message';
 import Icon from 'react-native-vector-icons/Ionicons';
 
-export function SearchItem({item}) {
-  const {first_name: firstName, last_name: lastName, email, id} = item;
+export function SearchItem({item, disabled = false}) {
+  const {
+    first_name: firstName,
+    last_name: lastName,
+    email,
+    id,
+    status = '',
+  } = item;
+  const {isPending, mutate} = usePostMutation(
+    API_ENDPOINTS.POST_ASSIST_INVITE,
+    handleSuccess,
+    genericErrorHandler,
+  );
+  const {data: job} = useJobData();
+  const taskId = job?.task_id;
+
+  function pressHandler() {
+    if (isPending || !taskId) {
+      return;
+    }
+    const payload = {assistant: id, task: taskId};
+    mutate({payload});
+  }
+
+  function handleSuccess() {
+    Toast.show({type: 'success', text2: MESSAGES.SUCCESS_ASSIST_INVITE});
+  }
+
+  let backgroundColor = COLORS.BLUE_GRADIENT;
+  if (status === ASSIST_STATUS.ACCEPTED) {
+    backgroundColor = COLORS.BAR_GREEN_GRADIENT;
+  } else if (status === ASSIST_STATUS.REJECTED) {
+    backgroundColor = COLORS.BAR_RED_GRADIENT;
+  }
+
   return (
     <View style={styles.item}>
       <View style={[styles.avatarContainer, styles.flex1]}>
@@ -25,11 +62,16 @@ export function SearchItem({item}) {
         </View>
       </View>
       <Button
-        gradientColor={COLORS.BLUE_GRADIENT}
+        onPress={disabled ? () => {} : pressHandler}
+        gradientColor={backgroundColor}
         contentContainerStyle={styles.buttonContent}
-        gradientStyle={styles.gradientStyle}>
-        <Icon name="person-add-outline" color={COLORS.WHITE} size={20} />
-        <Text style={styles.buttonText}>Invite</Text>
+        gradientStyle={styles.gradientStyle}
+        isLoading={isPending}
+        disabled={disabled}>
+        {!disabled && (
+          <Icon name="person-add-outline" color={COLORS.WHITE} size={20} />
+        )}
+        <Text style={styles.buttonText}>{disabled ? status : 'Invite'}</Text>
       </Button>
     </View>
   );
@@ -59,11 +101,12 @@ const styles = StyleSheet.create({
     fontWeight: '400',
     color: COLORS.WHITE,
   },
-  buttonContent: {paddingVertical: 6, paddingHorizontal: 10, width: 90},
+  buttonContent: {paddingVertical: 6, paddingHorizontal: 10},
   gradientStyle: {borderRadius: 5},
   flex1: {flex: 1},
 });
 
 SearchItem.propTypes = {
   item: PropTypes.object,
+  disabled: PropTypes.bool,
 };

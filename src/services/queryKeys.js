@@ -16,4 +16,11 @@ export const QUERY_KEYS = {
   GET_ATTENDANCE: ({start, end}) => ['technician', 'attendance', start, end],
   GET_MISCELLANEOUS: ['miscellaneous', 'work'],
   GET_TECHNICIANS: query => ['technicians', 'search', query],
+  GET_ASSIST_INVITES: ({taskId, status}) => [
+    'technicians',
+    'task',
+    'assist',
+    taskId,
+    status,
+  ],
 };

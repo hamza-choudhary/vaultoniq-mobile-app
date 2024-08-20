@@ -1,0 +1,102 @@
+import {useJobData} from '@common/hooks';
+import {COLORS, FONT_SIZE, FONTS, MESSAGES} from '@constants';
+import {API_ENDPOINTS, QUERY_KEYS, useGetQuery} from '@services';
+import {ErrorMessage, RefreshController} from 'common/components';
+import {
+  ActivityIndicator,
+  FlatList,
+  StyleSheet,
+  Text,
+  View,
+} from 'react-native';
+import Icon from 'react-native-vector-icons/Ionicons';
+import {SearchItem} from './SearchItem';
+
+export function AssistersList() {
+  const {data: job} = useJobData();
+  const taskId = job?.task_id;
+
+  const {
+    isLoading,
+    isRefetching,
+    isError,
+    refetch,
+    data: rawData,
+  } = useGetQuery(
+    QUERY_KEYS.GET_ASSIST_INVITES({taskId}),
+    API_ENDPOINTS.GET_ASSIST_INVITES,
+    {task_id: taskId},
+    {enabled: !!taskId},
+  );
+
+  function onRefresh() {
+    refetch();
+  }
+
+  const loading = isLoading || isRefetching;
+  const data = rawData?.data;
+
+  if (isError) {
+    return <ErrorMessage message={MESSAGES.ERRORS.API} />;
+  }
+
+  return (
+    <View style={styles.container}>
+      <Text style={styles.h1}>Assisters List</Text>
+      <FlatList
+        data={data}
+        renderItem={({item}) => <SearchItem item={item} disabled={true} />}
+        keyExtractor={item => item.id}
+        showsVerticalScrollIndicator={false}
+        ListEmptyComponent={!loading && <NoDataFound />}
+        ListHeaderComponent={
+          isLoading && <ActivityIndicator size="small" color={COLORS.WHITE} />
+        }
+        contentContainerStyle={styles.flex1}
+        refreshControl={
+          <RefreshController refreshing={isRefetching} onRefresh={onRefresh} />
+        }
+      />
+    </View>
+  );
+}
+
+function NoDataFound() {
+  return (
+    <View style={styles.noDataContainer}>
+      <Icon name="person-add-outline" color={COLORS.LIGHT_GREY} size={70} />
+      <Text style={styles.h3}>Need help?</Text>
+      <Text style={styles.text}>
+        search & invite technicians for assistance.
+      </Text>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {flex: 1},
+  noDataContainer: {
+    backgroundColor: 'red',
+    justifyContent: 'center',
+    alignItems: 'center',
+    flex: 1,
+    gap: 5,
+  },
+  h1: {
+    color: COLORS.WHITE,
+    fontFamily: FONTS.BOLD,
+    fontSize: FONT_SIZE.LARGE,
+  },
+  h3: {
+    color: COLORS.LIGHT_GREY,
+    fontFamily: FONTS.BASE,
+    fontSize: FONT_SIZE.MEDIUM,
+    fontWeight: '700',
+  },
+  text: {
+    color: COLORS.LIGHT_GREY,
+    fontSize: FONT_SIZE.BASE_MD,
+    fontFamily: FONTS.BASE,
+  },
+  flex1: {flex: 1},
+});
