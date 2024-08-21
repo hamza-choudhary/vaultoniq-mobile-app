@@ -93,6 +93,10 @@ export default function TimeEstimationChart({data}) {
         yAxisThickness={0}
         yAxisOffset={0}
         disableScroll
+        disablePress={true}
+        isAnimated={false}
+        pointerConfig={null}
+        focusBarOnPress={false}
       />
     </View>
   );

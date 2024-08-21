@@ -24,6 +24,8 @@
 	<string>????</string>
 	<key>CFBundleVersion</key>
 	<string>$(CURRENT_PROJECT_VERSION)</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>14.0</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 	<key>LSRequiresIPhoneOS</key>
@@ -36,11 +38,11 @@
 		<true/>
 	</dict>
 	<key>NSCameraUsageDescription</key>
-	<string>Allow access to camera to take photos</string>
+	<string>We need access to your camera so that technicians can take photos of cars for documentation and repair purposes. These photos will be uploaded to our system for record-keeping and to track repair progress.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string></string>
+	<string>This app requires access to your location to enhance your user experience.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>Allow access to photo library to select photos</string>
+	<string>We require access to your photo library so technicians can select existing photos of cars for upload to our system. This allows technicians to use previously taken photos for documentation and repair tracking purposes.</string>
 	<key>UIAppFonts</key>
 	<array>
 		<string>Poppins-Bold.ttf</string>

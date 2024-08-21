@@ -15,7 +15,6 @@ export {default as Parts} from './parts/Parts';
 export {default as Phases} from './phases/Phases';
 export {default as Photos} from './photos/Photos';
 export {default as Profile} from './profile/Profile';
-export {default as QR} from './qr/QR';
 export {default as QualityControl} from './qualityControl/QualityControl';
 export {default as Review} from './review/Review';
 export {default as Splash} from './splash/Splash';

@@ -71,6 +71,10 @@ export default function AnalysisBarChart({data}) {
       yAxisLabelWidth={0}
       initialSpacing={0} //left margin of bars
       disableScroll={true}
+      disablePress={true}
+      isAnimated={false}
+      pointerConfig={null}
+      focusBarOnPress={false}
     />
   );
 }
