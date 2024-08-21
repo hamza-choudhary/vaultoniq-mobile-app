@@ -5,7 +5,12 @@ import {StyleSheet, Text, View} from 'react-native';
 import ArrowIcon from 'react-native-vector-icons/MaterialIcons';
 
 export function DropdownListItem({part, isLastItem}) {
-  const {part_name: name, id, workflow_state: state} = part;
+  const {
+    part_name: name,
+    id,
+    workflow_state: state,
+    part_color: partColor,
+  } = part;
 
   let borderLeftColor = findPartStatusColor(state);
   //FIXME: need part color in response of jobs
@@ -24,7 +29,7 @@ export function DropdownListItem({part, isLastItem}) {
           color={COLORS.GREY}
         />
         <Text style={[styles.partName]}>
-          {name} {'(BLACK 842 Hardcoded)'}
+          {name} {`(${partColor})`}
         </Text>
       </View>
     </View>

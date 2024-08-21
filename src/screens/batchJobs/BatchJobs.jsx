@@ -1,14 +1,19 @@
 import {
+  ErrorContainer,
   NoDataFound,
   PrimaryButton,
   RefreshController,
 } from '@common/components';
-import {useBatchJobs} from '@common/hooks';
 import {COLORS, FONT_SIZE, FONTS} from '@constants';
-import {findBatchJobTask} from '@helpers';
+import {API_ENDPOINTS, QUERY_KEYS, useGetQuery} from '@services';
 import PropTypes from 'prop-types';
 import {useState} from 'react';
-import {FlatList, SafeAreaView, StyleSheet} from 'react-native';
+import {
+  ActivityIndicator,
+  FlatList,
+  SafeAreaView,
+  StyleSheet,
+} from 'react-native';
 import {BatchingItem} from './components/BatchingItem';
 import {TimerButtons} from './components/TimerButtons';
 
@@ -18,12 +23,16 @@ export default function BatchJobs({route}) {
   const {screenName} = route.params;
 
   const {
-    jobs: jobData,
-    activeSessionUpdateHandler,
-    refetch,
+    isError,
     isRefetching,
-  } = useBatchJobs();
-  const jobs = jobData[screenName] || [];
+    isLoading,
+    data: batchRawData,
+    refetch,
+  } = useGetQuery(
+    QUERY_KEYS.GET_BATCH_JOBS({screenName}),
+    API_ENDPOINTS.GET_BATCH_JOBS,
+    {step: screenName},
+  );
 
   function selectTaskHandler(taskId) {
     setTaskIds(prev => {
@@ -37,26 +46,29 @@ export default function BatchJobs({route}) {
   function resetTaskIds(status) {
     setTaskIds([]);
     setIsBatch(false);
-    activeSessionUpdateHandler(screenName, taskIds, status);
+    refetch();
   }
 
   function onRefresh() {
     refetch();
   }
+  const data = batchRawData?.data || [];
+
+  if (isError) {
+    return <ErrorContainer />;
+  }
 
   return (
     <SafeAreaView style={styles.container}>
       <FlatList
-        data={jobs}
-        keyExtractor={item => item.id}
+        data={data}
+        keyExtractor={item => `batch-job-item-${item.task_id}`}
         renderItem={({item}) => (
           <BatchingItem
             item={item}
             selectedJobs={taskIds}
             selectTaskHandler={selectTaskHandler}
-            isSelected={taskIds.includes(
-              findBatchJobTask(item.tasks, screenName)?.task_id,
-            )}
+            isSelected={taskIds.includes(item.task_id)}
             screenName={screenName}
           />
         )}
@@ -66,6 +78,9 @@ export default function BatchJobs({route}) {
           <RefreshController refreshing={isRefetching} onRefresh={onRefresh} />
         }
         ListEmptyComponent={<NoDataFound />}
+        // ListHeaderComponent={
+        //   isLoading && <ActivityIndicator size="large" color={COLORS.WHITE} />
+        // }
       />
       {!isBatch && (
         <PrimaryButton
@@ -74,22 +89,19 @@ export default function BatchJobs({route}) {
         />
       )}
       {isBatch && (
-        <TimerButtons taskIds={taskIds} resetTaskIds={resetTaskIds} />
+        <TimerButtons
+          taskIds={taskIds}
+          resetTaskIds={resetTaskIds}
+          screenName={screenName}
+        />
       )}
     </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
-  h1: {
-    color: COLORS.WHITE,
-    fontFamily: FONTS.BOLD,
-    fontSize: FONT_SIZE.LARGE,
-  },
-  list: {
-    marginBottom: 8,
-    flex: 1,
-  },
+  h1: {color: COLORS.WHITE, fontFamily: FONTS.BOLD, fontSize: FONT_SIZE.LARGE},
+  list: {marginBottom: 8, flex: 1},
   container: {
     paddingHorizontal: 10,
     backgroundColor: COLORS.BG_BASE,
