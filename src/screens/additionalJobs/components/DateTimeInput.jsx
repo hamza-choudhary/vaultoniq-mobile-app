@@ -1,5 +1,5 @@
 import {COLORS, DEFAULT_BORDER_RADIUS, FONT_SIZE, FONTS} from '@constants';
-import {formatFullDateTime} from '@helpers';
+import {convertUTCDateToLocalDate, formatFullDateTime} from '@helpers';
 import PropTypes from 'prop-types';
 import {useState} from 'react';
 import {StyleSheet, Text, TouchableOpacity, View} from 'react-native';
@@ -13,7 +13,7 @@ export function DateTimeInput({label, value, onChange, isError, ...props}) {
     setOpen(false);
     onChange(dateValue.toISOString());
   }
-  const date = value ? new Date(value) : new Date();
+  const date = value ? convertUTCDateToLocalDate(value) : new Date();
   const hasError = isError && !value;
 
   return (

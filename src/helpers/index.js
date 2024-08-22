@@ -1,5 +1,6 @@
 export {convertValueToLabel} from './convertValueToLabel';
 export {
+  convertUTCDateToLocalDate,
   dateToString,
   formatDateOnly,
   formatDuration,

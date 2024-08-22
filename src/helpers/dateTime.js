@@ -72,6 +72,6 @@ export function formatDuration(time) {
   );
 }
 
-function convertUTCDateToLocalDate(dateString) {
+export function convertUTCDateToLocalDate(dateString) {
   return new Date(dateString.endsWith('Z') ? dateString : dateString + 'Z');
 }

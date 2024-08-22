@@ -45,7 +45,7 @@ export function WorkSessionModal({
           onPress={handleSubmit}
           gradientColor={COLORS.BLUE_GRADIENT}
           contentContainerStyle={styles.buttonContent}>
-          <Text style={styles.buttonText}>Update</Text>
+          <Text style={styles.buttonText}>Submit</Text>
         </Button>
       </View>
     </AppModal>
