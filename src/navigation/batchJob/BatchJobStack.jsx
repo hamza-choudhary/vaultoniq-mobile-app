@@ -6,7 +6,6 @@ const Stack = createNativeStackNavigator();
 
 export function BatchJobStack() {
   return (
-    //FIXME: try using topTabs directly without any stack navigator
     <Stack.Navigator
       initialRouteName={ROUTES.BATCH_JOB_TOP_TABS}
       screenOptions={{headerShown: false}}>
