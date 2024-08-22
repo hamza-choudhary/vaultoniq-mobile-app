@@ -7,7 +7,6 @@ export {
   formatLocalTime,
   stringToDate,
 } from './dateTime';
-export {findBatchJobTask} from './findBatchJobTask';
 export {findPartStatusColor} from './findPartStatusColor';
 export {getStatusIconAndColor} from './getStatusIconAndColor';
 export {saveImage} from './mediaSavers';
