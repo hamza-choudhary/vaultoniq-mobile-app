@@ -11,8 +11,6 @@ export function BatchJobTopTabs() {
     isError,
     isLoading,
     data: tabsRawData,
-    refetch,
-    isRefetching,
   } = useGetQuery(
     QUERY_KEYS.GET_BATCH_TOP_TABS,
     API_ENDPOINTS.GET_BATCH_TOP_TABS,

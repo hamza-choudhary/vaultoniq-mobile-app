@@ -6,6 +6,7 @@ import {
 } from '@common/components';
 import {COLORS, FONT_SIZE, FONTS} from '@constants';
 import {API_ENDPOINTS, QUERY_KEYS, useGetQuery} from '@services';
+import {useQueryClient} from '@tanstack/react-query';
 import PropTypes from 'prop-types';
 import {useState} from 'react';
 import {
@@ -21,13 +22,14 @@ export default function BatchJobs({route}) {
   const [taskIds, setTaskIds] = useState([]);
   const [isBatch, setIsBatch] = useState(false);
   const {screenName} = route.params;
+  const queryClient = useQueryClient();
 
   const {
+    isLoading,
     isError,
     isRefetching,
-    isLoading,
-    data: batchRawData,
     refetch,
+    data: batchRawData,
   } = useGetQuery(
     QUERY_KEYS.GET_BATCH_JOBS({screenName}),
     API_ENDPOINTS.GET_BATCH_JOBS,
@@ -43,13 +45,17 @@ export default function BatchJobs({route}) {
     });
   }
 
-  function resetTaskIds(status) {
+  function resetTaskIds() {
     setTaskIds([]);
     setIsBatch(false);
     refetch();
   }
 
   function onRefresh() {
+    queryClient.invalidateQueries({
+      queryKey: QUERY_KEYS.GET_BATCH_TOP_TABS,
+      exact: true,
+    });
     refetch();
   }
   const data = batchRawData?.data || [];
@@ -77,10 +83,10 @@ export default function BatchJobs({route}) {
         refreshControl={
           <RefreshController refreshing={isRefetching} onRefresh={onRefresh} />
         }
-        ListEmptyComponent={<NoDataFound />}
-        // ListHeaderComponent={
-        //   isLoading && <ActivityIndicator size="large" color={COLORS.WHITE} />
-        // }
+        ListEmptyComponent={!isLoading && <NoDataFound />}
+        ListHeaderComponent={
+          isLoading && <ActivityIndicator size="large" color={COLORS.WHITE} />
+        }
       />
       {!isBatch && (
         <PrimaryButton

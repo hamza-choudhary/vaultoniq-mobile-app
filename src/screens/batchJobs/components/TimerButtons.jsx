@@ -42,14 +42,16 @@ export function TimerButtons({taskIds = [], resetTaskIds}) {
   }
 
   function onSuccess(_data, variables) {
-    resetTaskIds(variables.payload.action === TIME_ACTION.START);
-    Toast.show({
-      type: 'success',
-      text2:
-        variables.payload.action === TIME_ACTION.START
-          ? MESSAGES.TIMER_STARTED
-          : MESSAGES.TIMER_STOPPED,
-    });
+    resetTaskIds();
+    setTimeout(() => {
+      Toast.show({
+        type: 'success',
+        text2:
+          variables.payload.action === TIME_ACTION.START
+            ? MESSAGES.TIMER_STARTED
+            : MESSAGES.TIMER_STOPPED,
+      });
+    }, 0);
   }
 
   function onError() {
