@@ -1,5 +1,5 @@
 import {COLORS, DEFAULT_BORDER_RADIUS, FONT_SIZE, FONTS} from '@constants';
-import {findBatchJobTask, getStatusIconAndColor} from '@helpers';
+import {getStatusIconAndColor} from '@helpers';
 import PropTypes from 'prop-types';
 import {useState} from 'react';
 import {StyleSheet, Text, TouchableOpacity, View} from 'react-native';
@@ -12,16 +12,21 @@ export function BatchingItem({
   screenName,
 }) {
   const [isShowDropdown, setIsShowDropdown] = useState(false);
-  const {ro_number, car, parts} = item;
+  const {
+    ro_number,
+    car,
+    parts,
+    task_id: taskId,
+    has_active_session: hasActiveSession,
+    severity,
+  } = item;
 
   let title = `RO ${ro_number} ${car?.year} ${car?.brand?.name} ${car?.model}`;
 
-  const task = findBatchJobTask(item.tasks, screenName);
-  const borderLeftColor = getStatusIconAndColor(task.severity).iconBackground;
-  const hasActiveSession = task?.has_active_session;
+  const borderLeftColor = getStatusIconAndColor(severity).iconBackground;
 
   function longPressHandler() {
-    selectTaskHandler(task.task_id);
+    selectTaskHandler(taskId);
   }
 
   return (
@@ -46,7 +51,7 @@ export function BatchingItem({
               styles.text,
               (hasActiveSession || isSelected) && styles.textWite,
             ]}>
-            color {'(Hardcoded}'}
+            color
           </Text>
         </View>
       </TouchableOpacity>
