@@ -10,9 +10,9 @@ import Icon from 'react-native-vector-icons/Ionicons';
 
 export function SearchItem({item, disabled = false}) {
   const {
+    email,
     first_name: firstName,
     last_name: lastName,
-    email,
     id,
     status = '',
   } = item;

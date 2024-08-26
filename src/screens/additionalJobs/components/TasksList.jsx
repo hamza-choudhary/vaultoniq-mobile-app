@@ -10,13 +10,16 @@ import PropTypes from 'prop-types';
 import {ActivityIndicator, FlatList, StyleSheet, View} from 'react-native';
 import {TaskItem} from './TaskItem';
 
+const PARAMS = {work_type: 'self'};
+
 export function TasksList({showList = true, setShowList}) {
   const {isLoading, isError, data, isRefetching, refetch} = useGetQuery(
-    QUERY_KEYS.GET_MISCELLANEOUS,
+    QUERY_KEYS.GET_MISCELLANEOUS(PARAMS),
     API_ENDPOINTS.GET_MISCELLANEOUS,
+    PARAMS,
   );
 
-  const workList = data?.data?.results || [];
+  const workList = data?.data || [];
 
   if (isError) {
     return <ErrorContainer />;

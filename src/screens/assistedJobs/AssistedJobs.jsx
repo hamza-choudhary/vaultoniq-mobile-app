@@ -26,7 +26,7 @@ export default function AssistedJobs() {
 
   return (
     <SafeAreaView style={styles.container}>
-      <Text>hello from addional</Text>
+      <Text>hello from assistance</Text>
       {/* <View style={styles.jobs}>
         <Text style={styles.h1}>Vehicle</Text>
         <FlatList

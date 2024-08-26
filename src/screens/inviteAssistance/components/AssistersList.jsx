@@ -13,7 +13,7 @@ import Icon from 'react-native-vector-icons/Ionicons';
 import {SearchItem} from './SearchItem';
 
 export function AssistersList() {
-  const {data: job} = useJobData();
+  const {data: job, isLoading: jobIsLoading} = useJobData();
   const taskId = job?.task_id;
 
   const {
@@ -33,7 +33,7 @@ export function AssistersList() {
     refetch();
   }
 
-  const loading = isLoading || isRefetching;
+  const loading = isLoading || isRefetching || jobIsLoading;
   const data = rawData?.data;
 
   if (isError) {
@@ -50,7 +50,9 @@ export function AssistersList() {
         showsVerticalScrollIndicator={false}
         ListEmptyComponent={!loading && <NoDataFound />}
         ListHeaderComponent={
-          isLoading && <ActivityIndicator size="small" color={COLORS.WHITE} />
+          (isLoading || jobIsLoading) && (
+            <ActivityIndicator size="large" color={COLORS.WHITE} />
+          )
         }
         contentContainerStyle={styles.flex1}
         refreshControl={
@@ -76,7 +78,6 @@ function NoDataFound() {
 const styles = StyleSheet.create({
   container: {flex: 1},
   noDataContainer: {
-    backgroundColor: 'red',
     justifyContent: 'center',
     alignItems: 'center',
     flex: 1,

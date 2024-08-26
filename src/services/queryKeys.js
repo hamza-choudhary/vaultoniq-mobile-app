@@ -14,7 +14,11 @@ export const QUERY_KEYS = {
   GET_PHASES: jobId => ['phases', jobId],
   GET_PHASE_DETAIL: ({jobId, taskId}) => ['phases', 'detail', jobId, taskId],
   GET_ATTENDANCE: ({start, end}) => ['technician', 'attendance', start, end],
-  GET_MISCELLANEOUS: ['miscellaneous', 'work'],
+  GET_MISCELLANEOUS: (params = {}) => [
+    'miscellaneous',
+    'work',
+    ...Object.values(params),
+  ],
   GET_TECHNICIANS: query => ['technicians', 'search', query],
   GET_ASSIST_INVITES: ({taskId, status}) => [
     'technicians',
