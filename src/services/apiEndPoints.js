@@ -42,4 +42,6 @@ export const API_ENDPOINTS = {
   GET_TECHNICIANS: '/technicians/technician-search/',
   POST_ASSIST_INVITE: '/technicians/assistance-requests/',
   GET_ASSIST_REQUESTS: '/technicians/assistance-requests/user_requests/',
+  PATCH_ASSISTANCE_REQUEST: reqId =>
+    `/technicians/assistance-requests/${reqId}/`,
 };

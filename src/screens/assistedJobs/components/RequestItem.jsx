@@ -5,12 +5,23 @@ import {
   DEFAULT_BORDER_RADIUS,
   FONT_SIZE,
   FONTS,
+  MESSAGES,
 } from '@constants';
 import {formatFullDateTime} from '@helpers';
+import {API_ENDPOINTS, usePatchMutation} from '@services';
+import {genericErrorHandler} from '@utils';
 import PropTypes from 'prop-types';
+import {useState} from 'react';
 import {StyleSheet, Text, View} from 'react-native';
+import Toast from 'react-native-toast-message';
 
-export function RequestItem({data = {}}) {
+const ACTION = {
+  ACCEPT: 'accept',
+  REJECT: 'reject',
+};
+
+export function RequestItem({data = {}, refetch}) {
+  const [clickedAction, setClickedAction] = useState(null);
   const {
     id,
     status,
@@ -18,6 +29,31 @@ export function RequestItem({data = {}}) {
     last_name: lastName,
     created_at: createdAt,
   } = data;
+  const {isPending, mutate} = usePatchMutation(
+    API_ENDPOINTS.PATCH_ASSISTANCE_REQUEST(id),
+    handleSuccess,
+    genericErrorHandler,
+  );
+
+  function handleSubmit(action) {
+    if (isPending) {
+      return;
+    }
+    setClickedAction(action);
+    const payload = {action};
+    mutate({payload});
+  }
+
+  function handleSuccess() {
+    refetch();
+    const message =
+      clickedAction === ACTION.ACCEPT
+        ? MESSAGES.SUCCESS_ASSIST_REQ_ACCEPTED
+        : MESSAGES.SUCCESS_ASSIST_REQ_DENIED;
+    setTimeout(() => {
+      Toast.show({type: 'success', text2: message});
+    }, 0);
+  }
 
   let backgroundColor = COLORS.BAR_RED_GRADIENT;
   if (status === ASSIST_STATUS.ACCEPTED) {
@@ -49,12 +85,18 @@ export function RequestItem({data = {}}) {
       {status === ASSIST_STATUS.PENDING && (
         <View style={styles.requestBtn}>
           <Button
+            onPress={() => handleSubmit(ACTION.REJECT)}
+            isLoading={clickedAction === ACTION.REJECT && isPending}
             style={styles.flex1}
             contentContainerStyle={styles.actionBtn}
             gradientColor={COLORS.BAR_RED_GRADIENT}>
             <Text style={styles.btnText}>Decline</Text>
           </Button>
-          <Button style={styles.flex1} contentContainerStyle={styles.actionBtn}>
+          <Button
+            onPress={() => handleSubmit(ACTION.ACCEPT)}
+            isLoading={clickedAction === ACTION.ACCEPT && isPending}
+            style={styles.flex1}
+            contentContainerStyle={styles.actionBtn}>
             <Text style={styles.btnText}>Accept</Text>
           </Button>
         </View>
@@ -98,4 +140,5 @@ const styles = StyleSheet.create({
 
 RequestItem.propTypes = {
   data: PropTypes.object,
+  refetch: PropTypes.func,
 };

@@ -29,4 +29,6 @@ export const MESSAGES = {
   SUCCESS_MISCELLANEOUS_ENTRY_ADDED: 'entry has been added.',
   SUCCESS_MISCELLANEOUS_ENTRY_UPDATED: 'entry has been updated.',
   SUCCESS_ASSIST_INVITE: 'assist invite has been sent.',
+  SUCCESS_ASSIST_REQ_ACCEPTED: 'assist request accepted',
+  SUCCESS_ASSIST_REQ_DENIED: 'assist request denied',
 };

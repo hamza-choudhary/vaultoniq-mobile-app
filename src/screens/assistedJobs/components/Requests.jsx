@@ -22,6 +22,7 @@ export function Requests({
   changeHandler,
   isError = false,
   noOfRequests = 0,
+  refetch,
 }) {
   const [showAccordion, setShowAccordion] = useState(false);
   let headerValue = 'All';
@@ -71,7 +72,9 @@ export function Requests({
             <FlatList
               data={data}
               keyExtractor={item => item.id}
-              renderItem={({item}) => <RequestItem data={item} />}
+              renderItem={({item}) => (
+                <RequestItem data={item} refetch={refetch} />
+              )}
               ListEmptyComponent={
                 <NoDataFound containerStyle={styles.noDataFound} />
               }
@@ -161,4 +164,5 @@ Requests.propTypes = {
   changeHandler: PropTypes.func,
   isError: PropTypes.bool,
   noOfRequests: PropTypes.number,
+  refetch: PropTypes.func,
 };

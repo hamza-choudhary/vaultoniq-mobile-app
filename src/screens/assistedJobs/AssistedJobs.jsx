@@ -1,4 +1,4 @@
-import {LoadingSpinner} from '@common/components';
+import {LoadingSpinner, RefreshController} from '@common/components';
 import {ASSIST_STATUS, COLORS, FONT_SIZE, FONTS} from '@constants';
 import {API_ENDPOINTS, QUERY_KEYS, useGetQuery} from '@services';
 import {useEffect, useState} from 'react';
@@ -20,6 +20,7 @@ export default function AssistedJobs() {
     isError: reqHasError,
     isRefetching: reqIsRefetching,
     isLoading: reqIsLoading,
+    refetch: refetchRequests,
   } = useGetQuery(
     QUERY_KEYS.GET_ASSIST_REQUESTS(reqApiParams),
     API_ENDPOINTS.GET_ASSIST_REQUESTS,
@@ -30,6 +31,7 @@ export default function AssistedJobs() {
     isLoading: miscIsLoading,
     data: miscRawData,
     isRefetching: miscIsRefetching,
+    refetch: refetchMiscellaneous,
   } = useGetQuery(
     QUERY_KEYS.GET_MISCELLANEOUS(MISC_PARAMS),
     API_ENDPOINTS.GET_MISCELLANEOUS,
@@ -43,6 +45,11 @@ export default function AssistedJobs() {
     setReqApiParams(prev => ({...prev, status: value}));
   }
 
+  function onRefresh() {
+    refetchRequests();
+    refetchMiscellaneous();
+  }
+
   useEffect(() => {
     if (reqApiParams.status === ASSIST_STATUS.PENDING) {
       setNoOfPendingRequests(requestsData.length);
@@ -53,18 +60,25 @@ export default function AssistedJobs() {
     <SafeAreaView style={styles.container}>
       <ScrollView
         showsVerticalScrollIndicator={false}
-        contentContainerStyle={styles.scrollView}>
+        contentContainerStyle={styles.scrollView}
+        refreshControl={
+          <RefreshController
+            refreshing={reqIsRefetching || miscIsRefetching}
+            onRefresh={onRefresh}
+          />
+        }>
         <Requests
           data={requestsData}
           changeHandler={changeHandler}
           value={dropDownValue}
           isError={reqHasError}
           noOfRequests={noOfPendingRequests}
+          refetch={onRefresh}
         />
         <ActiveTasks
           data={miscData}
           isError={miscHasError}
-          apiParams={MISC_PARAMS}
+          refetch={onRefresh}
         />
       </ScrollView>
       <LoadingSpinner isLoading={reqIsLoading || miscIsLoading} />
