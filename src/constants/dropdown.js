@@ -97,3 +97,9 @@ export const CAR_AREAS_DROPDOWN = [
   {label: '11 - Left Front', value: '11'},
   {label: '12 - Front', value: '12'},
 ];
+
+export const ASSISTED_JOB_REQUESTS_DROPDOWN = [
+  {label: 'All', value: ''},
+  {label: 'Pending', value: 'pending'},
+  {label: 'Declined', value: 'rejected'},
+];

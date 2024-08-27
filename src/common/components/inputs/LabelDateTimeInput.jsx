@@ -6,7 +6,13 @@ import {StyleSheet, Text, TouchableOpacity, View} from 'react-native';
 import DatePicker from 'react-native-date-picker';
 import Icon from 'react-native-vector-icons/Feather';
 
-export function DateTimeInput({label, value, onChange, isError, ...props}) {
+export function LabelDateTimeInput({
+  label,
+  value,
+  onChange,
+  isError,
+  ...props
+}) {
   const [open, setOpen] = useState(false);
 
   function onConfirm(dateValue) {
@@ -66,7 +72,7 @@ const styles = StyleSheet.create({
   colorRed: {color: COLORS.RED},
 });
 
-DateTimeInput.propTypes = {
+LabelDateTimeInput.propTypes = {
   label: PropTypes.string,
   value: PropTypes.any,
   onChange: PropTypes.func,

@@ -10,13 +10,11 @@ import PropTypes from 'prop-types';
 import {ActivityIndicator, FlatList, StyleSheet, View} from 'react-native';
 import {TaskItem} from './TaskItem';
 
-const PARAMS = {work_type: 'self'};
-
-export function TasksList({showList = true, setShowList}) {
+export function TasksList({showList = true, setShowList, apiParams}) {
   const {isLoading, isError, data, isRefetching, refetch} = useGetQuery(
-    QUERY_KEYS.GET_MISCELLANEOUS(PARAMS),
+    QUERY_KEYS.GET_MISCELLANEOUS(apiParams),
     API_ENDPOINTS.GET_MISCELLANEOUS,
-    PARAMS,
+    apiParams,
   );
 
   const workList = data?.data || [];
@@ -33,10 +31,9 @@ export function TasksList({showList = true, setShowList}) {
     <View style={[styles.container, !showList && styles.displayNone]}>
       <FlatList
         showsVerticalScrollIndicator={false}
-        style
         data={workList}
         keyExtractor={item => item.id}
-        renderItem={({item}) => <TaskItem item={item} />}
+        renderItem={({item}) => <TaskItem item={item} apiParams={apiParams} />}
         refreshControl={
           <RefreshController refreshing={isRefetching} onRefresh={onRefresh} />
         }
@@ -58,4 +55,5 @@ const styles = StyleSheet.create({
 TasksList.propTypes = {
   showList: PropTypes.bool,
   setShowList: PropTypes.func,
+  apiParams: PropTypes.object,
 };

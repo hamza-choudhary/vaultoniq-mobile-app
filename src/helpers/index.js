@@ -16,3 +16,4 @@ export {createPhotosFormData} from './photos/createPhotosFormData';
 export {getCategoryDetails} from './photos/getCategoryDetails';
 export {getUserFromToken} from './tokens';
 export {isTechPayValid} from './validators/techPayValidator';
+export {validateWorkSessionInput} from './validators/workSessionValidator';

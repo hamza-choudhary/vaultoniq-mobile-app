@@ -1,8 +1,7 @@
-import {AppModal, Button} from '@common/components';
+import {AppModal, Button, LabelDateTimeInput} from '@common/components';
 import {COLORS, DEFAULT_BORDER_RADIUS, FONTS} from '@constants';
 import PropTypes from 'prop-types';
 import {StyleSheet, Text, TouchableOpacity, View} from 'react-native';
-import {DateTimeInput} from './DateTimeInput';
 
 export function WorkSessionModal({
   showModal,
@@ -22,13 +21,13 @@ export function WorkSessionModal({
       showModal={showModal}
       closeModal={closeModal}
       containerStyle={styles.container}>
-      <DateTimeInput
+      <LabelDateTimeInput
         label="Start time"
         value={formValues?.startTime}
         isError={formErrors?.startTime || false}
         onChange={value => handleChange('startTime', value)}
       />
-      <DateTimeInput
+      <LabelDateTimeInput
         label="End time"
         value={formValues?.endTime}
         isError={formErrors?.endTime || false}

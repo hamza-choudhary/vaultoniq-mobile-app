@@ -41,5 +41,5 @@ export const API_ENDPOINTS = {
     `/technicians/miscellaneous-work/${workId}/entry/${sessionId}/`,
   GET_TECHNICIANS: '/technicians/technician-search/',
   POST_ASSIST_INVITE: '/technicians/assistance-requests/',
-  GET_ASSIST_INVITES: '/technicians/assistance-requests/user_requests/',
+  GET_ASSIST_REQUESTS: '/technicians/assistance-requests/user_requests/',
 };

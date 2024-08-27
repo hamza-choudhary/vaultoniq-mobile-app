@@ -9,6 +9,8 @@ export {PrimaryButton} from './buttons/primary/PrimaryButton';
 export {Dropdown} from './dropdown/Dropdown';
 export {ErrorContainer} from './error/ErrorContainer';
 export {ImageUploadSheet} from './imageUploadSheet/ImageUploadSheet';
+export {LabelDateTimeInput} from './inputs/LabelDateTimeInput';
+export {LabelInputField} from './inputs/LabelInputField';
 export {ItemSeparator} from './itemSeparator/ItemSeparator';
 export {LoadingSpinner} from './loadingSpinner/LoadingSpinner';
 export {ErrorMessage} from './messages/ErrorMessage';

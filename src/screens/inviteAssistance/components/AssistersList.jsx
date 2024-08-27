@@ -16,6 +16,8 @@ export function AssistersList() {
   const {data: job, isLoading: jobIsLoading} = useJobData();
   const taskId = job?.task_id;
 
+  const PARAMS = {task_id: taskId};
+
   const {
     isLoading,
     isRefetching,
@@ -23,9 +25,9 @@ export function AssistersList() {
     refetch,
     data: rawData,
   } = useGetQuery(
-    QUERY_KEYS.GET_ASSIST_INVITES({taskId}),
-    API_ENDPOINTS.GET_ASSIST_INVITES,
-    {task_id: taskId},
+    QUERY_KEYS.GET_ASSIST_REQUESTS(PARAMS),
+    API_ENDPOINTS.GET_ASSIST_REQUESTS,
+    PARAMS,
     {enabled: !!taskId},
   );
 

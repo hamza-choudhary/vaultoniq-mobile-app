@@ -1,51 +1,63 @@
-import {
-  ErrorContainer,
-  LoadingSpinner,
-  NoDataFound,
-  RefreshController,
-} from '@common/components';
-import {COLORS, FONT_SIZE, FONTS} from '@constants';
+import {LoadingSpinner} from '@common/components';
+import {ASSIST_STATUS, COLORS, FONT_SIZE, FONTS} from '@constants';
 import {API_ENDPOINTS, QUERY_KEYS, useGetQuery} from '@services';
-import {FlatList, SafeAreaView, StyleSheet, Text, View} from 'react-native';
+import {useState} from 'react';
+import {SafeAreaView, ScrollView, StyleSheet, View} from 'react-native';
+import {ActiveTasks} from './components/ActiveTasks';
+import {Requests} from './components/Requests';
+
+//FIXME: requestType should become request_type
+const REQ_PARAMS = {requestType: 'received', status: ASSIST_STATUS.PENDING};
+const MISC_PARAMS = {work_type: 'assisted'};
 
 export default function AssistedJobs() {
-  // const {isLoading, isError, data, isRefetching, refetch} = useGetQuery(
-  //   QUERY_KEYS.GET_CLOCKED_JOB_LIST,
-  //   API_ENDPOINTS.GET_CLOCKED_JOB_LIST,
-  // );
+  //? dropdown value should be from the ASSISTED_JOB_REQUESTS_DROPDOWN from @constants
+  const [dropDownValue, setDropDownValue] = useState(ASSIST_STATUS.PENDING);
+  const [reqApiParams, setReqApiParams] = useState(REQ_PARAMS);
+  const {
+    data: reqRawData,
+    isError: reqHasError,
+    isRefetching: reqIsRefetching,
+    isLoading: reqIsLoading,
+  } = useGetQuery(
+    QUERY_KEYS.GET_ASSIST_REQUESTS(reqApiParams),
+    API_ENDPOINTS.GET_ASSIST_REQUESTS,
+    reqApiParams,
+  );
+  const {
+    isError: miscHasError,
+    isLoading: miscIsLoading,
+    data: miscRawData,
+    isRefetching: miscIsRefetching,
+  } = useGetQuery(
+    QUERY_KEYS.GET_MISCELLANEOUS(MISC_PARAMS),
+    API_ENDPOINTS.GET_MISCELLANEOUS,
+    MISC_PARAMS,
+  );
+  const requestsData = reqRawData?.data || [];
+  const miscData = miscRawData?.data || [];
 
-  // const jobList = data?.data?.results || [];
-
-  // if (isError) {
-  //   return <ErrorContainer />;
-  // }
-
-  // function onRefresh() {
-  //   refetch();
-  // }
+  function changeHandler({value}) {
+    setDropDownValue(value);
+    setReqApiParams(prev => ({...prev, status: value}));
+  }
 
   return (
     <SafeAreaView style={styles.container}>
-      <Text>hello from assistance</Text>
-      {/* <View style={styles.jobs}>
-        <Text style={styles.h1}>Vehicle</Text>
-        <FlatList
-          showsVerticalScrollIndicator={false}
-          style
-          data={jobList}
-          keyExtractor={item => item.job_id}
-          renderItem={({item}) => <JobListItem item={item} />}
-          refreshControl={
-            <RefreshController
-              refreshing={isRefetching}
-              onRefresh={onRefresh}
-            />
-          }
-          ListEmptyComponent={<NoDataFound />}
+      <ScrollView showsVerticalScrollIndicator={false}>
+        <Requests
+          data={requestsData}
+          changeHandler={changeHandler}
+          value={dropDownValue}
+          isError={reqHasError}
         />
-      </View>
-      <AddButton />
-      <LoadingSpinner style={styles.spinnerContainer} isLoading={isLoading} /> */}
+        <ActiveTasks
+          data={miscData}
+          isError={miscHasError}
+          apiParams={MISC_PARAMS}
+        />
+      </ScrollView>
+      <LoadingSpinner isLoading={reqIsLoading || miscIsLoading} />
     </SafeAreaView>
   );
 }
