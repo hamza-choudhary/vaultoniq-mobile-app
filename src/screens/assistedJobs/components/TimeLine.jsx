@@ -4,17 +4,15 @@ import {
   formatFullDateTime,
   validateWorkSessionInput,
 } from '@helpers';
-import {API_ENDPOINTS, QUERY_KEYS, usePutMutation} from '@services';
-import {useQueryClient} from '@tanstack/react-query';
-import {genericErrorHandler} from '@utils';
+import {API_ENDPOINTS, usePutMutation} from '@services';
+import {genericErrorHandler, showToastAtEnd} from '@utils';
 import PropTypes from 'prop-types';
 import {useEffect, useState} from 'react';
 import {StyleSheet, Text, TouchableOpacity, View} from 'react-native';
-import Toast from 'react-native-toast-message';
 import Icon from 'react-native-vector-icons/FontAwesome';
 import {WorkSessionModal} from './WorkSessionModal';
 
-export function TimeLine({item, isLastItem, workId, apiParams}) {
+export function TimeLine({item, isLastItem, workId, refetch}) {
   const {start_time: startTime, end_time: endTime, duration, id} = item;
 
   const [showModal, setShowModal] = useState(false);
@@ -31,7 +29,6 @@ export function TimeLine({item, isLastItem, workId, apiParams}) {
     handleSuccess,
     genericErrorHandler,
   );
-  const queryClient = useQueryClient();
 
   function handleChange(name, value) {
     setFormData(prev => ({...prev, [name]: value}));
@@ -39,19 +36,14 @@ export function TimeLine({item, isLastItem, workId, apiParams}) {
   }
 
   function handleSuccess() {
-    Toast.show({
+    refetch();
+    showToastAtEnd({
       type: 'success',
       text2: MESSAGES.SUCCESS_MISCELLANEOUS_ENTRY_UPDATED,
     });
     setFormData({startTime: '', endTime: ''});
     setFormErrors({startTime: false, endTime: false});
     setShowModal(false);
-    //FIXME: update start and enddate query params
-
-    queryClient.invalidateQueries({
-      queryKey: QUERY_KEYS.GET_MISCELLANEOUS(apiParams),
-      exact: true,
-    });
   }
 
   function handleSubmit() {
@@ -181,5 +173,5 @@ TimeLine.propTypes = {
   item: PropTypes.object,
   isLastItem: PropTypes.bool,
   workId: PropTypes.number,
-  apiParams: PropTypes.object,
+  refetch: PropTypes.func,
 };

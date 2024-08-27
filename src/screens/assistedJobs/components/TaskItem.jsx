@@ -81,7 +81,9 @@ export function TaskItem({item, refetch}) {
         <Text style={styles.h2}>
           RO {roNumber} {'(Hardcoded)'}
         </Text>
-        <Text style={styles.h3}>From: Hamza Ch. {'(Hardcoded)'}</Text>
+        <Text style={styles.h3}>
+          From: {`${firstName} ${lastName}`} {'(Hardcoded)'}
+        </Text>
         <Text style={styles.h3}>
           Created at: {formatFullDateTime(createdAt)}
         </Text>
@@ -126,7 +128,6 @@ export function TaskItem({item, refetch}) {
         handleChange={handleChange}
         handleSubmit={handleSubmit}
         isPending={isPending}
-        refetch={refetch}
       />
     </>
   );
