@@ -6,18 +6,20 @@ import {
   FONTS,
   MESSAGES,
 } from '@constants';
-import {formatDuration, validateWorkSessionInput} from '@helpers';
-import {API_ENDPOINTS, QUERY_KEYS, usePutMutation} from '@services';
-import {useQueryClient} from '@tanstack/react-query';
-import {genericErrorHandler} from '@utils';
+import {
+  formatDuration,
+  formatFullDateTime,
+  validateWorkSessionInput,
+} from '@helpers';
+import {API_ENDPOINTS, usePutMutation} from '@services';
+import {genericErrorHandler, showToastAtEnd} from '@utils';
 import PropTypes from 'prop-types';
 import {useState} from 'react';
 import {FlatList, StyleSheet, Text, TouchableOpacity, View} from 'react-native';
-import Toast from 'react-native-toast-message';
 import {TimeLine} from './TimeLine';
 import {WorkSessionModal} from './WorkSessionModal';
 
-export function TaskItem({item, apiParams}) {
+export function TaskItem({item, refetch}) {
   const [showDetail, setShowDetail] = useState(false);
   const [showAddModal, setShowAddModal] = useState(false);
   const [formData, setFormData] = useState({startTime: '', endTime: ''});
@@ -30,7 +32,6 @@ export function TaskItem({item, apiParams}) {
     handleSuccess,
     genericErrorHandler,
   );
-  const queryClient = useQueryClient();
 
   function handleChange(name, value) {
     setFormData(prev => ({...prev, [name]: value}));
@@ -38,18 +39,14 @@ export function TaskItem({item, apiParams}) {
   }
 
   function handleSuccess() {
-    Toast.show({
+    refetch();
+    showToastAtEnd({
       type: 'success',
       text2: MESSAGES.SUCCESS_MISCELLANEOUS_ENTRY_ADDED,
     });
     setFormData({startTime: '', endTime: ''});
     setFormErrors({startTime: false, endTime: false});
     setShowAddModal(false);
-    //FIXME: update start and enddate query params
-    queryClient.invalidateQueries({
-      queryKey: QUERY_KEYS.GET_MISCELLANEOUS(apiParams),
-      exact: true,
-    });
   }
 
   function handleSubmit() {
@@ -69,7 +66,11 @@ export function TaskItem({item, apiParams}) {
     total_time_spent: timeSpent,
     entries,
     id: workId,
+    created_at: createdAt,
+    first_name: firstName,
+    last_name: lastName,
   } = item;
+
   const workEntries = entries ?? [];
 
   return (
@@ -77,7 +78,13 @@ export function TaskItem({item, apiParams}) {
       <TouchableOpacity
         style={styles.container}
         onPress={() => setShowDetail(prev => !prev)}>
-        <Text style={styles.h2}>RO {roNumber}</Text>
+        <Text style={styles.h2}>
+          RO {roNumber} {'(Hardcoded)'}
+        </Text>
+        <Text style={styles.h3}>From: Hamza Ch. {'(Hardcoded)'}</Text>
+        <Text style={styles.h3}>
+          Created at: {formatFullDateTime(createdAt)}
+        </Text>
         <Text style={styles.h3}>
           Total time spent: {formatDuration(timeSpent)}
         </Text>
@@ -91,7 +98,7 @@ export function TaskItem({item, apiParams}) {
                   workId={workId}
                   item={workItem}
                   isLastItem={workEntries.length - 1 === index}
-                  apiParams={apiParams}
+                  refetch={refetch}
                 />
               )}
               showsVerticalScrollIndicator={false}
@@ -119,6 +126,7 @@ export function TaskItem({item, apiParams}) {
         handleChange={handleChange}
         handleSubmit={handleSubmit}
         isPending={isPending}
+        refetch={refetch}
       />
     </>
   );
@@ -159,5 +167,5 @@ const styles = StyleSheet.create({
 
 TaskItem.propTypes = {
   item: PropTypes.object,
-  apiParams: PropTypes.object,
+  refetch: PropTypes.func,
 };

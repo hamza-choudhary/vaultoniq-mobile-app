@@ -13,7 +13,7 @@ import AntIcon from 'react-native-vector-icons/AntDesign';
 import EntypoIcon from 'react-native-vector-icons/Entypo';
 import {TaskItem} from './TaskItem';
 
-export function ActiveTasks({data = [], isError = false, apiParams}) {
+export function ActiveTasks({data = [], isError = false, refetch}) {
   const [showAccordion, setShowAccordion] = useState(true);
 
   return (
@@ -24,7 +24,7 @@ export function ActiveTasks({data = [], isError = false, apiParams}) {
           showAccordion && styles.activeTitleContainer,
         ]}
         onPress={() => setShowAccordion(prev => !prev)}>
-        <Text style={styles.h1}>Active Jobs</Text>
+        <Text style={styles.h1}>Active Tasks</Text>
         <AntIcon
           name={showAccordion ? 'upcircle' : 'downcircle'}
           size={20}
@@ -40,7 +40,7 @@ export function ActiveTasks({data = [], isError = false, apiParams}) {
               data={data}
               keyExtractor={item => item.id}
               renderItem={({item}) => (
-                <TaskItem apiParams={apiParams} item={item} />
+                <TaskItem refetch={refetch} item={item} />
               )}
               ListEmptyComponent={<NoDataFound style={styles.noData} />}
               scrollEnabled={false}
@@ -96,5 +96,5 @@ const styles = StyleSheet.create({
 ActiveTasks.propTypes = {
   data: PropTypes.array,
   isError: PropTypes.bool,
-  apiParams: PropTypes.object,
+  refetch: PropTypes.func,
 };
