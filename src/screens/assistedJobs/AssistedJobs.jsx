@@ -1,7 +1,7 @@
 import {LoadingSpinner} from '@common/components';
 import {ASSIST_STATUS, COLORS, FONT_SIZE, FONTS} from '@constants';
 import {API_ENDPOINTS, QUERY_KEYS, useGetQuery} from '@services';
-import {useState} from 'react';
+import {useEffect, useState} from 'react';
 import {SafeAreaView, ScrollView, StyleSheet, View} from 'react-native';
 import {ActiveTasks} from './components/ActiveTasks';
 import {Requests} from './components/Requests';
@@ -14,6 +14,7 @@ export default function AssistedJobs() {
   //? dropdown value should be from the ASSISTED_JOB_REQUESTS_DROPDOWN from @constants
   const [dropDownValue, setDropDownValue] = useState(ASSIST_STATUS.PENDING);
   const [reqApiParams, setReqApiParams] = useState(REQ_PARAMS);
+  const [noOfPendingRequests, setNoOfPendingRequests] = useState(0);
   const {
     data: reqRawData,
     isError: reqHasError,
@@ -42,6 +43,12 @@ export default function AssistedJobs() {
     setReqApiParams(prev => ({...prev, status: value}));
   }
 
+  useEffect(() => {
+    if (reqApiParams.status === ASSIST_STATUS.PENDING) {
+      setNoOfPendingRequests(requestsData.length);
+    }
+  }, [requestsData.length, reqApiParams.status]);
+
   return (
     <SafeAreaView style={styles.container}>
       <ScrollView showsVerticalScrollIndicator={false}>
@@ -50,6 +57,7 @@ export default function AssistedJobs() {
           changeHandler={changeHandler}
           value={dropDownValue}
           isError={reqHasError}
+          noOfRequests={noOfPendingRequests}
         />
         <ActiveTasks
           data={miscData}
