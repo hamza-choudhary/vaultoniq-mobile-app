@@ -28,6 +28,7 @@ export function RequestItem({data = {}, refetch}) {
     first_name: firstName,
     last_name: lastName,
     created_at: createdAt,
+    ro_number: roNumber,
   } = data;
   const {isPending, mutate} = usePatchMutation(
     API_ENDPOINTS.PATCH_ASSISTANCE_REQUEST(id),
@@ -65,7 +66,7 @@ export function RequestItem({data = {}, refetch}) {
   return (
     <View style={styles.card}>
       <View style={styles.header}>
-        <Text style={styles.h3}>RO 123212 {'(hardcoded)'}</Text>
+        <Text style={styles.h3}>RO {roNumber}</Text>
         <Button
           gradientColor={backgroundColor}
           contentContainerStyle={styles.btnContainer}

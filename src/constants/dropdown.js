@@ -99,7 +99,7 @@ export const CAR_AREAS_DROPDOWN = [
 ];
 
 export const ASSISTED_JOB_REQUESTS_DROPDOWN = [
-  {label: 'All', value: ''},
+  {label: 'All', value: '[pending, rejected]'},
   {label: 'Pending', value: 'pending'},
   {label: 'Declined', value: 'rejected'},
 ];

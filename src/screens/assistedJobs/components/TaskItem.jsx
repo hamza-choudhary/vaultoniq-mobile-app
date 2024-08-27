@@ -78,12 +78,8 @@ export function TaskItem({item, refetch}) {
       <TouchableOpacity
         style={styles.container}
         onPress={() => setShowDetail(prev => !prev)}>
-        <Text style={styles.h2}>
-          RO {roNumber} {'(Hardcoded)'}
-        </Text>
-        <Text style={styles.h3}>
-          From: {`${firstName} ${lastName}`} {'(Hardcoded)'}
-        </Text>
+        <Text style={styles.h2}>RO {roNumber}</Text>
+        <Text style={styles.h3}>From: {`${firstName} ${lastName}`}</Text>
         <Text style={styles.h3}>
           Created at: {formatFullDateTime(createdAt)}
         </Text>
