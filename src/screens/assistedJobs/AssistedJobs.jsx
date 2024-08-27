@@ -2,7 +2,7 @@ import {LoadingSpinner} from '@common/components';
 import {ASSIST_STATUS, COLORS, FONT_SIZE, FONTS} from '@constants';
 import {API_ENDPOINTS, QUERY_KEYS, useGetQuery} from '@services';
 import {useEffect, useState} from 'react';
-import {SafeAreaView, ScrollView, StyleSheet, View} from 'react-native';
+import {SafeAreaView, ScrollView, StyleSheet} from 'react-native';
 import {ActiveTasks} from './components/ActiveTasks';
 import {Requests} from './components/Requests';
 
@@ -51,7 +51,9 @@ export default function AssistedJobs() {
 
   return (
     <SafeAreaView style={styles.container}>
-      <ScrollView showsVerticalScrollIndicator={false}>
+      <ScrollView
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={styles.scrollView}>
         <Requests
           data={requestsData}
           changeHandler={changeHandler}
@@ -79,6 +81,7 @@ const styles = StyleSheet.create({
     flex: 1,
     paddingVertical: 10,
   },
+  scrollView: {gap: 10},
   jobs: {marginBottom: 30, flex: 1},
   button: {paddingHorizontal: 70, marginTop: 5},
   spinnerContainer: {marginTop: 10},

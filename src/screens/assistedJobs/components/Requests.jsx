@@ -23,7 +23,7 @@ export function Requests({
   isError = false,
   noOfRequests = 0,
 }) {
-  const [showRequests, setShowRequests] = useState(false);
+  const [showAccordion, setShowAccordion] = useState(false);
   let headerValue = 'All';
   if (value === ASSIST_STATUS.REJECTED) {
     headerValue = 'Declined';
@@ -36,9 +36,9 @@ export function Requests({
       <TouchableOpacity
         style={[
           styles.titleContainer,
-          showRequests && styles.activeTitleContainer,
+          showAccordion && styles.activeTitleContainer,
         ]}
-        onPress={() => setShowRequests(prev => !prev)}>
+        onPress={() => setShowAccordion(prev => !prev)}>
         <View style={styles.title}>
           <Text style={styles.h1}>Assistance Requests</Text>
           {noOfRequests > 0 && (
@@ -48,12 +48,12 @@ export function Requests({
           )}
         </View>
         <AntIcon
-          name={showRequests ? 'upcircle' : 'downcircle'}
+          name={showAccordion ? 'upcircle' : 'downcircle'}
           size={20}
           color={COLORS.LIGHT_GREY}
         />
       </TouchableOpacity>
-      {showRequests &&
+      {showAccordion &&
         (isError ? (
           <ErrorMessage message={MESSAGES.ERRORS.API} />
         ) : (
@@ -80,7 +80,7 @@ export function Requests({
             />
             <TouchableOpacity
               style={styles.showLessBtn}
-              onPress={() => setShowRequests(false)}>
+              onPress={() => setShowAccordion(false)}>
               <EntypoIcon name="chevron-up" color={COLORS.BLUE} size={20} />
               <Text style={styles.showLessText}>Show Less</Text>
             </TouchableOpacity>
@@ -143,6 +143,9 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'flex-end',
     marginTop: 10,
+    width: '40%',
+    alignSelf: 'flex-end',
+    padding: 6,
   },
   showLessText: {
     color: COLORS.BLUE,
