@@ -6,8 +6,7 @@ import {
   MESSAGES,
   TIME_ACTION,
 } from '@constants';
-import {API_ENDPOINTS, QUERY_KEYS, usePostMutation} from '@services';
-import {useQueryClient} from '@tanstack/react-query';
+import {API_ENDPOINTS, usePostMutation} from '@services';
 import PropTypes from 'prop-types';
 import {useState} from 'react';
 import {
@@ -22,7 +21,6 @@ import Toast from 'react-native-toast-message';
 import Icon from 'react-native-vector-icons/Ionicons';
 
 export function TimerButtons({taskIds = [], resetTaskIds}) {
-  const queryClient = useQueryClient();
   const {isPending, mutate} = usePostMutation(
     API_ENDPOINTS.POST_BATCH_WORK_SESSION,
     onSuccess,
@@ -44,15 +42,16 @@ export function TimerButtons({taskIds = [], resetTaskIds}) {
   }
 
   function onSuccess(_data, variables) {
-    queryClient.invalidateQueries(QUERY_KEYS.GET_JOB_LIST);
-    resetTaskIds(variables.payload.action === TIME_ACTION.START);
-    Toast.show({
-      type: 'success',
-      text2:
-        variables.payload.action === TIME_ACTION.START
-          ? MESSAGES.TIMER_STARTED
-          : MESSAGES.TIMER_STOPPED,
-    });
+    resetTaskIds();
+    setTimeout(() => {
+      Toast.show({
+        type: 'success',
+        text2:
+          variables.payload.action === TIME_ACTION.START
+            ? MESSAGES.TIMER_STARTED
+            : MESSAGES.TIMER_STOPPED,
+      });
+    }, 0);
   }
 
   function onError() {

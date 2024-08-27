@@ -79,7 +79,6 @@ export default function Notes() {
           textAlignVertical="top"
           value={notes}
           onChangeText={text => handleChange(text)}
-          autoFocus
           autoCapitalize="none"
           autoCorrect={false}
         />

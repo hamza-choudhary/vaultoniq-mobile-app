@@ -26,4 +26,5 @@ export const QUERY_KEYS = {
     'request',
     ...Object.values(params),
   ],
+  GET_BATCH_JOBS: stepName => ['batch', 'jobList', stepName],
 };

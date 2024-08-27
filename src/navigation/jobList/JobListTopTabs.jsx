@@ -22,6 +22,7 @@ export function JobListTopTabs() {
 
   return (
     <TopTabs.Navigator
+      screenOptions={{swipeEnabled: false}}
       tabBar={props => <TopBarList showBar={isTopBarVisible} {...props} />}>
       <TopTabs.Screen
         name={ROUTES.JOB_STACK}

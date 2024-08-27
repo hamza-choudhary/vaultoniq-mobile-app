@@ -44,4 +44,5 @@ export const API_ENDPOINTS = {
   GET_ASSIST_REQUESTS: '/technicians/assistance-requests/user_requests/',
   PATCH_ASSISTANCE_REQUEST: reqId =>
     `/technicians/assistance-requests/${reqId}/`,
+  GET_BATCH_JOBS: '/tasks/clock/job-list/steps/',
 };
