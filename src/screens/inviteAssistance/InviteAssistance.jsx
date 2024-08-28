@@ -1,16 +1,10 @@
 import {COLORS, FONT_SIZE, FONTS} from '@constants';
 import {API_ENDPOINTS, QUERY_KEYS, useGetQuery} from '@services';
-import debounce from 'lodash.debounce';
+import {debouncedSearch} from '@utils';
 import {useState} from 'react';
 import {SafeAreaView, StyleSheet} from 'react-native';
 import {AssistersList} from './components/AssistersList';
 import {SearchList} from './components/SearchList';
-
-const debouncedSearch = debounce((value, refetch) => {
-  if (value.length >= 3) {
-    refetch();
-  }
-}, 500);
 
 export default function InviteAssistance() {
   const [searchQuery, setSearchQuery] = useState('');

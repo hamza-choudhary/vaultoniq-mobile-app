@@ -6,8 +6,8 @@ import {
 } from '@common/components';
 import {COLORS} from '@constants';
 import {API_ENDPOINTS, QUERY_KEYS, useGetQuery} from '@services';
-import debounce from 'lodash.debounce';
-import {useState} from 'react';
+import {debouncedSearch} from '@utils';
+import {useEffect, useState} from 'react';
 import {ActivityIndicator, FlatList} from 'react-native';
 import {HistoryItem} from './components/HistoryItem';
 
@@ -17,22 +17,13 @@ export default function History() {
     QUERY_KEYS.GET_SEARCH({query: searchQuery.toLowerCase()}),
     API_ENDPOINTS.GET_SEARCH,
     {q: searchQuery.toLowerCase()},
+    {enabled: false},
   );
 
-  function handleSearch(text) {
+  const handleChange = text => {
     setSearchQuery(text);
-    debouncedSearch();
-  }
-
-  function debouncedSearch() {
-    debounce(() => {
-      refetch();
-    }, 300);
-  }
-
-  if (isError) {
-    return <ErrorContainer />;
-  }
+    debouncedSearch(text, refetch);
+  };
 
   const searchData = data?.data?.results || [];
   const resultCount = data?.data?.count || 0;
@@ -41,9 +32,18 @@ export default function History() {
     refetch();
   }
 
+  //? for initial fetch
+  useEffect(() => {
+    refetch();
+  }, [refetch]);
+
+  if (isError) {
+    return <ErrorContainer />;
+  }
+
   return (
     <SearchWrapper
-      onChangeText={handleSearch}
+      onChangeText={handleChange}
       value={searchQuery}
       resultCount={resultCount}>
       <FlatList
@@ -51,7 +51,7 @@ export default function History() {
         data={searchData}
         keyExtractor={item => item.job_id}
         renderItem={({item}) => <HistoryItem item={item} query={searchQuery} />}
-        ListFooterComponent={
+        ListHeaderComponent={
           isLoading && <ActivityIndicator size="large" color={COLORS.WHITE} />
         }
         refreshControl={

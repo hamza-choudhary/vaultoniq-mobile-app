@@ -46,8 +46,8 @@ export default function QualityControl() {
       <FlatList
         data={qcList}
         keyExtractor={item => item.id}
-        renderItem={({item}) => (
-          <QCItem item={item} taskId={taskId} qcId={qcData.id} />
+        renderItem={({item, index}) => (
+          <QCItem item={item} taskId={taskId} qcId={qcData.id} index={index} />
         )}
         showsVerticalScrollIndicator={false}
         ItemSeparatorComponent={ItemSeparator}

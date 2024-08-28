@@ -102,11 +102,11 @@ export function TaskItem({item, apiParams}) {
               }
             />
             <View style={styles.btnContainer}>
-              <Button
+              {/* <Button
                 onPress={() => setShowDescModal(true)}
                 contentContainerStyle={styles.buttonContent}>
                 <Text style={styles.buttonText}>Edit</Text>
-              </Button>
+              </Button> */}
               <Button
                 onPress={() => setShowAddModal(true)}
                 isLoading={isPending}
