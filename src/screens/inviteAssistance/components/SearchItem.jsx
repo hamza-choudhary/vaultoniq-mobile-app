@@ -2,7 +2,7 @@ import {Button} from '@common/components';
 import {useJobData} from '@common/hooks';
 import {ASSIST_STATUS, COLORS, FONT_SIZE, FONTS, MESSAGES} from '@constants';
 import {API_ENDPOINTS, usePostMutation} from '@services';
-import {genericErrorHandler} from '@utils';
+import {showToastAtEnd} from '@utils';
 import PropTypes from 'prop-types';
 import {StyleSheet, Text, View} from 'react-native';
 import Toast from 'react-native-toast-message';
@@ -19,7 +19,7 @@ export function SearchItem({item, disabled = false}) {
   const {isPending, mutate} = usePostMutation(
     API_ENDPOINTS.POST_ASSIST_INVITE,
     handleSuccess,
-    genericErrorHandler,
+    handleError,
   );
   const {data: job} = useJobData();
   const taskId = job?.task_id;
@@ -34,6 +34,14 @@ export function SearchItem({item, disabled = false}) {
 
   function handleSuccess() {
     Toast.show({type: 'success', text2: MESSAGES.SUCCESS_ASSIST_INVITE});
+  }
+
+  function handleError(error) {
+    let toast = {type: 'error', text2: MESSAGES.ERRORS.API};
+    if (error?.response?.status === 406) {
+      toast = {type: 'error', text2: MESSAGES.ERROR_ASSIST_INVITE};
+    }
+    showToastAtEnd(toast);
   }
 
   let backgroundColor = COLORS.BLUE_GRADIENT;

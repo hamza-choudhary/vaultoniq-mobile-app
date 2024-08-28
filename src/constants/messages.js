@@ -31,4 +31,5 @@ export const MESSAGES = {
   SUCCESS_ASSIST_INVITE: 'assist invite has been sent.',
   SUCCESS_ASSIST_REQ_ACCEPTED: 'assist request accepted',
   SUCCESS_ASSIST_REQ_DENIED: 'assist request denied',
+  ERROR_ASSIST_INVITE: 'the request is already in-progress or accepted',
 };
