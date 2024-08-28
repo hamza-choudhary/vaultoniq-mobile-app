@@ -9,11 +9,10 @@ import {
 } from '@constants';
 import {formatFullDateTime} from '@helpers';
 import {API_ENDPOINTS, usePatchMutation} from '@services';
-import {genericErrorHandler} from '@utils';
+import {genericErrorHandler, showToastAtEnd} from '@utils';
 import PropTypes from 'prop-types';
 import {useState} from 'react';
 import {StyleSheet, Text, View} from 'react-native';
-import Toast from 'react-native-toast-message';
 
 const ACTION = {
   ACCEPT: 'accept',
@@ -51,9 +50,7 @@ export function RequestItem({data = {}, refetch}) {
       clickedAction === ACTION.ACCEPT
         ? MESSAGES.SUCCESS_ASSIST_REQ_ACCEPTED
         : MESSAGES.SUCCESS_ASSIST_REQ_DENIED;
-    setTimeout(() => {
-      Toast.show({type: 'success', text2: message});
-    }, 0);
+    showToastAtEnd({type: 'success', text2: message});
   }
 
   let backgroundColor = COLORS.BAR_RED_GRADIENT;
