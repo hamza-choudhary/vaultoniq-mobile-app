@@ -6,7 +6,7 @@ import {
   FONTS,
   MESSAGES,
 } from '@constants';
-import {formatDuration} from '@helpers';
+import {formatDuration, validateWorkSessionInput} from '@helpers';
 import {API_ENDPOINTS, QUERY_KEYS, usePutMutation} from '@services';
 import {useQueryClient} from '@tanstack/react-query';
 import {genericErrorHandler} from '@utils';
@@ -17,9 +17,8 @@ import Toast from 'react-native-toast-message';
 import {EditDescModal} from './EditDescModal';
 import {TimeLine} from './TimeLine';
 import {WorkSessionModal} from './WorkSessionModal';
-import {validateTimeInput} from './helper';
 
-export function TaskItem({item}) {
+export function TaskItem({item, apiParams}) {
   const [showDetail, setShowDetail] = useState(false);
   const [showDescModal, setShowDescModal] = useState(false);
   const [showAddModal, setShowAddModal] = useState(false);
@@ -50,13 +49,13 @@ export function TaskItem({item}) {
     setShowAddModal(false);
     //FIXME: update start and enddate query params
     queryClient.invalidateQueries({
-      queryKey: QUERY_KEYS.GET_MISCELLANEOUS,
+      queryKey: QUERY_KEYS.GET_MISCELLANEOUS(apiParams),
       exact: true,
     });
   }
 
   function handleSubmit() {
-    if (!validateTimeInput(formData, setFormErrors) || isPending) {
+    if (!validateWorkSessionInput(formData, setFormErrors) || isPending) {
       return;
     }
     const payload = {
@@ -94,6 +93,7 @@ export function TaskItem({item}) {
                   workId={workId}
                   item={workItem}
                   isLastItem={workEntries.length - 1 === index}
+                  apiParams={apiParams}
                 />
               )}
               showsVerticalScrollIndicator={false}
@@ -163,4 +163,5 @@ const styles = StyleSheet.create({
 
 TaskItem.propTypes = {
   item: PropTypes.object,
+  apiParams: PropTypes.object,
 };

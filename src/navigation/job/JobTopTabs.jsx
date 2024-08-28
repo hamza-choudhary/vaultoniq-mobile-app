@@ -3,6 +3,7 @@ import {JobDetailProvider} from '@contexts';
 import {TopBarList} from '@navigation/components/TopBarList';
 import {createMaterialTopTabNavigator} from '@react-navigation/material-top-tabs';
 import {
+  InviteAssistance,
   Notes,
   Overview,
   Parts,
@@ -61,6 +62,11 @@ export function JobTopTabs({route}) {
           name={ROUTES.TECH_PAY}
           component={TechPay}
           options={{tabBarLabel: JOB_TOP_TAB_LABEL.TECH_PAY}}
+        />
+        <TopTabs.Screen
+          name={ROUTES.INVITE_ASSISTANCE}
+          component={InviteAssistance}
+          options={{tabBarLabel: JOB_TOP_TAB_LABEL.INVITE_ASSISTANCE}}
         />
       </TopTabs.Navigator>
     </JobDetailProvider>

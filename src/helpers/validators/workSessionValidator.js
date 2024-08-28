@@ -1,7 +1,10 @@
 import {MESSAGES} from '@constants';
 import Toast from 'react-native-toast-message';
 
-export function validateTimeInput(inputData, setValidationError) {
+export function validateWorkSessionInput(
+  inputData,
+  setValidationError = () => {},
+) {
   const formErrors = {
     startTime: !inputData.startTime,
     endTime: !inputData.endTime,

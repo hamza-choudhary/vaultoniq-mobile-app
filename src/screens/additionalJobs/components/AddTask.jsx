@@ -1,4 +1,9 @@
-import {BackButton, Button} from '@common/components';
+import {
+  BackButton,
+  Button,
+  LabelDateTimeInput,
+  LabelInputField,
+} from '@common/components';
 import {COLORS, FONTS, MESSAGES} from '@constants';
 import {API_ENDPOINTS, QUERY_KEYS, usePostMutation} from '@services';
 import {useQueryClient} from '@tanstack/react-query';
@@ -7,10 +12,8 @@ import PropTypes from 'prop-types';
 import {useState} from 'react';
 import {StyleSheet, Text, View} from 'react-native';
 import Toast from 'react-native-toast-message';
-import {DateTimeInput} from './DateTimeInput';
-import {InputField} from './InputField';
 
-export function AddTask({showList = true, setShowList}) {
+export function AddTask({showList = true, setShowList, apiParams}) {
   const {isPending, mutate} = usePostMutation(
     API_ENDPOINTS.POST_MISCELLANEOUS,
     handleSuccess,
@@ -53,26 +56,26 @@ export function AddTask({showList = true, setShowList}) {
     setShowList(true);
     //FIXME: update start and enddate query params
     queryClient.invalidateQueries({
-      queryKey: QUERY_KEYS.GET_MISCELLANEOUS,
+      queryKey: QUERY_KEYS.GET_MISCELLANEOUS(apiParams),
       exact: true,
     });
   }
 
   return (
     <View style={[styles.container, showList && styles.displayNone]}>
-      <DateTimeInput
+      <LabelDateTimeInput
         label="Start time"
         value={formData?.startTime}
         onChange={value => handleChange('startTime', value)}
         isError={validationError.startTime}
       />
-      <DateTimeInput
+      <LabelDateTimeInput
         label="End time"
         value={formData?.endTime}
         onChange={value => handleChange('endTime', value)}
         isError={validationError.endTime}
       />
-      <InputField
+      <LabelInputField
         label="Description"
         value={formData?.description}
         onChangeText={value => handleChange('description', value)}
@@ -131,9 +134,5 @@ const styles = StyleSheet.create({
 AddTask.propTypes = {
   showList: PropTypes.bool,
   setShowList: PropTypes.func,
-  formData: PropTypes.object,
-  handleChange: PropTypes.func,
-  validationError: PropTypes.object,
-  handleSubmit: PropTypes.func,
-  isPending: PropTypes.bool,
+  apiParams: PropTypes.object,
 };

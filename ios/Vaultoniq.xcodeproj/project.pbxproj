@@ -15,10 +15,11 @@
 		455C004E980F4E7EB98CD041 /* FiraCodeNerdFont-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 761919F47AAF4DDCBFD26A3D /* FiraCodeNerdFont-Bold.ttf */; };
 		554765AC385E43E9A8D968EB /* Montserrat-900.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 4439B5873D3B4A6BA236398A /* Montserrat-900.ttf */; };
 		6FFF47B5388F4597B7EF270B /* Poppins-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 5DFC62D0734E4DABB60C9014 /* Poppins-Bold.ttf */; };
+		732D6160582751BC30CBB41D /* libPods-Vaultoniq.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 14F983F7F81E4DA67C4EC171 /* libPods-Vaultoniq.a */; };
+		7764AAC1AC3300C70A6C7EA9 /* libPods-Vaultoniq-VaultoniqTests.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 24F81C849EA2AECD05D8FD90 /* libPods-Vaultoniq-VaultoniqTests.a */; };
 		77DDCA2B779343219D99E46B /* Montserrat-VariableFont_wght.ttf in Resources */ = {isa = PBXBuildFile; fileRef = CB85BF369CBE46F981FAD9B2 /* Montserrat-VariableFont_wght.ttf */; };
 		7F674DBA97C54F879E6D19A3 /* Montserrat-100.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 682BD2599CCC45E0A14F6242 /* Montserrat-100.ttf */; };
 		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
-		8538507E3728FE4D3A83F925 /* libPods-Vaultoniq.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 999E38281175E7E80B30DB7C /* libPods-Vaultoniq.a */; };
 		934D0982128A431C9F279F33 /* Montserrat-600.ttf in Resources */ = {isa = PBXBuildFile; fileRef = B2C9758985404CEA8200F753 /* Montserrat-600.ttf */; };
 		9C7768D667B643989CC9C0BB /* Montserrat-800.ttf in Resources */ = {isa = PBXBuildFile; fileRef = D5BEBACCB03E4C83878F6CC0 /* Montserrat-800.ttf */; };
 		9FCF8FA557C1497AA25C25C4 /* Montserrat-700.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 370DE26455B54296AE7D4E34 /* Montserrat-700.ttf */; };
@@ -43,7 +44,6 @@
 		A53872342BD288A60075A554 /* Zocial.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A53872202BD288A60075A554 /* Zocial.ttf */; };
 		A5C9000C2C3FD4BD008E3F90 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A5C9000B2C3FD4BD008E3F90 /* Assets.xcassets */; };
 		CF19D3A4673B4EDF96CE366F /* Montserrat-400.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 61A56E01BDB040F3B5360D13 /* Montserrat-400.ttf */; };
-		D48DD60D7A300637AEFB8670 /* libPods-Vaultoniq-VaultoniqTests.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 688B58F0F5129C7009143DEC /* libPods-Vaultoniq-VaultoniqTests.a */; };
 		D519197EBFAF409682F3155B /* Poppins-Light.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 68DB54F43BB143F9B3C95FCD /* Poppins-Light.ttf */; };
 		E5A1DD674072429B9554AC3E /* Montserrat-200.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 8403D2C5B0E04BEC8D6D592D /* Montserrat-200.ttf */; };
 		EAD4C80A9459483283EB9AF3 /* Poppins-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 440BF071C71847C1B29CB470 /* Poppins-Regular.ttf */; };
@@ -64,6 +64,7 @@
 		00E356EE1AD99517003FC87E /* VaultoniqTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = VaultoniqTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		00E356F11AD99517003FC87E /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		00E356F21AD99517003FC87E /* VaultoniqTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = VaultoniqTests.m; sourceTree = "<group>"; };
+		0B23200D24F5835DE92E432C /* Pods-Vaultoniq.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Vaultoniq.release.xcconfig"; path = "Target Support Files/Pods-Vaultoniq/Pods-Vaultoniq.release.xcconfig"; sourceTree = "<group>"; };
 		0EEFC6B93F87484DAF72ED9A /* Montserrat-300.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Montserrat-300.ttf"; path = "../assets/fonts/Montserrat-300.ttf"; sourceTree = "<group>"; };
 		13B07F961A680F5B00A75B9A /* Vaultoniq.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Vaultoniq.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		13B07FAF1A68108700A75B9A /* AppDelegate.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = AppDelegate.h; path = Vaultoniq/AppDelegate.h; sourceTree = "<group>"; };
@@ -71,19 +72,20 @@
 		13B07FB51A68108700A75B9A /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = Images.xcassets; path = Vaultoniq/Images.xcassets; sourceTree = "<group>"; };
 		13B07FB61A68108700A75B9A /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = Info.plist; path = Vaultoniq/Info.plist; sourceTree = "<group>"; };
 		13B07FB71A68108700A75B9A /* main.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = main.m; path = Vaultoniq/main.m; sourceTree = "<group>"; };
+		14F983F7F81E4DA67C4EC171 /* libPods-Vaultoniq.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-Vaultoniq.a"; sourceTree = BUILT_PRODUCTS_DIR; };
+		24F81C849EA2AECD05D8FD90 /* libPods-Vaultoniq-VaultoniqTests.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-Vaultoniq-VaultoniqTests.a"; sourceTree = BUILT_PRODUCTS_DIR; };
+		2D80064BDE3DFF6EDCEFCDF4 /* Pods-Vaultoniq-VaultoniqTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Vaultoniq-VaultoniqTests.debug.xcconfig"; path = "Target Support Files/Pods-Vaultoniq-VaultoniqTests/Pods-Vaultoniq-VaultoniqTests.debug.xcconfig"; sourceTree = "<group>"; };
 		370DE26455B54296AE7D4E34 /* Montserrat-700.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Montserrat-700.ttf"; path = "../assets/fonts/Montserrat-700.ttf"; sourceTree = "<group>"; };
 		440BF071C71847C1B29CB470 /* Poppins-Regular.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Poppins-Regular.ttf"; path = "../assets/fonts/Poppins-Regular.ttf"; sourceTree = "<group>"; };
 		4439B5873D3B4A6BA236398A /* Montserrat-900.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Montserrat-900.ttf"; path = "../assets/fonts/Montserrat-900.ttf"; sourceTree = "<group>"; };
-		55025BDB204A917E3535682F /* Pods-Vaultoniq.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Vaultoniq.debug.xcconfig"; path = "Target Support Files/Pods-Vaultoniq/Pods-Vaultoniq.debug.xcconfig"; sourceTree = "<group>"; };
 		5DFC62D0734E4DABB60C9014 /* Poppins-Bold.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Poppins-Bold.ttf"; path = "../assets/fonts/Poppins-Bold.ttf"; sourceTree = "<group>"; };
 		61A56E01BDB040F3B5360D13 /* Montserrat-400.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Montserrat-400.ttf"; path = "../assets/fonts/Montserrat-400.ttf"; sourceTree = "<group>"; };
 		682BD2599CCC45E0A14F6242 /* Montserrat-100.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Montserrat-100.ttf"; path = "../assets/fonts/Montserrat-100.ttf"; sourceTree = "<group>"; };
-		688B58F0F5129C7009143DEC /* libPods-Vaultoniq-VaultoniqTests.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-Vaultoniq-VaultoniqTests.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		68DB54F43BB143F9B3C95FCD /* Poppins-Light.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Poppins-Light.ttf"; path = "../assets/fonts/Poppins-Light.ttf"; sourceTree = "<group>"; };
 		761919F47AAF4DDCBFD26A3D /* FiraCodeNerdFont-Bold.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "FiraCodeNerdFont-Bold.ttf"; path = "../assets/fonts/FiraCodeNerdFont-Bold.ttf"; sourceTree = "<group>"; };
 		81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = LaunchScreen.storyboard; path = Vaultoniq/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		8403D2C5B0E04BEC8D6D592D /* Montserrat-200.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Montserrat-200.ttf"; path = "../assets/fonts/Montserrat-200.ttf"; sourceTree = "<group>"; };
-		999E38281175E7E80B30DB7C /* libPods-Vaultoniq.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-Vaultoniq.a"; sourceTree = BUILT_PRODUCTS_DIR; };
+		8A8E74634EE13C705D7B0295 /* Pods-Vaultoniq-VaultoniqTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Vaultoniq-VaultoniqTests.release.xcconfig"; path = "Target Support Files/Pods-Vaultoniq-VaultoniqTests/Pods-Vaultoniq-VaultoniqTests.release.xcconfig"; sourceTree = "<group>"; };
 		A538720E2BD288A60075A554 /* AntDesign.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = AntDesign.ttf; sourceTree = "<group>"; };
 		A538720F2BD288A60075A554 /* Entypo.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = Entypo.ttf; sourceTree = "<group>"; };
 		A53872102BD288A60075A554 /* EvilIcons.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = EvilIcons.ttf; sourceTree = "<group>"; };
@@ -106,11 +108,9 @@
 		A5C9000B2C3FD4BD008E3F90 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		A91AFAC28778441DA5081C4F /* Montserrat-500.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Montserrat-500.ttf"; path = "../assets/fonts/Montserrat-500.ttf"; sourceTree = "<group>"; };
 		B2C9758985404CEA8200F753 /* Montserrat-600.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Montserrat-600.ttf"; path = "../assets/fonts/Montserrat-600.ttf"; sourceTree = "<group>"; };
-		C52D5193CF231F026807C17E /* Pods-Vaultoniq-VaultoniqTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Vaultoniq-VaultoniqTests.release.xcconfig"; path = "Target Support Files/Pods-Vaultoniq-VaultoniqTests/Pods-Vaultoniq-VaultoniqTests.release.xcconfig"; sourceTree = "<group>"; };
 		CB85BF369CBE46F981FAD9B2 /* Montserrat-VariableFont_wght.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Montserrat-VariableFont_wght.ttf"; path = "../assets/fonts/Montserrat-VariableFont_wght.ttf"; sourceTree = "<group>"; };
-		CEE4ED728173A79C6FF274C6 /* Pods-Vaultoniq.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Vaultoniq.release.xcconfig"; path = "Target Support Files/Pods-Vaultoniq/Pods-Vaultoniq.release.xcconfig"; sourceTree = "<group>"; };
+		CC0A572D7090129ABF910E33 /* Pods-Vaultoniq.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Vaultoniq.debug.xcconfig"; path = "Target Support Files/Pods-Vaultoniq/Pods-Vaultoniq.debug.xcconfig"; sourceTree = "<group>"; };
 		D5BEBACCB03E4C83878F6CC0 /* Montserrat-800.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Montserrat-800.ttf"; path = "../assets/fonts/Montserrat-800.ttf"; sourceTree = "<group>"; };
-		EA069868AB3FA57D126E6858 /* Pods-Vaultoniq-VaultoniqTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Vaultoniq-VaultoniqTests.debug.xcconfig"; path = "Target Support Files/Pods-Vaultoniq-VaultoniqTests/Pods-Vaultoniq-VaultoniqTests.debug.xcconfig"; sourceTree = "<group>"; };
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
 /* End PBXFileReference section */
 
@@ -119,7 +119,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				D48DD60D7A300637AEFB8670 /* libPods-Vaultoniq-VaultoniqTests.a in Frameworks */,
+				7764AAC1AC3300C70A6C7EA9 /* libPods-Vaultoniq-VaultoniqTests.a in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -127,7 +127,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				8538507E3728FE4D3A83F925 /* libPods-Vaultoniq.a in Frameworks */,
+				732D6160582751BC30CBB41D /* libPods-Vaultoniq.a in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -168,8 +168,8 @@
 			isa = PBXGroup;
 			children = (
 				ED297162215061F000B7C4FE /* JavaScriptCore.framework */,
-				999E38281175E7E80B30DB7C /* libPods-Vaultoniq.a */,
-				688B58F0F5129C7009143DEC /* libPods-Vaultoniq-VaultoniqTests.a */,
+				14F983F7F81E4DA67C4EC171 /* libPods-Vaultoniq.a */,
+				24F81C849EA2AECD05D8FD90 /* libPods-Vaultoniq-VaultoniqTests.a */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -259,10 +259,10 @@
 		BBD78D7AC51CEA395F1C20DB /* Pods */ = {
 			isa = PBXGroup;
 			children = (
-				55025BDB204A917E3535682F /* Pods-Vaultoniq.debug.xcconfig */,
-				CEE4ED728173A79C6FF274C6 /* Pods-Vaultoniq.release.xcconfig */,
-				EA069868AB3FA57D126E6858 /* Pods-Vaultoniq-VaultoniqTests.debug.xcconfig */,
-				C52D5193CF231F026807C17E /* Pods-Vaultoniq-VaultoniqTests.release.xcconfig */,
+				CC0A572D7090129ABF910E33 /* Pods-Vaultoniq.debug.xcconfig */,
+				0B23200D24F5835DE92E432C /* Pods-Vaultoniq.release.xcconfig */,
+				2D80064BDE3DFF6EDCEFCDF4 /* Pods-Vaultoniq-VaultoniqTests.debug.xcconfig */,
+				8A8E74634EE13C705D7B0295 /* Pods-Vaultoniq-VaultoniqTests.release.xcconfig */,
 			);
 			path = Pods;
 			sourceTree = "<group>";
@@ -274,12 +274,12 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 00E357021AD99517003FC87E /* Build configuration list for PBXNativeTarget "VaultoniqTests" */;
 			buildPhases = (
-				42E49FB5E7C5111774939B68 /* [CP] Check Pods Manifest.lock */,
+				0CB01E6C1005FDEED03BB47A /* [CP] Check Pods Manifest.lock */,
 				00E356EA1AD99517003FC87E /* Sources */,
 				00E356EB1AD99517003FC87E /* Frameworks */,
 				00E356EC1AD99517003FC87E /* Resources */,
-				FADC8609DE0E9D7DF1723A3A /* [CP] Embed Pods Frameworks */,
-				71B82D0EA431DF2785B23A51 /* [CP] Copy Pods Resources */,
+				34B7766F583FDB942688A9CE /* [CP] Embed Pods Frameworks */,
+				DE1DB14B87153B175ACE1D67 /* [CP] Copy Pods Resources */,
 			);
 			buildRules = (
 			);
@@ -295,13 +295,13 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 13B07F931A680F5B00A75B9A /* Build configuration list for PBXNativeTarget "Vaultoniq" */;
 			buildPhases = (
-				E577A88474EA74FD27052F3B /* [CP] Check Pods Manifest.lock */,
+				33161CCA48F337BCADB11C07 /* [CP] Check Pods Manifest.lock */,
 				13B07F871A680F5B00A75B9A /* Sources */,
 				13B07F8C1A680F5B00A75B9A /* Frameworks */,
 				13B07F8E1A680F5B00A75B9A /* Resources */,
 				00DD1BFF1BD5951E006B06BC /* Bundle React Native code and images */,
-				847A16A3A41F328DCD1416F5 /* [CP] Embed Pods Frameworks */,
-				DDEE20F55132944C62A7ED88 /* [CP] Copy Pods Resources */,
+				B10E51E37BE91A43ABD340CC /* [CP] Embed Pods Frameworks */,
+				078A82044950077C24148F3E /* [CP] Copy Pods Resources */,
 			);
 			buildRules = (
 			);
@@ -418,7 +418,24 @@
 			shellPath = /bin/sh;
 			shellScript = "set -e\n\nWITH_ENVIRONMENT=\"../node_modules/react-native/scripts/xcode/with-environment.sh\"\nREACT_NATIVE_XCODE=\"../node_modules/react-native/scripts/react-native-xcode.sh\"\n\n/bin/sh -c \"$WITH_ENVIRONMENT $REACT_NATIVE_XCODE\"\n";
 		};
-		42E49FB5E7C5111774939B68 /* [CP] Check Pods Manifest.lock */ = {
+		078A82044950077C24148F3E /* [CP] Copy Pods Resources */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-Vaultoniq/Pods-Vaultoniq-resources-${CONFIGURATION}-input-files.xcfilelist",
+			);
+			name = "[CP] Copy Pods Resources";
+			outputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-Vaultoniq/Pods-Vaultoniq-resources-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-Vaultoniq/Pods-Vaultoniq-resources.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
+		0CB01E6C1005FDEED03BB47A /* [CP] Check Pods Manifest.lock */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -440,58 +457,7 @@
 			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
 			showEnvVarsInLog = 0;
 		};
-		71B82D0EA431DF2785B23A51 /* [CP] Copy Pods Resources */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-Vaultoniq-VaultoniqTests/Pods-Vaultoniq-VaultoniqTests-resources-${CONFIGURATION}-input-files.xcfilelist",
-			);
-			name = "[CP] Copy Pods Resources";
-			outputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-Vaultoniq-VaultoniqTests/Pods-Vaultoniq-VaultoniqTests-resources-${CONFIGURATION}-output-files.xcfilelist",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-Vaultoniq-VaultoniqTests/Pods-Vaultoniq-VaultoniqTests-resources.sh\"\n";
-			showEnvVarsInLog = 0;
-		};
-		847A16A3A41F328DCD1416F5 /* [CP] Embed Pods Frameworks */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-Vaultoniq/Pods-Vaultoniq-frameworks-${CONFIGURATION}-input-files.xcfilelist",
-			);
-			name = "[CP] Embed Pods Frameworks";
-			outputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-Vaultoniq/Pods-Vaultoniq-frameworks-${CONFIGURATION}-output-files.xcfilelist",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-Vaultoniq/Pods-Vaultoniq-frameworks.sh\"\n";
-			showEnvVarsInLog = 0;
-		};
-		DDEE20F55132944C62A7ED88 /* [CP] Copy Pods Resources */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-Vaultoniq/Pods-Vaultoniq-resources-${CONFIGURATION}-input-files.xcfilelist",
-			);
-			name = "[CP] Copy Pods Resources";
-			outputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-Vaultoniq/Pods-Vaultoniq-resources-${CONFIGURATION}-output-files.xcfilelist",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-Vaultoniq/Pods-Vaultoniq-resources.sh\"\n";
-			showEnvVarsInLog = 0;
-		};
-		E577A88474EA74FD27052F3B /* [CP] Check Pods Manifest.lock */ = {
+		33161CCA48F337BCADB11C07 /* [CP] Check Pods Manifest.lock */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -513,7 +479,7 @@
 			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
 			showEnvVarsInLog = 0;
 		};
-		FADC8609DE0E9D7DF1723A3A /* [CP] Embed Pods Frameworks */ = {
+		34B7766F583FDB942688A9CE /* [CP] Embed Pods Frameworks */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -528,6 +494,40 @@
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
 			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-Vaultoniq-VaultoniqTests/Pods-Vaultoniq-VaultoniqTests-frameworks.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
+		B10E51E37BE91A43ABD340CC /* [CP] Embed Pods Frameworks */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-Vaultoniq/Pods-Vaultoniq-frameworks-${CONFIGURATION}-input-files.xcfilelist",
+			);
+			name = "[CP] Embed Pods Frameworks";
+			outputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-Vaultoniq/Pods-Vaultoniq-frameworks-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-Vaultoniq/Pods-Vaultoniq-frameworks.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
+		DE1DB14B87153B175ACE1D67 /* [CP] Copy Pods Resources */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-Vaultoniq-VaultoniqTests/Pods-Vaultoniq-VaultoniqTests-resources-${CONFIGURATION}-input-files.xcfilelist",
+			);
+			name = "[CP] Copy Pods Resources";
+			outputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-Vaultoniq-VaultoniqTests/Pods-Vaultoniq-VaultoniqTests-resources-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-Vaultoniq-VaultoniqTests/Pods-Vaultoniq-VaultoniqTests-resources.sh\"\n";
 			showEnvVarsInLog = 0;
 		};
 /* End PBXShellScriptBuildPhase section */
@@ -563,7 +563,7 @@
 /* Begin XCBuildConfiguration section */
 		00E356F61AD99517003FC87E /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = EA069868AB3FA57D126E6858 /* Pods-Vaultoniq-VaultoniqTests.debug.xcconfig */;
+			baseConfigurationReference = 2D80064BDE3DFF6EDCEFCDF4 /* Pods-Vaultoniq-VaultoniqTests.debug.xcconfig */;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				GCC_PREPROCESSOR_DEFINITIONS = (
@@ -590,7 +590,7 @@
 		};
 		00E356F71AD99517003FC87E /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = C52D5193CF231F026807C17E /* Pods-Vaultoniq-VaultoniqTests.release.xcconfig */;
+			baseConfigurationReference = 8A8E74634EE13C705D7B0295 /* Pods-Vaultoniq-VaultoniqTests.release.xcconfig */;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				COPY_PHASE_STRIP = NO;
@@ -614,7 +614,7 @@
 		};
 		13B07F941A680F5B00A75B9A /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 55025BDB204A917E3535682F /* Pods-Vaultoniq.debug.xcconfig */;
+			baseConfigurationReference = CC0A572D7090129ABF910E33 /* Pods-Vaultoniq.debug.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = NO;
@@ -650,7 +650,7 @@
 		};
 		13B07F951A680F5B00A75B9A /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = CEE4ED728173A79C6FF274C6 /* Pods-Vaultoniq.release.xcconfig */;
+			baseConfigurationReference = 0B23200D24F5835DE92E432C /* Pods-Vaultoniq.release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = NO;

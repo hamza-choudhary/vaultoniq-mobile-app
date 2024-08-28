@@ -1,19 +1,25 @@
 import {COLORS, DEFAULT_BORDER_RADIUS, FONT_SIZE, FONTS} from '@constants';
-import {formatFullDateTime} from '@helpers';
+import {convertUTCDateToLocalDate, formatFullDateTime} from '@helpers';
 import PropTypes from 'prop-types';
 import {useState} from 'react';
 import {StyleSheet, Text, TouchableOpacity, View} from 'react-native';
 import DatePicker from 'react-native-date-picker';
 import Icon from 'react-native-vector-icons/Feather';
 
-export function DateTimeInput({label, value, onChange, isError, ...props}) {
+export function LabelDateTimeInput({
+  label,
+  value,
+  onChange,
+  isError,
+  ...props
+}) {
   const [open, setOpen] = useState(false);
 
   function onConfirm(dateValue) {
     setOpen(false);
     onChange(dateValue.toISOString());
   }
-  const date = value ? new Date(value) : new Date();
+  const date = value ? convertUTCDateToLocalDate(value) : new Date();
   const hasError = isError && !value;
 
   return (
@@ -66,7 +72,7 @@ const styles = StyleSheet.create({
   colorRed: {color: COLORS.RED},
 });
 
-DateTimeInput.propTypes = {
+LabelDateTimeInput.propTypes = {
   label: PropTypes.string,
   value: PropTypes.any,
   onChange: PropTypes.func,

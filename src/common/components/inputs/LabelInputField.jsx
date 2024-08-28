@@ -2,7 +2,7 @@ import {COLORS, DEFAULT_BORDER_RADIUS, FONT_SIZE, FONTS} from '@constants';
 import PropTypes from 'prop-types';
 import {StyleSheet, Text, TextInput, View} from 'react-native';
 
-export function InputField({label, value, isError, ...props}) {
+export function LabelInputField({label, value, isError, ...props}) {
   const hasError = isError && !value;
 
   return (
@@ -45,7 +45,7 @@ const styles = StyleSheet.create({
   colorRed: {color: COLORS.RED},
 });
 
-InputField.propTypes = {
+LabelInputField.propTypes = {
   label: PropTypes.string,
   value: PropTypes.string,
   isError: PropTypes.bool,

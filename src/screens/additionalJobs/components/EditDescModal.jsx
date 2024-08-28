@@ -1,10 +1,9 @@
-import {AppModal, Button} from '@common/components';
+import {AppModal, Button, LabelInputField} from '@common/components';
 import {COLORS, DEFAULT_BORDER_RADIUS, FONTS} from '@constants';
+import {usePatchMutation} from '@services';
 import PropTypes from 'prop-types';
 import {useState} from 'react';
 import {StyleSheet, Text, TouchableOpacity, View} from 'react-native';
-import {InputField} from './InputField';
-import { usePatchMutation } from '@services';
 
 export function EditDescModal({
   showDescModal,
@@ -13,25 +12,25 @@ export function EditDescModal({
 }) {
   const [formInput, setFormInput] = useState(description);
   const [formError, setFormError] = useState(false);
-  usePatchMutation()
+  // usePatchMutation()
 
   function closeModal() {
     setShowDescModal(false);
   }
 
-  function handleSubmit() {
-    if (description === formInput || isPending) {
-      return;
-    }
-    if (formInput.trim() === '') {
-      setFormError(true);
-      return;
-    }
-  }
+  // function handleSubmit() {
+  //   if (description === formInput || isPending) {
+  //     return;
+  //   }
+  //   if (formInput.trim() === '') {
+  //     setFormError(true);
+  //     return;
+  //   }
+  // }
 
   return (
     <AppModal showModal={showDescModal} closeModal={closeModal}>
-      <InputField
+      <LabelInputField
         label="Description"
         value={formInput}
         onChangeText={value => setFormInput(value)}

@@ -28,4 +28,8 @@ export const MESSAGES = {
   ERROR_MISCELLANEOUS_START_TIME: 'start time cannot be greater than end time.',
   SUCCESS_MISCELLANEOUS_ENTRY_ADDED: 'entry has been added.',
   SUCCESS_MISCELLANEOUS_ENTRY_UPDATED: 'entry has been updated.',
+  SUCCESS_ASSIST_INVITE: 'assist invite has been sent.',
+  SUCCESS_ASSIST_REQ_ACCEPTED: 'assist request accepted',
+  SUCCESS_ASSIST_REQ_DENIED: 'assist request denied',
+  ERROR_ASSIST_INVITE: 'the request is already in-progress or accepted',
 };

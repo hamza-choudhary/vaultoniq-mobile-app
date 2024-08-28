@@ -11,6 +11,7 @@ export const JOB_TOP_TAB_LABEL = {
   NOTES: 'NOTES',
   QUALITY_CONTROL: 'QC',
   TECH_PAY: 'TECH PAY',
+  INVITE_ASSISTANCE: 'ASSIST',
 };
 export const BOTTOM_TABS_LABELS = {
   HOME: 'Job list',

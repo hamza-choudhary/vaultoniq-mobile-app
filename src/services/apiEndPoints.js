@@ -33,11 +33,16 @@ export const API_ENDPOINTS = {
     `/tasks/jobs/${jobId}/phases/${taskId}/`,
   GET_ATTENDANCE: '/technicians/working-hours/',
   POST_ATTENDANCE: '/technicians/working-hours/',
-  GET_MISCELLANEOUS: '/technicians/miscellaneous-work/',
+  GET_MISCELLANEOUS: '/technicians/miscellaneous-work/filter/',
   POST_MISCELLANEOUS: '/technicians/miscellaneous-work/',
   PUT_ADD_MISCELLANEOUS_ENTRY: workId =>
     `/technicians/miscellaneous-work/${workId}/add-entry/`,
   PUT_EDIT_MISCELLANEOUS_ENTRY: ({workId, sessionId}) =>
     `/technicians/miscellaneous-work/${workId}/entry/${sessionId}/`,
+  GET_TECHNICIANS: '/technicians/technician-search/',
+  POST_ASSIST_INVITE: '/technicians/assistance-requests/',
+  GET_ASSIST_REQUESTS: '/technicians/assistance-requests/user_requests/',
+  PATCH_ASSISTANCE_REQUEST: reqId =>
+    `/technicians/assistance-requests/${reqId}/`,
   GET_BATCH_JOBS: '/tasks/clock/job-list/steps/',
 };

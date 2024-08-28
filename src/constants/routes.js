@@ -21,6 +21,7 @@ export const ROUTES = {
   NOTES: 'NotesScreen',
   QUALITY_CONTROL: 'QualityControlScreen',
   TECH_PAY: 'TechPayScreen',
+  INVITE_ASSISTANCE: 'InviteAssistanceScreen',
 
   QR: 'QRScreen',
   LOCATION: 'LocationScreen',

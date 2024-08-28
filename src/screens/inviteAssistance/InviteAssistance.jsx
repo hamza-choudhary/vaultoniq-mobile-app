@@ -1,0 +1,63 @@
+import {COLORS, FONT_SIZE, FONTS} from '@constants';
+import {API_ENDPOINTS, QUERY_KEYS, useGetQuery} from '@services';
+import debounce from 'lodash.debounce';
+import {useState} from 'react';
+import {SafeAreaView, StyleSheet} from 'react-native';
+import {AssistersList} from './components/AssistersList';
+import {SearchList} from './components/SearchList';
+
+const debouncedSearch = debounce((value, refetch) => {
+  if (value.length >= 3) {
+    refetch();
+  }
+}, 500);
+
+export default function InviteAssistance() {
+  const [searchQuery, setSearchQuery] = useState('');
+  const {
+    isLoading,
+    refetch,
+    data: rawData,
+    isError,
+    isRefetching,
+  } = useGetQuery(
+    QUERY_KEYS.GET_TECHNICIANS(searchQuery),
+    API_ENDPOINTS.GET_TECHNICIANS,
+    {q: searchQuery.toLowerCase()},
+    {enabled: false},
+  );
+
+  const handleChange = text => {
+    setSearchQuery(text);
+    debouncedSearch(text, refetch);
+  };
+
+  const data = rawData?.data || [];
+
+  return (
+    <SafeAreaView style={styles.container}>
+      <SearchList
+        value={searchQuery}
+        handleChange={handleChange}
+        dataList={data}
+        isLoading={isLoading || isRefetching}
+        isError={isError}
+      />
+      {searchQuery.length === 0 && <AssistersList />}
+    </SafeAreaView>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: COLORS.BG_BASE,
+    paddingHorizontal: 10,
+    gap: 10,
+  },
+  h1: {
+    color: COLORS.WHITE,
+    fontFamily: FONTS.BOLD,
+    fontSize: FONT_SIZE.LARGE,
+  },
+});
