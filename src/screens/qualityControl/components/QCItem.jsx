@@ -17,7 +17,7 @@ import {
 } from 'react-native-responsive-screen';
 import Toast from 'react-native-toast-message';
 
-export default function QCItem({item, taskId, qcId}) {
+export default function QCItem({item, taskId, qcId, index}) {
   const {id, status, content} = item;
   const [dropdownValue, setDropdownValue] = useState(status);
   const [dropdownKey, setDropdownKey] = useState(0);
@@ -56,7 +56,7 @@ export default function QCItem({item, taskId, qcId}) {
     <>
       <View style={styles.container}>
         <View style={styles.contentContainer}>
-          <Text style={styles.text}>{id}</Text>
+          <Text style={styles.text}>{index + 1}</Text>
           <Text style={styles.text}>{content}</Text>
         </View>
         <View style={styles.dropdownContainer}>
@@ -97,4 +97,5 @@ QCItem.propTypes = {
   item: PropTypes.object,
   taskId: PropTypes.number,
   qcId: PropTypes.number,
+  index: PropTypes.number,
 };

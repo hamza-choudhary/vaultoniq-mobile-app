@@ -6,8 +6,8 @@ import {
 } from '@common/components';
 import {COLORS, LOCATION_SOURCE} from '@constants';
 import {API_ENDPOINTS, QUERY_KEYS, useGetQuery} from '@services';
-import debounce from 'lodash.debounce';
-import {useState} from 'react';
+import {debouncedSearch} from '@utils';
+import {useEffect, useState} from 'react';
 import {ActivityIndicator, FlatList} from 'react-native';
 import {LocationItem} from './components/LocationItem';
 
@@ -20,22 +20,13 @@ export default function Location() {
     }),
     API_ENDPOINTS.GET_SEARCH,
     {source: LOCATION_SOURCE, q: searchQuery.toLowerCase()},
+    {enabled: false},
   );
 
-  function handleSearch(text) {
+  const handleChange = text => {
     setSearchQuery(text);
-    debouncedSearch();
-  }
-
-  function debouncedSearch() {
-    debounce(() => {
-      refetch();
-    }, 300);
-  }
-
-  if (isError) {
-    return <ErrorContainer />;
-  }
+    debouncedSearch(text, refetch);
+  };
 
   const searchData = data?.data?.results || [];
   const resultCount = data?.data?.count || 0;
@@ -44,9 +35,18 @@ export default function Location() {
     refetch();
   }
 
+  //? for initial fetch
+  useEffect(() => {
+    refetch();
+  }, [refetch]);
+
+  if (isError) {
+    return <ErrorContainer />;
+  }
+
   return (
     <SearchWrapper
-      onChangeText={handleSearch}
+      onChangeText={handleChange}
       value={searchQuery}
       resultCount={resultCount}>
       <FlatList
@@ -56,7 +56,7 @@ export default function Location() {
         renderItem={({item}) => (
           <LocationItem item={item} query={searchQuery} />
         )}
-        ListFooterComponent={
+        ListHeaderComponent={
           isLoading && <ActivityIndicator size="large" color={COLORS.WHITE} />
         }
         refreshControl={
