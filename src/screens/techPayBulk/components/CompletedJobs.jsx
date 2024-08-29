@@ -1,10 +1,9 @@
-import {COLORS} from '@constants';
-import {FONT_SIZE, FONTS} from '@constants/ui';
-import {limitToTwoDecimalPlaces} from '@utils/limitToTwoDecimalPlaces';
+import {COLORS, FONT_SIZE, FONTS} from '@constants';
+import {toTwoDecimal} from '@utils';
 import PropTypes from 'prop-types';
 import {FlatList, StyleSheet, Text, View} from 'react-native';
 
-export default function CarWorkDone({data}) {
+export function CompletedJobs({data = []}) {
   return (
     <View style={styles.container}>
       <View style={styles.topBorder} />
@@ -25,7 +24,7 @@ function WorkDoneItem({item}) {
       <Text style={styles.name}>{carName}</Text>
       {item?.estimated_time && (
         <Text style={styles.hours}>
-          {limitToTwoDecimalPlaces(+item?.estimated_time)} hrs
+          {toTwoDecimal(item?.estimated_time)} hrs
         </Text>
       )}
       <Text style={styles.ro_number}>RO # {item?.ro_number}</Text>
@@ -66,7 +65,7 @@ const styles = StyleSheet.create({
   },
 });
 
-CarWorkDone.propTypes = {
+CompletedJobs.propTypes = {
   data: PropTypes.array,
 };
 
