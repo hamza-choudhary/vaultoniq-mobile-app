@@ -6,6 +6,7 @@ import {
 } from '@common/components';
 import {useJobData} from '@common/hooks';
 import {COLORS, FONT_SIZE, FONTS} from '@constants';
+import {formatDateOnly} from '@helpers';
 import {API_ENDPOINTS, QUERY_KEYS, useGetQuery} from '@services';
 import {FlatList, SafeAreaView, StyleSheet, Text, View} from 'react-native';
 import {PhaseItem} from './components/PhaseItem';
@@ -39,6 +40,7 @@ export default function Phases() {
   }
 
   const phasesData = data?.data?.results || [];
+  const vehicleOut = phasesData?.length ? phasesData[0]?.vehicle_out : '';
 
   return (
     <SafeAreaView style={styles.safeArea}>
@@ -46,7 +48,9 @@ export default function Phases() {
       <View style={styles.container}>
         <View style={styles.header}>
           <Text style={styles.h1}>Vehicle Out</Text>
-          <Text style={styles.h1}>Tue, Jan 16</Text>
+          <Text style={styles.h1}>
+            {vehicleOut ? formatDateOnly(vehicleOut) : 'N/A'}
+          </Text>
         </View>
         <FlatList
           data={phasesData}

@@ -18,6 +18,7 @@ export function BatchingItem({
     parts,
     task_id: taskId,
     has_active_session: hasActiveSession,
+    exterior_color: exteriorColor,
     severity,
   } = item;
 
@@ -43,15 +44,20 @@ export function BatchingItem({
         onLongPress={longPressHandler}
         onPress={() => setIsShowDropdown(prev => !prev)}>
         <View style={styles.body}>
-          <Text numberOfLines={1} ellipsizeMode="tail" style={styles.h1}>
+          <Text
+            numberOfLines={isShowDropdown ? undefined : 1}
+            ellipsizeMode={isShowDropdown ? undefined : 'tail'}
+            style={styles.h1}>
             {title}
           </Text>
           <Text
+            numberOfLines={2}
+            ellipsizeMode="tail"
             style={[
               styles.text,
               (hasActiveSession || isSelected) && styles.textWite,
             ]}>
-            color
+            color {exteriorColor}
           </Text>
         </View>
       </TouchableOpacity>
