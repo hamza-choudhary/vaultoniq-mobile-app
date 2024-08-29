@@ -17,6 +17,7 @@ export function SearchList({
   dataList = [],
   isLoading = false,
   isError = false,
+  refetch,
 }) {
   if (isError) {
     return <ErrorMessage message={MESSAGES.ERRORS.API} />;
@@ -43,7 +44,7 @@ export function SearchList({
       <FlatList
         data={dataList}
         keyExtractor={item => item.id}
-        renderItem={({item}) => <SearchItem item={item} />}
+        renderItem={({item}) => <SearchItem item={item} refetch={refetch} />}
         ListHeaderComponent={
           isLoading && <ActivityIndicator size="small" color={COLORS.WHITE} />
         }
@@ -96,4 +97,5 @@ SearchList.propTypes = {
   dataList: PropTypes.array,
   isLoading: PropTypes.bool,
   isError: PropTypes.bool,
+  refetch: PropTypes.func,
 };

@@ -5,10 +5,9 @@ import {API_ENDPOINTS, usePostMutation} from '@services';
 import {showToastAtEnd} from '@utils';
 import PropTypes from 'prop-types';
 import {StyleSheet, Text, View} from 'react-native';
-import Toast from 'react-native-toast-message';
 import Icon from 'react-native-vector-icons/Ionicons';
 
-export function SearchItem({item, disabled = false}) {
+export function SearchItem({item, disabled = false, refetch}) {
   const {
     email,
     first_name: firstName,
@@ -33,7 +32,8 @@ export function SearchItem({item, disabled = false}) {
   }
 
   function handleSuccess() {
-    Toast.show({type: 'success', text2: MESSAGES.SUCCESS_ASSIST_INVITE});
+    refetch();
+    showToastAtEnd({type: 'success', text2: MESSAGES.SUCCESS_ASSIST_INVITE});
   }
 
   function handleError(error) {
@@ -44,11 +44,23 @@ export function SearchItem({item, disabled = false}) {
     showToastAtEnd(toast);
   }
 
+  let isDisabled = true;
+  let buttonText = status;
   let backgroundColor = COLORS.BLUE_GRADIENT;
-  if (status === ASSIST_STATUS.ACCEPTED) {
+
+  if (!status || status === ASSIST_STATUS.REJECTED) {
+    buttonText = 'Invite';
+    isDisabled = false;
+    if (disabled) {
+      backgroundColor = COLORS.BAR_RED_GRADIENT;
+    }
+  } else if (status === ASSIST_STATUS.PENDING) {
     backgroundColor = COLORS.BAR_GREEN_GRADIENT;
-  } else if (status === ASSIST_STATUS.REJECTED) {
-    backgroundColor = COLORS.BAR_RED_GRADIENT;
+  }
+
+  if (disabled) {
+    buttonText = status;
+    isDisabled = true;
   }
 
   return (
@@ -70,16 +82,16 @@ export function SearchItem({item, disabled = false}) {
         </View>
       </View>
       <Button
-        onPress={disabled ? () => {} : pressHandler}
+        onPress={isDisabled ? () => {} : pressHandler}
         gradientColor={backgroundColor}
         contentContainerStyle={styles.buttonContent}
         gradientStyle={styles.gradientStyle}
         isLoading={isPending}
-        disabled={disabled}>
-        {!disabled && (
+        disabled={isDisabled}>
+        {!isDisabled && (
           <Icon name="person-add-outline" color={COLORS.WHITE} size={20} />
         )}
-        <Text style={styles.buttonText}>{disabled ? status : 'Invite'}</Text>
+        <Text style={styles.buttonText}>{buttonText}</Text>
       </Button>
     </View>
   );
@@ -117,4 +129,5 @@ const styles = StyleSheet.create({
 SearchItem.propTypes = {
   item: PropTypes.object,
   disabled: PropTypes.bool,
+  refetch: PropTypes.func,
 };

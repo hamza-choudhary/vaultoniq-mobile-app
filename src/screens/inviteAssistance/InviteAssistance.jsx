@@ -1,6 +1,7 @@
 import {COLORS, FONT_SIZE, FONTS} from '@constants';
 import {API_ENDPOINTS, QUERY_KEYS, useGetQuery} from '@services';
 import {debouncedSearch} from '@utils';
+import {useJobData} from 'common/hooks';
 import {useState} from 'react';
 import {SafeAreaView, StyleSheet} from 'react-native';
 import {AssistersList} from './components/AssistersList';
@@ -8,6 +9,7 @@ import {SearchList} from './components/SearchList';
 
 export default function InviteAssistance() {
   const [searchQuery, setSearchQuery] = useState('');
+  const {data: job} = useJobData();
   const {
     isLoading,
     refetch,
@@ -15,9 +17,9 @@ export default function InviteAssistance() {
     isError,
     isRefetching,
   } = useGetQuery(
-    QUERY_KEYS.GET_TECHNICIANS(searchQuery),
+    QUERY_KEYS.GET_TECHNICIANS({query: searchQuery, taskId: job?.task_id}),
     API_ENDPOINTS.GET_TECHNICIANS,
-    {q: searchQuery.toLowerCase()},
+    {q: searchQuery.toLowerCase(), task: job?.task_id},
     {enabled: false},
   );
 
@@ -36,6 +38,7 @@ export default function InviteAssistance() {
         dataList={data}
         isLoading={isLoading || isRefetching}
         isError={isError}
+        refetch={refetch}
       />
       {searchQuery.length === 0 && <AssistersList />}
     </SafeAreaView>
