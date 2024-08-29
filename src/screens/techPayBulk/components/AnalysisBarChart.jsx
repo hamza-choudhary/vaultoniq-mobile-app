@@ -3,7 +3,7 @@ import {
   DEFAULT_BORDER_RADIUS,
   ORIGINAL_TECH_PAY,
 } from '@constants';
-import {limitToTwoDecimalPlaces} from '@utils';
+import {toTwoDecimal} from '@utils';
 import PropTypes from 'prop-types';
 import {Text} from 'react-native';
 import {BarChart} from 'react-native-gifted-charts';
@@ -21,14 +21,18 @@ export default function AnalysisBarChart({data}) {
     return <Text>No data is present</Text>;
   }
 
-  const original_hours = limitToTwoDecimalPlaces(data?.original_hours);
-  const additional_hours = limitToTwoDecimalPlaces(data?.additional_hours * -1);
-  const maxValue = original_hours + additional_hours || 2;
+  const originalHours = toTwoDecimal(data?.original_hours);
+  const additionalHours = toTwoDecimal(data?.additional_hours);
+  const originalPayout = toTwoDecimal(data?.original_payout);
+  const additionalPayout = toTwoDecimal(data?.additional_payout);
 
-  const original_payout = limitToTwoDecimalPlaces(data?.original_payout);
-  const additional_payout = limitToTwoDecimalPlaces(
-    data?.additional_payout * -1,
-  );
+  const maxHours = Math.max(originalHours, additionalHours);
+  const minValue = maxHours * 0.2;
+
+  const stackOriginalValue = Math.max(1, originalHours, minValue);
+  const stackAdditionalValue = Math.max(1, additionalHours, minValue);
+
+  const graphMaxValue = Math.max(stackAdditionalValue + stackOriginalValue, 2);
 
   return (
     <BarChart
@@ -37,29 +41,29 @@ export default function AnalysisBarChart({data}) {
           stacks: [
             {
               barWidth: wp(31.4),
-              value: original_hours || 1,
+              value: stackOriginalValue,
               innerBarComponent: () =>
                 AnalysisBarChartInnerInfo({
-                  hours: original_hours,
-                  rate: original_payout,
+                  hours: originalHours,
+                  rate: originalPayout,
                   title: ORIGINAL_TECH_PAY,
                 }),
             },
             {
               barWidth: wp(31.4),
               marginBottom: 2,
-              value: additional_hours || 1,
+              value: stackAdditionalValue,
               innerBarComponent: () =>
                 AnalysisBarChartInnerInfo({
-                  hours: additional_hours,
-                  rate: additional_payout,
+                  hours: additionalHours,
+                  rate: additionalPayout,
                   title: ADDITIONAL_TECH_PAY,
                 }),
             },
           ],
         },
       ]}
-      maxValue={maxValue}
+      maxValue={graphMaxValue}
       yAxisExtraHeight={0}
       height={hp(69) - insets.bottom}
       barBorderRadius={DEFAULT_BORDER_RADIUS}

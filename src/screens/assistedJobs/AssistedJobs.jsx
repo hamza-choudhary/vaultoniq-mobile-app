@@ -91,7 +91,6 @@ const styles = StyleSheet.create({
   container: {
     paddingHorizontal: 10,
     backgroundColor: COLORS.BG_BASE,
-    display: 'flex',
     flex: 1,
     paddingVertical: 10,
   },
