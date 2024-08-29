@@ -19,7 +19,12 @@ export const QUERY_KEYS = {
     'work',
     ...Object.values(params),
   ],
-  GET_TECHNICIANS: query => ['technicians', 'search', query],
+  GET_TECHNICIANS: ({query, taskId}) => [
+    'technicians',
+    'search',
+    taskId,
+    query,
+  ],
   GET_ASSIST_REQUESTS: params => [
     'technicians',
     'assist',
