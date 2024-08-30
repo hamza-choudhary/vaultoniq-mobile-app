@@ -1,14 +1,22 @@
 import {COLORS, FONT_SIZE, FONTS} from '@constants';
 import PropTypes from 'prop-types';
-import {StyleSheet, Text} from 'react-native';
+import {StyleSheet, TextInput} from 'react-native';
 import {Section} from './Section';
 
-export function Notes({notes}) {
+export function Notes({value, setNotes}) {
   return (
     <Section heading="notes">
-      <Text style={[styles.notes, !notes && styles.textGrey]}>
-        {notes || 'no notes found'}
-      </Text>
+      <TextInput
+        multiline
+        style={styles.notes}
+        placeholder="update notes"
+        placeholderTextColor={COLORS.GREY}
+        textAlignVertical="top"
+        value={value}
+        onChangeText={text => setNotes(text)}
+        autoCapitalize="none"
+        autoCorrect={false}
+      />
     </Section>
   );
 }
@@ -24,5 +32,6 @@ const styles = StyleSheet.create({
 });
 
 Notes.propTypes = {
-  notes: PropTypes.string,
+  value: PropTypes.string,
+  setNotes: PropTypes.func,
 };

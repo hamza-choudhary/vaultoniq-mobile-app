@@ -46,6 +46,7 @@ export default function Notes() {
   }
 
   function handleSuccess() {
+    refetch();
     Toast.show({type: 'success', text2: MESSAGES.SUCCESS_NOTES_UPDATED});
   }
 

@@ -12,6 +12,7 @@ import {API_ENDPOINTS, QUERY_KEYS, usePutMutation} from '@services';
 import {useQueryClient} from '@tanstack/react-query';
 import {genericErrorHandler} from '@utils';
 import PropTypes from 'prop-types';
+import {useState} from 'react';
 import {SafeAreaView, ScrollView, StyleSheet, Text, View} from 'react-native';
 import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
 import Toast from 'react-native-toast-message';
@@ -22,9 +23,10 @@ import {Time} from './components/Time';
 import {Vehicle} from './components/Vehicle';
 
 export default function Review({route}) {
+  const {job, time} = route.params;
+  const [notes, setNotes] = useState(job?.notes || '');
   const navigation = useNavigation();
   const queryClient = useQueryClient();
-  const {job, time} = route.params;
 
   const {isPending, mutate} = usePutMutation(
     API_ENDPOINTS.PUT_JOB(job.job_id),
@@ -45,7 +47,8 @@ export default function Review({route}) {
     if (!job.job_id || isPending) {
       return;
     }
-    mutate({payload: {is_task_finished: true, notes: ''}});
+    let newNotes = notes === job?.notes ? '' : notes;
+    mutate({payload: {is_task_finished: true, notes: newNotes}});
   }
 
   return (
@@ -54,7 +57,7 @@ export default function Review({route}) {
         <Vehicle vehicle={job.car} roNumber={job.ro_number} />
         <Time time={time} />
         <Photos photos={job.images} />
-        <Notes notes={job.notes} />
+        <Notes value={notes} setNotes={setNotes} />
         <View style={styles.btnContainer}>
           <Button
             style={styles.resetBtn}
@@ -67,6 +70,7 @@ export default function Review({route}) {
           </Button>
           <Button
             isLoading={isPending}
+            disabled={isPending || !job.job_id}
             onPress={handleSubmit}
             style={styles.actionBtn}
             gradientColor={COLORS.BLUE_GRADIENT}>
@@ -79,14 +83,8 @@ export default function Review({route}) {
 }
 
 const styles = StyleSheet.create({
-  safeArea: {backgroundColor: COLORS.BLACK, flex: 1},
-  container: {
-    flex: 1,
-    backgroundColor: COLORS.BG_BASE,
-    paddingHorizontal: 10,
-    paddingVertical: 10,
-    flexDirection: 'column',
-  },
+  safeArea: {backgroundColor: COLORS.BG_BASE, flex: 1},
+  container: {flex: 1, paddingHorizontal: 10, paddingVertical: 10},
   btnContainer: {
     padding: 10,
     flexDirection: 'row',
