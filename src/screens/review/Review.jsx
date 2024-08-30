@@ -10,10 +10,17 @@ import {
 import {useNavigation} from '@react-navigation/native';
 import {API_ENDPOINTS, QUERY_KEYS, usePutMutation} from '@services';
 import {useQueryClient} from '@tanstack/react-query';
-import {genericErrorHandler} from '@utils';
+import {genericErrorHandler, isIOS} from '@utils';
 import PropTypes from 'prop-types';
 import {useState} from 'react';
-import {SafeAreaView, ScrollView, StyleSheet, Text, View} from 'react-native';
+import {
+  KeyboardAvoidingView,
+  SafeAreaView,
+  ScrollView,
+  StyleSheet,
+  Text,
+  View,
+} from 'react-native';
 import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
 import Toast from 'react-native-toast-message';
 import AntDesign from 'react-native-vector-icons/AntDesign';
@@ -53,31 +60,38 @@ export default function Review({route}) {
 
   return (
     <SafeAreaView style={styles.safeArea}>
-      <ScrollView style={styles.container} showsVerticalScrollIndicator={false}>
-        <Vehicle vehicle={job.car} roNumber={job.ro_number} />
-        <Time time={time} />
-        <Photos photos={job.images} />
-        <Notes value={notes} setNotes={setNotes} />
-        <View style={styles.btnContainer}>
-          <Button
-            style={styles.resetBtn}
-            onPress={() => navigation.goBack()}
-            gradientColor={[COLORS.BG_BASE, COLORS.BG_BASE]}>
-            <View style={styles.txtContainer}>
-              <AntDesign name="left" color={COLORS.WHITE} size={20} />
-              <Text style={styles.btnTxt}>Back</Text>
-            </View>
-          </Button>
-          <Button
-            isLoading={isPending}
-            disabled={isPending || !job.job_id}
-            onPress={handleSubmit}
-            style={styles.actionBtn}
-            gradientColor={COLORS.BLUE_GRADIENT}>
-            <Text style={styles.btnTxt}>submit report</Text>
-          </Button>
-        </View>
-      </ScrollView>
+      <KeyboardAvoidingView
+        behavior={isIOS() ? 'padding' : 'height'}
+        keyboardVerticalOffset={50}
+        style={styles.keyboardAvoidingView}>
+        <ScrollView
+          style={styles.container}
+          showsVerticalScrollIndicator={false}>
+          <Vehicle vehicle={job.car} roNumber={job.ro_number} />
+          <Time time={time} />
+          <Photos photos={job.images} />
+          <Notes value={notes} setNotes={setNotes} />
+          <View style={styles.btnContainer}>
+            <Button
+              style={styles.resetBtn}
+              onPress={() => navigation.goBack()}
+              gradientColor={[COLORS.BG_BASE, COLORS.BG_BASE]}>
+              <View style={styles.txtContainer}>
+                <AntDesign name="left" color={COLORS.WHITE} size={20} />
+                <Text style={styles.btnTxt}>Back</Text>
+              </View>
+            </Button>
+            <Button
+              isLoading={isPending}
+              disabled={isPending || !job.job_id}
+              onPress={handleSubmit}
+              style={styles.actionBtn}
+              gradientColor={COLORS.BLUE_GRADIENT}>
+              <Text style={styles.btnTxt}>submit report</Text>
+            </Button>
+          </View>
+        </ScrollView>
+      </KeyboardAvoidingView>
     </SafeAreaView>
   );
 }
@@ -85,6 +99,7 @@ export default function Review({route}) {
 const styles = StyleSheet.create({
   safeArea: {backgroundColor: COLORS.BG_BASE, flex: 1},
   container: {flex: 1, paddingHorizontal: 10, paddingVertical: 10},
+  keyboardAvoidingView: {flex: 1},
   btnContainer: {
     padding: 10,
     flexDirection: 'row',
