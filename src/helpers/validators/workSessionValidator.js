@@ -24,5 +24,5 @@ export function validateWorkSessionInput(
   }
 
   setValidationError(formErrors);
-  return !formErrors.startTime || !formErrors.endTime;
+  return !Object.values(formErrors).some(Boolean);
 }
