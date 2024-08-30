@@ -2,15 +2,23 @@ import {COLORS, DEFAULT_BORDER_RADIUS, FONT_SIZE, FONTS} from '@constants';
 import PropTypes from 'prop-types';
 import {StyleSheet, Text, TextInput, View} from 'react-native';
 
-export function LabelInputField({label, value, isError, ...props}) {
+export function LabelInputField({
+  label = '',
+  value = '',
+  isError,
+  labelStyle,
+  style,
+  ...props
+}) {
   const hasError = isError && !value;
 
   return (
     <View style={styles.container}>
-      <Text style={[styles.label, hasError && styles.colorRed]}>{label}</Text>
+      <Text style={[styles.label, labelStyle, hasError && styles.colorRed]}>
+        {label}
+      </Text>
       <TextInput
-        multiline
-        style={[styles.input, hasError && styles.borderRed]}
+        style={[styles.input, style, hasError && styles.borderRed]}
         value={value}
         autoCapitalize="none"
         autoCorrect={false}
@@ -40,8 +48,13 @@ const styles = StyleSheet.create({
     fontSize: FONT_SIZE.MEDIUM,
     flex: 1,
   },
-  error: {fontFamily: FONTS.BASE, color: COLORS.RED, fontWeight: '500'},
-  borderRed: {borderColor: COLORS.RED},
+  error: {
+    fontFamily: FONTS.BASE,
+    color: COLORS.RED,
+    fontWeight: '500',
+    textTransform: 'lowercase',
+  },
+  borderRed: {borderColor: COLORS.RED, borderWidth: 1},
   colorRed: {color: COLORS.RED},
 });
 
@@ -49,4 +62,6 @@ LabelInputField.propTypes = {
   label: PropTypes.string,
   value: PropTypes.string,
   isError: PropTypes.bool,
+  labelStyle: PropTypes.object,
+  style: PropTypes.object,
 };

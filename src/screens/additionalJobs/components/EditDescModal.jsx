@@ -35,6 +35,7 @@ export function EditDescModal({
         value={formInput}
         onChangeText={value => setFormInput(value)}
         isError={formError}
+        multiline={true}
       />
       <View style={styles.btnContainer}>
         <TouchableOpacity

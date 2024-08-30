@@ -80,6 +80,7 @@ export function AddTask({showList = true, setShowList, apiParams}) {
         value={formData?.description}
         onChangeText={value => handleChange('description', value)}
         isError={validationError.description}
+        multiline
       />
       <View style={styles.buttonContainer}>
         <BackButton

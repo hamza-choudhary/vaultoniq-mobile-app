@@ -1,4 +1,4 @@
-import {AppButton, ErrorMessage} from '@common/components';
+import {Button, ErrorMessage, LabelInputField} from '@common/components';
 import {useAuth} from '@common/hooks';
 import {
   COLORS,
@@ -21,10 +21,12 @@ import {
 } from 'react-native';
 import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
 import Toast from 'react-native-toast-message';
-import InputItem from './components/InputItem';
+import {LabelPassword} from './components/LabelPassword';
 
 export default function Login() {
-  const [inputs, setInputs] = useState({
+  const [formData, setFormData] = useState({
+    username: '',
+    password: '',
     // username: 'opar2024',
     // password: '12345678!!',
     // username: 'junaidm5',
@@ -32,14 +34,16 @@ export default function Login() {
     // username: 'matheus123',
     // password: 'tech1234',
   });
+  const [validationError, setValidationError] = useState({
+    username: false,
+    password: false,
+  });
 
   const {login} = useAuth();
 
   const handleInputChange = (name, value) => {
-    setInputs(prevInputs => ({
-      ...prevInputs,
-      [name]: value,
-    }));
+    setFormData(prev => ({...prev, [name]: value}));
+    setValidationError(prev => ({...prev, [name]: false}));
   };
 
   const {mutate, isPending, isError, error} = usePostMutation(
@@ -48,11 +52,16 @@ export default function Login() {
   );
 
   function submitHandler() {
-    //FIXME: handle validation errors
-    mutate({payload: {username: inputs.username, password: inputs.password}});
+    if (!validateForm(formData, setValidationError) || isPending) {
+      return;
+    }
+    mutate({
+      payload: {username: formData.username, password: formData.password},
+    });
   }
 
   async function successHandler(response) {
+    setValidationError({username: false, password: false});
     const {refresh, access} = response.data;
     Toast.show({type: 'success', text2: MESSAGES.SUCCESS_LOGIN});
     await login({refreshToken: refresh, accessToken: access});
@@ -78,18 +87,25 @@ export default function Login() {
                 Sign in to your account
               </Text>
               <View style={styles.gapMedium}>
-                <InputItem
-                  label={'Your user name'}
-                  value={inputs.username}
-                  placeholder={'Your user name'}
-                  onChange={text => handleInputChange('username', text)}
+                <LabelInputField
+                  onChangeText={text => handleInputChange('username', text)}
+                  label="Your Username"
+                  placeholder="username"
+                  placeholderTextColor={COLORS.LIGHT_GREY}
+                  value={formData.username}
+                  labelStyle={styles.label}
+                  style={styles.input}
+                  isError={validationError.username}
                 />
-                <InputItem
-                  label={'Password'}
-                  value={inputs.password}
-                  placeholder={'Password'}
-                  onChange={text => handleInputChange('password', text)}
-                  secureTextEntry={true}
+                <LabelPassword
+                  onChangeText={text => handleInputChange('password', text)}
+                  label="Password"
+                  placeholder="password"
+                  placeholderTextColor={COLORS.LIGHT_GREY}
+                  value={formData.password}
+                  labelStyle={styles.label}
+                  style={styles.input}
+                  isError={validationError.password}
                 />
               </View>
               <View style={styles.gapSmall}>
@@ -100,12 +116,13 @@ export default function Login() {
                     }
                   />
                 )}
-                <AppButton
-                  btnText={'Sign in'}
+                <Button
                   onPress={submitHandler}
                   isLoading={isPending}
-                  btnStyle={styles.btn}
-                />
+                  contentContainerStyle={styles.buttonContent}
+                  gradientColor={COLORS.BLUE_GRADIENT}>
+                  <Text style={styles.buttonText}>Sign in</Text>
+                </Button>
               </View>
             </View>
           </View>
@@ -113,6 +130,16 @@ export default function Login() {
       </KeyboardAvoidingView>
     </SafeAreaView>
   );
+}
+
+function validateForm(formData, setValidationError) {
+  const formErrors = {
+    username: !formData.username,
+    password: !formData.password,
+  };
+
+  setValidationError(formErrors);
+  return !Object.values(formErrors).some(Boolean);
 }
 
 const styles = StyleSheet.create({
@@ -147,5 +174,14 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     fontFamily: FONTS.BOLD,
   },
-  btn: {paddingVertical: '5%'},
+  label: {color: COLORS.WHITE},
+  input: {
+    backgroundColor: COLORS.WHITE,
+    borderWidth: 0,
+    color: COLORS.BLACK,
+    fontWeight: '400',
+    paddingVertical: 12,
+  },
+  buttonContent: {paddingVertical: 15},
+  buttonText: {fontFamily: FONTS.BASE, fontWeight: '600', color: COLORS.WHITE},
 });

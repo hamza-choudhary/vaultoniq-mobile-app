@@ -1,4 +1,5 @@
 import {COLORS, FONT_SIZE, FONTS, ROUTES} from '@constants';
+import {isIOS} from '@utils';
 import PropTypes from 'prop-types';
 import React, {useEffect, useRef} from 'react';
 import {
@@ -28,8 +29,10 @@ export function TopBarList({
       route === ROUTES.ATTENDANCE ||
       route === ROUTES.ASSISTED_JOBS,
   );
+
+  const topOffset = isIOS() ? 0 : 10;
   const padding = {
-    paddingTop: isJobList ? 'auto' : insets.top,
+    paddingTop: isJobList ? 'auto' : insets.top + topOffset,
     paddingLeft: insets.left,
     paddingRight: insets.right,
   };
