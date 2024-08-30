@@ -21,6 +21,7 @@ import {
 } from 'react-native';
 import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
 import Toast from 'react-native-toast-message';
+import {LabelPassword} from './components/LabelPassword';
 
 export default function Login() {
   const [formData, setFormData] = useState({
@@ -96,7 +97,7 @@ export default function Login() {
                   style={styles.input}
                   isError={validationError.username}
                 />
-                <LabelInputField
+                <LabelPassword
                   onChangeText={text => handleInputChange('password', text)}
                   label="Password"
                   placeholder="password"
@@ -104,7 +105,6 @@ export default function Login() {
                   value={formData.password}
                   labelStyle={styles.label}
                   style={styles.input}
-                  secureTextEntry={true}
                   isError={validationError.password}
                 />
               </View>

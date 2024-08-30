@@ -13,7 +13,7 @@ export function DrawerNavigator() {
   return (
     <Drawer.Navigator
       screenOptions={({navigation}) => ({
-        headerStyle: {backgroundColor: COLORS.BG_DARK},
+        headerStyle: {backgroundColor: COLORS.BLACK},
         headerTitleStyle: {color: COLORS.WHITE},
         headerShadowVisible: true,
         headerLeft: drawerHamburger(navigation.toggleDrawer),
