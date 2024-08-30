@@ -1,4 +1,5 @@
 import {BOTTOM_TABS_LABELS, COLORS, FONTS} from '@constants';
+import {isIOS} from '@utils';
 import PropTypes from 'prop-types';
 import {StyleSheet, Text, TouchableOpacity, View} from 'react-native';
 import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
@@ -9,6 +10,10 @@ import IonIcon from 'react-native-vector-icons/Ionicons';
 
 export function BottomTabsList({state, descriptors, navigation}) {
   const insets = useSafeAreaInsets();
+  const androidBottomPadding = 10;
+  const paddingBottom = isIOS()
+    ? insets.bottom
+    : insets.bottom + androidBottomPadding;
 
   return (
     <View
@@ -18,7 +23,7 @@ export function BottomTabsList({state, descriptors, navigation}) {
           paddingTop: hp(1),
           paddingLeft: insets.left,
           paddingRight: insets.right,
-          paddingBottom: insets.bottom,
+          paddingBottom: paddingBottom,
         },
       ]}>
       {state.routes.map((route, index) => {
