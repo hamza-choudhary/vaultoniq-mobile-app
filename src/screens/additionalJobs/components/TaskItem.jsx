@@ -102,11 +102,11 @@ export function TaskItem({item, apiParams}) {
               }
             />
             <View style={styles.btnContainer}>
-              {/* <Button
+              <Button
                 onPress={() => setShowDescModal(true)}
                 contentContainerStyle={styles.buttonContent}>
                 <Text style={styles.buttonText}>Edit</Text>
-              </Button> */}
+              </Button>
               <Button
                 onPress={() => setShowAddModal(true)}
                 isLoading={isPending}
@@ -121,6 +121,9 @@ export function TaskItem({item, apiParams}) {
       <EditDescModal
         showDescModal={showDescModal}
         setShowDescModal={setShowDescModal}
+        description={description}
+        workId={workId}
+        apiParams={apiParams}
       />
       <WorkSessionModal
         showModal={showAddModal}
