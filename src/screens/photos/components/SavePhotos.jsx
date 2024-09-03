@@ -60,6 +60,7 @@ export function SavePhotos() {
       <Button
         onPress={submitHandler}
         isLoading={isUploadPending || deleteIsPending}
+        disabled={isUploadPending || deleteIsPending}
         gradientColor={COLORS.BLUE_GRADIENT}>
         <Text style={styles.buttonText}>Save photos</Text>
       </Button>

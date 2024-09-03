@@ -20,7 +20,7 @@ export function OptionContainer({
     <View style={styles.iconContainer}>
       {isPending && <ActivityIndicator size="small" color={COLORS.WHITE} />}
       {isItemsSelected && (
-        <TouchableOpacity onPress={deleteHandler}>
+        <TouchableOpacity disabled={isPending} onPress={deleteHandler}>
           <IonIcons name="trash-outline" size={24} color={COLORS.WHITE} />
         </TouchableOpacity>
       )}
