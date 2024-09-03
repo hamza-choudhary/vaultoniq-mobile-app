@@ -43,8 +43,8 @@ function carPhotosReducer(state, action) {
         exterior: {
           ...state.exterior,
           [action.payload.label]: {
+            ...state.exterior[action.payload.label],
             url: action.payload.url,
-            id: action.payload?.id,
           },
         },
       };

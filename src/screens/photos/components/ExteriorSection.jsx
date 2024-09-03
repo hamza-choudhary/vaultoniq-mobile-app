@@ -14,6 +14,7 @@ import {
 import {saveImage} from '@helpers';
 import {API_ENDPOINTS, QUERY_KEYS, useDeleteMutation} from '@services';
 import {useQueryClient} from '@tanstack/react-query';
+import {genericErrorHandler, showToastAtEnd} from '@utils';
 import React, {useRef, useState} from 'react';
 import {Image, StyleSheet, Text, View} from 'react-native';
 import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
@@ -28,7 +29,10 @@ export function ExteriorSection() {
   const refRBSheet = useRef();
   const {data: job} = useJobData();
   const {dispatch, photos} = usePhotos();
-  const {isPending, mutateAsync} = useDeleteMutation();
+  const {isPending, mutate} = useDeleteMutation(
+    handleSuccess,
+    genericErrorHandler,
+  );
   const queryClient = useQueryClient();
 
   const pictures = photos?.exterior;
@@ -55,34 +59,33 @@ export function ExteriorSection() {
     setIsSelectMode(prev => !prev);
     setSelectedLabels([]);
   }
+  function deleteHandler() {
+    if (isPending || !job?.task_id) {
+      return;
+    }
+    const deleteIds = selectedLabels
+      .map(lbl => pictures[lbl]?.id)
+      .filter(Boolean);
 
-  function onDeleteSuccess() {
-    dispatch({
-      type: DELETE_EXTERIOR_IMG,
-      payload: {labels: selectedLabels},
-    });
-    queryClient.invalidateQueries(QUERY_KEYS.GET_JOB_DETAIL(job.job_id));
+    if (deleteIds.length > 0) {
+      mutate({
+        deleteUrl: API_ENDPOINTS.DELETE_MULTIPLE_PHOTOS(job?.task_id),
+        payload: {photo_ids: deleteIds},
+      });
+      return;
+    }
+
+    dispatch({type: DELETE_EXTERIOR_IMG, payload: {labels: selectedLabels}});
     setIsSelectMode(false);
     setSelectedLabels([]);
-    Toast.show({type: 'success', text2: MESSAGES.SUCCESS_DELETED_PICTURES});
   }
 
-  async function deleteHandler() {
-    const deletePromises = selectedLabels.map(lbl => {
-      const imgId = pictures[lbl]?.id;
-      if (imgId) {
-        return mutateAsync({
-          deleteUrl: API_ENDPOINTS.DELETE_PHOTO({taskId: job.task_id, imgId}),
-        });
-      }
-    });
-
-    try {
-      await Promise.all(deletePromises);
-      onDeleteSuccess();
-    } catch (err) {
-      Toast.show({type: 'error', text2: MESSAGES.ERRORS.API});
-    }
+  function handleSuccess() {
+    queryClient.invalidateQueries(QUERY_KEYS.GET_JOB_DETAIL(job.job_id));
+    dispatch({type: DELETE_EXTERIOR_IMG, payload: {labels: selectedLabels}});
+    setIsSelectMode(false);
+    setSelectedLabels([]);
+    showToastAtEnd({type: 'success', text2: MESSAGES.SUCCESS_DELETED_PICTURES});
   }
 
   async function rbSheetPressHandler(sourceType) {

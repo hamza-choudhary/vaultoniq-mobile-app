@@ -10,6 +10,7 @@ import {
 import {getCategoryDetails, saveImage} from '@helpers';
 import {API_ENDPOINTS, QUERY_KEYS, useDeleteMutation} from '@services';
 import {useQueryClient} from '@tanstack/react-query';
+import {genericErrorHandler, showToastAtEnd} from '@utils';
 import PropTypes from 'prop-types';
 import {useRef, useState} from 'react';
 import {StyleSheet, Text, TouchableOpacity, View} from 'react-native';
@@ -30,27 +31,39 @@ export function PhotosSection({title, category}) {
   const {dispatch, photos} = usePhotos();
   const {data: job} = useJobData();
   const queryClient = useQueryClient();
-  //FIXME: jump back to mutate once new end point is created for bulk deletion
-  const {isPending, mutateAsync} = useDeleteMutation();
+  const {isPending, mutate} = useDeleteMutation(
+    handleSuccess,
+    genericErrorHandler,
+  );
 
   const {deleteType, pictures, type} = getCategoryDetails(category, photos);
 
-  async function deleteHandler() {
-    const deletePromises = selectedIndices.map(idx => {
-      const imgId = pictures[idx]?.id;
-      if (imgId) {
-        return mutateAsync({
-          deleteUrl: API_ENDPOINTS.DELETE_PHOTO({taskId: job.task_id, imgId}),
-        });
-      }
-    });
-
-    try {
-      await Promise.all(deletePromises);
-      onDeleteSuccess();
-    } catch (err) {
-      Toast.show({type: 'error', text2: MESSAGES.ERRORS.API});
+  function deleteHandler() {
+    if (isPending || !job?.task_id) {
+      return;
     }
+    const deleteIds = selectedIndices
+      .map(idx => pictures[idx]?.id)
+      .filter(Boolean);
+
+    if (deleteIds.length > 0) {
+      mutate({
+        deleteUrl: API_ENDPOINTS.DELETE_MULTIPLE_PHOTOS(job?.task_id),
+        payload: {photo_ids: deleteIds},
+      });
+      return;
+    }
+    dispatch({type: deleteType, payload: {indices: selectedIndices}});
+    setIsSelectMode(false);
+    setSelectedIndices([]);
+  }
+
+  function handleSuccess() {
+    dispatch({type: deleteType, payload: {indices: selectedIndices}});
+    queryClient.invalidateQueries(QUERY_KEYS.GET_JOB_DETAIL(job.job_id));
+    setIsSelectMode(false);
+    setSelectedIndices([]);
+    showToastAtEnd({type: 'success', text2: MESSAGES.SUCCESS_DELETED_PICTURES});
   }
 
   async function rbSheetPressHandler(sourceType, label) {
@@ -77,17 +90,6 @@ export function PhotosSection({title, category}) {
   function selectModeHandler() {
     setIsSelectMode(prev => !prev);
     setSelectedIndices([]);
-  }
-
-  function onDeleteSuccess() {
-    dispatch({
-      type: deleteType,
-      payload: {indices: selectedIndices},
-    });
-    queryClient.invalidateQueries(QUERY_KEYS.GET_JOB_DETAIL(job.job_id));
-    setIsSelectMode(false);
-    setSelectedIndices([]);
-    Toast.show({type: 'success', text2: MESSAGES.SUCCESS_DELETED_PICTURES});
   }
 
   return (

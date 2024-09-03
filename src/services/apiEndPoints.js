@@ -46,4 +46,5 @@ export const API_ENDPOINTS = {
     `/technicians/assistance-requests/${reqId}/`,
   GET_BATCH_JOBS: '/tasks/clock/job-list/steps/',
   PATCH_MISCELLANEOUS: reqId => `/technicians/miscellaneous-work/${reqId}/`,
+  DELETE_MULTIPLE_PHOTOS: taskId => `/tasks/${taskId}/media/bulk-delete/`,
 };
