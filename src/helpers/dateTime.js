@@ -52,7 +52,7 @@ export function formatLocalTime(dateTime) {
 
   return date.toLocaleString('en-US', options);
 }
-export function formatDuration(time) {
+export function formatDuration(time = '') {
   const [timeString] = time.split('.');
   const timeArr = timeString.split(/[ :]/);
   const [days = 0, hours = 0, minutes = 0, sec = 0] =
