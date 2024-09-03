@@ -37,8 +37,8 @@ export function SaveData({intake, job, dispatch}) {
     genericErrorHandler,
     {'Content-Type': 'multipart/form-data'},
   );
-  const {isPending: photoDeleteIsPending, mutateAsync: deleteMutateAsync} =
-    useDeleteMutation();
+  const {isPending: photoDeleteIsPending, mutate: deletePhotosMutate} =
+    useDeleteMutation(deletePhotosHandleSuccess, genericErrorHandler);
 
   const {isPending: areaDeleteIsPending, mutate: areaDeleteMutate} =
     useDeleteMutation(null, genericErrorHandler);
@@ -55,25 +55,22 @@ export function SaveData({intake, job, dispatch}) {
     });
   }
 
-  async function photosSuccessHandler(_data, variables) {
-    //FIXME: add bulk delete api
+  function photosSuccessHandler(_data, variables) {
     //FIXME: need response new url ands ids on 201 status on every image upload
     //there is no need to revalidate as Job Api is very bulky. when user reopen the job it will revalidate
     const {successValues: deletedIds} = variables;
-
-    const deletePromises = deletedIds.map(imgId =>
-      deleteMutateAsync({
-        deleteUrl: API_ENDPOINTS.DELETE_PHOTO({imgId, taskId}),
-      }),
-    );
-
-    try {
-      await Promise.all(deletePromises);
-      dispatch({type: INTAKE.DELETE_PREV_PICTURES, payload: deletedIds});
-      Toast.show({type: 'success', text2: MESSAGES.SUCCESS_UPLOAD_PICTURES});
-    } catch (err) {
-      Toast.show({type: 'error', text2: MESSAGES.ERRORS.API});
+    if (deletedIds.length > 0) {
+      deletePhotosMutate({
+        deleteUrl: API_ENDPOINTS.DELETE_MULTIPLE_PHOTOS(taskId),
+        payload: {photo_ids: deletedIds},
+      });
     }
+  }
+
+  function deletePhotosHandleSuccess(_data, variables) {
+    const deletedIds = variables.payload.photo_ids;
+    dispatch({type: INTAKE.DELETE_PREV_PICTURES, payload: deletedIds});
+    Toast.show({type: 'success', text2: MESSAGES.SUCCESS_UPLOAD_PICTURES});
   }
 
   const validLabels = new Set([
