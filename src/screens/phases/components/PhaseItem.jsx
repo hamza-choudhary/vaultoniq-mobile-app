@@ -1,5 +1,5 @@
 import {COLORS, FONT_SIZE, FONTS, PHASES_STATE} from '@constants';
-import {formatFullDateTime} from '@helpers';
+import {formatDuration, formatFullDateTime} from '@helpers';
 import PropTypes from 'prop-types';
 import {useState} from 'react';
 import {StyleSheet, Text, TouchableOpacity, View} from 'react-native';
@@ -20,6 +20,7 @@ export function PhaseItem({item, isLastItem}) {
     finished_at: finishedAt,
     worked_by: workedBy,
     progress_status: progressStatus,
+    total_time_spent: totalTimeSpent,
   } = item;
 
   let dotColor = COLORS.BLACK;
@@ -46,6 +47,9 @@ export function PhaseItem({item, isLastItem}) {
         )}
         <Text style={[styles.text, styles.textLight]}>
           status: {progressStatus}
+        </Text>
+        <Text style={[styles.text, styles.textLight]}>
+          Total time spent: {formatDuration(totalTimeSpent)}
         </Text>
         <View style={styles.gap2}>
           {startedAt && (
