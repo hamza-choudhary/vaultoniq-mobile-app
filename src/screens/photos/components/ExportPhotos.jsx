@@ -100,7 +100,6 @@ function calculateProgress(progressObj, urlLength = 1) {
     (accumulator, currentValue) => accumulator + currentValue,
     0,
   );
-  console.log(sum, 'sum', ((sum / total) * 100).toFixed(2), 'percentage');
   return ((sum / total) * 100).toFixed(1);
 }
 
