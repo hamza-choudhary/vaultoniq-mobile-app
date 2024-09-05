@@ -67,7 +67,11 @@ export default function Review({route}) {
         <ScrollView
           style={styles.container}
           showsVerticalScrollIndicator={false}>
-          <Vehicle vehicle={job.car} roNumber={job.ro_number} />
+          <Vehicle
+            vehicle={job.car}
+            roNumber={job.ro_number}
+            color={job.exterior_color}
+          />
           <Time time={time} />
           <Photos photos={job.images} />
           <Notes value={notes} setNotes={setNotes} />

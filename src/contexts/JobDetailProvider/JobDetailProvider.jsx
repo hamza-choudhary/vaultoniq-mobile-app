@@ -8,7 +8,7 @@ export function JobDetailProvider({jobId, children}) {
     API_ENDPOINTS.GET_JOB_DETAIL(jobId),
   );
 
-  const jobDetail = data?.data;
+  const jobDetail = data?.data || {};
 
   return (
     <JobDetailContext.Provider

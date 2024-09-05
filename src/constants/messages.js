@@ -32,4 +32,6 @@ export const MESSAGES = {
   SUCCESS_ASSIST_REQ_ACCEPTED: 'assist request accepted',
   SUCCESS_ASSIST_REQ_DENIED: 'assist request denied',
   ERROR_ASSIST_INVITE: 'the request is already in-progress or accepted',
+  SUCCESS_EXPORT: 'photos has been exported.',
+  ERROR_EXPORT: 'photos export has been failed.',
 };
