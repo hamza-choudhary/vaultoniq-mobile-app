@@ -29,14 +29,14 @@ export function JobTopTabs({route}) {
           options={{tabBarLabel: JOB_TOP_TAB_LABEL.OVERVIEW}}
         />
         <TopTabs.Screen
-          name={ROUTES.PHOTOS}
-          component={Photos}
-          options={{tabBarLabel: JOB_TOP_TAB_LABEL.PHOTOS}}
-        />
-        <TopTabs.Screen
           name={ROUTES.TIMER}
           component={Timer}
           options={{tabBarLabel: JOB_TOP_TAB_LABEL.TIMER}}
+        />
+        <TopTabs.Screen
+          name={ROUTES.PHOTOS}
+          component={Photos}
+          options={{tabBarLabel: JOB_TOP_TAB_LABEL.PHOTOS}}
         />
         <TopTabs.Screen
           name={ROUTES.PARTS}
