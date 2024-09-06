@@ -17,6 +17,7 @@ export function PartItem({item}) {
     quantity,
     estimated_arrival_date: arrivalDate,
     category = null,
+    part_location: partLocation = '',
   } = item;
 
   const boxBackground = findPartStatusColor(state);
@@ -46,11 +47,15 @@ export function PartItem({item}) {
                   <Text style={styles.textDim}>Part No.</Text>
                   <Text style={styles.textDim}>Quantity</Text>
                   <Text style={styles.textDim}>Category</Text>
+                  {partLocation && <Text style={styles.textDim}>Location</Text>}
                 </View>
                 <View>
                   <Text style={styles.text}>{partNo}</Text>
                   <Text style={styles.text}>{quantity}</Text>
                   <Text style={styles.text}>{category}</Text>
+                  {partLocation && (
+                    <Text style={styles.text}>{partLocation}</Text>
+                  )}
                 </View>
               </View>
               {arrivalDate && (
