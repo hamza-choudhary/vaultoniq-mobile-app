@@ -1,8 +1,7 @@
 import {BOTTOM_TABS_LABELS, ROUTES} from '@constants';
 import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
 import {useNavigation} from '@react-navigation/native';
-import {Location} from '@screens';
-import {AnalyticsStack} from './analytics/AnalyticsStack';
+import {Location, TechPayBulk} from '@screens';
 import {BatchJobStack} from './batchJob/BatchJobStack';
 import {BottomTabsList} from './components/BottomTabsList';
 import {DrawerNavigator} from './DrawerNavigator';
@@ -40,8 +39,8 @@ export function BottomNavigator() {
         options={{tabBarLabel: BOTTOM_TABS_LABELS.LOCATION}}
       />
       <BottomTab.Screen
-        name={ROUTES.ANALYTICS_STACK}
-        component={AnalyticsStack}
+        name={ROUTES.TECH_PAY_BULK}
+        component={TechPayBulk}
         options={{tabBarLabel: BOTTOM_TABS_LABELS.ANALYTICS}}
       />
     </BottomTab.Navigator>

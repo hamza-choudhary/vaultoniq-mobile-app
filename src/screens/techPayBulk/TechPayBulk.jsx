@@ -47,21 +47,24 @@ export default function TechPayBulk() {
 
   return (
     <SafeAreaView style={styles.safeArea}>
-      <View style={styles.header}>
-        <MCIcon name="car-multiple" size={30} color={COLORS.WHITE} />
-        <Text style={styles.title}>All Vehicles</Text>
-      </View>
-      <View style={styles.container}>
-        <View style={styles.flexItem}>
-          <Text style={styles.h2}>This Week</Text>
-          <AnalysisBarChart data={weeklyData} />
+      <View style={styles.mainContainer}>
+        <View style={styles.header}>
+          <MCIcon name="car-multiple" size={30} color={COLORS.WHITE} />
+          <Text style={styles.title}>All Vehicles</Text>
         </View>
-        <View style={styles.flexItem}>
-          <CompletedJobs data={jobsData} />
-        </View>
-        <View style={styles.flexItem}>
-          <Text style={styles.h2}>This Month</Text>
-          <AnalysisBarChart data={monthlyData} />
+        <View style={styles.container}>
+          <View style={styles.flexItem}>
+            <Text style={styles.h2}>This Week</Text>
+            <AnalysisBarChart data={weeklyData} />
+          </View>
+          <View style={styles.flexItem}>
+            <Text />
+            <CompletedJobs data={jobsData} />
+          </View>
+          <View style={styles.flexItem}>
+            <Text style={styles.h2}>This Month</Text>
+            <AnalysisBarChart data={monthlyData} />
+          </View>
         </View>
       </View>
       <LoadingSpinner style={styles.loadingSpinner} isLoading={isRefetching} />
@@ -70,13 +73,8 @@ export default function TechPayBulk() {
 }
 
 const styles = StyleSheet.create({
-  safeArea: {
-    paddingHorizontal: 10,
-    paddingVertical: 10,
-    backgroundColor: COLORS.BG_BASE,
-    gap: 15,
-    flex: 1,
-  },
+  safeArea: {backgroundColor: COLORS.BG_BASE, flex: 1},
+  mainContainer: {flex: 1, padding: 10, gap: 15},
   container: {flex: 1, flexDirection: 'row', justifyContent: 'space-between'},
   flexItem: {flex: 1, gap: 10},
   header: {
