@@ -1,3 +1,4 @@
+import {ErrorMessage, NoDataFound} from '@common/components';
 import {
   COLORS,
   DEFAULT_BORDER_RADIUS,
@@ -5,7 +6,6 @@ import {
   FONTS,
   MESSAGES,
 } from '@constants';
-import {ErrorMessage, NoDataFound} from 'common/components';
 import PropTypes from 'prop-types';
 import {useState} from 'react';
 import {FlatList, StyleSheet, Text, TouchableOpacity, View} from 'react-native';
@@ -42,7 +42,9 @@ export function ActiveTasks({data = [], isError = false, refetch}) {
               renderItem={({item}) => (
                 <TaskItem refetch={refetch} item={item} />
               )}
-              ListEmptyComponent={<NoDataFound style={styles.noData} />}
+              ListEmptyComponent={
+                <NoDataFound containerStyle={styles.noData} />
+              }
               scrollEnabled={false}
             />
             <TouchableOpacity

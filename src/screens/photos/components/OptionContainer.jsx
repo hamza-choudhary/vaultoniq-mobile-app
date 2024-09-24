@@ -8,7 +8,6 @@ import {
 } from 'react-native';
 import IonIcons from 'react-native-vector-icons/Ionicons';
 import MCIcon from 'react-native-vector-icons/MaterialCommunityIcons';
-import {ExportPhotos} from './ExportPhotos';
 
 export function OptionContainer({
   isPending,
@@ -20,7 +19,6 @@ export function OptionContainer({
   return (
     <View style={styles.iconContainer}>
       {isPending && <ActivityIndicator size="small" color={COLORS.WHITE} />}
-      <ExportPhotos />
       {isItemsSelected && (
         <TouchableOpacity disabled={isPending} onPress={deleteHandler}>
           <IonIcons name="trash-outline" size={24} color={COLORS.WHITE} />
