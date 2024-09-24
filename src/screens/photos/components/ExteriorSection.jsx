@@ -19,6 +19,7 @@ import React, {useRef, useState} from 'react';
 import {Image, StyleSheet, Text, View} from 'react-native';
 import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
 import Toast from 'react-native-toast-message';
+import {ExportPhotos} from './ExportPhotos';
 import {OptionContainer} from './OptionContainer';
 import {PhotosScreenImageContainer} from './PhotosScreenImageContainer';
 
@@ -106,13 +107,16 @@ export function ExteriorSection() {
       <View>
         <View style={styles.headingSection}>
           <Text style={styles.sectionTitle}>Exterior</Text>
-          <OptionContainer
-            isPending={isPending}
-            isItemsSelected={selectedLabels.length > 0}
-            isSelectMode={isSelectMode}
-            deleteHandler={deleteHandler}
-            modeSelectHandler={selectModeHandler}
-          />
+          <View style={styles.options}>
+            <ExportPhotos />
+            <OptionContainer
+              isPending={isPending}
+              isItemsSelected={selectedLabels.length > 0}
+              isSelectMode={isSelectMode}
+              deleteHandler={deleteHandler}
+              modeSelectHandler={selectModeHandler}
+            />
+          </View>
         </View>
       </View>
       <View style={styles.imagesContainer}>
@@ -255,4 +259,5 @@ const styles = StyleSheet.create({
     fontFamily: FONTS.BOLD,
     fontSize: FONT_SIZE.LARGE,
   },
+  options: {flexDirection: 'row', gap: 16, alignItems: 'center'},
 });

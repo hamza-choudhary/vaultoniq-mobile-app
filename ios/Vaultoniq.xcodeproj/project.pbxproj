@@ -11,9 +11,11 @@
 		13B07FBC1A68108700A75B9A /* AppDelegate.mm in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB01A68108700A75B9A /* AppDelegate.mm */; };
 		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
 		13B07FC11A68108700A75B9A /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB71A68108700A75B9A /* main.m */; };
+		148AA6847E972A8DD8AB74EC /* libPods-Vaultoniq-VaultoniqTests.a in Frameworks */ = {isa = PBXBuildFile; fileRef = B3D71E95D7414167937B63AF /* libPods-Vaultoniq-VaultoniqTests.a */; };
 		16068A0C02C341129D154F1D /* Montserrat-300.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 0EEFC6B93F87484DAF72ED9A /* Montserrat-300.ttf */; };
 		455C004E980F4E7EB98CD041 /* FiraCodeNerdFont-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 761919F47AAF4DDCBFD26A3D /* FiraCodeNerdFont-Bold.ttf */; };
 		554765AC385E43E9A8D968EB /* Montserrat-900.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 4439B5873D3B4A6BA236398A /* Montserrat-900.ttf */; };
+		5FAC971358DBA2E5A9B9F833 /* libPods-Vaultoniq.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 250FA98CC2886488DBA5CC21 /* libPods-Vaultoniq.a */; };
 		6FFF47B5388F4597B7EF270B /* Poppins-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 5DFC62D0734E4DABB60C9014 /* Poppins-Bold.ttf */; };
 		732D6160582751BC30CBB41D /* libPods-Vaultoniq.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 14F983F7F81E4DA67C4EC171 /* libPods-Vaultoniq.a */; };
 		7764AAC1AC3300C70A6C7EA9 /* libPods-Vaultoniq-VaultoniqTests.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 24F81C849EA2AECD05D8FD90 /* libPods-Vaultoniq-VaultoniqTests.a */; };
@@ -111,6 +113,7 @@
 		CB85BF369CBE46F981FAD9B2 /* Montserrat-VariableFont_wght.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Montserrat-VariableFont_wght.ttf"; path = "../assets/fonts/Montserrat-VariableFont_wght.ttf"; sourceTree = "<group>"; };
 		CC0A572D7090129ABF910E33 /* Pods-Vaultoniq.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Vaultoniq.debug.xcconfig"; path = "Target Support Files/Pods-Vaultoniq/Pods-Vaultoniq.debug.xcconfig"; sourceTree = "<group>"; };
 		D5BEBACCB03E4C83878F6CC0 /* Montserrat-800.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Montserrat-800.ttf"; path = "../assets/fonts/Montserrat-800.ttf"; sourceTree = "<group>"; };
+		E97BDBAC3210A8F464E1608C /* Pods-Vaultoniq.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Vaultoniq.release.xcconfig"; path = "Target Support Files/Pods-Vaultoniq/Pods-Vaultoniq.release.xcconfig"; sourceTree = "<group>"; };
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
 /* End PBXFileReference section */
 
