@@ -28,7 +28,7 @@ export default function Splash() {
   return (
     <View style={styles.container}>
       <Image
-        source={require('@assets/images/vaultoniq_logo.png')}
+        source={require('@assets/images/vaultoniq_logo_full.png')}
         style={styles.logoImg}
       />
     </View>

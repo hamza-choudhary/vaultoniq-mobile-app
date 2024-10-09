@@ -162,10 +162,10 @@ const styles = StyleSheet.create({
     padding: '10%',
     borderRadius: DEFAULT_BORDER_RADIUS,
   },
-  logo: {justifyContent: 'center', alignItems: 'center'},
+  logo: {justifyContent: 'center', alignItems: 'center', height: 80},
   img: {width: '100%', resizeMode: 'contain'},
   gapLarge: {gap: hp(3)},
-  titleMarginTop: {marginTop: hp(4)},
+  titleMarginTop: {marginTop: 14},
   gapMedium: {gap: hp(2)},
   gapSmall: {gap: hp(1)},
   title: {
