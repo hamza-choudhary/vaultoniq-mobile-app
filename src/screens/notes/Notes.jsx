@@ -12,21 +12,31 @@ import {
   FONTS,
   MESSAGES,
 } from '@constants';
+import {useFocusEffect} from '@react-navigation/native';
 import {API_ENDPOINTS, usePutMutation} from '@services';
 import {genericErrorHandler} from '@utils';
-import {useEffect, useState} from 'react';
+import {useCallback, useEffect, useRef, useState} from 'react';
 import {
+  Dimensions,
+  Keyboard,
+  KeyboardAvoidingView,
+  Platform,
   SafeAreaView,
   ScrollView,
   StyleSheet,
   Text,
   TextInput,
+  View,
 } from 'react-native';
 import Toast from 'react-native-toast-message';
+
+const {height: HEIGHT} = Dimensions.get('window');
 
 export default function Notes() {
   const {data: job, isLoading, isError, refetch, isRefetching} = useJobData();
   const [notes, setNotes] = useState('');
+  const scrollViewRef = useRef(null);
+  const textInputRef = useRef(null);
   const {isPending, mutate} = usePutMutation(
     API_ENDPOINTS.PUT_JOB(job?.job_id),
     handleSuccess,
@@ -56,6 +66,24 @@ export default function Notes() {
     }
   }, [notesData, isLoading]);
 
+  useEffect(() => {
+    const keyboardDidShow = Keyboard.addListener('keyboardDidShow', () => {
+      scrollViewRef.current?.scrollToEnd({animated: true});
+    });
+
+    return () => {
+      keyboardDidShow.remove();
+    };
+  }, []);
+
+  useFocusEffect(
+    useCallback(() => {
+      return () => {
+        Keyboard.dismiss();
+      };
+    }, []),
+  );
+
   if (isError) {
     return <ErrorContainer />;
   }
@@ -66,31 +94,45 @@ export default function Notes() {
 
   return (
     <SafeAreaView style={styles.container}>
-      <ScrollView
-        showsVerticalScrollIndicator={false}
-        contentContainerStyle={styles.scrollView}
-        refreshControl={
-          <RefreshController refreshing={isRefetching} onRefresh={onRefresh} />
-        }>
-        <TextInput
-          multiline
-          style={styles.input}
-          placeholder="Add notes"
-          placeholderTextColor={COLORS.GREY}
-          textAlignVertical="top"
-          value={notes}
-          onChangeText={text => handleChange(text)}
-          autoCapitalize="none"
-          autoCorrect={false}
-        />
-        <Button
-          gradientColor={COLORS.BLUE_GRADIENT}
-          onPress={handleSubmit}
-          isLoading={isPending}>
-          <Text style={styles.btn}>Update Notes</Text>
-        </Button>
-        <LoadingSpinner isLoading={isLoading} />
-      </ScrollView>
+      <KeyboardAvoidingView
+        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+        style={styles.flex}
+        keyboardVerticalOffset={HEIGHT * 0.2}>
+        <ScrollView
+          ref={scrollViewRef}
+          keyboardShouldPersistTaps="handled"
+          showsVerticalScrollIndicator={false}
+          contentContainerStyle={styles.scrollView}
+          refreshControl={
+            <RefreshController
+              refreshing={isRefetching}
+              onRefresh={onRefresh}
+            />
+          }>
+          <TextInput
+            ref={textInputRef}
+            multiline
+            style={styles.input}
+            placeholder="Add notes"
+            placeholderTextColor={COLORS.GREY}
+            textAlignVertical="top"
+            value={notes}
+            onChangeText={handleChange}
+            autoCapitalize="none"
+            autoCorrect={false}
+          />
+          <View style={styles.btnContainer}>
+            <Button
+              gradientColor={COLORS.BLUE_GRADIENT}
+              contentContainerStyle={styles.btnContainer}
+              onPress={handleSubmit}
+              isLoading={isPending}>
+              <Text style={styles.btn}>Update Notes</Text>
+            </Button>
+          </View>
+          <LoadingSpinner isLoading={isLoading} />
+        </ScrollView>
+      </KeyboardAvoidingView>
     </SafeAreaView>
   );
 }
@@ -102,6 +144,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 10,
     paddingVertical: 10,
   },
+  flex: {flex: 1},
   scrollView: {
     flex: 1,
     justifyContent: 'center',
@@ -118,12 +161,13 @@ const styles = StyleSheet.create({
     fontFamily: FONTS.BASE,
     padding: 10,
     width: '100%',
+    minHeight: 200,
   },
   btn: {
     fontFamily: FONTS.BASE,
     fontWeight: '600',
     color: COLORS.WHITE,
-    width: '100%',
     textAlign: 'center',
   },
+  btnContainer: {width: '100%'},
 });
