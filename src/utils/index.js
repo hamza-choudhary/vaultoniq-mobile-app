@@ -5,6 +5,7 @@ export {generateUniqueId} from './generateUniqueId';
 export {toTwoDecimal} from './numbers';
 export {isIOS} from './platformChecker';
 export {showToastAtEnd} from './showToastAtEnd';
+export {throttledRefetch} from './throttle';
 export {
   convertTimeFromMicroseconds,
   convertTimeToMicroseconds,

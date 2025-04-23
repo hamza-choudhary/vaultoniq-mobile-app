@@ -6,9 +6,10 @@ import {
 } from '@common/components';
 import {useJobData} from '@common/hooks';
 import {COLORS, FONT_SIZE, FONTS, MICROSECOND, ROUTES} from '@constants';
-import {useNavigation} from '@react-navigation/native';
+import {useFocusEffect, useNavigation} from '@react-navigation/native';
 import {API_ENDPOINTS, QUERY_KEYS, useGetQuery} from '@services';
-import {useEffect, useState} from 'react';
+import {throttledRefetch} from '@utils';
+import {useCallback, useEffect, useState} from 'react';
 import {
   SafeAreaView,
   ScrollView,
@@ -66,6 +67,12 @@ export default function Timer() {
     setLocalHasActiveSession(jobHasActiveSession);
     setLocalTime(+jobTimeSpent);
   }, [jobHasActiveSession, jobTimeSpent]);
+
+  useFocusEffect(
+    useCallback(() => {
+      throttledRefetch(refetch);
+    }, [refetch]),
+  );
 
   if (jobHasError || timeHasError) {
     return <ErrorContainer />;
