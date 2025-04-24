@@ -13,4 +13,5 @@ export {
   usePostMutation,
   usePutMutation,
 } from './networkRequestService';
+export {PhotoQueueService} from './PhotoQueueService';
 export {QUERY_KEYS} from './queryKeys';
