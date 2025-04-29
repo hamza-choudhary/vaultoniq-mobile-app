@@ -7,6 +7,16 @@ import {
   MESSAGES,
 } from '@constants';
 import {saveImage} from '@helpers';
+import {
+  API_ENDPOINTS,
+  PhotoQueueService,
+  QUERY_KEYS,
+  useDeleteMutation,
+  usePostMutation,
+} from '@services';
+import {useQueryClient} from '@tanstack/react-query';
+import {genericErrorHandler, isIOS} from '@utils';
+import {useJobData} from 'common/hooks';
 import PropTypes from 'prop-types';
 import {useRef} from 'react';
 import {Alert, StyleSheet, TouchableOpacity, View} from 'react-native';
@@ -15,8 +25,20 @@ import {widthPercentageToDP as wp} from 'react-native-responsive-screen';
 import Toast from 'react-native-toast-message';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 
-export function ImagePicker({url, changeHandler}) {
+export function ImagePicker({url, changeHandler, label, photoId}) {
+  const {data: job} = useJobData();
+  const queryClient = useQueryClient();
   const refRBSheet = useRef();
+  const {isPending: postIsPending, mutate: postMutate} = usePostMutation(
+    API_ENDPOINTS.POST_JOB_PHOTOS(job?.task_id),
+    uploadImageSuccessHandler,
+    handlePostPhotosError,
+    {'Content-Type': 'multipart/form-data'},
+  );
+  const {isPending: deleteIsPending, mutate: deleteMutate} = useDeleteMutation(
+    deleteImageSuccessHandler,
+    genericErrorHandler,
+  );
 
   function pressHandler() {
     if (!url || url?.startsWith('file')) {
@@ -38,14 +60,14 @@ export function ImagePicker({url, changeHandler}) {
     ]);
   }
 
+  function postDispatch(dispatchData) {
+    changeHandler(dispatchData.payload.url);
+    uploadImage(dispatchData.payload.url);
+  }
+
   async function selectImageHandler(sourceType) {
     try {
-      await saveImage(
-        sourceType,
-        null,
-        ({payload}) => changeHandler(payload.url),
-        null,
-      );
+      await saveImage(sourceType, null, postDispatch, null);
     } catch (err) {
       Toast.show({
         type: 'error',
@@ -55,6 +77,62 @@ export function ImagePicker({url, changeHandler}) {
       refRBSheet.current.close();
     }
   }
+
+  function uploadImage(photoUrl) {
+    const formData = new FormData();
+    const uri = !isIOS() ? photoUrl : photoUrl.replace('file://', '');
+
+    formData.append('photos', {
+      uri,
+      type: 'image/jpeg',
+      name: `${label}.jpg`,
+    });
+    formData.append('labels', label);
+    formData.append('part_labels', label);
+
+    const errorValue = {
+      url: photoUrl,
+      photoId: photoId,
+      category: label,
+      label: label,
+    };
+
+    postMutate({payload: formData, errorValue});
+  }
+
+  function uploadImageSuccessHandler() {
+    if (photoId) {
+      deleteMutate({
+        deleteUrl: API_ENDPOINTS.DELETE_MULTIPLE_PHOTOS(job?.task_id),
+        payload: {photo_ids: [photoId]},
+        successValues: true,
+      });
+    }
+
+    queryClient.invalidateQueries(QUERY_KEYS.GET_JOB_DETAIL(job.job_id));
+    Toast.show({type: 'success', text2: MESSAGES.SUCCESS_UPLOAD_PICTURES});
+  }
+
+  function deleteImageSuccessHandler() {
+    //FIXME: remove
+    console.log('pictuere delete', photoId);
+    queryClient.invalidateQueries(QUERY_KEYS.GET_JOB_DETAIL(job.job_id));
+  }
+
+  async function handlePostPhotosError(_data, variables) {
+    const {errorValue} = variables;
+    if (!errorValue?.url) {
+      return;
+    }
+
+    try {
+      await PhotoQueueService.savePhotoToUploadQueue(job?.task_id, errorValue);
+    } catch (error) {
+      Toast.show({type: 'error', text2: MESSAGES.ERROR_PHOTO_QUEUE});
+    }
+  }
+
+  const isLoading = postIsPending || deleteIsPending;
 
   return (
     <>
@@ -101,4 +179,6 @@ const styles = StyleSheet.create({
 ImagePicker.propTypes = {
   url: PropTypes.string,
   changeHandler: PropTypes.func,
+  label: PropTypes.string,
+  photoId: PropTypes.oneOfType([PropTypes.number, PropTypes.string]),
 };

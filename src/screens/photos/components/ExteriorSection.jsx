@@ -159,6 +159,7 @@ export function ExteriorSection() {
     if (!photoId) {
       queryClient.invalidateQueries(QUERY_KEYS.GET_JOB_DETAIL(job.job_id));
       Toast.show({type: 'success', text2: MESSAGES.SUCCESS_UPLOAD_PICTURES});
+      return;
     }
 
     mutate({

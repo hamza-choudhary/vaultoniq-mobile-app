@@ -43,7 +43,7 @@ export function PhotosSection({title, category}) {
     genericErrorHandler,
   );
   const {isPending: isUploadPending, mutate: postMutate} = usePostMutation(
-    API_ENDPOINTS.POST_JOB_PHOTOS(job?.task_id) + 'he',
+    API_ENDPOINTS.POST_JOB_PHOTOS(job?.task_id),
     uploadImageSuccessHandler,
     handlePostPhotosError,
     {'Content-Type': 'multipart/form-data'},
