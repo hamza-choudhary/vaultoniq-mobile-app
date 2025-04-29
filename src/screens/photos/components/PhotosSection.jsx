@@ -11,6 +11,7 @@ import {
 import {getCategoryDetails, saveImage} from '@helpers';
 import {
   API_ENDPOINTS,
+  PhotoQueueService,
   QUERY_KEYS,
   useDeleteMutation,
   usePostMutation,
@@ -42,9 +43,9 @@ export function PhotosSection({title, category}) {
     genericErrorHandler,
   );
   const {isPending: isUploadPending, mutate: postMutate} = usePostMutation(
-    API_ENDPOINTS.POST_JOB_PHOTOS(job?.task_id),
+    API_ENDPOINTS.POST_JOB_PHOTOS(job?.task_id) + 'he',
     uploadImageSuccessHandler,
-    genericErrorHandler, //FIXME: Save images in Queue
+    handlePostPhotosError,
     {'Content-Type': 'multipart/form-data'},
   );
 
@@ -113,17 +114,23 @@ export function PhotosSection({title, category}) {
     const formData = new FormData();
     const uri = !isIOS() ? photoUri : photoUri.replace('file://', '');
 
+    const categoryLabel = category === PHOTOS_INTERIOR ? 'interior' : 'damaged';
+
     formData.append('photos', {
       uri,
       type: 'image/jpeg',
       name: `${label}.jpg`,
     });
-    formData.append(
-      'labels',
-      category === PHOTOS_INTERIOR ? 'interior' : 'damaged',
-    );
+    formData.append('labels', categoryLabel);
     formData.append('part_labels', label);
-    postMutate({payload: formData});
+
+    const errorValue = {
+      url: photoUri,
+      category: categoryLabel,
+      label,
+    };
+
+    postMutate({payload: formData, errorValue});
   }
 
   function uploadImageSuccessHandler() {
@@ -136,6 +143,19 @@ export function PhotosSection({title, category}) {
       return;
     }
     refRBSheet.current.open();
+  }
+
+  async function handlePostPhotosError(_data, variables) {
+    const {errorValue} = variables;
+    if (!errorValue?.url) {
+      return;
+    }
+
+    try {
+      await PhotoQueueService.savePhotoToUploadQueue(job?.task_id, errorValue);
+    } catch (error) {
+      Toast.show({type: 'error', text2: MESSAGES.ERROR_PHOTO_QUEUE});
+    }
   }
 
   return (

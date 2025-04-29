@@ -2,6 +2,8 @@ import {BOTTOM_TABS_LABELS, ROUTES} from '@constants';
 import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
 import {useNavigation} from '@react-navigation/native';
 import {Location, TechPayBulk} from '@screens';
+import {initializePhotoUploadService} from '@services';
+import {useEffect} from 'react';
 import {BatchJobStack} from './batchJob/BatchJobStack';
 import {BottomTabsList} from './components/BottomTabsList';
 import {DrawerNavigator} from './DrawerNavigator';
@@ -10,6 +12,10 @@ const BottomTab = createBottomTabNavigator();
 
 export function BottomNavigator() {
   const navigation = useNavigation();
+
+  useEffect(() => {
+    initializePhotoUploadService();
+  }, []);
 
   return (
     <BottomTab.Navigator

@@ -41,25 +41,11 @@ export function ExteriorSection() {
     genericErrorHandler,
   );
   const {isPending: isUploadPending, mutate: postMutate} = usePostMutation(
-    API_ENDPOINTS.POST_JOB_PHOTOS(job?.task_id) + 'he',
+    API_ENDPOINTS.POST_JOB_PHOTOS(job?.task_id),
     uploadImageSuccessHandler,
-    handlePostPhotosError, //FIXME: Save images in Queue
+    handlePostPhotosError,
     {'Content-Type': 'multipart/form-data'},
   );
-
-  async function handlePostPhotosError(_data, variables) {
-    const {errorValue} = variables;
-    if (!errorValue?.url) {
-      return;
-    }
-
-    try {
-      await PhotoQueueService.savePhotoToUploadQueue(job?.task_id, errorValue);
-    } catch (error) {
-      console.log(error); //FIXME: remove this
-      Toast.show({type: 'error', text2: MESSAGES.ERROR_PHOTO_QUEUE});
-    }
-  }
 
   const queryClient = useQueryClient();
 
@@ -182,6 +168,19 @@ export function ExteriorSection() {
     });
 
     Toast.show({type: 'success', text2: MESSAGES.SUCCESS_UPLOAD_PICTURES});
+  }
+
+  async function handlePostPhotosError(_data, variables) {
+    const {errorValue} = variables;
+    if (!errorValue?.url) {
+      return;
+    }
+
+    try {
+      await PhotoQueueService.savePhotoToUploadQueue(job?.task_id, errorValue);
+    } catch (error) {
+      Toast.show({type: 'error', text2: MESSAGES.ERROR_PHOTO_QUEUE});
+    }
   }
 
   useEffect(() => {

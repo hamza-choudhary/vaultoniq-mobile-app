@@ -4,14 +4,14 @@ import RNFS from 'react-native-fs';
 
 const QUEUE_KEY = '@uploadQueue';
 
-type Photo = {
+export type Photo = {
   id?: number;
   url: string;
   label?: string;
   category?: string;
 };
 
-type QueueItem = {
+export type QueueItem = {
   taskId: string;
   photos: Photo[];
 };
