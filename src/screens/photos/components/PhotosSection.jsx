@@ -6,11 +6,17 @@ import {
   FONTS,
   MESSAGES,
   MID_BORDER_RADIUS,
+  PHOTOS_INTERIOR,
 } from '@constants';
 import {getCategoryDetails, saveImage} from '@helpers';
-import {API_ENDPOINTS, QUERY_KEYS, useDeleteMutation} from '@services';
+import {
+  API_ENDPOINTS,
+  QUERY_KEYS,
+  useDeleteMutation,
+  usePostMutation,
+} from '@services';
 import {useQueryClient} from '@tanstack/react-query';
-import {genericErrorHandler, showToastAtEnd} from '@utils';
+import {genericErrorHandler, isIOS, showToastAtEnd} from '@utils';
 import PropTypes from 'prop-types';
 import {useRef, useState} from 'react';
 import {StyleSheet, Text, TouchableOpacity, View} from 'react-native';
@@ -34,6 +40,12 @@ export function PhotosSection({title, category}) {
   const {isPending, mutate} = useDeleteMutation(
     handleSuccess,
     genericErrorHandler,
+  );
+  const {isPending: isUploadPending, mutate: postMutate} = usePostMutation(
+    API_ENDPOINTS.POST_JOB_PHOTOS(job?.task_id),
+    uploadImageSuccessHandler,
+    genericErrorHandler, //FIXME: Save images in Queue
+    {'Content-Type': 'multipart/form-data'},
   );
 
   const {deleteType, pictures, type} = getCategoryDetails(category, photos);
@@ -66,9 +78,14 @@ export function PhotosSection({title, category}) {
     showToastAtEnd({type: 'success', text2: MESSAGES.SUCCESS_DELETED_PICTURES});
   }
 
+  function postDispatch(dispatchData) {
+    dispatch(dispatchData);
+    uploadImage(dispatchData.payload.url, dispatchData.payload.label);
+  }
+
   async function rbSheetPressHandler(sourceType, label) {
     try {
-      await saveImage(sourceType, label, dispatch, type);
+      await saveImage(sourceType, label, postDispatch, type);
     } catch (err) {
       Toast.show({
         type: 'error',
@@ -92,6 +109,35 @@ export function PhotosSection({title, category}) {
     setSelectedIndices([]);
   }
 
+  function uploadImage(photoUri, label) {
+    const formData = new FormData();
+    const uri = !isIOS() ? photoUri : photoUri.replace('file://', '');
+
+    formData.append('photos', {
+      uri,
+      type: 'image/jpeg',
+      name: `${label}.jpg`,
+    });
+    formData.append(
+      'labels',
+      category === PHOTOS_INTERIOR ? 'interior' : 'damaged',
+    );
+    formData.append('part_labels', label);
+    postMutate({payload: formData});
+  }
+
+  function uploadImageSuccessHandler() {
+    queryClient.invalidateQueries(QUERY_KEYS.GET_JOB_DETAIL(job.job_id));
+    Toast.show({type: 'success', text2: MESSAGES.SUCCESS_UPLOAD_PICTURES});
+  }
+
+  function addImageHandler() {
+    if (isUploadPending) {
+      return;
+    }
+    refRBSheet.current.open();
+  }
+
   return (
     <View style={styles.photosSectionContainer}>
       {/* section header */}
@@ -99,7 +145,7 @@ export function PhotosSection({title, category}) {
         <View style={styles.headingSection}>
           <Text style={styles.sectionTitle}>{title}</Text>
           <OptionContainer
-            isPending={isPending}
+            isPending={isPending || isUploadPending}
             isItemsSelected={selectedIndices.length > 0}
             isSelectMode={isSelectMode}
             deleteHandler={deleteHandler}
@@ -129,7 +175,7 @@ export function PhotosSection({title, category}) {
           </>
         )}
         <TouchableOpacity
-          onPress={() => refRBSheet.current.open()}
+          onPress={addImageHandler}
           style={styles.photosSectionAddImageBtn}>
           <MaterialIcon
             name="add-circle"

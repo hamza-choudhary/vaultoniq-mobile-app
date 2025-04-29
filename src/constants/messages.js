@@ -6,6 +6,7 @@ export const MESSAGES = {
   SUCCESS_LOGIN: 'logged in.',
   SUCCESS_UPLOAD_PICTURES: 'pictures uploaded.',
   SUCCESS_DELETED_PICTURES: 'pictures deleted.',
+  ERROR_PHOTO_QUEUE: 'app is not able to add picture in background queue.',
   SUCCESS_VEHICLE_UPDATED: 'vehicle info updated.',
   SUCCESS_QC_UPDATED: 'checklist updated.',
   ERROR_SELECT_IMAGE: 'picture cannot be uploaded right now.',

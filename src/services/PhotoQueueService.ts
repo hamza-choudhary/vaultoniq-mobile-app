@@ -8,39 +8,27 @@ type Photo = {
   id?: number;
   url: string;
   label?: string;
-};
-
-type Exterior = {
-  [key: string]: Photo | null;
-};
-
-type PhotosData = {
-  exterior?: Exterior;
-  interior?: Photo[];
-  damaged?: Photo[];
+  category?: string;
 };
 
 type QueueItem = {
-  taskId: string | number;
-  photos: PhotosData;
+  taskId: string;
+  photos: Photo[];
 };
 
 export class PhotoQueueService {
-  public static async savePhotosToUploadQueue(
-    taskId: string | number,
-    photos: PhotosData,
+  public static async savePhotoToUploadQueue(
+    taskId: string,
+    photo: Photo,
   ): Promise<void> {
-    const processedPhotos = await this.processPhotosData(photos);
-
-    const processPhotosString = JSON.stringify(processedPhotos);
-    const photosString = JSON.stringify(photos);
-
-    //* only add items in queue if we save some photos in library
-    if (processPhotosString === photosString) {
-      return;
+    if (!taskId || !photo?.url) {
+      throw new Error('Invalid taskId or photo URL');
     }
+    const taskIdString = String(taskId);
+    const permanentUrl = await this.generatePermanentPhotoUri(photo);
+    const updatedPhoto: Photo = {...photo, url: permanentUrl};
 
-    await this.updatePhotoQueue(taskId, processedPhotos);
+    await this.updatePhotoQueue(taskIdString, updatedPhoto);
   }
 
   public static async getQueue(): Promise<QueueItem[]> {
@@ -50,86 +38,80 @@ export class PhotoQueueService {
     return currentQueue;
   }
 
-  public static async clearQueueItem(taskId: string | number): Promise<void> {
+  public static async clearQueueItem(
+    taskId: string,
+    url: string,
+  ): Promise<void> {
     const currentQueue = await this.getQueue();
-    const updatedQueue = currentQueue.filter(queue => queue.taskId !== taskId);
+    const taskIndex = currentQueue.findIndex(
+      item => item.taskId === String(taskId),
+    );
 
-    await AsyncStorage.setItem(QUEUE_KEY, JSON.stringify(updatedQueue));
+    if (taskIndex === -1) {
+      return;
+    }
+
+    const taskQueue = currentQueue[taskIndex].photos;
+    const photoIndex = taskQueue.findIndex(photo => photo.url === url);
+
+    if (photoIndex === -1) {
+      return;
+    }
+
+    taskQueue.splice(photoIndex, 1);
+
+    if (taskQueue.length === 0) {
+      currentQueue.splice(taskIndex, 1);
+    }
+
+    await AsyncStorage.setItem(QUEUE_KEY, JSON.stringify(currentQueue));
+  }
+
+  public static async hasPhotosInQueue(taskId: string): Promise<boolean> {
+    const currentQueue = await this.getQueue();
+    const task = currentQueue.find(item => item.taskId === String(taskId));
+    return task ? task.photos?.length > 0 : false;
   }
 
   //* save image permanently in library and gets its data
   private static async generatePermanentPhotoUri(
-    imageUri: string,
+    photo: Photo,
   ): Promise<string> {
-    const fileName = `photo_${generateUniqueId()}.jpg`;
+    const {category, url, id, label} = photo;
+    const baseName = [id, category, label]
+      .filter(v => v !== undefined)
+      .join('');
+
+    const isExterior = category === 'exterior';
+    const fileName = isExterior
+      ? `photo_${baseName}.jpg`
+      : `photo_${baseName}_${generateUniqueId()}.jpg`;
+
     const destinationPath = `${RNFS.DocumentDirectoryPath}/${fileName}`;
-    await RNFS.copyFile(imageUri, destinationPath);
+
+    if (isExterior && (await RNFS.exists(destinationPath))) {
+      await RNFS.unlink(destinationPath);
+    }
+
+    await RNFS.copyFile(url, destinationPath);
     return `file://${destinationPath}`;
-  }
-
-  //TODO: create method to check status (taskId) => status -{(whether its photos are saved in storage or not)}-
-
-  private static async processPhotoArray(photos: Photo[]): Promise<Photo[]> {
-    return Promise.all(
-      photos.map(async photo => {
-        if (!photo.id && photo.url) {
-          return {
-            ...photo,
-            url: await this.generatePermanentPhotoUri(photo.url),
-          };
-        }
-        return photo;
-      }),
-    );
-  }
-
-  private static async processPhotosData(
-    data: PhotosData,
-  ): Promise<PhotosData> {
-    const processedData: PhotosData = JSON.parse(JSON.stringify(data));
-
-    //? Exterior
-    if (processedData.exterior) {
-      for (const key in processedData.exterior) {
-        const photo = processedData.exterior[key];
-        if (photo && !photo.id && photo.url) {
-          photo.url = await this.generatePermanentPhotoUri(photo.url);
-        }
-      }
-    }
-
-    //? interior
-    if (processedData.interior) {
-      processedData.interior = await this.processPhotoArray(
-        processedData.interior,
-      );
-    }
-
-    //? damaged
-    if (processedData.damaged) {
-      processedData.damaged = await this.processPhotoArray(
-        processedData.damaged,
-      );
-    }
-
-    return processedData;
   }
 
   //* store meta data in asyncStorage about photos as a queue
   private static async updatePhotoQueue(
-    taskId: string | number,
-    photos: PhotosData,
+    taskId: string,
+    photo: Photo,
   ): Promise<void> {
     const currentQueue = await this.getQueue();
-    const queueItem: QueueItem = {taskId, photos};
-    const existingIndex = currentQueue.findIndex(
-      item => item.taskId === taskId,
-    );
+    const task = currentQueue.find(item => item.taskId === taskId);
 
-    if (existingIndex !== -1) {
-      currentQueue[existingIndex] = queueItem;
+    if (!task) {
+      currentQueue.push({taskId, photos: [photo]});
     } else {
-      currentQueue.push(queueItem);
+      const duplicateIndex = task.photos.findIndex(p => p.url === photo.url);
+      duplicateIndex !== -1
+        ? (task.photos[duplicateIndex] = photo)
+        : task.photos.push(photo);
     }
 
     await AsyncStorage.setItem(QUEUE_KEY, JSON.stringify(currentQueue));

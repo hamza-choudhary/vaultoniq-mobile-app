@@ -12,10 +12,16 @@ import {
   PHOTOS_EXTERIOR,
 } from '@constants';
 import {saveImage} from '@helpers';
-import {API_ENDPOINTS, QUERY_KEYS, useDeleteMutation} from '@services';
+import {
+  API_ENDPOINTS,
+  PhotoQueueService,
+  QUERY_KEYS,
+  useDeleteMutation,
+  usePostMutation,
+} from '@services';
 import {useQueryClient} from '@tanstack/react-query';
-import {genericErrorHandler, showToastAtEnd} from '@utils';
-import React, {useRef, useState} from 'react';
+import {genericErrorHandler, isIOS, showToastAtEnd} from '@utils';
+import React, {useEffect, useRef, useState} from 'react';
 import {Image, StyleSheet, Text, View} from 'react-native';
 import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
 import Toast from 'react-native-toast-message';
@@ -34,11 +40,36 @@ export function ExteriorSection() {
     handleSuccess,
     genericErrorHandler,
   );
+  const {isPending: isUploadPending, mutate: postMutate} = usePostMutation(
+    API_ENDPOINTS.POST_JOB_PHOTOS(job?.task_id) + 'he',
+    uploadImageSuccessHandler,
+    handlePostPhotosError, //FIXME: Save images in Queue
+    {'Content-Type': 'multipart/form-data'},
+  );
+
+  async function handlePostPhotosError(_data, variables) {
+    const {errorValue} = variables;
+    if (!errorValue?.url) {
+      return;
+    }
+
+    try {
+      await PhotoQueueService.savePhotoToUploadQueue(job?.task_id, errorValue);
+    } catch (error) {
+      console.log(error); //FIXME: remove this
+      Toast.show({type: 'error', text2: MESSAGES.ERROR_PHOTO_QUEUE});
+    }
+  }
+
   const queryClient = useQueryClient();
 
   const pictures = photos?.exterior;
 
   function onPressHandler(label) {
+    if (isUploadPending) {
+      return;
+    }
+
     setCurrentLabel(label);
     if (!isSelectMode) {
       refRBSheet.current.open();
@@ -81,17 +112,28 @@ export function ExteriorSection() {
     setSelectedLabels([]);
   }
 
-  function handleSuccess() {
+  function handleSuccess(_data, variables) {
+    const {successValues} = variables || {};
     queryClient.invalidateQueries(QUERY_KEYS.GET_JOB_DETAIL(job.job_id));
+
+    //? mutation called when uploading photo
+    if (successValues) {
+      return;
+    }
     dispatch({type: DELETE_EXTERIOR_IMG, payload: {labels: selectedLabels}});
     setIsSelectMode(false);
     setSelectedLabels([]);
-    showToastAtEnd({type: 'success', text2: MESSAGES.SUCCESS_DELETED_PICTURES});
+    showToastAtEnd({type: 'success', text2: MESSAGES.SUCCESS_DELETED_PICTURES}); //Disabled this
+  }
+
+  function postDispatch(dispatchData) {
+    dispatch(dispatchData);
+    uploadImage(dispatchData.payload.url);
   }
 
   async function rbSheetPressHandler(sourceType) {
     try {
-      await saveImage(sourceType, currentLabel, dispatch, ADD_EXTERIOR_IMG);
+      await saveImage(sourceType, currentLabel, postDispatch, ADD_EXTERIOR_IMG);
     } catch (err) {
       Toast.show({
         type: 'error',
@@ -102,6 +144,53 @@ export function ExteriorSection() {
     }
   }
 
+  function uploadImage(photoUri) {
+    const formData = new FormData();
+    const photoId = photos?.exterior?.[currentLabel]?.id;
+    const uri = !isIOS() ? photoUri : photoUri.replace('file://', '');
+
+    formData.append('photos', {
+      uri,
+      type: 'image/jpeg',
+      name: `${currentLabel}.jpg`,
+    });
+    formData.append('labels', 'exterior');
+    formData.append('part_labels', currentLabel);
+
+    const errorValue = {
+      url: photoUri,
+      photoId: photoId,
+      category: 'exterior',
+      label: currentLabel,
+    };
+
+    postMutate({payload: formData, successValues: photoId, errorValue});
+  }
+
+  function uploadImageSuccessHandler(_data, variables) {
+    const {successValues: photoId} = variables;
+
+    if (!photoId) {
+      queryClient.invalidateQueries(QUERY_KEYS.GET_JOB_DETAIL(job.job_id));
+      Toast.show({type: 'success', text2: MESSAGES.SUCCESS_UPLOAD_PICTURES});
+    }
+
+    mutate({
+      deleteUrl: API_ENDPOINTS.DELETE_MULTIPLE_PHOTOS(job?.task_id),
+      payload: {photo_ids: [photoId]},
+      successValues: true,
+    });
+
+    Toast.show({type: 'success', text2: MESSAGES.SUCCESS_UPLOAD_PICTURES});
+  }
+
+  useEffect(() => {
+    (async () => {
+      const queue = await PhotoQueueService.getQueue();
+      console.log('queue', JSON.stringify(queue, null, 2));
+    })();
+  });
+
   return (
     <View style={styles.exteriorContainer}>
       <View>
@@ -110,7 +199,7 @@ export function ExteriorSection() {
           <View style={styles.options}>
             <ExportPhotos />
             <OptionContainer
-              isPending={isPending}
+              isPending={isPending || isUploadPending}
               isItemsSelected={selectedLabels.length > 0}
               isSelectMode={isSelectMode}
               deleteHandler={deleteHandler}
