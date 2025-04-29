@@ -9,7 +9,6 @@ import {PhotosScreenContext} from '@contexts';
 import {SafeAreaView, ScrollView, StyleSheet, View} from 'react-native';
 import {ExteriorSection} from './components/ExteriorSection';
 import {PhotosSection} from './components/PhotosSection';
-import {SavePhotos} from './components/SavePhotos';
 
 export default function Photos() {
   return (
@@ -43,7 +42,6 @@ function Screen() {
           <ExteriorSection />
           <PhotosSection title={'Interior'} category={PHOTOS_INTERIOR} />
           <PhotosSection title={'Damaged'} category={PHOTOS_DAMAGED} />
-          <SavePhotos />
         </View>
       </ScrollView>
       <LoadingSpinner isLoading={isLoading} />
