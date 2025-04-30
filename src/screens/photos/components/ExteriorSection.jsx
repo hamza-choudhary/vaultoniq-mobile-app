@@ -21,7 +21,7 @@ import {
 } from '@services';
 import {useQueryClient} from '@tanstack/react-query';
 import {genericErrorHandler, isIOS, showToastAtEnd} from '@utils';
-import {useRef, useState} from 'react';
+import {useCallback, useEffect, useRef, useState} from 'react';
 import {Image, StyleSheet, Text, View} from 'react-native';
 import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
 import Toast from 'react-native-toast-message';
@@ -33,6 +33,7 @@ export function ExteriorSection() {
   const [selectedLabels, setSelectedLabels] = useState([]);
   const [isSelectMode, setIsSelectMode] = useState(false);
   const [currentLabel, setCurrentLabel] = useState(null);
+  const [failedQueuePhotos, setFailedQueuePhotos] = useState([]);
   const refRBSheet = useRef();
   const {data: job} = useJobData();
   const {dispatch, photos} = usePhotos();
@@ -73,11 +74,25 @@ export function ExteriorSection() {
     });
   }
 
+  const fetchFailedImages = useCallback(async () => {
+    try {
+      const queuePhotos = await PhotoQueueService.getPhotosByCategory(
+        job?.task_id,
+        'exterior',
+      );
+
+      setFailedQueuePhotos(queuePhotos);
+    } catch (error) {
+      setFailedQueuePhotos([]);
+    }
+  }, [job]);
+
   function selectModeHandler() {
     setIsSelectMode(prev => !prev);
     setSelectedLabels([]);
   }
-  function deleteHandler() {
+
+  async function deleteHandler() {
     if (isPending || !job?.task_id) {
       return;
     }
@@ -90,12 +105,21 @@ export function ExteriorSection() {
         deleteUrl: API_ENDPOINTS.DELETE_MULTIPLE_PHOTOS(job?.task_id),
         payload: {photo_ids: deleteIds},
       });
-      return;
+    }
+
+    // Delete from queue for each selected label
+    for (const label of selectedLabels) {
+      await PhotoQueueService.deleteByLabelCategory(
+        job.task_id,
+        'exterior',
+        label,
+      );
     }
 
     dispatch({type: DELETE_EXTERIOR_IMG, payload: {labels: selectedLabels}});
     setIsSelectMode(false);
     setSelectedLabels([]);
+    fetchFailedImages();
   }
 
   function handleSuccess(_data, variables) {
@@ -120,6 +144,11 @@ export function ExteriorSection() {
   async function rbSheetPressHandler(sourceType) {
     try {
       await saveImage(sourceType, currentLabel, postDispatch, ADD_EXTERIOR_IMG);
+      await PhotoQueueService.deleteByLabelCategory(
+        job?.task_id,
+        'exterior',
+        currentLabel,
+      );
     } catch (err) {
       Toast.show({
         type: 'error',
@@ -181,10 +210,24 @@ export function ExteriorSection() {
 
     try {
       await PhotoQueueService.savePhotoToUploadQueue(job?.task_id, errorValue);
+      await fetchFailedImages();
     } catch (error) {
       Toast.show({type: 'error', text2: MESSAGES.ERROR_PHOTO_QUEUE});
     }
   }
+
+  function getImageProps(label) {
+    const queuePhoto = failedQueuePhotos.find(photo => photo.label === label);
+
+    if (queuePhoto) {
+      return {url: {url: queuePhoto.url}, failed: true};
+    }
+    return {url: pictures?.[label], failed: false};
+  }
+
+  useEffect(() => {
+    fetchFailedImages();
+  }, [fetchFailedImages]);
 
   return (
     <View style={styles.exteriorContainer}>
@@ -205,43 +248,33 @@ export function ExteriorSection() {
       </View>
       <View style={styles.imagesContainer}>
         <View style={styles.col1}>
-          <PhotosScreenImageContainer
-            label={PHOTOS_EXTERIOR.leftFront}
-            isSelected={selectedLabels.includes(PHOTOS_EXTERIOR.leftFront)}
-            onPressHandler={() => onPressHandler(PHOTOS_EXTERIOR.leftFront)}
-            image={pictures?.leftFront}
-          />
-          <PhotosScreenImageContainer
-            label={PHOTOS_EXTERIOR.leftFender}
-            isSelected={selectedLabels.includes(PHOTOS_EXTERIOR.leftFender)}
-            onPressHandler={() => onPressHandler(PHOTOS_EXTERIOR.leftFender)}
-            image={pictures?.leftFender}
-          />
-          <PhotosScreenImageContainer
-            label={PHOTOS_EXTERIOR.left}
-            isSelected={selectedLabels.includes(PHOTOS_EXTERIOR.left)}
-            onPressHandler={() => onPressHandler(PHOTOS_EXTERIOR.left)}
-            image={pictures?.left}
-          />
-          <PhotosScreenImageContainer
-            label={PHOTOS_EXTERIOR.leftQP}
-            isSelected={selectedLabels.includes(PHOTOS_EXTERIOR.leftQP)}
-            onPressHandler={() => onPressHandler(PHOTOS_EXTERIOR.leftQP)}
-            image={pictures?.leftQP}
-          />
-          <PhotosScreenImageContainer
-            label={PHOTOS_EXTERIOR.leftRear}
-            isSelected={selectedLabels.includes(PHOTOS_EXTERIOR.leftRear)}
-            onPressHandler={() => onPressHandler(PHOTOS_EXTERIOR.leftRear)}
-            image={pictures?.leftRear}
-          />
+          {[
+            PHOTOS_EXTERIOR.leftFront,
+            PHOTOS_EXTERIOR.leftFender,
+            PHOTOS_EXTERIOR.left,
+            PHOTOS_EXTERIOR.leftQP,
+            PHOTOS_EXTERIOR.leftRear,
+          ].map(label => {
+            const {url, failed} = getImageProps(label);
+            return (
+              <PhotosScreenImageContainer
+                key={label}
+                label={label}
+                isSelected={selectedLabels.includes(label)}
+                onPressHandler={() => onPressHandler(label)}
+                image={url}
+                failed={failed}
+              />
+            );
+          })}
         </View>
         <View style={styles.col2}>
           <PhotosScreenImageContainer
             label={PHOTOS_EXTERIOR.front}
             isSelected={selectedLabels.includes(PHOTOS_EXTERIOR.front)}
             onPressHandler={() => onPressHandler(PHOTOS_EXTERIOR.front)}
-            image={pictures?.front}
+            image={getImageProps(PHOTOS_EXTERIOR.front).url}
+            failed={getImageProps(PHOTOS_EXTERIOR.front).failed}
           />
           <Image
             style={styles.carImg}
@@ -251,40 +284,30 @@ export function ExteriorSection() {
             label={PHOTOS_EXTERIOR.rear}
             isSelected={selectedLabels.includes(PHOTOS_EXTERIOR.rear)}
             onPressHandler={() => onPressHandler(PHOTOS_EXTERIOR.rear)}
-            image={pictures?.rear}
+            image={getImageProps(PHOTOS_EXTERIOR.rear).url}
+            failed={getImageProps(PHOTOS_EXTERIOR.rear).failed}
           />
         </View>
         <View style={styles.col3}>
-          <PhotosScreenImageContainer
-            label={PHOTOS_EXTERIOR.rightFront}
-            isSelected={selectedLabels.includes(PHOTOS_EXTERIOR.rightFront)}
-            onPressHandler={() => onPressHandler(PHOTOS_EXTERIOR.rightFront)}
-            image={pictures?.rightFront}
-          />
-          <PhotosScreenImageContainer
-            label={PHOTOS_EXTERIOR.rightFender}
-            isSelected={selectedLabels.includes(PHOTOS_EXTERIOR.rightFender)}
-            onPressHandler={() => onPressHandler(PHOTOS_EXTERIOR.rightFender)}
-            image={pictures?.rightFender}
-          />
-          <PhotosScreenImageContainer
-            label={PHOTOS_EXTERIOR.right}
-            isSelected={selectedLabels.includes(PHOTOS_EXTERIOR.right)}
-            onPressHandler={() => onPressHandler(PHOTOS_EXTERIOR.right)}
-            image={pictures?.right}
-          />
-          <PhotosScreenImageContainer
-            label={PHOTOS_EXTERIOR.rightQP}
-            isSelected={selectedLabels.includes(PHOTOS_EXTERIOR.rightQP)}
-            onPressHandler={() => onPressHandler(PHOTOS_EXTERIOR.rightQP)}
-            image={pictures?.rightQP}
-          />
-          <PhotosScreenImageContainer
-            label={PHOTOS_EXTERIOR.rightRear}
-            isSelected={selectedLabels.includes(PHOTOS_EXTERIOR.rightRear)}
-            onPressHandler={() => onPressHandler(PHOTOS_EXTERIOR.rightRear)}
-            image={pictures?.rightRear}
-          />
+          {[
+            PHOTOS_EXTERIOR.rightFront,
+            PHOTOS_EXTERIOR.rightFender,
+            PHOTOS_EXTERIOR.right,
+            PHOTOS_EXTERIOR.rightQP,
+            PHOTOS_EXTERIOR.rightRear,
+          ].map(label => {
+            const {url, failed} = getImageProps(label);
+            return (
+              <PhotosScreenImageContainer
+                key={label}
+                label={label}
+                isSelected={selectedLabels.includes(label)}
+                onPressHandler={() => onPressHandler(label)}
+                image={url}
+                failed={failed}
+              />
+            );
+          })}
         </View>
       </View>
       <ImageUploadSheet

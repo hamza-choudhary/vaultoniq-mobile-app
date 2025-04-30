@@ -80,9 +80,7 @@ export function ImagePicker({url, changeHandler, label, photoId}) {
       label,
     );
 
-    if (photos.length) {
-      setFailedPhoto(photos[0]);
-    }
+    setFailedPhoto(photos.length ? photos[0] : []);
   }, [job, label]);
 
   function postDispatch(dispatchData) {

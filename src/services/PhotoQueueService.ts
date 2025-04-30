@@ -88,7 +88,7 @@ export class PhotoQueueService {
     );
   }
 
-  public static async deleteSimilarPhotos(
+  public static async deleteByLabelCategory(
     taskId: string,
     category: string,
     label: string,
