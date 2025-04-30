@@ -73,6 +73,57 @@ export class PhotoQueueService {
     return task ? task.photos?.length > 0 : false;
   }
 
+  public static async getPhotosByLabelCategory(
+    taskId: string,
+    category: string,
+    label: string,
+  ): Promise<Photo[]> {
+    const currentQueue = await this.getQueue();
+    const task = currentQueue.find(item => item.taskId === String(taskId));
+    if (!task) {
+      return [];
+    }
+    return task.photos.filter(
+      photo => photo.category === category && photo.label === label,
+    );
+  }
+
+  public static async deleteSimilarPhotos(
+    taskId: string,
+    category: string,
+    label: string,
+  ): Promise<void> {
+    const currentQueue = await this.getQueue();
+    const taskIndex = currentQueue.findIndex(
+      item => item.taskId === String(taskId),
+    );
+    if (taskIndex === -1) {
+      return;
+    }
+
+    currentQueue[taskIndex].photos = currentQueue[taskIndex].photos.filter(
+      photo => !(photo.category === category && photo.label === label),
+    );
+
+    if (currentQueue[taskIndex].photos.length === 0) {
+      currentQueue.splice(taskIndex, 1);
+    }
+
+    await AsyncStorage.setItem(QUEUE_KEY, JSON.stringify(currentQueue));
+  }
+
+  public static async getPhotosByCategory(
+    taskId: string,
+    category: string,
+  ): Promise<Photo[]> {
+    const currentQueue = await this.getQueue();
+    const task = currentQueue.find(item => item.taskId === String(taskId));
+    if (!task) {
+      return [];
+    }
+    return task.photos.filter(photo => photo.category === category);
+  }
+
   //* save image permanently in library and gets its data
   private static async generatePermanentPhotoUri(
     photo: Photo,
@@ -103,7 +154,7 @@ export class PhotoQueueService {
     photo: Photo,
   ): Promise<void> {
     const currentQueue = await this.getQueue();
-    const task = currentQueue.find(item => item.taskId === taskId);
+    const task = currentQueue.find(item => item.taskId === String(taskId));
 
     if (!task) {
       currentQueue.push({taskId, photos: [photo]});
@@ -112,6 +163,34 @@ export class PhotoQueueService {
       duplicateIndex !== -1
         ? (task.photos[duplicateIndex] = photo)
         : task.photos.push(photo);
+    }
+
+    await AsyncStorage.setItem(QUEUE_KEY, JSON.stringify(currentQueue));
+  }
+
+  public static async deleteAll() {
+    await AsyncStorage.setItem(QUEUE_KEY, JSON.stringify([]));
+  }
+
+  public static async deleteByCategory(
+    taskId: string,
+    category: string,
+  ): Promise<void> {
+    const currentQueue = await this.getQueue();
+    const taskIndex = currentQueue.findIndex(
+      item => item.taskId === String(taskId),
+    );
+
+    if (taskIndex === -1) {
+      return;
+    }
+
+    currentQueue[taskIndex].photos = currentQueue[taskIndex].photos.filter(
+      photo => photo.category !== category,
+    );
+
+    if (currentQueue[taskIndex].photos.length === 0) {
+      currentQueue.splice(taskIndex, 1);
     }
 
     await AsyncStorage.setItem(QUEUE_KEY, JSON.stringify(currentQueue));

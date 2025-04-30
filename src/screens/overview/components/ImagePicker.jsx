@@ -18,14 +18,21 @@ import {useQueryClient} from '@tanstack/react-query';
 import {genericErrorHandler, isIOS} from '@utils';
 import {useJobData} from 'common/hooks';
 import PropTypes from 'prop-types';
-import {useRef} from 'react';
-import {Alert, StyleSheet, TouchableOpacity, View} from 'react-native';
+import {useCallback, useEffect, useRef, useState} from 'react';
+import {
+  ActivityIndicator,
+  Alert,
+  StyleSheet,
+  TouchableOpacity,
+  View,
+} from 'react-native';
 import FastImage from 'react-native-fast-image';
 import {widthPercentageToDP as wp} from 'react-native-responsive-screen';
 import Toast from 'react-native-toast-message';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 
 export function ImagePicker({url, changeHandler, label, photoId}) {
+  const [failedPhoto, setFailedPhoto] = useState(null);
   const {data: job} = useJobData();
   const queryClient = useQueryClient();
   const refRBSheet = useRef();
@@ -40,7 +47,13 @@ export function ImagePicker({url, changeHandler, label, photoId}) {
     genericErrorHandler,
   );
 
+  const isLoading = postIsPending || deleteIsPending;
+
   function pressHandler() {
+    if (isLoading) {
+      return;
+    }
+
     if (!url || url?.startsWith('file')) {
       refRBSheet.current.open();
       return;
@@ -60,6 +73,18 @@ export function ImagePicker({url, changeHandler, label, photoId}) {
     ]);
   }
 
+  const fetchFailedImages = useCallback(async () => {
+    const photos = await PhotoQueueService.getPhotosByLabelCategory(
+      job?.task_id,
+      label,
+      label,
+    );
+
+    if (photos.length) {
+      setFailedPhoto(photos[0]);
+    }
+  }, [job, label]);
+
   function postDispatch(dispatchData) {
     changeHandler(dispatchData.payload.url);
     uploadImage(dispatchData.payload.url);
@@ -68,6 +93,8 @@ export function ImagePicker({url, changeHandler, label, photoId}) {
   async function selectImageHandler(sourceType) {
     try {
       await saveImage(sourceType, null, postDispatch, null);
+      // delete previous queue photos
+      await PhotoQueueService.deleteByCategory(job?.task_id, label);
     } catch (err) {
       Toast.show({
         type: 'error',
@@ -92,7 +119,7 @@ export function ImagePicker({url, changeHandler, label, photoId}) {
 
     const errorValue = {
       url: photoUrl,
-      photoId: photoId,
+      id: photoId,
       category: label,
       label: label,
     };
@@ -113,9 +140,9 @@ export function ImagePicker({url, changeHandler, label, photoId}) {
     Toast.show({type: 'success', text2: MESSAGES.SUCCESS_UPLOAD_PICTURES});
   }
 
-  function deleteImageSuccessHandler() {
-    //FIXME: remove
-    console.log('pictuere delete', photoId);
+  async function deleteImageSuccessHandler() {
+    //? delete from queue if there is item
+    await PhotoQueueService.deleteByCategory(job?.task_id, label);
     queryClient.invalidateQueries(QUERY_KEYS.GET_JOB_DETAIL(job.job_id));
   }
 
@@ -125,14 +152,19 @@ export function ImagePicker({url, changeHandler, label, photoId}) {
       return;
     }
 
+    Toast.show({type: 'error', text2: MESSAGES.ERRORS.API});
+
     try {
       await PhotoQueueService.savePhotoToUploadQueue(job?.task_id, errorValue);
+      await fetchFailedImages();
     } catch (error) {
       Toast.show({type: 'error', text2: MESSAGES.ERROR_PHOTO_QUEUE});
     }
   }
 
-  const isLoading = postIsPending || deleteIsPending;
+  useEffect(() => {
+    fetchFailedImages();
+  }, [fetchFailedImages]);
 
   return (
     <>
@@ -140,13 +172,23 @@ export function ImagePicker({url, changeHandler, label, photoId}) {
         <FastImage
           style={styles.img}
           source={{
-            uri: url,
+            uri: failedPhoto?.url || url,
             priority: FastImage.priority.normal,
           }}
           resizeMode={FastImage.resizeMode.cover}>
           {!url && (
             <View style={styles.add}>
               <Icon name="add-circle" size={35} color={COLORS.WHITE} />
+            </View>
+          )}
+          {isLoading && (
+            <View style={[styles.overlay, styles.loading]}>
+              <ActivityIndicator size="large" color={COLORS.WHITE} />
+            </View>
+          )}
+          {failedPhoto?.url && (
+            <View style={styles.overlay}>
+              <Icon name="file-upload-off" size={35} color={COLORS.WHITE} />
             </View>
           )}
         </FastImage>
@@ -174,6 +216,17 @@ const styles = StyleSheet.create({
     borderWidth: 1,
   },
   add: {flex: 1, justifyContent: 'center', alignItems: 'center'},
+  overlay: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+    backgroundColor: 'rgba(0, 0, 0, 0.5)',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  loading: {zIndex: 50},
 });
 
 ImagePicker.propTypes = {

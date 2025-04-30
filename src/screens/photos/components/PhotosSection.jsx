@@ -151,6 +151,8 @@ export function PhotosSection({title, category}) {
       return;
     }
 
+    Toast.show({type: 'error', text2: MESSAGES.ERRORS.API});
+
     try {
       await PhotoQueueService.savePhotoToUploadQueue(job?.task_id, errorValue);
     } catch (error) {

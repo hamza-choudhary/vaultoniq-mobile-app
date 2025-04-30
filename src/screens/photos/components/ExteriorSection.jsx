@@ -21,7 +21,7 @@ import {
 } from '@services';
 import {useQueryClient} from '@tanstack/react-query';
 import {genericErrorHandler, isIOS, showToastAtEnd} from '@utils';
-import React, {useEffect, useRef, useState} from 'react';
+import {useRef, useState} from 'react';
 import {Image, StyleSheet, Text, View} from 'react-native';
 import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
 import Toast from 'react-native-toast-message';
@@ -145,7 +145,7 @@ export function ExteriorSection() {
 
     const errorValue = {
       url: photoUri,
-      photoId: photoId,
+      id: photoId,
       category: 'exterior',
       label: currentLabel,
     };
@@ -177,19 +177,14 @@ export function ExteriorSection() {
       return;
     }
 
+    Toast.show({type: 'error', text2: MESSAGES.ERRORS.API});
+
     try {
       await PhotoQueueService.savePhotoToUploadQueue(job?.task_id, errorValue);
     } catch (error) {
       Toast.show({type: 'error', text2: MESSAGES.ERROR_PHOTO_QUEUE});
     }
   }
-
-  useEffect(() => {
-    (async () => {
-      const queue = await PhotoQueueService.getQueue();
-      console.log('queue', JSON.stringify(queue, null, 2));
-    })();
-  });
 
   return (
     <View style={styles.exteriorContainer}>

@@ -2,13 +2,13 @@ import NetInfo from '@react-native-community/netinfo';
 import {isIOS} from '@utils';
 import {AppState, AppStateStatus} from 'react-native';
 import {Photo, PhotoQueueService} from './PhotoQueueService';
-import {performPostRequest} from './apiClient';
+import {performDeleteRequest, performPostRequest} from './apiClient';
 import {API_ENDPOINTS} from './apiEndPoints';
 
 class PhotoUploadService {
   private static instance: PhotoUploadService | null = null;
   private static intervalId: NodeJS.Timeout | null = null;
-  private static readonly CHECK_INTERVAL: number = 2 * 60 * 1000; // Updated to 2 minutes as per comment
+  private static readonly CHECK_INTERVAL: number = 1 * 60 * 1000; // Updated to 1 minutes as per comment
   private static isProcessing: boolean = false;
   private static readonly MAX_RETRIES: number = 3; // Max retries for failed uploads
 
@@ -69,6 +69,15 @@ class PhotoUploadService {
           headers: {'Content-Type': 'multipart/form-data'},
         });
         console.log(`Photo uploaded: ${photo.url}`);
+        //? delete previous picture
+        if (photo?.id) {
+          await performDeleteRequest({
+            url: API_ENDPOINTS.DELETE_MULTIPLE_PHOTOS(taskId),
+            payload: {photo_ids: [photo.id]},
+          });
+          console.log(`Photo deleted: ${photo.id}`);
+        }
+
         return true;
       } catch (error) {
         retries++;
