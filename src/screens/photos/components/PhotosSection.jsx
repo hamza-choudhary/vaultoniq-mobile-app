@@ -19,7 +19,7 @@ import {
 import {useQueryClient} from '@tanstack/react-query';
 import {genericErrorHandler, isIOS, showToastAtEnd} from '@utils';
 import PropTypes from 'prop-types';
-import {useRef, useState} from 'react';
+import {useCallback, useEffect, useRef, useState} from 'react';
 import {StyleSheet, Text, TouchableOpacity, View} from 'react-native';
 import {
   heightPercentageToDP as hp,
@@ -34,6 +34,7 @@ import {PhotosScreenImageContainer} from './PhotosScreenImageContainer';
 export function PhotosSection({title, category}) {
   const [selectedIndices, setSelectedIndices] = useState([]);
   const [isSelectMode, setIsSelectMode] = useState(false);
+  const [failedQueuePhotos, setFailedQueuePhotos] = useState([]);
   const refRBSheet = useRef();
   const {dispatch, photos} = usePhotos();
   const {data: job} = useJobData();
@@ -50,25 +51,57 @@ export function PhotosSection({title, category}) {
   );
 
   const {deleteType, pictures, type} = getCategoryDetails(category, photos);
+  const categoryLabel = category === PHOTOS_INTERIOR ? 'interior' : 'damaged';
 
-  function deleteHandler() {
+  const fetchFailedImages = useCallback(async () => {
+    try {
+      const queuePhotos = await PhotoQueueService.getPhotosByCategory(
+        job?.task_id,
+        categoryLabel,
+      );
+
+      setFailedQueuePhotos(queuePhotos);
+    } catch (error) {
+      setFailedQueuePhotos([]);
+    }
+  }, [job, categoryLabel]);
+
+  async function deleteHandler() {
     if (isPending || !job?.task_id) {
       return;
     }
-    const deleteIds = selectedIndices
+
+    const pictureIndices = selectedIndices.filter(idx => idx < pictures.length);
+
+    const deleteIds = pictureIndices
       .map(idx => pictures[idx]?.id)
       .filter(Boolean);
 
+    //? Delete from queue only for failedQueuePhotos indices
+    for (const idx of selectedIndices) {
+      if (idx >= pictures.length) {
+        const queuePhoto = failedQueuePhotos[idx - pictures.length];
+
+        if (queuePhoto?.url) {
+          await PhotoQueueService.clearQueueItem(job?.task_id, queuePhoto.url);
+        }
+      }
+    }
+
+    //? Perform API deletion if there are valid photo IDs
     if (deleteIds.length > 0) {
       mutate({
         deleteUrl: API_ENDPOINTS.DELETE_MULTIPLE_PHOTOS(job?.task_id),
         payload: {photo_ids: deleteIds},
       });
-      return;
+    } else {
+      // Dispatch only picture indices for state update
+      dispatch({type: deleteType, payload: {indices: pictureIndices}});
+      setIsSelectMode(false);
+      setSelectedIndices([]);
     }
-    dispatch({type: deleteType, payload: {indices: selectedIndices}});
-    setIsSelectMode(false);
-    setSelectedIndices([]);
+
+    await fetchFailedImages();
   }
 
   function handleSuccess() {
@@ -114,8 +147,6 @@ export function PhotosSection({title, category}) {
     const formData = new FormData();
     const uri = !isIOS() ? photoUri : photoUri.replace('file://', '');
 
-    const categoryLabel = category === PHOTOS_INTERIOR ? 'interior' : 'damaged';
-
     formData.append('photos', {
       uri,
       type: 'image/jpeg',
@@ -155,10 +186,15 @@ export function PhotosSection({title, category}) {
 
     try {
       await PhotoQueueService.savePhotoToUploadQueue(job?.task_id, errorValue);
+      await fetchFailedImages();
     } catch (error) {
       Toast.show({type: 'error', text2: MESSAGES.ERROR_PHOTO_QUEUE});
     }
   }
+
+  useEffect(() => {
+    fetchFailedImages();
+  }, [fetchFailedImages]);
 
   return (
     <View style={styles.photosSectionContainer}>
@@ -196,6 +232,27 @@ export function PhotosSection({title, category}) {
             })}
           </>
         )}
+        {/* Failed Images */}
+        {failedQueuePhotos?.length > 0 && (
+          <>
+            {failedQueuePhotos?.map((img, index) => (
+              <PhotosScreenImageContainer
+                onPressHandler={
+                  isSelectMode
+                    ? () => handleImagePress(index + pictures.length)
+                    : null
+                }
+                isSelected={selectedIndices.includes(index + pictures.length)}
+                label={img.label}
+                image={img}
+                key={`failed-${index}`}
+                width={wp(27)}
+                height={wp(27)}
+                failed={true}
+              />
+            ))}
+          </>
+        )}
         <TouchableOpacity
           onPress={addImageHandler}
           style={styles.photosSectionAddImageBtn}>
@@ -205,7 +262,7 @@ export function PhotosSection({title, category}) {
             color={COLORS.WHITE}
           />
         </TouchableOpacity>
-        {renderSpace(pictures?.length)}
+        {renderSpace(pictures?.length + failedQueuePhotos.length)}
       </View>
 
       {/* image options modal */}
