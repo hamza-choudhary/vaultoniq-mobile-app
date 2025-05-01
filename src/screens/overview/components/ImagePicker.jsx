@@ -7,18 +7,53 @@ import {
   MESSAGES,
 } from '@constants';
 import {saveImage} from '@helpers';
+import {
+  API_ENDPOINTS,
+  PhotoQueueService,
+  QUERY_KEYS,
+  useDeleteMutation,
+  usePostMutation,
+} from '@services';
+import {useQueryClient} from '@tanstack/react-query';
+import {genericErrorHandler, isIOS} from '@utils';
+import {useJobData} from 'common/hooks';
 import PropTypes from 'prop-types';
-import {useRef} from 'react';
-import {Alert, StyleSheet, TouchableOpacity, View} from 'react-native';
+import {useCallback, useEffect, useRef, useState} from 'react';
+import {
+  ActivityIndicator,
+  Alert,
+  StyleSheet,
+  TouchableOpacity,
+  View,
+} from 'react-native';
 import FastImage from 'react-native-fast-image';
 import {widthPercentageToDP as wp} from 'react-native-responsive-screen';
 import Toast from 'react-native-toast-message';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 
-export function ImagePicker({url, changeHandler}) {
+export function ImagePicker({url, changeHandler, label, photoId}) {
+  const [failedPhoto, setFailedPhoto] = useState(null);
+  const {data: job} = useJobData();
+  const queryClient = useQueryClient();
   const refRBSheet = useRef();
+  const {isPending: postIsPending, mutate: postMutate} = usePostMutation(
+    API_ENDPOINTS.POST_JOB_PHOTOS(job?.task_id),
+    uploadImageSuccessHandler,
+    handlePostPhotosError,
+    {'Content-Type': 'multipart/form-data'},
+  );
+  const {isPending: deleteIsPending, mutate: deleteMutate} = useDeleteMutation(
+    deleteImageSuccessHandler,
+    genericErrorHandler,
+  );
+
+  const isLoading = postIsPending || deleteIsPending;
 
   function pressHandler() {
+    if (isLoading) {
+      return;
+    }
+
     if (!url || url?.startsWith('file')) {
       refRBSheet.current.open();
       return;
@@ -38,14 +73,26 @@ export function ImagePicker({url, changeHandler}) {
     ]);
   }
 
+  const fetchFailedImages = useCallback(async () => {
+    const photos = await PhotoQueueService.getPhotosByLabelCategory(
+      job?.task_id,
+      label,
+      label,
+    );
+
+    setFailedPhoto(photos.length ? photos[0] : []);
+  }, [job, label]);
+
+  function postDispatch(dispatchData) {
+    changeHandler(dispatchData.payload.url);
+    uploadImage(dispatchData.payload.url);
+  }
+
   async function selectImageHandler(sourceType) {
     try {
-      await saveImage(
-        sourceType,
-        null,
-        ({payload}) => changeHandler(payload.url),
-        null,
-      );
+      await saveImage(sourceType, null, postDispatch, null);
+      // delete previous queue photos
+      await PhotoQueueService.deleteByCategory(job?.task_id, label);
     } catch (err) {
       Toast.show({
         type: 'error',
@@ -56,19 +103,90 @@ export function ImagePicker({url, changeHandler}) {
     }
   }
 
+  function uploadImage(photoUrl) {
+    const formData = new FormData();
+    const uri = !isIOS() ? photoUrl : photoUrl.replace('file://', '');
+
+    formData.append('photos', {
+      uri,
+      type: 'image/jpeg',
+      name: `${label}.jpg`,
+    });
+    formData.append('labels', label);
+    formData.append('part_labels', label);
+
+    const errorValue = {
+      url: photoUrl,
+      id: photoId,
+      category: label,
+      label: label,
+    };
+
+    postMutate({payload: formData, errorValue});
+  }
+
+  function uploadImageSuccessHandler() {
+    if (photoId) {
+      deleteMutate({
+        deleteUrl: API_ENDPOINTS.DELETE_MULTIPLE_PHOTOS(job?.task_id),
+        payload: {photo_ids: [photoId]},
+        successValues: true,
+      });
+    }
+
+    queryClient.invalidateQueries(QUERY_KEYS.GET_JOB_DETAIL(job.job_id));
+    Toast.show({type: 'success', text2: MESSAGES.SUCCESS_UPLOAD_PICTURES});
+  }
+
+  async function deleteImageSuccessHandler() {
+    //? delete from queue if there is item
+    await PhotoQueueService.deleteByCategory(job?.task_id, label);
+    queryClient.invalidateQueries(QUERY_KEYS.GET_JOB_DETAIL(job.job_id));
+  }
+
+  async function handlePostPhotosError(_data, variables) {
+    const {errorValue} = variables;
+    if (!errorValue?.url) {
+      return;
+    }
+
+    Toast.show({type: 'error', text2: MESSAGES.ERRORS.API});
+
+    try {
+      await PhotoQueueService.savePhotoToUploadQueue(job?.task_id, errorValue);
+      await fetchFailedImages();
+    } catch (error) {
+      Toast.show({type: 'error', text2: MESSAGES.ERROR_PHOTO_QUEUE});
+    }
+  }
+
+  useEffect(() => {
+    fetchFailedImages();
+  }, [fetchFailedImages]);
+
   return (
     <>
       <TouchableOpacity style={styles.container} onPress={pressHandler}>
         <FastImage
           style={styles.img}
           source={{
-            uri: url,
+            uri: failedPhoto?.url || url,
             priority: FastImage.priority.normal,
           }}
           resizeMode={FastImage.resizeMode.cover}>
           {!url && (
             <View style={styles.add}>
               <Icon name="add-circle" size={35} color={COLORS.WHITE} />
+            </View>
+          )}
+          {isLoading && (
+            <View style={[styles.overlay, styles.loading]}>
+              <ActivityIndicator size="large" color={COLORS.WHITE} />
+            </View>
+          )}
+          {failedPhoto?.url && (
+            <View style={styles.overlay}>
+              <Icon name="file-upload-off" size={35} color={COLORS.WHITE} />
             </View>
           )}
         </FastImage>
@@ -96,9 +214,22 @@ const styles = StyleSheet.create({
     borderWidth: 1,
   },
   add: {flex: 1, justifyContent: 'center', alignItems: 'center'},
+  overlay: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+    backgroundColor: 'rgba(0, 0, 0, 0.5)',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  loading: {zIndex: 50},
 });
 
 ImagePicker.propTypes = {
   url: PropTypes.string,
   changeHandler: PropTypes.func,
+  label: PropTypes.string,
+  photoId: PropTypes.oneOfType([PropTypes.number, PropTypes.string]),
 };

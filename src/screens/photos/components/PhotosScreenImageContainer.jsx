@@ -5,6 +5,7 @@ import React from 'react';
 import {StyleSheet, Text, TouchableOpacity, View} from 'react-native';
 import FastImage from 'react-native-fast-image';
 import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
+import Icon from 'react-native-vector-icons/MaterialIcons';
 
 export function PhotosScreenImageContainer({
   label,
@@ -13,6 +14,7 @@ export function PhotosScreenImageContainer({
   height,
   onPressHandler,
   isSelected = false,
+  failed = false,
 }) {
   if (image?.url?.startsWith('/')) {
     image.url = 'https:/' + image.url;
@@ -27,22 +29,29 @@ export function PhotosScreenImageContainer({
         isSelected && styles.selectedImgContainer,
       ]}>
       {image?.url ? (
-        <View style={styles.imgBackground}>
-          <FastImage
-            source={{uri: image?.url}}
-            style={styles.imgBackground}
-            resizeMode={FastImage.resizeMode.cover}
-          />
-          <View style={styles.innerContainer}>
-            <Text
-              style={[
-                styles.imgBackgroundText,
-                isSelected && styles.selectedImgBackgroundText,
-              ]}>
-              {convertValueToLabel(label)}
-            </Text>
+        <>
+          <View style={styles.imgBackground}>
+            <FastImage
+              source={{uri: image?.url}}
+              style={styles.imgBackground}
+              resizeMode={FastImage.resizeMode.cover}
+            />
+            <View style={styles.innerContainer}>
+              <Text
+                style={[
+                  styles.imgBackgroundText,
+                  isSelected && styles.selectedImgBackgroundText,
+                ]}>
+                {convertValueToLabel(label)}
+              </Text>
+            </View>
           </View>
-        </View>
+          {failed && (
+            <View style={styles.overlay}>
+              <Icon name="file-upload-off" size={35} color={COLORS.WHITE} />
+            </View>
+          )}
+        </>
       ) : (
         <Text style={styles.imgText}>{label}</Text>
       )}
@@ -93,6 +102,16 @@ const styles = StyleSheet.create({
     bottom: 0,
     width: '100%',
   },
+  overlay: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+    backgroundColor: 'rgba(0, 0, 0, 0.5)',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
 });
 
 PhotosScreenImageContainer.propTypes = {
@@ -102,4 +121,5 @@ PhotosScreenImageContainer.propTypes = {
   height: PropTypes.any,
   onPressHandler: PropTypes.func,
   isSelected: PropTypes.bool,
+  failed: PropTypes.bool,
 };

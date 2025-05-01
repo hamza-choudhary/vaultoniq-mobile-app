@@ -15,7 +15,9 @@ export function Interior({intake, dispatch}) {
     <Card heading="interior">
       <View style={styles.container}>
         <ImagePicker
+          label={INTAKE.INTERIOR_IMAGE}
           url={intake?.interior_image?.url}
+          photoId={intake?.interior_image?.id}
           changeHandler={value => onPress(INTAKE.INTERIOR_IMAGE, value)}
         />
         <View style={styles.content}>

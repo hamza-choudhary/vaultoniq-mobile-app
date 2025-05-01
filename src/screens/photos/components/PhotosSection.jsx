@@ -6,13 +6,20 @@ import {
   FONTS,
   MESSAGES,
   MID_BORDER_RADIUS,
+  PHOTOS_INTERIOR,
 } from '@constants';
 import {getCategoryDetails, saveImage} from '@helpers';
-import {API_ENDPOINTS, QUERY_KEYS, useDeleteMutation} from '@services';
+import {
+  API_ENDPOINTS,
+  PhotoQueueService,
+  QUERY_KEYS,
+  useDeleteMutation,
+  usePostMutation,
+} from '@services';
 import {useQueryClient} from '@tanstack/react-query';
-import {genericErrorHandler, showToastAtEnd} from '@utils';
+import {genericErrorHandler, isIOS, showToastAtEnd} from '@utils';
 import PropTypes from 'prop-types';
-import {useRef, useState} from 'react';
+import {useCallback, useEffect, useRef, useState} from 'react';
 import {StyleSheet, Text, TouchableOpacity, View} from 'react-native';
 import {
   heightPercentageToDP as hp,
@@ -27,6 +34,7 @@ import {PhotosScreenImageContainer} from './PhotosScreenImageContainer';
 export function PhotosSection({title, category}) {
   const [selectedIndices, setSelectedIndices] = useState([]);
   const [isSelectMode, setIsSelectMode] = useState(false);
+  const [failedQueuePhotos, setFailedQueuePhotos] = useState([]);
   const refRBSheet = useRef();
   const {dispatch, photos} = usePhotos();
   const {data: job} = useJobData();
@@ -35,27 +43,65 @@ export function PhotosSection({title, category}) {
     handleSuccess,
     genericErrorHandler,
   );
+  const {isPending: isUploadPending, mutate: postMutate} = usePostMutation(
+    API_ENDPOINTS.POST_JOB_PHOTOS(job?.task_id),
+    uploadImageSuccessHandler,
+    handlePostPhotosError,
+    {'Content-Type': 'multipart/form-data'},
+  );
 
   const {deleteType, pictures, type} = getCategoryDetails(category, photos);
+  const categoryLabel = category === PHOTOS_INTERIOR ? 'interior' : 'damaged';
 
-  function deleteHandler() {
+  const fetchFailedImages = useCallback(async () => {
+    try {
+      const queuePhotos = await PhotoQueueService.getPhotosByCategory(
+        job?.task_id,
+        categoryLabel,
+      );
+
+      setFailedQueuePhotos(queuePhotos);
+    } catch (error) {
+      setFailedQueuePhotos([]);
+    }
+  }, [job, categoryLabel]);
+
+  async function deleteHandler() {
     if (isPending || !job?.task_id) {
       return;
     }
-    const deleteIds = selectedIndices
+
+    const pictureIndices = selectedIndices.filter(idx => idx < pictures.length);
+
+    const deleteIds = pictureIndices
       .map(idx => pictures[idx]?.id)
       .filter(Boolean);
 
+    //? Delete from queue only for failedQueuePhotos indices
+    for (const idx of selectedIndices) {
+      if (idx >= pictures.length) {
+        const queuePhoto = failedQueuePhotos[idx - pictures.length];
+
+        if (queuePhoto?.url) {
+          await PhotoQueueService.clearQueueItem(job?.task_id, queuePhoto.url);
+        }
+      }
+    }
+
+    //? Perform API deletion if there are valid photo IDs
     if (deleteIds.length > 0) {
       mutate({
         deleteUrl: API_ENDPOINTS.DELETE_MULTIPLE_PHOTOS(job?.task_id),
         payload: {photo_ids: deleteIds},
       });
-      return;
+    } else {
+      // Dispatch only picture indices for state update
+      dispatch({type: deleteType, payload: {indices: pictureIndices}});
+      setIsSelectMode(false);
+      setSelectedIndices([]);
     }
-    dispatch({type: deleteType, payload: {indices: selectedIndices}});
-    setIsSelectMode(false);
-    setSelectedIndices([]);
+
+    await fetchFailedImages();
   }
 
   function handleSuccess() {
@@ -66,9 +112,14 @@ export function PhotosSection({title, category}) {
     showToastAtEnd({type: 'success', text2: MESSAGES.SUCCESS_DELETED_PICTURES});
   }
 
+  function postDispatch(dispatchData) {
+    dispatch(dispatchData);
+    uploadImage(dispatchData.payload.url, dispatchData.payload.label);
+  }
+
   async function rbSheetPressHandler(sourceType, label) {
     try {
-      await saveImage(sourceType, label, dispatch, type);
+      await saveImage(sourceType, label, postDispatch, type);
     } catch (err) {
       Toast.show({
         type: 'error',
@@ -92,6 +143,60 @@ export function PhotosSection({title, category}) {
     setSelectedIndices([]);
   }
 
+  function uploadImage(photoUri, label) {
+    const formData = new FormData();
+    const uri = !isIOS() ? photoUri : photoUri.replace('file://', '');
+
+    formData.append('photos', {
+      uri,
+      type: 'image/jpeg',
+      name: `${label}.jpg`,
+    });
+    formData.append('labels', categoryLabel);
+    formData.append('part_labels', label);
+
+    const errorValue = {
+      url: photoUri,
+      category: categoryLabel,
+      label,
+    };
+
+    postMutate({payload: formData, errorValue});
+  }
+
+  function uploadImageSuccessHandler() {
+    queryClient.invalidateQueries(QUERY_KEYS.GET_JOB_DETAIL(job.job_id));
+    Toast.show({type: 'success', text2: MESSAGES.SUCCESS_UPLOAD_PICTURES});
+  }
+
+  function addImageHandler() {
+    if (isUploadPending) {
+      return;
+    }
+    refRBSheet.current.open();
+  }
+
+  async function handlePostPhotosError(_data, variables) {
+    const {errorValue} = variables;
+    if (!errorValue?.url) {
+      return;
+    }
+
+    Toast.show({type: 'error', text2: MESSAGES.ERRORS.API});
+    dispatch({type: deleteType, payload: {indices: [pictures.length - 1]}}); //? remove from state
+
+    try {
+      await PhotoQueueService.savePhotoToUploadQueue(job?.task_id, errorValue);
+      await fetchFailedImages();
+    } catch (error) {
+      Toast.show({type: 'error', text2: MESSAGES.ERROR_PHOTO_QUEUE});
+    }
+  }
+
+  useEffect(() => {
+    fetchFailedImages();
+  }, [fetchFailedImages]);
+
   return (
     <View style={styles.photosSectionContainer}>
       {/* section header */}
@@ -99,7 +204,7 @@ export function PhotosSection({title, category}) {
         <View style={styles.headingSection}>
           <Text style={styles.sectionTitle}>{title}</Text>
           <OptionContainer
-            isPending={isPending}
+            isPending={isPending || isUploadPending}
             isItemsSelected={selectedIndices.length > 0}
             isSelectMode={isSelectMode}
             deleteHandler={deleteHandler}
@@ -128,8 +233,29 @@ export function PhotosSection({title, category}) {
             })}
           </>
         )}
+        {/* Failed Images */}
+        {failedQueuePhotos?.length > 0 && (
+          <>
+            {failedQueuePhotos?.map((img, index) => (
+              <PhotosScreenImageContainer
+                onPressHandler={
+                  isSelectMode
+                    ? () => handleImagePress(index + pictures.length)
+                    : null
+                }
+                isSelected={selectedIndices.includes(index + pictures.length)}
+                label={img.label}
+                image={img}
+                key={`failed-${index}`}
+                width={wp(27)}
+                height={wp(27)}
+                failed={true}
+              />
+            ))}
+          </>
+        )}
         <TouchableOpacity
-          onPress={() => refRBSheet.current.open()}
+          onPress={addImageHandler}
           style={styles.photosSectionAddImageBtn}>
           <MaterialIcon
             name="add-circle"
@@ -137,7 +263,7 @@ export function PhotosSection({title, category}) {
             color={COLORS.WHITE}
           />
         </TouchableOpacity>
-        {renderSpace(pictures?.length)}
+        {renderSpace(pictures?.length + failedQueuePhotos.length)}
       </View>
 
       {/* image options modal */}

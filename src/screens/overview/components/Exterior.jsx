@@ -14,7 +14,9 @@ export function Exterior({intake, dispatch}) {
     <Card heading="exterior">
       <View style={styles.container}>
         <ImagePicker
+          label={INTAKE.EXTERIOR_IMAGE}
           url={intake?.exterior_image?.url}
+          photoId={intake?.exterior_image?.id}
           changeHandler={value => onPress(INTAKE.EXTERIOR_IMAGE, value)}
         />
         <View style={styles.content}>
