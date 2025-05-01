@@ -183,6 +183,7 @@ export function PhotosSection({title, category}) {
     }
 
     Toast.show({type: 'error', text2: MESSAGES.ERRORS.API});
+    dispatch({type: deleteType, payload: {indices: [pictures.length - 1]}}); //? remove from state
 
     try {
       await PhotoQueueService.savePhotoToUploadQueue(job?.task_id, errorValue);

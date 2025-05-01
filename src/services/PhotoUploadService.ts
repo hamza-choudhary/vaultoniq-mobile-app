@@ -1,6 +1,7 @@
 import NetInfo from '@react-native-community/netinfo';
 import {isIOS} from '@utils';
 import {AppState, AppStateStatus} from 'react-native';
+import RNFS from 'react-native-fs';
 import {Photo, PhotoQueueService} from './PhotoQueueService';
 import {performDeleteRequest, performPostRequest} from './apiClient';
 import {API_ENDPOINTS} from './apiEndPoints';
@@ -42,9 +43,20 @@ class PhotoUploadService {
     return Boolean(state.isConnected && state.isInternetReachable);
   }
 
-  private async createFormData(photo: Photo): Promise<FormData> {
+  private async createFormData(
+    photo: Photo,
+    taskId: string,
+  ): Promise<FormData> {
     const {url, category, label} = photo;
     const uri = !isIOS() ? url : url.replace('file://', '');
+
+    // Verify file existence
+    const fileExists = await RNFS.exists(uri);
+    if (!fileExists) {
+      //? delete from queue
+      await PhotoQueueService.clearQueueItem(taskId, url);
+      throw new Error('FILE_NOT_FOUND');
+    }
 
     const formData = new FormData();
     formData.append('photos', {
@@ -62,7 +74,7 @@ class PhotoUploadService {
     let retries = 0;
     while (retries < PhotoUploadService.MAX_RETRIES) {
       try {
-        const formData = await this.createFormData(photo);
+        const formData = await this.createFormData(photo, taskId);
         await performPostRequest({
           url: API_ENDPOINTS.POST_JOB_PHOTOS(taskId),
           payload: formData,
