@@ -30,7 +30,12 @@ function getAxiosInstance(baseUrl = BACKEND_SERVER.API_VAULTONIQ) {
       }
 
       try {
-        const token = await getToken();
+        const apiToken = await getToken();
+        const crmToken = process.env.API_CRM_AUTH_TOKEN;
+
+        const token =
+          baseUrl === BACKEND_SERVER.API_VAULTONIQ ? apiToken : crmToken;
+
         config.headers.Authorization = `Bearer ${token}`;
       } catch (error) {
         throw new Error(`Error fetching access token: ${error.message}`);
