@@ -61,22 +61,6 @@ export default function QualityControl() {
       return;
     }
     mutate({});
-    //FIXME: remove the comments
-    // try {
-    // const response = await axios.get(
-    //   'https://vaultoniq.tunn.dev/api/v1/tasks/161/generate_pdf',
-    //   {},
-    //   {
-    //     headers: {
-    //       Authorization: 'Bearer 142bfae4ed661096148af6455d79a861',
-    //       'Content-Type': 'application/json',
-    //     },
-    //   },
-    // );
-    // console.log('data', response.status, response.data);
-    // } catch (error) {
-    //   console.log(error);
-    // }
   }
 
   function handlePostSuccess() {
