@@ -4,6 +4,7 @@ export {
   performPatchRequest,
   performPostRequest,
   performPutRequest,
+  BACKEND_SERVER,
 } from './apiClient';
 export {API_ENDPOINTS} from './apiEndPoints';
 export {

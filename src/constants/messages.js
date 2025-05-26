@@ -35,4 +35,5 @@ export const MESSAGES = {
   ERROR_ASSIST_INVITE: 'the request is already in-progress or accepted',
   SUCCESS_EXPORT: 'photos has been exported.',
   ERROR_EXPORT: 'photos export has been failed.',
+  SUCCESS_POST_QC_PDF_REPORT: 'pdf report has been generated on CRM.'
 };

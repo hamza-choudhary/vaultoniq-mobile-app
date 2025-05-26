@@ -7,10 +7,19 @@ import {
   RefreshController,
 } from '@common/components';
 import {useJobData} from '@common/hooks';
-import {COLORS, MID_SPACING, XSM_SPACING} from '@constants';
-import {API_ENDPOINTS, QUERY_KEYS, useGetQuery} from '@services';
-import {FlatList, SafeAreaView, StyleSheet} from 'react-native';
+import {COLORS, FONTS, MESSAGES, MID_SPACING, XSM_SPACING} from '@constants';
+import {
+  API_ENDPOINTS,
+  BACKEND_SERVER,
+  QUERY_KEYS,
+  useGetQuery,
+  usePostMutation,
+} from '@services';
+import {FlatList, SafeAreaView, StyleSheet, Text} from 'react-native';
 import QCItem from './components/QCItem';
+import {genericErrorHandler} from '@utils';
+import {Button} from 'common/components';
+import Toast from 'react-native-toast-message';
 
 export default function QualityControl() {
   const {data, isLoading: jobIsLoading, isError: jobHasError} = useJobData();
@@ -28,6 +37,14 @@ export default function QualityControl() {
     {enabled: !!taskId},
   );
 
+  const {isPending, mutate} = usePostMutation(
+    API_ENDPOINTS.POST_QC_PDF_REPORT(taskId),
+    handlePostSuccess,
+    genericErrorHandler,
+    {},
+    BACKEND_SERVER.API_CRM,
+  );
+
   if (jobHasError) {
     return <ErrorContainer />;
   }
@@ -37,6 +54,17 @@ export default function QualityControl() {
 
   function onRefresh() {
     refetch();
+  }
+
+  function handleSubmit() {
+    if (!qcList?.length || isPending) {
+      return;
+    }
+    mutate({});
+  }
+
+  function handlePostSuccess() {
+    Toast.show({type: 'success', text2: MESSAGES.SUCCESS_POST_QC_PDF_REPORT});
   }
 
   return (
@@ -57,6 +85,14 @@ export default function QualityControl() {
         ListEmptyComponent={<NoDataFound />}
       />
       <LoadingSpinner isLoading={jobIsLoading || qcIsLoading} />
+      {qcList?.length > 0 && (
+        <Button
+          isLoading={isPending}
+          gradientColor={COLORS.BLUE_GRADIENT}
+          onPress={handleSubmit}>
+          <Text style={styles.buttonText}>Generate PDF</Text>
+        </Button>
+      )}
     </SafeAreaView>
   );
 }
@@ -68,4 +104,5 @@ const styles = StyleSheet.create({
     paddingHorizontal: XSM_SPACING,
     paddingVertical: MID_SPACING,
   },
+  buttonText: {fontFamily: FONTS.BASE, fontWeight: '600', color: COLORS.WHITE},
 });
