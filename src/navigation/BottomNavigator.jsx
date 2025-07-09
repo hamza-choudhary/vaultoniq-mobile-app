@@ -17,7 +17,7 @@ export function BottomNavigator() {
 
   return (
     <BottomTab.Navigator
-      screenOptions={{headerShown: false}}
+      screenOptions={{headerShown: false, tabBarHideOnKeyboard: true}}
       initialRouteName={ROUTES.DRAWER_NAVIGATOR}
       tabBar={props => <BottomTabsList {...props} />}>
       <BottomTab.Screen
@@ -27,7 +27,6 @@ export function BottomNavigator() {
           tabPress: e => {
             if (navigation.isFocused()) {
               e.preventDefault();
-              // Reset the entire navigation stack to go to the first screen in top tabs
               navigation.dispatch(
                 CommonActions.reset({
                   index: 0,
@@ -39,12 +38,8 @@ export function BottomNavigator() {
                           {
                             name: ROUTES.JOB_LIST_TOP_TABS,
                             state: {
-                              routes: [
-                                {name: ROUTES.JOB_STACK}, // First tab in top tabs
-                                {name: ROUTES.ADDITIONAL_JOBS},
-                                {name: ROUTES.ASSISTED_JOBS},
-                              ],
-                              index: 0, // This ensures we go to the first tab (JOB_STACK)
+                              routes: [{name: ROUTES.JOB_STACK}],
+                              index: 0,
                             },
                           },
                         ],

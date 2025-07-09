@@ -18,6 +18,7 @@ export function DrawerNavigator() {
         headerShadowVisible: true,
         headerLeft: drawerHamburger(navigation.toggleDrawer),
         headerTitle: DRAWER_LABELS.JOB_LIST,
+        gestureEnabled: false,
       })}
       initialRouteName={ROUTES.JOB_LIST_TOP_TABS}
       drawerContent={DrawerContainer}>

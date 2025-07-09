@@ -23,7 +23,11 @@ export function JobTopTabs({route}) {
   return (
     <JobDetailProvider jobId={jobId}>
       <TopTabs.Navigator
-        screenOptions={{swipeEnabled: false}}
+        screenOptions={{
+          swipeEnabled: false,
+          tabBarScrollEnabled: false,
+          gestureHandlerProps: {enabled: false},
+        }}
         initialRouteName={ROUTES.OVERVIEW}
         tabBar={TopBarList}>
         <TopTabs.Screen
