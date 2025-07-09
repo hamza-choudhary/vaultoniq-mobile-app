@@ -19,7 +19,7 @@ export function DrawerNavigator() {
         headerLeft: drawerHamburger(navigation.toggleDrawer),
         headerTitle: DRAWER_LABELS.JOB_LIST,
       })}
-      initialRouteName={ROUTES.JOB_LIST_STACK}
+      initialRouteName={ROUTES.JOB_LIST_TOP_TABS}
       drawerContent={DrawerContainer}>
       <Drawer.Screen
         options={{

@@ -13,7 +13,7 @@ import {genericErrorHandler} from '@utils';
 import PropTypes from 'prop-types';
 import {useState} from 'react';
 import {StyleSheet, Text, TouchableOpacity, View} from 'react-native';
-import FastImage from 'react-native-fast-image';
+// import FastImage from 'react-native-fast-image';
 import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
 import Toast from 'react-native-toast-message';
 import Fontisto from 'react-native-vector-icons/Fontisto';
@@ -58,11 +58,12 @@ export function LocationItem({item, query}) {
       onPress={() => setShowDropdown(prev => !prev)}>
       <View style={styles.imageContainer}>
         {item?.cover_photo ? (
-          <FastImage
-            source={{uri: item?.cover_photo}}
-            style={styles.img}
-            resizeMode={FastImage.resizeMode.cover}
-          />
+          <View/>
+         // <FastImage
+         //   source={{uri: item?.cover_photo}}
+         //   style={styles.img}
+         //   resizeMode={FastImage.resizeMode.cover}
+         // />
         ) : (
           <View style={styles.itemsCenter}>
             <Fontisto size={60} color={COLORS.GREY} name="car" />

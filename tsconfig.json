@@ -16,18 +16,4 @@
       "@actionTypes": ["actionTypes"]
     }
   }
-  // "include": ["./src/**/*"]
-  // "include": [
-  //   "./src/*",
-  //   "./src/assets/*",
-  //   "./src/services/*",
-  //   "./src/utils/*",
-  //   "./src/screens/*",
-  //   "./src/routes/*",
-  //   "./src/common/*",
-  //   "./src/helpers/*",
-  //   "./src/constants/*",
-  //   "./src/contexts/*",
-  //   "./src/api/*"
-  // ]
 }

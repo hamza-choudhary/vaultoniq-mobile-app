@@ -2,7 +2,7 @@ import {COLORS, FONT_SIZE, FONTS} from '@constants';
 import PropTypes from 'prop-types';
 import React, {useEffect, useMemo, useState} from 'react';
 import {FlatList, StyleSheet, Text, TouchableOpacity, View} from 'react-native';
-import FastImage from 'react-native-fast-image';
+// import FastImage from 'react-native-fast-image';
 import {widthPercentageToDP as wp} from 'react-native-responsive-screen';
 import Icon from 'react-native-vector-icons/Entypo';
 
@@ -13,13 +13,13 @@ export function Photos({photos}) {
     return showMore ? photos : photos.slice(0, 3);
   }, [showMore, photos]);
 
-  useEffect(() => {
-    const imageSources = photos.map(image => ({
-      uri: image.url,
-    }));
+  // useEffect(() => {
+  //   const imageSources = photos.map(image => ({
+  //     uri: image.url,
+  //   }));
 
-    FastImage.preload(imageSources);
-  }, [photos]);
+  //   FastImage.preload(imageSources);
+  // }, [photos]);
 
   return (
     <View style={styles.container}>
@@ -58,11 +58,11 @@ function PhotoItem({item, setShowMore, showMoreBtn, length}) {
     <TouchableOpacity
       style={styles.imageContainer}
       onPress={() => showMoreBtn && setShowMore(true)}>
-      <FastImage
+      {/* <FastImage
         source={{uri: item?.url}}
         style={styles.image}
         resizeMode={FastImage.resizeMode.cover}
-      />
+      /> */}
       {showMoreBtn && (
         <View style={styles.plusOverlay}>
           <Text style={styles.plusText}>+{length}</Text>

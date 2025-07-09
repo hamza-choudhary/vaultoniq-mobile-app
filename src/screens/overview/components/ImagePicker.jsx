@@ -26,7 +26,7 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
-import FastImage from 'react-native-fast-image';
+// import FastImage from 'react-native-fast-image';
 import {widthPercentageToDP as wp} from 'react-native-responsive-screen';
 import Toast from 'react-native-toast-message';
 import Icon from 'react-native-vector-icons/MaterialIcons';
@@ -167,7 +167,7 @@ export function ImagePicker({url, changeHandler, label, photoId}) {
   return (
     <>
       <TouchableOpacity style={styles.container} onPress={pressHandler}>
-        <FastImage
+        {/* <FastImage
           style={styles.img}
           source={{
             uri: failedPhoto?.url || url,
@@ -189,7 +189,7 @@ export function ImagePicker({url, changeHandler, label, photoId}) {
               <Icon name="file-upload-off" size={35} color={COLORS.WHITE} />
             </View>
           )}
-        </FastImage>
+        </FastImage> */}
       </TouchableOpacity>
       <ImageUploadSheet
         refRBSheet={refRBSheet}

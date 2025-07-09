@@ -1,6 +1,6 @@
 import {BOTTOM_TABS_LABELS, ROUTES} from '@constants';
 import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
-import {useNavigation} from '@react-navigation/native';
+import {CommonActions} from '@react-navigation/native';
 import {Location, TechPayBulk} from '@screens';
 import {initializePhotoUploadService} from '@services';
 import {useEffect} from 'react';
@@ -11,8 +11,6 @@ import {DrawerNavigator} from './DrawerNavigator';
 const BottomTab = createBottomTabNavigator();
 
 export function BottomNavigator() {
-  const navigation = useNavigation();
-
   useEffect(() => {
     initializePhotoUploadService();
   }, []);
@@ -20,18 +18,45 @@ export function BottomNavigator() {
   return (
     <BottomTab.Navigator
       screenOptions={{headerShown: false}}
-      initialRouteName={ROUTES.JOB_STACK}
+      initialRouteName={ROUTES.DRAWER_NAVIGATOR}
       tabBar={props => <BottomTabsList {...props} />}>
       <BottomTab.Screen
         name={ROUTES.DRAWER_NAVIGATOR}
         component={DrawerNavigator}
-        listeners={{
+        listeners={({navigation}) => ({
           tabPress: e => {
-            e.preventDefault();
-            // Reset the JobStack to the initial route (JobList)
-            navigation.navigate(ROUTES.JOB_STACK, {screen: ROUTES.JOB_LIST});
+            if (navigation.isFocused()) {
+              e.preventDefault();
+              // Reset the entire navigation stack to go to the first screen in top tabs
+              navigation.dispatch(
+                CommonActions.reset({
+                  index: 0,
+                  routes: [
+                    {
+                      name: ROUTES.DRAWER_NAVIGATOR,
+                      state: {
+                        routes: [
+                          {
+                            name: ROUTES.JOB_LIST_TOP_TABS,
+                            state: {
+                              routes: [
+                                {name: ROUTES.JOB_STACK}, // First tab in top tabs
+                                {name: ROUTES.ADDITIONAL_JOBS},
+                                {name: ROUTES.ASSISTED_JOBS},
+                              ],
+                              index: 0, // This ensures we go to the first tab (JOB_STACK)
+                            },
+                          },
+                        ],
+                        index: 0,
+                      },
+                    },
+                  ],
+                }),
+              );
+            }
           },
-        }}
+        })}
         options={{tabBarLabel: BOTTOM_TABS_LABELS.HOME}}
       />
       <BottomTab.Screen

@@ -2,7 +2,7 @@ import {useJobData} from '@common/hooks';
 import {COLORS, DEFAULT_BORDER_RADIUS, FONT_SIZE, FONTS} from '@constants';
 import PropTypes from 'prop-types';
 import {StyleSheet, Text, View} from 'react-native';
-import FastImage from 'react-native-fast-image';
+// import FastImage from 'react-native-fast-image';
 import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
 import Fontisto from 'react-native-vector-icons/Fontisto';
 import Octicons from 'react-native-vector-icons/Octicons';
@@ -21,11 +21,12 @@ export function Information() {
       <Card>
         <View style={styles.container}>
           {isImage ? (
-            <FastImage
-              source={{uri: job?.cover_photo}}
-              style={styles.image}
-              resizeMode={FastImage.resizeMode.cover}
-            />
+            <View/>
+           // <FastImage
+           //   source={{uri: job?.cover_photo}}
+           //   style={styles.image}
+           //   resizeMode={FastImage.resizeMode.cover}
+           // />
           ) : (
             <Fontisto size={hp(16)} color={COLORS.GREY} name="car" />
           )}

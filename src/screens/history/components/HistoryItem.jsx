@@ -1,7 +1,7 @@
 import {COLORS, DEFAULT_BORDER_RADIUS, FONT_SIZE, FONTS} from '@constants';
 import PropTypes from 'prop-types';
 import {StyleSheet, Text, View} from 'react-native';
-import FastImage from 'react-native-fast-image';
+// import FastImage from 'react-native-fast-image';
 import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
 import Fontisto from 'react-native-vector-icons/Fontisto';
 import IonIcons from 'react-native-vector-icons/Ionicons';
@@ -14,11 +14,12 @@ export function HistoryItem({item}) {
     <View style={styles.container}>
       <View style={styles.imageContainer}>
         {item?.cover_photo ? (
-          <FastImage
-            source={{uri: item?.cover_photo}}
-            style={styles.img}
-            resizeMode={FastImage.resizeMode.cover}
-          />
+          <View/>
+         // <FastImage
+         //   source={{uri: item?.cover_photo}}
+         //   style={styles.img}
+         //   resizeMode={FastImage.resizeMode.cover}
+          ///>
         ) : (
           <View style={styles.itemsCenter}>
             <Fontisto size={60} color={COLORS.GREY} name="car" />
