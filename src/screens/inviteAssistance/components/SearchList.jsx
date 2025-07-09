@@ -63,7 +63,7 @@ function NoDataFound() {
 }
 
 const styles = StyleSheet.create({
-  container: {gap: 10, marginTop: 10},
+  container: {gap: 10, marginTop: 10, padding: 10,},
   searchBar: {padding: 0},
   text: {
     color: COLORS.WHITE,

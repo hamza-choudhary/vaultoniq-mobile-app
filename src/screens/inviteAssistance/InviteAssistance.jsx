@@ -46,12 +46,7 @@ export default function InviteAssistance() {
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: COLORS.BG_BASE,
-    paddingHorizontal: 10,
-    gap: 10,
-  },
+  container: {flex: 1, backgroundColor: COLORS.BG_BASE, gap: 10},
   h1: {
     color: COLORS.WHITE,
     fontFamily: FONTS.BOLD,

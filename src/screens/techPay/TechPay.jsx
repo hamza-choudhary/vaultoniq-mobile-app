@@ -34,8 +34,9 @@ export default function TechPay() {
   let carName = `${data?.car?.year} ${data?.car?.brand?.name} ${data?.car?.model}`;
 
   return (
-    <SafeAreaView style={styles.container}>
+    <SafeAreaView style={styles.safeArea}>
       <ScrollView
+        contentContainerStyle={styles.container}
         showsVerticalScrollIndicator={false}
         refreshControl={
           <RefreshController refreshing={isRefetching} onRefresh={onRefresh} />
@@ -53,11 +54,8 @@ export default function TechPay() {
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    paddingHorizontal: 10,
-    backgroundColor: COLORS.BG_BASE,
-  },
+  safeArea: {flex: 1, backgroundColor: COLORS.BG_BASE},
+  container: {flex: 1, paddingHorizontal: 10},
   heading: {
     flexDirection: 'row',
     alignItems: 'center',

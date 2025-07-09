@@ -141,13 +141,13 @@ export default function Timer() {
 }
 
 const styles = StyleSheet.create({
-  safeArea: {
+  safeArea: {flex: 1, backgroundColor: COLORS.BG_BASE},
+  scrollView: {
     flex: 1,
-    paddingVertical: 10,
-    paddingHorizontal: 10,
-    backgroundColor: COLORS.BG_BASE,
+    justifyContent: 'center',
+    alignItems: 'center',
+    padding: 10,
   },
-  scrollView: {flex: 1, justifyContent: 'center', alignItems: 'center'},
   timerContainer: {
     width: '100%',
     alignItems: 'center',

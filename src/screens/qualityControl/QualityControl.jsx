@@ -7,7 +7,7 @@ import {
   RefreshController,
 } from '@common/components';
 import {useJobData} from '@common/hooks';
-import {COLORS, FONTS, MESSAGES, MID_SPACING, XSM_SPACING} from '@constants';
+import {COLORS, FONTS, MESSAGES} from '@constants';
 import {
   API_ENDPOINTS,
   BACKEND_SERVER,
@@ -15,7 +15,7 @@ import {
   useGetQuery,
   usePostMutation,
 } from '@services';
-import {FlatList, SafeAreaView, StyleSheet, Text} from 'react-native';
+import {FlatList, SafeAreaView, StyleSheet, Text, View} from 'react-native';
 import QCItem from './components/QCItem';
 import {genericErrorHandler} from '@utils';
 import {Button} from 'common/components';
@@ -68,41 +68,47 @@ export default function QualityControl() {
   }
 
   return (
-    <SafeAreaView style={styles.container}>
-      <AppTitle title={'QC Checklist'} />
-      <ItemSeparator />
-      <FlatList
-        data={qcList}
-        keyExtractor={item => item.id}
-        renderItem={({item, index}) => (
-          <QCItem item={item} taskId={taskId} qcId={qcData.id} index={index} />
+    <SafeAreaView style={styles.safeArea}>
+      <View style={styles.container}>
+        <AppTitle title={'QC Checklist'} />
+        <ItemSeparator />
+        <FlatList
+          data={qcList}
+          keyExtractor={item => item.id}
+          renderItem={({item, index}) => (
+            <QCItem
+              item={item}
+              taskId={taskId}
+              qcId={qcData.id}
+              index={index}
+            />
+          )}
+          showsVerticalScrollIndicator={false}
+          ItemSeparatorComponent={ItemSeparator}
+          refreshControl={
+            <RefreshController
+              refreshing={isRefetching}
+              onRefresh={onRefresh}
+            />
+          }
+          ListEmptyComponent={<NoDataFound />}
+        />
+        <LoadingSpinner isLoading={jobIsLoading || qcIsLoading} />
+        {qcList?.length > 0 && (
+          <Button
+            isLoading={isPending}
+            gradientColor={COLORS.BLUE_GRADIENT}
+            onPress={handleSubmit}>
+            <Text style={styles.buttonText}>Generate PDF</Text>
+          </Button>
         )}
-        showsVerticalScrollIndicator={false}
-        ItemSeparatorComponent={ItemSeparator}
-        refreshControl={
-          <RefreshController refreshing={isRefetching} onRefresh={onRefresh} />
-        }
-        ListEmptyComponent={<NoDataFound />}
-      />
-      <LoadingSpinner isLoading={jobIsLoading || qcIsLoading} />
-      {qcList?.length > 0 && (
-        <Button
-          isLoading={isPending}
-          gradientColor={COLORS.BLUE_GRADIENT}
-          onPress={handleSubmit}>
-          <Text style={styles.buttonText}>Generate PDF</Text>
-        </Button>
-      )}
+      </View>
     </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: COLORS.BG_BASE,
-    paddingHorizontal: XSM_SPACING,
-    paddingVertical: MID_SPACING,
-  },
+  safeArea: {flex: 1, backgroundColor: COLORS.BG_BASE},
+  container: {flex: 1, paddingHorizontal: 10, paddingVertical: 20},
   buttonText: {fontFamily: FONTS.BASE, fontWeight: '600', color: COLORS.WHITE},
 });

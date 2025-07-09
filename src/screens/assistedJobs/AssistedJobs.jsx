@@ -57,7 +57,7 @@ export default function AssistedJobs() {
   }, [requestsData.length, reqApiParams.status]);
 
   return (
-    <SafeAreaView style={styles.container}>
+    <SafeAreaView style={styles.safeArea}>
       <ScrollView
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.scrollView}
@@ -88,13 +88,8 @@ export default function AssistedJobs() {
 
 const styles = StyleSheet.create({
   h1: {color: COLORS.WHITE, fontFamily: FONTS.BOLD, fontSize: FONT_SIZE.LARGE},
-  container: {
-    paddingHorizontal: 10,
-    backgroundColor: COLORS.BG_BASE,
-    flex: 1,
-    paddingVertical: 10,
-  },
-  scrollView: {gap: 10},
+  safeArea: {backgroundColor: COLORS.BG_BASE, flex: 1},
+  scrollView: {gap: 10, padding: 10},
   jobs: {marginBottom: 30, flex: 1},
   button: {paddingHorizontal: 70, marginTop: 5},
   spinnerContainer: {marginTop: 10},
