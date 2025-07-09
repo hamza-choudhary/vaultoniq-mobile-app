@@ -1,8 +1,15 @@
 import {COLORS, FONT_SIZE, FONTS} from '@constants';
 import PropTypes from 'prop-types';
-import React, {useEffect, useMemo, useState} from 'react';
-import {FlatList, StyleSheet, Text, TouchableOpacity, View} from 'react-native';
-// import FastImage from 'react-native-fast-image';
+import React, {useMemo, useState} from 'react';
+import {
+  FlatList,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+  ImageBackground,
+  ActivityIndicator,
+} from 'react-native';
 import {widthPercentageToDP as wp} from 'react-native-responsive-screen';
 import Icon from 'react-native-vector-icons/Entypo';
 
@@ -12,14 +19,6 @@ export function Photos({photos}) {
   const photosData = useMemo(() => {
     return showMore ? photos : photos.slice(0, 3);
   }, [showMore, photos]);
-
-  // useEffect(() => {
-  //   const imageSources = photos.map(image => ({
-  //     uri: image.url,
-  //   }));
-
-  //   FastImage.preload(imageSources);
-  // }, [photos]);
 
   return (
     <View style={styles.container}>
@@ -54,20 +53,29 @@ export function Photos({photos}) {
 }
 
 function PhotoItem({item, setShowMore, showMoreBtn, length}) {
+  const [isLoading, setIsLoading] = useState(true);
+
   return (
     <TouchableOpacity
       style={styles.imageContainer}
       onPress={() => showMoreBtn && setShowMore(true)}>
-      {/* <FastImage
+      <ImageBackground
         source={{uri: item?.url}}
         style={styles.image}
-        resizeMode={FastImage.resizeMode.cover}
-      /> */}
-      {showMoreBtn && (
-        <View style={styles.plusOverlay}>
-          <Text style={styles.plusText}>+{length}</Text>
-        </View>
-      )}
+        resizeMode="cover"
+        onLoadStart={() => setIsLoading(true)}
+        onLoadEnd={() => setIsLoading(false)}>
+        {isLoading && (
+          <View style={styles.loadingOverlay}>
+            <ActivityIndicator size="small" color={COLORS.WHITE} />
+          </View>
+        )}
+        {showMoreBtn && (
+          <View style={styles.plusOverlay}>
+            <Text style={styles.plusText}>+{length}</Text>
+          </View>
+        )}
+      </ImageBackground>
     </TouchableOpacity>
   );
 }
@@ -117,6 +125,12 @@ const styles = StyleSheet.create({
     fontFamily: FONTS.BASE,
     color: COLORS.GREY,
     fontWeight: '600',
+  },
+  loadingOverlay: {
+    ...StyleSheet.absoluteFillObject,
+    backgroundColor: 'rgba(0, 0, 0, 0.5)',
+    justifyContent: 'center',
+    alignItems: 'center',
   },
 });
 
