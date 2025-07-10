@@ -15,7 +15,7 @@ export function DrawerNavigator() {
       screenOptions={({navigation}) => ({
         headerStyle: {backgroundColor: COLORS.BLACK},
         headerTitleStyle: {color: COLORS.WHITE},
-        headerShadowVisible: true,
+        headerShadowVisible: false,
         headerLeft: drawerHamburger(navigation.toggleDrawer),
         headerTitleAlign: 'center',
         gestureEnabled: false,

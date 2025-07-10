@@ -17,7 +17,7 @@ export function BottomNavigator() {
 
   return (
     <BottomTab.Navigator
-      screenOptions={{headerShown: false, tabBarHideOnKeyboard: true}}
+      screenOptions={{headerShown: false, tabBarHideOnKeyboard: true, headerShadowVisible: false}}
       initialRouteName={ROUTES.DRAWER_NAVIGATOR}
       tabBar={props => <BottomTabsList {...props} />}>
       <BottomTab.Screen
@@ -58,6 +58,7 @@ export function BottomNavigator() {
         name={ROUTES.BATCH_JOB_STACK}
         component={BatchJobStack}
         options={{
+          headerShadowVisible: false,
           tabBarLabel: BOTTOM_TABS_LABELS.BATCH_JOBS,
           headerShown: true,
           headerTitle: BOTTOM_TABS_LABELS.BATCH_JOBS,
@@ -70,6 +71,7 @@ export function BottomNavigator() {
         name={ROUTES.LOCATION}
         component={Location}
         options={{
+          headerShadowVisible: false,
           tabBarLabel: BOTTOM_TABS_LABELS.LOCATION,
           headerShown: true,
           headerTitle: BOTTOM_TABS_LABELS.LOCATION,
@@ -82,6 +84,7 @@ export function BottomNavigator() {
         name={ROUTES.TECH_PAY_BULK}
         component={TechPayBulk}
         options={{
+          headerShadowVisible: false,
           tabBarLabel: BOTTOM_TABS_LABELS.ANALYTICS,
           headerShown: true,
           headerTitle: BOTTOM_TABS_LABELS.ANALYTICS,
