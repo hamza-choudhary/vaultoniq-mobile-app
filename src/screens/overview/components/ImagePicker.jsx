@@ -164,31 +164,36 @@ export function ImagePicker({url, changeHandler, label, photoId}) {
     fetchFailedImages();
   }, [fetchFailedImages]);
 
+  const imageUri = failedPhoto?.url || url;
+  const isValidUri =
+    imageUri && typeof imageUri === 'string' && imageUri.length > 0;
+
   return (
     <>
       <TouchableOpacity style={styles.container} onPress={pressHandler}>
-        <ImageBackground
-          style={styles.img}
-          source={{
-            uri: failedPhoto?.url || url,
-          }}
-          resizeMode="cover">
-          {!url && (
+        {isValidUri ? (
+          <ImageBackground
+            style={styles.img}
+            source={{uri: imageUri}}
+            resizeMode="cover">
+            {isLoading && (
+              <View style={[styles.overlay, styles.loading]}>
+                <ActivityIndicator size="large" color={COLORS.WHITE} />
+              </View>
+            )}
+            {failedPhoto?.url && (
+              <View style={styles.overlay}>
+                <Icon name="file-upload-off" size={35} color={COLORS.WHITE} />
+              </View>
+            )}
+          </ImageBackground>
+        ) : (
+          <View style={styles.img}>
             <View style={styles.add}>
               <Icon name="add-circle" size={35} color={COLORS.WHITE} />
             </View>
-          )}
-          {isLoading && (
-            <View style={[styles.overlay, styles.loading]}>
-              <ActivityIndicator size="large" color={COLORS.WHITE} />
-            </View>
-          )}
-          {failedPhoto?.url && (
-            <View style={styles.overlay}>
-              <Icon name="file-upload-off" size={35} color={COLORS.WHITE} />
-            </View>
-          )}
-        </ImageBackground>
+          </View>
+        )}
       </TouchableOpacity>
       <ImageUploadSheet
         refRBSheet={refRBSheet}

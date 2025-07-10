@@ -11,12 +11,14 @@ import {
 } from 'react-native';
 import {widthPercentageToDP as wp} from 'react-native-responsive-screen';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
+
 export function TopBarList({
   state,
   descriptors,
   navigation,
   position,
   showBar = true,
+  style,
 }) {
   const flatListRef = useRef(null);
   const insets = useSafeAreaInsets();
@@ -31,11 +33,15 @@ export function TopBarList({
   );
 
   const topOffset = isIOS() ? 0 : 10;
-  const padding = {
+  const defaultPadding = {
     paddingTop: isJobList ? 'auto' : insets.top + topOffset,
     paddingLeft: insets.left,
     paddingRight: insets.right,
   };
+
+  const containerStyle = style
+    ? [styles.mainContainer, defaultPadding, style]
+    : [styles.mainContainer, defaultPadding];
 
   useEffect(() => {
     if (state.index !== 0) {
@@ -52,8 +58,7 @@ export function TopBarList({
   };
 
   return (
-    <View
-      style={[styles.mainContainer, padding, !showBar && styles.displayNone]}>
+    <View style={[containerStyle, !showBar && styles.displayNone]}>
       <FlatList
         ref={flatListRef}
         showsHorizontalScrollIndicator={false}
@@ -159,4 +164,5 @@ TopBarList.propTypes = {
   navigation: PropTypes.object,
   position: PropTypes.object,
   showBar: PropTypes.bool,
+  style: PropTypes.oneOfType([PropTypes.object, PropTypes.array]),
 };

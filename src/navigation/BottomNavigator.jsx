@@ -1,4 +1,4 @@
-import {BOTTOM_TABS_LABELS, ROUTES} from '@constants';
+import {BOTTOM_TABS_LABELS, COLORS, ROUTES} from '@constants';
 import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
 import {CommonActions} from '@react-navigation/native';
 import {Location, TechPayBulk} from '@screens';
@@ -57,17 +57,38 @@ export function BottomNavigator() {
       <BottomTab.Screen
         name={ROUTES.BATCH_JOB_STACK}
         component={BatchJobStack}
-        options={{tabBarLabel: BOTTOM_TABS_LABELS.BATCH_JOBS}}
+        options={{
+          tabBarLabel: BOTTOM_TABS_LABELS.BATCH_JOBS,
+          headerShown: true,
+          headerTitle: BOTTOM_TABS_LABELS.BATCH_JOBS,
+          headerTitleAlign: 'center',
+          headerStyle: {backgroundColor: COLORS.BLACK},
+          headerTitleStyle: {color: COLORS.WHITE},
+        }}
       />
       <BottomTab.Screen
         name={ROUTES.LOCATION}
         component={Location}
-        options={{tabBarLabel: BOTTOM_TABS_LABELS.LOCATION}}
+        options={{
+          tabBarLabel: BOTTOM_TABS_LABELS.LOCATION,
+          headerShown: true,
+          headerTitle: BOTTOM_TABS_LABELS.LOCATION,
+          headerTitleAlign: 'center',
+          headerStyle: {backgroundColor: COLORS.BLACK},
+          headerTitleStyle: {color: COLORS.WHITE},
+        }}
       />
       <BottomTab.Screen
         name={ROUTES.TECH_PAY_BULK}
         component={TechPayBulk}
-        options={{tabBarLabel: BOTTOM_TABS_LABELS.ANALYTICS}}
+        options={{
+          tabBarLabel: BOTTOM_TABS_LABELS.ANALYTICS,
+          headerShown: true,
+          headerTitle: BOTTOM_TABS_LABELS.ANALYTICS,
+          headerTitleAlign: 'center',
+          headerStyle: {backgroundColor: COLORS.BLACK},
+          headerTitleStyle: {color: COLORS.WHITE},
+        }}
       />
     </BottomTab.Navigator>
   );

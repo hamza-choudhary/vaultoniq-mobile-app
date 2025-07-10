@@ -19,7 +19,7 @@ export function Information() {
     <>
       <Card>
         <View style={styles.container}>
-          {isImage ? (
+          {isImage && job?.cover_photo ? (
             <Image
               source={{uri: job?.cover_photo}}
               style={styles.image}

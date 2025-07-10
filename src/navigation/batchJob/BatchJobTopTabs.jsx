@@ -4,6 +4,8 @@ import {TopBarList} from '@navigation/components/TopBarList';
 import {createMaterialTopTabNavigator} from '@react-navigation/material-top-tabs';
 import {BatchJobs} from '@screens';
 import {API_ENDPOINTS, QUERY_KEYS, useGetQuery} from '@services';
+import {StyleSheet} from 'react-native';
+
 const TopTabs = createMaterialTopTabNavigator();
 
 export function BatchJobTopTabs() {
@@ -33,8 +35,10 @@ export function BatchJobTopTabs() {
   if (filteredTabs?.length === 0) {
     return <NoDataFound message={MESSAGES.NO_JOBS_FOUND} />;
   }
+
   return (
-    <TopTabs.Navigator tabBar={TopBarList}>
+    <TopTabs.Navigator
+      tabBar={props => <TopBarList {...props} style={styles.customTabBar} />}>
       {filteredTabs.map(({id, name}) => (
         <TopTabs.Screen
           key={`batch-jobs-top-tabs-${id}`}
@@ -47,3 +51,7 @@ export function BatchJobTopTabs() {
     </TopTabs.Navigator>
   );
 }
+
+const styles = StyleSheet.create({
+  customTabBar: {paddingTop: 0},
+});

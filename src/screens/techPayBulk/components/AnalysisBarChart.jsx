@@ -34,6 +34,17 @@ export default function AnalysisBarChart({data}) {
 
   const graphMaxValue = Math.max(stackAdditionalValue + stackOriginalValue, 2);
 
+  /**
+    Alert!
+    These props are correlated:
+      maxValue
+      noOfSections
+      stepValue
+
+    They must follow the relation:
+      maxValue = noOfSections * stepValue;
+ */
+
   return (
     <BarChart
       stackData={[
@@ -65,7 +76,7 @@ export default function AnalysisBarChart({data}) {
       ]}
       maxValue={graphMaxValue}
       yAxisExtraHeight={0}
-      height={hp(74) - insets.bottom} //height of the graph
+      height={hp(70) - insets.bottom} //height of the graph
       barBorderRadius={DEFAULT_BORDER_RADIUS}
       hideRules={true}
       hideYAxisText={true}
