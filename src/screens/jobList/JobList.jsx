@@ -52,13 +52,11 @@ export default function JobList() {
 const styles = StyleSheet.create({
   h1: {color: COLORS.WHITE, fontFamily: FONTS.BOLD, fontSize: FONT_SIZE.LARGE},
   container: {
-    paddingHorizontal: 10,
     backgroundColor: COLORS.BG_BASE,
     display: 'flex',
     flex: 1,
-    paddingVertical: 10,
   },
-  jobs: {marginBottom: 30, flex: 1},
+  jobs: {marginBottom: 30, flex: 1, padding: 10},
   button: {paddingHorizontal: 70, marginTop: 5},
   spinnerContainer: {marginTop: 10},
 });

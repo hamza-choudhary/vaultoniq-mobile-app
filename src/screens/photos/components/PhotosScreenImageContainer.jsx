@@ -2,8 +2,7 @@ import {COLORS, FONT_SIZE, FONTS, MID_BORDER_RADIUS} from '@constants';
 import {convertValueToLabel} from '@helpers';
 import PropTypes from 'prop-types';
 import React from 'react';
-import {StyleSheet, Text, TouchableOpacity, View} from 'react-native';
-import FastImage from 'react-native-fast-image';
+import {StyleSheet, Text, TouchableOpacity, View, Image} from 'react-native';
 import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 
@@ -31,10 +30,10 @@ export function PhotosScreenImageContainer({
       {image?.url ? (
         <>
           <View style={styles.imgBackground}>
-            <FastImage
+            <Image
               source={{uri: image?.url}}
               style={styles.imgBackground}
-              resizeMode={FastImage.resizeMode.cover}
+              resizeMode="cover"
             />
             <View style={styles.innerContainer}>
               <Text

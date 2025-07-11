@@ -76,7 +76,7 @@ export default function TimeEstimationChart({data}) {
         noOfSections={noOfSections}
         maxValue={roundedMaxValue}
         stepValue={sectionValue}
-        height={hp(68) - insets.bottom - 3}
+        height={hp(65) - insets.bottom - 3}
         width={wp(79)}
         barWidth={wp(36)}
         spacing={10}

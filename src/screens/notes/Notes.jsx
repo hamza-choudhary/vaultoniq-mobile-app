@@ -93,7 +93,7 @@ export default function Notes() {
   }
 
   return (
-    <SafeAreaView style={styles.container}>
+    <SafeAreaView style={styles.safeArea}>
       <KeyboardAvoidingView
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
         style={styles.flex}
@@ -138,18 +138,14 @@ export default function Notes() {
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: COLORS.BG_BASE,
-    paddingHorizontal: 10,
-    paddingVertical: 10,
-  },
+  safeArea: {flex: 1, backgroundColor: COLORS.BG_BASE},
   flex: {flex: 1},
   scrollView: {
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
     gap: 20,
+    padding: 10,
   },
   input: {
     flex: 1,

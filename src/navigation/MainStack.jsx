@@ -10,14 +10,13 @@ export default function MainStack() {
   const {isLoggedIn} = useAuth();
 
   return (
-    <Stack.Navigator screenOptions={{headerShown: false}}>
+    <Stack.Navigator
+      screenOptions={{headerShown: false, gestureEnabled: false}}>
       {isLoggedIn ? (
-        <>
-          <Stack.Screen
-            name={ROUTES.BOTTOM_NAVIGATOR}
-            component={BottomNavigator}
-          />
-        </>
+        <Stack.Screen
+          name={ROUTES.BOTTOM_NAVIGATOR}
+          component={BottomNavigator}
+        />
       ) : (
         <>
           <Stack.Screen name={ROUTES.SPLASH} component={Splash} />

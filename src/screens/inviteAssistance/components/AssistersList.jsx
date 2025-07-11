@@ -78,7 +78,7 @@ function NoDataFound() {
 }
 
 const styles = StyleSheet.create({
-  container: {flex: 1},
+  container: {flex: 1, padding: 10},
   noDataContainer: {
     justifyContent: 'center',
     alignItems: 'center',

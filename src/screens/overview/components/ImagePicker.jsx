@@ -25,8 +25,8 @@ import {
   StyleSheet,
   TouchableOpacity,
   View,
+  ImageBackground,
 } from 'react-native';
-import FastImage from 'react-native-fast-image';
 import {widthPercentageToDP as wp} from 'react-native-responsive-screen';
 import Toast from 'react-native-toast-message';
 import Icon from 'react-native-vector-icons/MaterialIcons';
@@ -164,32 +164,41 @@ export function ImagePicker({url, changeHandler, label, photoId}) {
     fetchFailedImages();
   }, [fetchFailedImages]);
 
+  const imageUri = failedPhoto?.url || url;
+  const isValidUri =
+    imageUri && typeof imageUri === 'string' && imageUri.length > 0;
+
   return (
     <>
       <TouchableOpacity style={styles.container} onPress={pressHandler}>
-        <FastImage
-          style={styles.img}
-          source={{
-            uri: failedPhoto?.url || url,
-            priority: FastImage.priority.normal,
-          }}
-          resizeMode={FastImage.resizeMode.cover}>
-          {!url && (
-            <View style={styles.add}>
-              <Icon name="add-circle" size={35} color={COLORS.WHITE} />
+        {isValidUri ? (
+          <View style={styles.imageWrapper}>
+            <ImageBackground
+              style={styles.img}
+              source={{uri: imageUri}}
+              resizeMode="cover"
+              imageStyle={styles.imageStyle}>
+              {isLoading && (
+                <View style={[styles.overlay, styles.loading]}>
+                  <ActivityIndicator size="large" color={COLORS.WHITE} />
+                </View>
+              )}
+              {failedPhoto?.url && (
+                <View style={styles.overlay}>
+                  <Icon name="file-upload-off" size={35} color={COLORS.WHITE} />
+                </View>
+              )}
+            </ImageBackground>
+          </View>
+        ) : (
+          <View style={styles.imageWrapper}>
+            <View style={styles.img}>
+              <View style={styles.add}>
+                <Icon name="add-circle" size={35} color={COLORS.WHITE} />
+              </View>
             </View>
-          )}
-          {isLoading && (
-            <View style={[styles.overlay, styles.loading]}>
-              <ActivityIndicator size="large" color={COLORS.WHITE} />
-            </View>
-          )}
-          {failedPhoto?.url && (
-            <View style={styles.overlay}>
-              <Icon name="file-upload-off" size={35} color={COLORS.WHITE} />
-            </View>
-          )}
-        </FastImage>
+          </View>
+        )}
       </TouchableOpacity>
       <ImageUploadSheet
         refRBSheet={refRBSheet}
@@ -205,6 +214,12 @@ const styles = StyleSheet.create({
     width: wp(27),
     height: wp(27),
     borderRadius: DEFAULT_BORDER_RADIUS,
+    overflow: 'hidden',
+  },
+  imageWrapper: {
+    flex: 1,
+    borderRadius: DEFAULT_BORDER_RADIUS,
+    overflow: 'hidden',
   },
   img: {
     width: '100%',
@@ -213,6 +228,7 @@ const styles = StyleSheet.create({
     borderColor: COLORS.GREY,
     borderWidth: 1,
   },
+  imageStyle: {borderRadius: DEFAULT_BORDER_RADIUS},
   add: {flex: 1, justifyContent: 'center', alignItems: 'center'},
   overlay: {
     position: 'absolute',

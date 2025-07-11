@@ -13,8 +13,10 @@ import {PhotosSection} from './components/PhotosSection';
 export default function Photos() {
   return (
     <PhotosScreenContext>
-      <SafeAreaView style={styles.container}>
-        <Screen />
+      <SafeAreaView style={styles.safeArea}>
+        <View style={styles.container}>
+          <Screen />
+        </View>
       </SafeAreaView>
     </PhotosScreenContext>
   );
@@ -50,11 +52,7 @@ function Screen() {
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: COLORS.BG_BASE,
-    paddingHorizontal: 10,
-    paddingVertical: 10,
-  },
+  safeArea: {flex: 1, backgroundColor: COLORS.BG_BASE},
+  container: {flex: 1, padding: 10},
   subContainer: {flex: 1, gap: 20},
 });

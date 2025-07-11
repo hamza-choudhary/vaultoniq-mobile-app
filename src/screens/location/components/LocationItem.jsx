@@ -12,8 +12,7 @@ import {useQueryClient} from '@tanstack/react-query';
 import {genericErrorHandler} from '@utils';
 import PropTypes from 'prop-types';
 import {useState} from 'react';
-import {StyleSheet, Text, TouchableOpacity, View} from 'react-native';
-import FastImage from 'react-native-fast-image';
+import {StyleSheet, Text, TouchableOpacity, View, Image} from 'react-native';
 import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
 import Toast from 'react-native-toast-message';
 import Fontisto from 'react-native-vector-icons/Fontisto';
@@ -58,10 +57,10 @@ export function LocationItem({item, query}) {
       onPress={() => setShowDropdown(prev => !prev)}>
       <View style={styles.imageContainer}>
         {item?.cover_photo ? (
-          <FastImage
+          <Image
             source={{uri: item?.cover_photo}}
             style={styles.img}
-            resizeMode={FastImage.resizeMode.cover}
+            resizeMode="cover"
           />
         ) : (
           <View style={styles.itemsCenter}>
@@ -114,7 +113,7 @@ const styles = StyleSheet.create({
     borderRadius: DEFAULT_BORDER_RADIUS,
     overflow: 'hidden',
   },
-  img: {width: '100%', height: '100%', objectFit: 'cover'},
+  img: {width: '100%', height: '100%'},
   contentContainer: {flex: 1},
   contentHeader: {
     flex: 1,

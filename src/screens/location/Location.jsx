@@ -15,11 +15,11 @@ export default function Location() {
   const [searchQuery, setSearchQuery] = useState('');
   const {data, isLoading, refetch, isError, isRefetching} = useGetQuery(
     QUERY_KEYS.GET_SEARCH({
-      query: searchQuery.toLowerCase(),
+      query: searchQuery.trim().toLowerCase().slice(0, 60),
       source: LOCATION_SOURCE,
     }),
     API_ENDPOINTS.GET_SEARCH,
-    {source: LOCATION_SOURCE, q: searchQuery.toLowerCase()},
+    {source: LOCATION_SOURCE, q: searchQuery.trim().toLowerCase().slice(0, 60)},
     {enabled: false},
   );
 

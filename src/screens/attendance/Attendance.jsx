@@ -60,10 +60,6 @@ export default function Attendance() {
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    paddingHorizontal: 10,
-    backgroundColor: COLORS.BG_BASE,
-  },
-  scrollView: {gap: 30, paddingBottom: 30},
+  container: {flex: 1, backgroundColor: COLORS.BG_BASE},
+  scrollView: {gap: 30, paddingBottom: 30, paddingHorizontal: 10},
 });

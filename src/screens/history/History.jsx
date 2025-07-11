@@ -14,9 +14,11 @@ import {HistoryItem} from './components/HistoryItem';
 export default function History() {
   const [searchQuery, setSearchQuery] = useState('');
   const {data, isLoading, refetch, isError, isRefetching} = useGetQuery(
-    QUERY_KEYS.GET_SEARCH({query: searchQuery.toLowerCase()}),
+    QUERY_KEYS.GET_SEARCH({
+      query: searchQuery.trim().toLowerCase().slice(0, 60),
+    }),
     API_ENDPOINTS.GET_SEARCH,
-    {q: searchQuery.toLowerCase()},
+    {q: searchQuery.trim().toLowerCase().slice(0, 60)},
     {enabled: false},
   );
 

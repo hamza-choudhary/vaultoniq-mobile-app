@@ -8,7 +8,7 @@ export function BatchJobStack() {
   return (
     <Stack.Navigator
       initialRouteName={ROUTES.BATCH_JOB_TOP_TABS}
-      screenOptions={{headerShown: false}}>
+      screenOptions={{headerShown: false, headerShadowVisible: false}}>
       <Stack.Screen
         name={ROUTES.BATCH_JOB_TOP_TABS}
         component={BatchJobTopTabs}

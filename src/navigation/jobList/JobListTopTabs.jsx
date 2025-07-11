@@ -4,6 +4,7 @@ import {JobStack} from '@navigation/job/JobStack';
 import {createMaterialTopTabNavigator} from '@react-navigation/material-top-tabs';
 import {useNavigationState} from '@react-navigation/native';
 import {AdditionalJobs, AssistedJobs} from '@screens';
+
 const TopTabs = createMaterialTopTabNavigator();
 
 export function JobListTopTabs() {
@@ -18,12 +19,16 @@ export function JobListTopTabs() {
     currentScreen === ROUTES.ASSISTED_JOBS ||
     currentScreen === ROUTES.JOB_STACK;
 
-  //FIXME: if showBar is false we dont want to move to addional screen by just swipping right
-
   return (
     <TopTabs.Navigator
-      screenOptions={{swipeEnabled: false}}
-      tabBar={props => <TopBarList showBar={isTopBarVisible} {...props} />}>
+      screenOptions={{
+        swipeEnabled: false,
+        tabBarScrollEnabled: false,
+        gestureHandlerProps: {enabled: false},
+        tabBarStyle: {display: isTopBarVisible ? 'flex' : 'none'},
+      }}
+      tabBar={props => <TopBarList showBar={isTopBarVisible} {...props} />}
+      initialRouteName={ROUTES.JOB_STACK}>
       <TopTabs.Screen
         name={ROUTES.JOB_STACK}
         component={JobStack}

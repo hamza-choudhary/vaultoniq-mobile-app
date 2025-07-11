@@ -15,16 +15,19 @@ export function DrawerNavigator() {
       screenOptions={({navigation}) => ({
         headerStyle: {backgroundColor: COLORS.BLACK},
         headerTitleStyle: {color: COLORS.WHITE},
-        headerShadowVisible: true,
+        headerShadowVisible: false,
         headerLeft: drawerHamburger(navigation.toggleDrawer),
-        headerTitle: DRAWER_LABELS.JOB_LIST,
+        headerTitleAlign: 'center',
+        gestureEnabled: false,
       })}
-      initialRouteName={ROUTES.JOB_LIST_STACK}
+      initialRouteName={ROUTES.JOB_LIST_TOP_TABS}
       drawerContent={DrawerContainer}>
       <Drawer.Screen
         options={{
           headerShadowVisible: false,
+          headerTitle: DRAWER_LABELS.JOB_LIST,
           drawerItemStyle: {display: 'none'},
+          headerTitleAlign: 'center',
         }}
         name={ROUTES.JOB_LIST_TOP_TABS}
         component={JobListTopTabs}
@@ -36,6 +39,7 @@ export function DrawerNavigator() {
           drawerLabel: DRAWER_LABELS.PROFILE,
           drawerIcon: ProfileIcon,
           headerTitle: DRAWER_LABELS.PROFILE,
+          headerTitleAlign: 'center',
         }}
         name={ROUTES.PROFILE}
         component={Profile}
@@ -47,6 +51,7 @@ export function DrawerNavigator() {
           drawerLabel: DRAWER_LABELS.HISTORY,
           drawerIcon: HistoryIcon,
           headerTitle: DRAWER_LABELS.HISTORY,
+          headerTitleAlign: 'center',
         }}
         name={ROUTES.HISTORY}
         component={History}
@@ -58,6 +63,7 @@ export function DrawerNavigator() {
           drawerLabel: DRAWER_LABELS.ATTENDANCE,
           drawerIcon: AttendanceIcon,
           headerTitle: DRAWER_LABELS.ATTENDANCE,
+          headerTitleAlign: 'center',
         }}
         name={ROUTES.ATTENDANCE_STACK}
         component={AttendanceStack}
