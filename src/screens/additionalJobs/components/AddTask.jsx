@@ -10,7 +10,7 @@ import {useQueryClient} from '@tanstack/react-query';
 import {genericErrorHandler} from '@utils';
 import PropTypes from 'prop-types';
 import {useState} from 'react';
-import {StyleSheet, Text, View} from 'react-native';
+import {StyleSheet, Text, View, ScrollView} from 'react-native';
 import Toast from 'react-native-toast-message';
 
 export function AddTask({showList = true, setShowList, apiParams}) {
@@ -63,25 +63,35 @@ export function AddTask({showList = true, setShowList, apiParams}) {
 
   return (
     <View style={[styles.container, showList && styles.displayNone]}>
-      <LabelDateTimeInput
-        label="Start time"
-        value={formData?.startTime}
-        onChange={value => handleChange('startTime', value)}
-        isError={validationError.startTime}
-      />
-      <LabelDateTimeInput
-        label="End time"
-        value={formData?.endTime}
-        onChange={value => handleChange('endTime', value)}
-        isError={validationError.endTime}
-      />
-      <LabelInputField
-        label="Description"
-        value={formData?.description}
-        onChangeText={value => handleChange('description', value)}
-        isError={validationError.description}
-        multiline
-      />
+      <ScrollView
+        style={styles.scrollView}
+        contentContainerStyle={styles.scrollViewContent}
+        showsVerticalScrollIndicator={false}
+        keyboardShouldPersistTaps="handled">
+        <View style={styles.formContainer}>
+          <LabelDateTimeInput
+            label="Start time"
+            value={formData?.startTime}
+            onChange={value => handleChange('startTime', value)}
+            isError={validationError.startTime}
+          />
+          <LabelDateTimeInput
+            label="End time"
+            value={formData?.endTime}
+            onChange={value => handleChange('endTime', value)}
+            isError={validationError.endTime}
+          />
+          <LabelInputField
+            label="Description"
+            value={formData?.description}
+            onChangeText={value => handleChange('description', value)}
+            isError={validationError.description}
+            multiline
+            style={styles.descriptionInput}
+            textAlignVertical="top"
+          />
+        </View>
+      </ScrollView>
       <View style={styles.buttonContainer}>
         <BackButton
           style={styles.backButton}
@@ -124,12 +134,22 @@ function validateForm(inputData, setValidationError) {
 }
 
 const styles = StyleSheet.create({
-  container: {gap: 20, flex: 1},
-  buttonContainer: {flexDirection: 'row', gap: 1, alignItems: 'center'},
+  container: {flex: 1},
+  scrollView: {flex: 1},
+  scrollViewContent: {flexGrow: 1},
+  formContainer: {gap: 20, flex: 1, paddingBottom: 20},
+  buttonContainer: {
+    flexDirection: 'row',
+    gap: 1,
+    alignItems: 'center',
+    paddingTop: 10,
+    paddingBottom: 10,
+  },
   buttonText: {fontFamily: FONTS.BASE, fontWeight: '600', color: COLORS.WHITE},
   submitButton: {flex: 1},
   backButton: {flex: 0.6},
   displayNone: {display: 'none'},
+  descriptionInput: {minHeight: 100},
 });
 
 AddTask.propTypes = {

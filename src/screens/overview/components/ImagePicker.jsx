@@ -172,25 +172,30 @@ export function ImagePicker({url, changeHandler, label, photoId}) {
     <>
       <TouchableOpacity style={styles.container} onPress={pressHandler}>
         {isValidUri ? (
-          <ImageBackground
-            style={styles.img}
-            source={{uri: imageUri}}
-            resizeMode="cover">
-            {isLoading && (
-              <View style={[styles.overlay, styles.loading]}>
-                <ActivityIndicator size="large" color={COLORS.WHITE} />
-              </View>
-            )}
-            {failedPhoto?.url && (
-              <View style={styles.overlay}>
-                <Icon name="file-upload-off" size={35} color={COLORS.WHITE} />
-              </View>
-            )}
-          </ImageBackground>
+          <View style={styles.imageWrapper}>
+            <ImageBackground
+              style={styles.img}
+              source={{uri: imageUri}}
+              resizeMode="cover"
+              imageStyle={styles.imageStyle}>
+              {isLoading && (
+                <View style={[styles.overlay, styles.loading]}>
+                  <ActivityIndicator size="large" color={COLORS.WHITE} />
+                </View>
+              )}
+              {failedPhoto?.url && (
+                <View style={styles.overlay}>
+                  <Icon name="file-upload-off" size={35} color={COLORS.WHITE} />
+                </View>
+              )}
+            </ImageBackground>
+          </View>
         ) : (
-          <View style={styles.img}>
-            <View style={styles.add}>
-              <Icon name="add-circle" size={35} color={COLORS.WHITE} />
+          <View style={styles.imageWrapper}>
+            <View style={styles.img}>
+              <View style={styles.add}>
+                <Icon name="add-circle" size={35} color={COLORS.WHITE} />
+              </View>
             </View>
           </View>
         )}
@@ -209,6 +214,12 @@ const styles = StyleSheet.create({
     width: wp(27),
     height: wp(27),
     borderRadius: DEFAULT_BORDER_RADIUS,
+    overflow: 'hidden',
+  },
+  imageWrapper: {
+    flex: 1,
+    borderRadius: DEFAULT_BORDER_RADIUS,
+    overflow: 'hidden',
   },
   img: {
     width: '100%',
@@ -217,6 +228,7 @@ const styles = StyleSheet.create({
     borderColor: COLORS.GREY,
     borderWidth: 1,
   },
+  imageStyle: {borderRadius: DEFAULT_BORDER_RADIUS},
   add: {flex: 1, justifyContent: 'center', alignItems: 'center'},
   overlay: {
     position: 'absolute',
